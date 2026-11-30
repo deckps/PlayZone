@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayZone</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101014;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 24px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header span {
+    color: #e53935;
+}
+
+.hero {
+    padding: 45px 24px;
+    background: linear-gradient(135deg, #351719, #101014);
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 1.5;
+}
+
+section {
+    padding: 24px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #1c1c22;
+    color: white;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #c62828;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.panel {
+    background: #19191f;
+    border: 1px solid #29292f;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.status {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: #151519;
+    border-top: 1px solid #292929;
+    padding: 20px 0;
+    font-size: 12px;
+}
+
+.active {
+    color: #ef5350;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>PLAY<span>ZONE</span></header>
+
+<div class="hero">
+    <small>PLAY WITHOUT LIMITS</small>
+    <h1>Sua próxima aventura.</h1>
+    <p>Explore, conecte e transfira seus jogos.</p>
+</div>
+
+<section>
+    <h3>Explorar catálogo</h3>
+    <input type="search" placeholder="Pesquisar jogos...">
+    <p class="status">Catálogo em desenvolvimento.</p>
+
+    <h3>Meu console</h3>
+
+    <div class="panel">
+        <input id="ip" placeholder="Endereço IP do PS4">
+        <input id="port" type="number" value="2121">
+        <button onclick="connect()">Conectar ao PS4</button>
+        <div class="status" id="status">
+            ● Desconectado
+        </div>
+    </div>
+</section>
+
+<nav>
+    <span class="active">Início</span>
+    <span>Catálogo</span>
+    <span>Transferências</span>
+    <span>Console</span>
+</nav>
+
+<script>
+function connect() {
+    document.getElementById("status").textContent =
+        "Conexão FTP em desenvolvimento.";
+}
+</script>
+
+</body>
+</html>
