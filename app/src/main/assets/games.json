@@ -1,3 +1,4 @@
+
 [
   {
     "id": "ghost-of-tsushima",
@@ -68,6 +69,28 @@
     "description": "Simulação de corrida com diversos carros e circuitos.",
     "editions": [],
     "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "2048-ps4",
+    "name": "2048",
+    "category": "Puzzle",
+    "platform": "PS4",
+    "cover": "",
+    "language": "Não informado",
+    "latestVersion": "1.00",
+    "description": "Combine os números até alcançar 2048. Jogo homebrew desenvolvido por skidgfx.",
+    "editions": [],
+    "base": [
+      {
+        "name": "2048 - Jogo completo",
+        "version": "1.00",
+        "size": "33.8 MB",
+        "server": "Brewology",
+        "directUrl": "https://store.brewology.com/dl/16495/IV0000-SKID02048_00-GAME204800000000.pkg"
+      }
+    ],
     "updates": [],
     "dlcs": []
   }
