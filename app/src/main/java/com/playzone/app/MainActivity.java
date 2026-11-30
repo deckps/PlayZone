@@ -1,3 +1,4 @@
+
 package com.playzone.app;
 
 import android.app.Activity;
@@ -5,11 +6,15 @@ import android.os.Bundle;
 import android.graphics.Color;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.database.Cursor;
 import android.provider.OpenableColumns;
+import android.widget.Toast;
+import android.app.AlertDialog;
 
 import org.apache.commons.net.ftp.FTPClient;
 import org.apache.commons.net.ftp.FTPReply;
@@ -23,11 +28,11 @@ import java.io.ByteArrayOutputStream;
 public class MainActivity extends Activity {
 
     private WebView webView;
-    private String consoleIp = "";
-    private int consolePort = 2121;
-
+    private volatile String consoleIp = "";
+    private volatile int consolePort = 2121;
     private volatile boolean cancelled = false;
     private volatile boolean transferring = false;
+    private boolean errorShown = false;
 
     private static final int PICK_PKG = 100;
 
@@ -44,20 +49,77 @@ public class MainActivity extends Activity {
         );
 
         webView = new WebView(this);
-
-        webView.setBackgroundColor(
-            Color.parseColor("#101014")
-        );
+        webView.setBackgroundColor(Color.BLACK);
 
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
 
+        webView.setWebChromeClient(new WebChromeClient() {
+
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+
+                android.util.Log.d(
+                    "PlayZoneJS",
+                    message.message()
+                );
+
+                if (message.messageLevel() ==
+                    ConsoleMessage.MessageLevel.ERROR) {
+
+                    showError(
+                        message.message()
+                        + "\nLinha: "
+                        + message.lineNumber()
+                    );
+                }
+
+                return true;
+            }
+        });
+
         webView.setWebViewClient(new WebViewClient() {
+
             @Override
             public boolean shouldOverrideUrlLoading(
                 WebView view, String url
             ) {
                 return true;
+            }
+
+            @Override
+            public void onPageFinished(
+                WebView view, String url
+            ) {
+                super.onPageFinished(view, url);
+
+                view.evaluateJavascript(
+                    "(function(){"
+                    + "return JSON.stringify({"
+                    + "navigation:typeof showPage,"
+                    + "connection:typeof connectPS4,"
+                    + "bridge:typeof PlayZone"
+                    + "});"
+                    + "})()",
+
+                    result -> {
+
+                        Toast.makeText(
+                            MainActivity.this,
+                            "Diagnostico: " + result,
+                            Toast.LENGTH_LONG
+                        ).show();
+
+                        if (result != null &&
+                            result.contains("undefined")) {
+
+                            showError(
+                                "Funcoes JavaScript ausentes:\n"
+                                + result
+                            );
+                        }
+                    }
+                );
             }
         });
 
@@ -72,9 +134,28 @@ public class MainActivity extends Activity {
         );
     }
 
-    public class ConsoleBridge {
+    private void showError(String message) {
 
-        // CARREGAMENTO DO CATALOGO
+        runOnUiThread(() -> {
+
+            if (errorShown || isFinishing()) return;
+
+            errorShown = true;
+
+            new AlertDialog.Builder(this)
+                .setTitle("PlayZone - Diagnostico")
+                .setMessage(message)
+                .setPositiveButton("OK", (dialog, which) -> {
+                    errorShown = false;
+                })
+                .setOnCancelListener(dialog -> {
+                    errorShown = false;
+                })
+                .show();
+        });
+    }
+
+    public class ConsoleBridge {
 
         @JavascriptInterface
         public String getGames() {
@@ -107,8 +188,6 @@ public class MainActivity extends Activity {
                 return "[]";
             }
         }
-
-        // CONEXAO FTP
 
         @JavascriptInterface
         public void connect(String ip, String port) {
@@ -149,19 +228,18 @@ public class MainActivity extends Activity {
 
                 } catch (Exception e) {
 
+                    consoleIp = "";
+
                     updateStatus(
                         "Erro: " + e.getMessage()
                     );
 
                 } finally {
-
                     disconnect(ftp);
                 }
 
             }).start();
         }
-
-        // SELECIONAR ARQUIVO PKG
 
         @JavascriptInterface
         public void selectPkg() {
@@ -177,9 +255,7 @@ public class MainActivity extends Activity {
                     return;
                 }
 
-                if (transferring) {
-                    return;
-                }
+                if (transferring) return;
 
                 Intent intent = new Intent(
                     Intent.ACTION_OPEN_DOCUMENT
@@ -231,8 +307,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    // TRANSFERENCIA PARA O PS4
-
     private void uploadPkg(Uri uri) {
 
         FTPClient ftp = new FTPClient();
@@ -241,7 +315,6 @@ public class MainActivity extends Activity {
         String remote = null;
 
         long total = -1;
-
         boolean success = false;
 
         try {
@@ -263,18 +336,13 @@ public class MainActivity extends Activity {
                     );
 
                     if (nameIndex >= 0) {
-
-                        name = cursor.getString(
-                            nameIndex
-                        );
+                        name = cursor.getString(nameIndex);
                     }
 
                     if (sizeIndex >= 0
                         && !cursor.isNull(sizeIndex)) {
 
-                        total = cursor.getLong(
-                            sizeIndex
-                        );
+                        total = cursor.getLong(sizeIndex);
                     }
                 }
             }
@@ -302,9 +370,7 @@ public class MainActivity extends Activity {
                 ftp.getReplyCode()
             ) || !ftp.login("anonymous", "")) {
 
-                throw new Exception(
-                    "Falha no FTP."
-                );
+                throw new Exception("Falha no FTP.");
             }
 
             ftp.enterLocalPassiveMode();
@@ -361,14 +427,11 @@ public class MainActivity extends Activity {
                     }
 
                     byte[] buffer = new byte[65536];
-
                     int count;
 
                     while ((count = input.read(buffer)) != -1) {
 
-                        if (cancelled) {
-                            break;
-                        }
+                        if (cancelled) break;
 
                         output.write(buffer, 0, count);
 
@@ -394,9 +457,7 @@ public class MainActivity extends Activity {
                                 )
                                 : -1;
 
-                            updateProgress(
-                                percent, speed
-                            );
+                            updateProgress(percent, speed);
 
                             lastUpdate = now;
                         }
@@ -451,9 +512,7 @@ public class MainActivity extends Activity {
             if (!success && remote != null) {
 
                 try {
-
                     ftp.deleteFile(remote);
-
                 } catch (Exception ignored) {}
             }
 
@@ -480,8 +539,11 @@ public class MainActivity extends Activity {
 
             webView.evaluateJavascript(
 
-                "document.getElementById('status').textContent = "
-                + JSONObject.quote(message) + ";",
+                "(function(){"
+                + "var s=document.getElementById('status');"
+                + "if(s)s.textContent="
+                + JSONObject.quote(message)
+                + ";})()",
 
                 null
             )
@@ -504,4 +566,4 @@ public class MainActivity extends Activity {
             )
         );
     }
-                 }
+}
