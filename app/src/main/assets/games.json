@@ -1,0 +1,51 @@
+
+[
+  {
+    "id": "ghost-of-tsushima",
+    "name": "Ghost of Tsushima",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai."
+  },
+  {
+    "id": "red-dead-redemption-2",
+    "name": "Red Dead Redemption 2",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Explore o mundo aberto do Velho Oeste americano."
+  },
+  {
+    "id": "god-of-war-ragnarok",
+    "name": "God of War Ragnarök",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica."
+  },
+  {
+    "id": "gta-v",
+    "name": "Grand Theft Auto V",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Explore Los Santos em uma aventura de mundo aberto."
+  },
+  {
+    "id": "resident-evil-4",
+    "name": "Resident Evil 4",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Uma experiência de ação e terror com Leon Kennedy."
+  },
+  {
+    "id": "gran-turismo-7",
+    "name": "Gran Turismo 7",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Simulação de corrida com diversos carros e circuitos."
+  }
+]
