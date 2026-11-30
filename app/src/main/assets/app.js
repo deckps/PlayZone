@@ -1,8 +1,10 @@
+
 var games = [];
 var currentCategory = "Todos";
 var connected = false;
 var connecting = false;
 var catalogError = "";
+var remoteBusy = false;
 
 function el(id) {
     return document.getElementById(id);
@@ -234,7 +236,8 @@ function renderPackages(game, activeIndex) {
             ["CUSA", item.cusa],
             ["Versão", item.version],
             ["Tamanho", item.size],
-            ["Firmware", item.firmware]
+            ["Firmware", item.firmware],
+            ["Servidor", item.server]
         ];
 
         fields.forEach(function(field) {
@@ -245,20 +248,107 @@ function renderPackages(game, activeIndex) {
             }
         });
 
-        var button = document.createElement("button");
-        button.className = "full red";
-        button.textContent = "Selecionar PKG local";
+        var remoteButton = document.createElement("button");
+        remoteButton.className = "full red";
+        remoteButton.textContent = "Baixar direto no PS4";
 
-        button.onclick = function() {
+        remoteButton.onclick = function() {
+            startRemoteDownload(item);
+        };
+
+        var localButton = document.createElement("button");
+        localButton.className = "full";
+        localButton.textContent = "Selecionar PKG local";
+        localButton.style.marginTop = "8px";
+
+        localButton.onclick = function() {
             showPage("transfers");
             selectPkg();
         };
 
         card.appendChild(name);
         card.appendChild(info);
-        card.appendChild(button);
+        card.appendChild(remoteButton);
+        card.appendChild(localButton);
+
         container.appendChild(card);
     });
+}
+
+function startRemoteDownload(item) {
+    if (remoteBusy) {
+        alert("Aguarde a solicitação anterior.");
+        return;
+    }
+
+    var ip = el("ip").value.trim();
+
+    if (!ip) {
+        alert("Informe o IP do PS4 na aba Consoles.");
+        return;
+    }
+
+    var url = item.directUrl || "";
+
+    if (!url) {
+        url = prompt(
+            "Informe o link HTTP direto de um PKG autorizado:"
+        );
+    }
+
+    if (!url) return;
+
+    url = url.trim();
+
+    if (!/^http:\/\/[^/\s]+\/.+/i.test(url)) {
+        alert("Informe um link HTTP direto válido.");
+        return;
+    }
+
+    if (!confirm(
+        "Enviar solicitação de instalação ao PS4?\n\n" +
+        "Mantenha o Remote Package Installer aberto."
+    )) {
+        return;
+    }
+
+    showPage("transfers");
+
+    remoteBusy = true;
+
+    el("transferStatus").textContent =
+        "Enviando solicitação ao PS4...";
+
+    el("progressBar").style.width = "0%";
+    el("percent").textContent = "Aguardando RPI";
+    el("speed").textContent = "Download pelo console";
+
+    try {
+        PlayZone.installRemote(ip, url);
+    } catch (error) {
+        remoteBusy = false;
+
+        el("transferStatus").textContent =
+            "Não foi possível iniciar o RPI.";
+    }
+}
+
+function onRemoteStatus(message) {
+    el("transferStatus").textContent = message;
+
+    if (message.indexOf("Enviando solicitacao") === 0) {
+        return;
+    }
+
+    remoteBusy = false;
+
+    if (message.indexOf("Solicitacao aceita") === 0) {
+        el("percent").textContent = "Solicitação aceita";
+        el("speed").textContent = "Acompanhe no PS4";
+    } else {
+        el("percent").textContent = "Verifique o RPI";
+        el("speed").textContent = "--";
+    }
 }
 
 function syncIp(value) {
@@ -365,6 +455,11 @@ function selectPkg() {
 }
 
 function cancelTransfer() {
+    if (remoteBusy) {
+        alert("Aguarde a resposta do RPI.");
+        return;
+    }
+
     try {
         PlayZone.cancelTransfer();
     } catch (error) {
@@ -392,7 +487,10 @@ function initialize() {
         var normalized = normalizeText(message);
 
         el("homeStatus").textContent = message;
-        el("transferStatus").textContent = message;
+
+        if (!remoteBusy) {
+            el("transferStatus").textContent = message;
+        }
 
         if (/desconectado|falha.*conex|erro.*conect|recusad|tempo.*esgotado/.test(normalized)) {
             connected = false;
