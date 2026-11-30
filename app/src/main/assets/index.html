@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -127,6 +128,7 @@ nav {
     border-top: 1px solid #292929;
     padding: 20px 0;
     font-size: 12px;
+    z-index: 100;
 }
 
 nav span {
@@ -143,6 +145,115 @@ nav span {
 
 .page.visible {
     display: block;
+}
+
+/* CATÁLOGO */
+
+#catalog section {
+    padding: 16px;
+}
+
+#catalog h2 {
+    margin-top: 0;
+}
+
+.categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.categories button {
+    width: auto;
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border-radius: 20px;
+    background: #202024;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.categories button.selected {
+    background: #c62828;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+}
+
+.game-card {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.game-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+}
+
+.game-name {
+    font-size: 12px;
+    margin-top: 7px;
+    line-height: 1.4;
+    color: #fff;
+    font-weight: normal;
+}
+
+.empty {
+    color: #888;
+    font-size: 14px;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.game-details {
+    position: fixed;
+    inset: 0;
+    background: #101014;
+    z-index: 200;
+    padding: 24px;
+    overflow-y: auto;
+    display: none;
+}
+
+.game-details.visible {
+    display: block;
+}
+
+.game-details img {
+    display: block;
+    width: 65%;
+    max-width: 240px;
+    margin: 20px auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.game-details p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+@media (min-width: 650px) {
+    .game-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
 }
 </style>
 </head>
@@ -162,6 +273,10 @@ nav span {
     <section>
         <h3>Meu PlayZone</h3>
 
+        <button onclick="showPage('catalog')">
+            Explorar catálogo
+        </button>
+
         <button onclick="showPage('console')">
             Conectar ao console
         </button>
@@ -175,19 +290,61 @@ nav span {
 </div>
 
 <div id="catalog" class="page">
-    <section>
-        <h2>Catálogo</h2>
-        <input type="search"
-               placeholder="Pesquisar jogos...">
 
-        <p class="status">
-            Catálogo em desenvolvimento.
-        </p>
+    <section>
+
+        <h2>Catálogo</h2>
+
+        <input id="gameSearch"
+               type="search"
+               placeholder="Pesquisar jogos..."
+               oninput="renderGames()">
+
+        <div class="categories">
+
+            <button class="selected"
+                onclick="setCategory('Todos', this)">
+                Todos
+            </button>
+
+            <button onclick="setCategory('Ação', this)">
+                Ação
+            </button>
+
+            <button onclick="setCategory('Aventura', this)">
+                Aventura
+            </button>
+
+            <button onclick="setCategory('RPG', this)">
+                RPG
+            </button>
+
+            <button onclick="setCategory('Esporte', this)">
+                Esporte
+            </button>
+
+            <button onclick="setCategory('Corrida', this)">
+                Corrida
+            </button>
+
+            <button onclick="setCategory('Terror', this)">
+                Terror
+            </button>
+
+        </div>
+
+        <div id="gameGrid" class="game-grid"></div>
+
+        <div id="emptyCatalog" class="empty"></div>
+
     </section>
+
 </div>
 
 <div id="console" class="page">
+
     <section>
+
         <h2>Meu console</h2>
 
         <div class="panel">
@@ -210,11 +367,15 @@ nav span {
             </div>
 
         </div>
+
     </section>
+
 </div>
 
 <div id="transfers" class="page">
+
     <section>
+
         <h2>Transferências</h2>
 
         <div class="panel">
@@ -250,10 +411,33 @@ nav span {
             </p>
 
         </div>
+
     </section>
+
+</div>
+
+<div id="gameDetails" class="game-details">
+
+    <button class="secondary" onclick="closeGame()">
+        Voltar ao catálogo
+    </button>
+
+    <img id="detailCover" alt="Capa do jogo">
+
+    <h2 id="detailName"></h2>
+
+    <p id="detailCategory"></p>
+
+    <p id="detailDescription"></p>
+
+    <button onclick="closeGame(); showPage('transfers')">
+        Transferir meu arquivo PKG
+    </button>
+
 </div>
 
 <nav>
+
     <span id="nav-home"
           class="active"
           onclick="showPage('home')">
@@ -274,9 +458,124 @@ nav span {
           onclick="showPage('console')">
         Console
     </span>
+
 </nav>
 
 <script>
+
+/* DADOS DO CATÁLOGO */
+
+const games = [];
+
+let currentCategory = "Todos";
+
+function setCategory(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".categories button")
+        .forEach(element => {
+            element.classList.remove("selected");
+        });
+
+    button.classList.add("selected");
+
+    renderGames();
+}
+
+function normalizeText(value) {
+
+    return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+function renderGames() {
+
+    const grid = document.getElementById("gameGrid");
+
+    const search = normalizeText(
+        document.getElementById("gameSearch").value
+    );
+
+    grid.replaceChildren();
+
+    const filtered = games.filter(game => {
+
+        const matchesSearch =
+            normalizeText(game.name).includes(search);
+
+        const matchesCategory =
+            currentCategory === "Todos" ||
+            game.category === currentCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    const empty = document.getElementById("emptyCatalog");
+
+    empty.textContent = filtered.length
+        ? ""
+        : games.length
+            ? "Nenhum jogo encontrado."
+            : "Catálogo aguardando jogos.";
+
+    empty.style.display = filtered.length
+        ? "none"
+        : "block";
+
+    filtered.forEach(game => {
+
+        const card = document.createElement("button");
+
+        card.className = "game-card";
+
+        const cover = document.createElement("img");
+
+        cover.src = game.cover;
+        cover.alt = game.name;
+        cover.loading = "lazy";
+
+        const name = document.createElement("div");
+
+        name.className = "game-name";
+        name.textContent = game.name;
+
+        card.appendChild(cover);
+        card.appendChild(name);
+
+        card.onclick = () => openGame(game);
+
+        grid.appendChild(card);
+    });
+}
+
+function openGame(game) {
+
+    document.getElementById("detailCover").src =
+        game.cover;
+
+    document.getElementById("detailName").textContent =
+        game.name;
+
+    document.getElementById("detailCategory").textContent =
+        "PS4 • " + game.category;
+
+    document.getElementById("detailDescription").textContent =
+        game.description || "";
+
+    document.getElementById("gameDetails")
+        .classList.add("visible");
+}
+
+function closeGame() {
+
+    document.getElementById("gameDetails")
+        .classList.remove("visible");
+}
+
+/* NAVEGAÇÃO */
 
 function showPage(page) {
 
@@ -294,8 +593,14 @@ function showPage(page) {
     document.getElementById("nav-" + page)
         .classList.add("active");
 
+    if (page === "catalog") {
+        renderGames();
+    }
+
     window.scrollTo(0, 0);
 }
+
+/* CONEXÃO FTP */
 
 function connect() {
 
@@ -319,6 +624,7 @@ function connect() {
     }
 
     status.textContent = "Conectando ao PS4...";
+
     PlayZone.connect(ip, port);
 }
 
@@ -365,6 +671,8 @@ observer.observe(
         subtree: true
     }
 );
+
+renderGames();
 
 </script>
 
