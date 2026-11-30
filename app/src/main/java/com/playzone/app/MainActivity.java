@@ -18,6 +18,7 @@ import org.json.JSONObject;
 
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.ByteArrayOutputStream;
 
 public class MainActivity extends Activity {
 
@@ -43,6 +44,7 @@ public class MainActivity extends Activity {
         );
 
         webView = new WebView(this);
+
         webView.setBackgroundColor(
             Color.parseColor("#101014")
         );
@@ -72,6 +74,42 @@ public class MainActivity extends Activity {
 
     public class ConsoleBridge {
 
+        // CARREGAMENTO DO CATALOGO
+
+        @JavascriptInterface
+        public String getGames() {
+
+            try (
+                InputStream input =
+                    getAssets().open("games.json");
+
+                ByteArrayOutputStream output =
+                    new ByteArrayOutputStream()
+            ) {
+
+                byte[] buffer = new byte[4096];
+                int count;
+
+                while ((count = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, count);
+                }
+
+                return output.toString("UTF-8");
+
+            } catch (Exception e) {
+
+                android.util.Log.e(
+                    "PlayZone",
+                    "Erro ao carregar catalogo",
+                    e
+                );
+
+                return "[]";
+            }
+        }
+
+        // CONEXAO FTP
+
         @JavascriptInterface
         public void connect(String ip, String port) {
 
@@ -80,10 +118,12 @@ public class MainActivity extends Activity {
                 FTPClient ftp = new FTPClient();
 
                 try {
+
                     int p = Integer.parseInt(port);
 
                     ftp.setConnectTimeout(5000);
                     ftp.setDefaultTimeout(5000);
+
                     ftp.connect(ip.trim(), p);
 
                     if (!FTPReply.isPositiveCompletion(
@@ -108,15 +148,20 @@ public class MainActivity extends Activity {
                     );
 
                 } catch (Exception e) {
+
                     updateStatus(
                         "Erro: " + e.getMessage()
                     );
+
                 } finally {
+
                     disconnect(ftp);
                 }
 
             }).start();
         }
+
+        // SELECIONAR ARQUIVO PKG
 
         @JavascriptInterface
         public void selectPkg() {
@@ -124,9 +169,11 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
 
                 if (consoleIp.isEmpty()) {
+
                     updateStatus(
                         "Conecte ao PS4 primeiro."
                     );
+
                     return;
                 }
 
@@ -139,6 +186,7 @@ public class MainActivity extends Activity {
                 );
 
                 intent.setType("*/*");
+
                 intent.addCategory(
                     Intent.CATEGORY_OPENABLE
                 );
@@ -161,6 +209,7 @@ public class MainActivity extends Activity {
         int resultCode,
         Intent data
     ) {
+
         super.onActivityResult(
             requestCode, resultCode, data
         );
@@ -182,13 +231,17 @@ public class MainActivity extends Activity {
         }
     }
 
+    // TRANSFERENCIA PARA O PS4
+
     private void uploadPkg(Uri uri) {
 
         FTPClient ftp = new FTPClient();
 
         String name = "";
         String remote = null;
+
         long total = -1;
+
         boolean success = false;
 
         try {
@@ -210,12 +263,18 @@ public class MainActivity extends Activity {
                     );
 
                     if (nameIndex >= 0) {
-                        name = cursor.getString(nameIndex);
+
+                        name = cursor.getString(
+                            nameIndex
+                        );
                     }
 
                     if (sizeIndex >= 0
                         && !cursor.isNull(sizeIndex)) {
-                        total = cursor.getLong(sizeIndex);
+
+                        total = cursor.getLong(
+                            sizeIndex
+                        );
                     }
                 }
             }
@@ -242,13 +301,20 @@ public class MainActivity extends Activity {
             if (!FTPReply.isPositiveCompletion(
                 ftp.getReplyCode()
             ) || !ftp.login("anonymous", "")) {
-                throw new Exception("Falha no FTP.");
+
+                throw new Exception(
+                    "Falha no FTP."
+                );
             }
 
             ftp.enterLocalPassiveMode();
-            ftp.setFileType(FTP.BINARY_FILE_TYPE);
+
+            ftp.setFileType(
+                FTP.BINARY_FILE_TYPE
+            );
 
             if (!ftp.changeWorkingDirectory("/data")) {
+
                 throw new Exception(
                     "Pasta /data indisponivel."
                 );
@@ -257,6 +323,7 @@ public class MainActivity extends Activity {
             ftp.makeDirectory("PlayZone");
 
             if (!ftp.changeWorkingDirectory("PlayZone")) {
+
                 throw new Exception(
                     "Nao foi possivel acessar a pasta."
                 );
@@ -277,6 +344,7 @@ public class MainActivity extends Activity {
                 getContentResolver().openInputStream(uri)) {
 
                 if (input == null) {
+
                     throw new Exception(
                         "Arquivo indisponivel."
                     );
@@ -286,12 +354,14 @@ public class MainActivity extends Activity {
                     ftp.storeFileStream(remote)) {
 
                     if (output == null) {
+
                         throw new Exception(
                             "PS4 recusou o arquivo."
                         );
                     }
 
                     byte[] buffer = new byte[65536];
+
                     int count;
 
                     while ((count = input.read(buffer)) != -1) {
@@ -301,6 +371,7 @@ public class MainActivity extends Activity {
                         }
 
                         output.write(buffer, 0, count);
+
                         sent += count;
 
                         long now =
@@ -323,7 +394,9 @@ public class MainActivity extends Activity {
                                 )
                                 : -1;
 
-                            updateProgress(percent, speed);
+                            updateProgress(
+                                percent, speed
+                            );
 
                             lastUpdate = now;
                         }
@@ -335,18 +408,24 @@ public class MainActivity extends Activity {
                 ftp.completePendingCommand();
 
             if (cancelled) {
-                updateStatus("Transferencia cancelada.");
+
+                updateStatus(
+                    "Transferencia cancelada."
+                );
+
                 return;
             }
 
             if (!completed
                 || (total >= 0 && sent != total)) {
+
                 throw new Exception(
                     "Transferencia incompleta."
                 );
             }
 
             if (!ftp.rename(remote, finalName)) {
+
                 throw new Exception(
                     "Falha ao finalizar arquivo."
                 );
@@ -370,44 +449,59 @@ public class MainActivity extends Activity {
         } finally {
 
             if (!success && remote != null) {
+
                 try {
+
                     ftp.deleteFile(remote);
+
                 } catch (Exception ignored) {}
             }
 
             disconnect(ftp);
+
             transferring = false;
         }
     }
 
     private void disconnect(FTPClient ftp) {
+
         try {
+
             if (ftp.isConnected()) {
                 ftp.disconnect();
             }
+
         } catch (Exception ignored) {}
     }
 
     private void updateStatus(String message) {
 
         runOnUiThread(() ->
+
             webView.evaluateJavascript(
+
                 "document.getElementById('status').textContent = "
                 + JSONObject.quote(message) + ";",
+
                 null
             )
         );
     }
 
-    private void updateProgress(int percent, double speed) {
+    private void updateProgress(
+        int percent, double speed
+    ) {
 
         runOnUiThread(() ->
+
             webView.evaluateJavascript(
+
                 "if(typeof updateProgress === 'function') {"
                 + "updateProgress("
                 + percent + "," + speed + ");}",
+
                 null
             )
         );
     }
-}
+                 }
