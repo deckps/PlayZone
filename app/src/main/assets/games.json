@@ -1,4 +1,3 @@
-
 [
   {
     "id": "ghost-of-tsushima",
@@ -6,7 +5,11 @@
     "category": "Ação",
     "platform": "PS4",
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_600x900.jpg",
-    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai."
+    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai.",
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   },
   {
     "id": "red-dead-redemption-2",
@@ -14,7 +17,11 @@
     "category": "Aventura",
     "platform": "PS4",
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
-    "description": "Explore o mundo aberto do Velho Oeste americano."
+    "description": "Explore o mundo aberto do Velho Oeste americano.",
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   },
   {
     "id": "god-of-war-ragnarok",
@@ -22,7 +29,11 @@
     "category": "Ação",
     "platform": "PS4",
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
-    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica."
+    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica.",
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   },
   {
     "id": "gta-v",
@@ -30,7 +41,11 @@
     "category": "Ação",
     "platform": "PS4",
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg",
-    "description": "Explore Los Santos em uma aventura de mundo aberto."
+    "description": "Explore Los Santos em uma aventura de mundo aberto.",
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   },
   {
     "id": "resident-evil-4",
@@ -38,7 +53,11 @@
     "category": "Terror",
     "platform": "PS4",
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
-    "description": "Uma experiência de ação e terror com Leon Kennedy."
+    "description": "Uma experiência de ação e terror com Leon Kennedy.",
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   },
   {
     "id": "gran-turismo-7",
@@ -46,6 +65,10 @@
     "category": "Corrida",
     "platform": "PS4",
     "cover": "",
-    "description": "Simulação de corrida com diversos carros e circuitos."
+    "description": "Simulação de corrida com diversos carros e circuitos.",
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
