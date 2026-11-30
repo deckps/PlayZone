@@ -20,10 +20,13 @@ import org.apache.commons.net.ftp.FTPClient;
 import org.apache.commons.net.ftp.FTPReply;
 import org.apache.commons.net.ftp.FTP;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.ByteArrayOutputStream;
+import java.net.URL;
+import java.net.HttpURLConnection;
 
 public class MainActivity extends Activity {
 
@@ -276,6 +279,155 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void cancelTransfer() {
             cancelled = true;
+        }
+
+        @JavascriptInterface
+        public void installRemote(String ip, String pkgUrl) {
+
+            new Thread(() -> {
+
+                HttpURLConnection conn = null;
+
+                try {
+
+                    String host = ip.trim();
+
+                    if (!host.matches(
+                        "[0-9]{1,3}(\\.[0-9]{1,3}){3}"
+                    )) {
+                        throw new Exception(
+                            "Informe o IP do PS4."
+                        );
+                    }
+
+                    for (String part : host.split("\\.")) {
+                        if (Integer.parseInt(part) > 255) {
+                            throw new Exception("IP invalido.");
+                        }
+                    }
+
+                    URL source = new URL(pkgUrl.trim());
+
+                    if (!"http".equalsIgnoreCase(
+                        source.getProtocol()
+                    ) || source.getHost().isEmpty()
+                      || source.getUserInfo() != null) {
+
+                        throw new Exception(
+                            "Use um link HTTP direto compativel."
+                        );
+                    }
+
+                    updateRemoteStatus(
+                        "Enviando solicitacao ao PS4..."
+                    );
+
+                    URL endpoint = new URL(
+                        "http", host, 12800, "/api/install"
+                    );
+
+                    conn = (HttpURLConnection)
+                        endpoint.openConnection();
+
+                    conn.setRequestMethod("POST");
+                    conn.setConnectTimeout(10000);
+                    conn.setReadTimeout(30000);
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setDoOutput(true);
+
+                    conn.setRequestProperty(
+                        "Content-Type", "application/json"
+                    );
+
+                    JSONObject body = new JSONObject();
+
+                    body.put("type", "direct");
+
+                    JSONArray packages = new JSONArray();
+
+                    packages.put(source.toExternalForm());
+
+                    body.put("packages", packages);
+
+                    try (
+                        OutputStream output =
+                            conn.getOutputStream()
+                    ) {
+
+                        output.write(
+                            body.toString().getBytes("UTF-8")
+                        );
+                    }
+
+                    int code = conn.getResponseCode();
+
+                    InputStream response = code >= 400
+                        ? conn.getErrorStream()
+                        : conn.getInputStream();
+
+                    if (response == null) {
+                        throw new Exception(
+                            "PS4 sem resposta."
+                        );
+                    }
+
+                    ByteArrayOutputStream result =
+                        new ByteArrayOutputStream();
+
+                    try (InputStream input = response) {
+
+                        byte[] buffer = new byte[4096];
+                        int count;
+
+                        while (
+                            (count = input.read(buffer)) != -1
+                        ) {
+                            result.write(buffer, 0, count);
+
+                            if (result.size() > 65536) {
+                                throw new Exception(
+                                    "Resposta RPI muito grande."
+                                );
+                            }
+                        }
+                    }
+
+                    JSONObject json = new JSONObject(
+                        result.toString("UTF-8")
+                    );
+
+                    if (code >= 200 && code < 300 &&
+                        "success".equalsIgnoreCase(
+                            json.optString("status")
+                        )) {
+
+                        updateRemoteStatus(
+                            "Solicitacao aceita pelo PS4!"
+                        );
+
+                    } else {
+
+                        updateRemoteStatus(
+                            "RPI: " + json.optString(
+                                "error", json.toString()
+                            )
+                        );
+                    }
+
+                } catch (Exception e) {
+
+                    updateRemoteStatus(
+                        "Erro RPI: " + e.getMessage()
+                    );
+
+                } finally {
+
+                    if (conn != null) {
+                        conn.disconnect();
+                    }
+                }
+
+            }).start();
         }
     }
 
@@ -550,6 +702,27 @@ public class MainActivity extends Activity {
         );
     }
 
+    private void updateRemoteStatus(String message) {
+
+        runOnUiThread(() ->
+
+            webView.evaluateJavascript(
+
+                "(function(){"
+                + "if(typeof onRemoteStatus==='function'){"
+                + "onRemoteStatus("
+                + JSONObject.quote(message)
+                + ");}else{"
+                + "var s=document.getElementById('transferStatus');"
+                + "if(s)s.textContent="
+                + JSONObject.quote(message)
+                + ";}})()",
+
+                null
+            )
+        );
+    }
+
     private void updateProgress(
         int percent, double speed
     ) {
@@ -566,4 +739,4 @@ public class MainActivity extends Activity {
             )
         );
     }
-}
+                    }
