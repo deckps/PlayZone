@@ -12,6 +12,7 @@
 
 body {
     margin: 0;
+    padding-bottom: 80px;
     background: #101014;
     color: #fff;
     font-family: Arial, sans-serif;
@@ -80,6 +81,7 @@ button {
     color: #aaa;
     font-size: 13px;
     margin-top: 15px;
+    overflow-wrap: anywhere;
 }
 
 nav {
@@ -97,7 +99,6 @@ nav {
 .active {
     color: #ef5350;
 }
-
 </style>
 </head>
 
@@ -113,18 +114,36 @@ nav {
 
 <section>
     <h3>Explorar catálogo</h3>
-    <input type="search" placeholder="Pesquisar jogos...">
-    <p class="status">Catálogo em desenvolvimento.</p>
+
+    <input type="search"
+           placeholder="Pesquisar jogos...">
+
+    <p class="status">
+        Catálogo em desenvolvimento.
+    </p>
 
     <h3>Meu console</h3>
 
     <div class="panel">
-        <input id="ip" placeholder="Endereço IP do PS4">
-        <input id="port" type="number" value="2121">
-        <button onclick="connect()">Conectar ao PS4</button>
+
+        <input id="ip"
+               placeholder="Endereço IP do PS4"
+               inputmode="decimal">
+
+        <input id="port"
+               type="number"
+               min="1"
+               max="65535"
+               value="2121">
+
+        <button onclick="connect()">
+            Conectar ao PS4
+        </button>
+
         <div class="status" id="status">
             ● Desconectado
         </div>
+
     </div>
 </section>
 
@@ -136,10 +155,37 @@ nav {
 </nav>
 
 <script>
+
 function connect() {
-    document.getElementById("status").textContent =
-        "Conexão FTP em desenvolvimento.";
+
+    const ip = document.getElementById("ip").value.trim();
+    const port = document.getElementById("port").value;
+    const status = document.getElementById("status");
+
+    if (!ip || !port) {
+        status.textContent = "Informe o IP e a porta.";
+        return;
+    }
+
+    if (Number(port) < 1 || Number(port) > 65535) {
+        status.textContent = "Porta inválida.";
+        return;
+    }
+
+    if (typeof PlayZone === "undefined") {
+        status.textContent = "Serviço FTP indisponível.";
+        return;
+    }
+
+    status.textContent = "Conectando ao PS4...";
+
+    try {
+        PlayZone.connect(ip, port);
+    } catch (error) {
+        status.textContent = "Erro: " + error.message;
+    }
 }
+
 </script>
 
 </body>
