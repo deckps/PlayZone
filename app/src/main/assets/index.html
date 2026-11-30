@@ -147,8 +147,6 @@ nav span {
     display: block;
 }
 
-/* CATALOGO */
-
 #catalog section {
     padding: 16px;
 }
@@ -204,7 +202,6 @@ nav span {
     aspect-ratio: 2 / 3;
     border-radius: 6px;
     overflow: hidden;
-    position: relative;
     background: #19191f;
     display: flex;
     align-items: center;
@@ -241,6 +238,8 @@ nav span {
     padding: 30px 10px;
 }
 
+/* DETALHES */
+
 .game-details {
     position: fixed;
     inset: 0;
@@ -255,18 +254,114 @@ nav span {
     display: block;
 }
 
-.game-details img {
-    display: block;
-    width: 65%;
-    max-width: 240px;
-    margin: 20px auto;
-    object-fit: contain;
-    border-radius: 6px;
+.back-button {
+    width: auto;
+    padding: 10px 15px;
+    background: #202026;
+    font-size: 13px;
 }
 
-.game-details p {
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.detail-header img {
+    width: 38%;
+    max-width: 160px;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.detail-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-info h2 {
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.detail-info p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.platform-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #29292f;
+    border-radius: 5px;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.description {
     color: #aaa;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.package-section {
+    margin: 25px 0;
+}
+
+.package-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.package-title h3 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.package-count {
+    color: #888;
+    font-size: 12px;
+}
+
+.package-card {
+    background: #19191f;
+    border: 1px solid #29292f;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.package-card strong {
+    font-size: 14px;
+}
+
+.package-meta {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 10px 0;
+}
+
+.package-empty {
+    background: #17171c;
+    color: #777;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.package-card button {
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+.local-transfer {
+    margin-top: 25px;
 }
 
 @media (min-width: 650px) {
@@ -311,7 +406,6 @@ nav span {
 <div id="catalog" class="page">
 
     <section>
-
         <h2>Catálogo</h2>
 
         <input id="gameSearch"
@@ -363,7 +457,6 @@ nav span {
 <div id="console" class="page">
 
     <section>
-
         <h2>Meu console</h2>
 
         <div class="panel">
@@ -386,7 +479,6 @@ nav span {
             </div>
 
         </div>
-
     </section>
 
 </div>
@@ -394,7 +486,6 @@ nav span {
 <div id="transfers" class="page">
 
     <section>
-
         <h2>Transferências</h2>
 
         <div class="panel">
@@ -430,28 +521,48 @@ nav span {
             </p>
 
         </div>
-
     </section>
 
 </div>
 
+<!-- DETALHES DO JOGO -->
+
 <div id="gameDetails" class="game-details">
 
-    <button class="secondary" onclick="closeGame()">
-        Voltar ao catálogo
+    <button class="back-button" onclick="closeGame()">
+        ← Voltar
     </button>
 
-    <img id="detailCover" alt="Capa do jogo">
+    <div class="detail-header">
 
-    <h2 id="detailName"></h2>
+        <img id="detailCover" alt="Capa do jogo">
 
-    <p id="detailCategory"></p>
+        <div class="detail-info">
 
-    <p id="detailDescription"></p>
+            <span class="platform-tag">PS4</span>
 
-    <button onclick="closeGame(); showPage('transfers')">
-        Transferir meu arquivo PKG
-    </button>
+            <h2 id="detailName"></h2>
+
+            <p id="detailCategory"></p>
+
+            <p id="detailLanguage"></p>
+
+        </div>
+
+    </div>
+
+    <p id="detailDescription" class="description"></p>
+
+    <div id="gamePackages"></div>
+
+    <div class="local-transfer">
+
+        <button class="secondary"
+                onclick="showPage('transfers')">
+            Transferir meu arquivo PKG
+        </button>
+
+    </div>
 
 </div>
 
@@ -482,13 +593,11 @@ nav span {
 
 <script>
 
-/* CARREGAMENTO DO CATALOGO */
-
 let games = [];
-
 let currentCategory = "Todos";
-
 let catalogError = "";
+
+/* CARREGAR CATALOGO */
 
 function loadCatalog() {
 
@@ -498,24 +607,16 @@ function loadCatalog() {
             typeof PlayZone === "undefined" ||
             typeof PlayZone.getGames !== "function"
         ) {
-            throw new Error(
-                "Carregador do catálogo indisponível."
-            );
+            throw new Error("Catálogo indisponível.");
         }
 
-        const data = JSON.parse(
-            PlayZone.getGames()
-        );
+        const data = JSON.parse(PlayZone.getGames());
 
         if (!Array.isArray(data)) {
-
-            throw new Error(
-                "Formato de catálogo inválido."
-            );
+            throw new Error("Catálogo inválido.");
         }
 
         games = data;
-
         catalogError = "";
 
     } catch (error) {
@@ -555,7 +656,7 @@ function normalizeText(value) {
         .toLowerCase();
 }
 
-/* EXIBIR JOGOS */
+/* CATALOGO */
 
 function renderGames() {
 
@@ -583,10 +684,10 @@ function renderGames() {
 
     empty.textContent = filtered.length
         ? ""
-        : catalogError
-            || (games.length
-                ? "Nenhum jogo encontrado."
-                : "Catálogo aguardando jogos.");
+        : catalogError ||
+          (games.length
+            ? "Nenhum jogo encontrado."
+            : "Catálogo aguardando jogos.");
 
     empty.style.display = filtered.length
         ? "none"
@@ -621,11 +722,8 @@ function renderGames() {
             const cover = document.createElement("img");
 
             cover.alt = game.name;
-
             cover.loading = "lazy";
-
             cover.onerror = showPlaceholder;
-
             cover.src = game.cover;
 
             coverBox.appendChild(cover);
@@ -638,11 +736,9 @@ function renderGames() {
         const name = document.createElement("div");
 
         name.className = "game-name";
-
         name.textContent = game.name;
 
         card.appendChild(coverBox);
-
         card.appendChild(name);
 
         card.onclick = () => openGame(game);
@@ -651,12 +747,11 @@ function renderGames() {
     });
 }
 
-/* DETALHES DO JOGO */
+/* DETALHES */
 
 function openGame(game) {
 
-    const cover =
-        document.getElementById("detailCover");
+    const cover = document.getElementById("detailCover");
 
     cover.onerror = () => {
         cover.style.display = "none";
@@ -665,13 +760,11 @@ function openGame(game) {
     if (game.cover) {
 
         cover.style.display = "block";
-
         cover.src = game.cover;
 
     } else {
 
         cover.removeAttribute("src");
-
         cover.style.display = "none";
     }
 
@@ -681,20 +774,151 @@ function openGame(game) {
     document.getElementById("detailCategory").textContent =
         (game.platform || "PS4") + " • " + game.category;
 
+    document.getElementById("detailLanguage").textContent =
+        "Idioma: " + (game.language || "Não informado");
+
     document.getElementById("detailDescription").textContent =
         game.description || "";
 
-    document.getElementById("gameDetails")
-        .classList.add("visible");
+    renderPackages(game);
 
-    document.getElementById("gameDetails")
-        .scrollTop = 0;
+    const details = document.getElementById("gameDetails");
+
+    details.classList.add("visible");
+    details.scrollTop = 0;
 }
 
 function closeGame() {
 
     document.getElementById("gameDetails")
         .classList.remove("visible");
+}
+
+/* BASE, UPDATES E DLCS */
+
+function renderPackages(game) {
+
+    const container =
+        document.getElementById("gamePackages");
+
+    container.replaceChildren();
+
+    const sections = [
+
+        {
+            title: "Jogo base",
+            items: game.base
+        },
+
+        {
+            title: "Atualizações",
+            items: game.updates
+        },
+
+        {
+            title: "DLCs",
+            items: game.dlcs
+        }
+
+    ];
+
+    sections.forEach(section => {
+
+        const items = Array.isArray(section.items)
+            ? section.items : [];
+
+        const block = document.createElement("div");
+
+        block.className = "package-section";
+
+        const heading = document.createElement("div");
+
+        heading.className = "package-title";
+
+        const title = document.createElement("h3");
+
+        title.textContent = section.title;
+
+        const count = document.createElement("span");
+
+        count.className = "package-count";
+
+        count.textContent = items.length + " arquivo(s)";
+
+        heading.appendChild(title);
+        heading.appendChild(count);
+
+        block.appendChild(heading);
+
+        if (!items.length) {
+
+            const empty = document.createElement("div");
+
+            empty.className = "package-empty";
+
+            empty.textContent = "Ainda indisponível";
+
+            block.appendChild(empty);
+        }
+
+        items.forEach(item => {
+
+            const card = document.createElement("div");
+
+            card.className = "package-card";
+
+            const name = document.createElement("strong");
+
+            name.textContent =
+                item.name || section.title;
+
+            card.appendChild(name);
+
+            const metadata = [
+
+                ["Versão", item.version],
+                ["Tamanho", item.size],
+                ["CUSA", item.cusa],
+                ["Firmware", item.firmware],
+                ["Idioma", item.language]
+
+            ];
+
+            const info = document.createElement("div");
+
+            info.className = "package-meta";
+
+            metadata.forEach(entry => {
+
+                const line = document.createElement("div");
+
+                line.textContent =
+                    entry[0] + ": " +
+                    (entry[1] || "Não informado");
+
+                info.appendChild(line);
+            });
+
+            card.appendChild(info);
+
+            const button = document.createElement("button");
+
+            button.textContent = "Selecionar PKG local";
+
+            button.onclick = () => {
+
+                showPage("transfers");
+
+                selectPkg();
+            };
+
+            card.appendChild(button);
+
+            block.appendChild(card);
+        });
+
+        container.appendChild(block);
+    });
 }
 
 /* NAVEGACAO */
@@ -724,7 +948,7 @@ function showPage(page) {
     window.scrollTo(0, 0);
 }
 
-/* CONEXAO FTP */
+/* FTP */
 
 function connect() {
 
@@ -739,8 +963,7 @@ function connect() {
 
     if (!ip || !port) {
 
-        status.textContent =
-            "Informe o IP e a porta.";
+        status.textContent = "Informe o IP e a porta.";
 
         return;
     }
@@ -751,22 +974,19 @@ function connect() {
         Number(port) > 65535
     ) {
 
-        status.textContent =
-            "Porta inválida.";
+        status.textContent = "Porta inválida.";
 
         return;
     }
 
     if (typeof PlayZone === "undefined") {
 
-        status.textContent =
-            "Serviço FTP indisponível.";
+        status.textContent = "Serviço FTP indisponível.";
 
         return;
     }
 
-    status.textContent =
-        "Conectando ao PS4...";
+    status.textContent = "Conectando ao PS4...";
 
     PlayZone.connect(ip, port);
 }
@@ -775,11 +995,10 @@ function connect() {
 
 function selectPkg() {
 
-    if (typeof PlayZone === "undefined") {
-        return;
-    }
+    if (typeof PlayZone !== "undefined") {
 
-    PlayZone.selectPkg();
+        PlayZone.selectPkg();
+    }
 }
 
 function cancelTransfer() {
@@ -818,12 +1037,9 @@ observer.observe(
     }
 );
 
-/* INICIALIZACAO */
-
 loadCatalog();
 
 </script>
 
 </body>
-    </html>
-    
+</html>
