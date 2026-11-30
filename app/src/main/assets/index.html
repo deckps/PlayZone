@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -387,40 +386,50 @@ border-top-color:#ed101c;
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
 <symbol id="gamepad" viewBox="0 0 24 24">
 <path d="M7 6h10c3 0 4 3 5 8l.5 3c.4 3-2.5 4-4.5 2l-3-3H9l-3 3c-2 2-5 1-4.5-2L2 14c1-5 2-8 5-8Z"/>
 <path d="M5 11h5M7.5 8.5v5"/>
 <circle cx="16" cy="10" r=".6"/>
 <circle cx="19" cy="13" r=".6"/>
 </symbol>
+
 <symbol id="homeIcon" viewBox="0 0 24 24">
 <path d="M3 10 12 2l9 8v11h-7v-7h-4v7H3Z"/>
 </symbol>
+
 <symbol id="gridIcon" viewBox="0 0 24 24">
 <rect x="3" y="3" width="7" height="7" rx="1"/>
 <rect x="14" y="3" width="7" height="7" rx="1"/>
 <rect x="3" y="14" width="7" height="7" rx="1"/>
 <rect x="14" y="14" width="7" height="7" rx="1"/>
 </symbol>
+
 <symbol id="downloadIcon" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/>
 </symbol>
+
 <symbol id="consoleIcon" viewBox="0 0 24 24">
 <path d="m5 5-3 9v5h20v-5l-3-9ZM2 14h20M6 17h1m3 0h1"/>
 </symbol>
+
 <symbol id="linkIcon" viewBox="0 0 24 24">
 <path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
 </symbol>
+
 <symbol id="screenIcon" viewBox="0 0 24 24">
 <rect x="2" y="3" width="20" height="14" rx="2"/>
 <path d="M12 17v4M7 21h10"/>
 </symbol>
+
 <symbol id="arrowIcon" viewBox="0 0 24 24">
 <path d="m9 5 7 7-7 7"/>
 </symbol>
+
 </svg>
 
 <div id="home" class="page visible">
+
 <div class="home-header">
 <div class="brand">
 <svg><use href="#gamepad"/></svg>
@@ -437,6 +446,7 @@ border-top-color:#ed101c;
 <div class="separator"></div>
 
 <div class="panel">
+
 <div class="connection-title">
 <svg><use href="#linkIcon"/></svg>
 Conecte seu PS4 para começar
@@ -444,15 +454,22 @@ Conecte seu PS4 para começar
 
 <div class="input-wrap">
 <svg><use href="#screenIcon"/></svg>
-<input id="homeIp" placeholder="Digite o IP do seu PS4" inputmode="decimal" autocomplete="off" oninput="syncIp(this.value)">
+<input id="homeIp"
+placeholder="Digite o IP do seu PS4"
+inputmode="decimal"
+autocomplete="off"
+oninput="syncIp(this.value)">
 </div>
 
-<button id="homeConnect" class="connect-button" onclick="connectPS4()">
+<button id="homeConnect"
+class="connect-button"
+onclick="connectPS4()">
 <svg><use href="#linkIcon"/></svg>
 <span id="connectLabel">Conectar</span>
 </button>
 
 <p id="homeStatus" class="status">Desconectado</p>
+
 </div>
 
 <button class="explore" onclick="showPage('catalog')">
@@ -460,432 +477,194 @@ Conecte seu PS4 para começar
 Explorar Catálogo
 <svg><use href="#arrowIcon"/></svg>
 </button>
+
 </div>
 
 <div id="catalog" class="page">
+
 <section>
+
 <h2>Catálogo</h2>
-<input id="gameSearch" type="search" placeholder="Pesquisar jogos..." oninput="renderGames()">
+
+<input id="gameSearch"
+type="search"
+placeholder="Pesquisar jogos..."
+oninput="renderGames()">
+
 <div id="categories" class="categories"></div>
+
 <div id="gameGrid" class="game-grid"></div>
+
 <div id="emptyCatalog" class="empty"></div>
+
 </section>
+
 </div>
 
 <div id="console" class="page">
+
 <section>
+
 <h2>Meus consoles</h2>
+
 <div class="panel">
+
 <div class="connection-title">
 <svg><use href="#consoleIcon"/></svg>
 PlayStation 4
 </div>
+
 <label class="status">Endereço IP</label>
-<input id="ip" class="console-field" placeholder="192.168.0.10" inputmode="decimal" oninput="syncIp(this.value)">
+
+<input id="ip"
+class="console-field"
+placeholder="192.168.0.10"
+inputmode="decimal"
+oninput="syncIp(this.value)">
+
 <label class="status">Porta FTP</label>
-<input id="port" class="console-field" type="number" value="2121" min="1" max="65535" oninput="resetConnection()">
-<button id="consoleConnect" class="connect-button" onclick="connectPS4()">Conectar</button>
+
+<input id="port"
+class="console-field"
+type="number"
+value="2121"
+min="1"
+max="65535"
+oninput="resetConnection()">
+
+<button id="consoleConnect"
+class="connect-button"
+onclick="connectPS4()">
+Conectar
+</button>
+
 <p id="status" class="status">Desconectado</p>
+
 </div>
+
 </section>
+
 </div>
 
 <div id="transfers" class="page">
+
 <section>
+
 <h2>Downloads</h2>
+
 <div class="panel">
+
 <h3>Transferir arquivo PKG</h3>
-<p class="status">Selecione um arquivo autorizado armazenado no celular.</p>
-<button class="full red" onclick="selectPkg()">Selecionar arquivo</button>
+
+<p class="status">
+Selecione um arquivo autorizado armazenado no celular.
+</p>
+
+<button class="full red" onclick="selectPkg()">
+Selecionar arquivo
+</button>
+
 <div class="progress">
 <div id="progressBar" class="progress-bar"></div>
 </div>
+
 <div class="transfer-info">
 <span id="percent">0%</span>
 <span id="speed">0 MB/s</span>
 </div>
-<button class="full" onclick="cancelTransfer()">Cancelar transferência</button>
-<p id="transferStatus" class="status">Aguardando arquivo.</p>
+
+<button class="full" onclick="cancelTransfer()">
+Cancelar transferência
+</button>
+
+<p id="transferStatus" class="status">
+Aguardando arquivo.
+</p>
+
 </div>
+
 </section>
+
 </div>
 
 <div id="gameDetails" class="game-details">
+
 <div id="detailBackground" class="detail-background"></div>
+
 <div class="detail-content">
+
 <div class="detail-top">
 <button onclick="closeGame()">← Voltar</button>
 <div class="logo">PLAY<span>ZONE</span></div>
 </div>
 
 <div class="detail-header">
+
 <img id="detailCover" alt="Capa do jogo">
+
 <div class="detail-info">
+
 <span class="platform-tag">PS4</span>
+
 <h2 id="detailName"></h2>
+
 <p id="detailCategory"></p>
+
 <p id="detailLanguage"></p>
+
 <p id="detailCusa"></p>
+
 <p id="detailVersion"></p>
+
 </div>
+
 </div>
 
 <p id="detailDescription" class="description"></p>
+
 <div id="packageTabs" class="package-tabs"></div>
+
 <div id="gamePackages"></div>
 
-<button class="full local-transfer" onclick="showPage('transfers')">Transferir meu arquivo PKG</button>
+<button class="full local-transfer"
+onclick="showPage('transfers')">
+Transferir meu arquivo PKG
+</button>
+
 </div>
+
 </div>
 
 <nav>
-<button id="nav-home" class="active" onclick="showPage('home')">
+
+<button id="nav-home"
+class="active"
+onclick="showPage('home')">
 <svg><use href="#homeIcon"/></svg>
 Início
 </button>
-<button id="nav-catalog" onclick="showPage('catalog')">
+
+<button id="nav-catalog"
+onclick="showPage('catalog')">
 <svg><use href="#gridIcon"/></svg>
 Catálogo
 </button>
-<button id="nav-transfers" onclick="showPage('transfers')">
+
+<button id="nav-transfers"
+onclick="showPage('transfers')">
 <svg><use href="#downloadIcon"/></svg>
 Downloads
 </button>
-<button id="nav-console" onclick="showPage('console')">
+
+<button id="nav-console"
+onclick="showPage('console')">
 <svg><use href="#consoleIcon"/></svg>
 Consoles
 </button>
+
 </nav>
 
-<script>
-var games = [];
-var currentCategory = "Todos";
-var connected = false;
-var connecting = false;
-var catalogError = "";
-var lastStatus = "";
+<script src="app.js"></script>
 
-function el(id) {
-    return document.getElementById(id);
-}
-
-function showPage(page) {
-    closeGame();
-
-    var pages = document.querySelectorAll(".page");
-    var buttons = document.querySelectorAll("nav button");
-
-    for (var i = 0; i < pages.length; i++) {
-        pages[i].classList.remove("visible");
-    }
-
-    for (var j = 0; j < buttons.length; j++) {
-        buttons[j].classList.remove("active");
-    }
-
-    el(page).classList.add("visible");
-    el("nav-" + page).classList.add("active");
-
-    window.scrollTo(0, 0);
-
-    if (page === "catalog") {
-        renderGames();
-    }
-}
-
-function normalizeText(value) {
-    return String(value || "").normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
-}
-
-function loadCatalog() {
-    try {
-        if (typeof PlayZone === "undefined") {
-            throw new Error("Serviço indisponível");
-        }
-
-        var data = JSON.parse(PlayZone.getGames());
-
-        games = Array.isArray(data) ? data : [];
-        catalogError = "";
-
-    } catch (error) {
-        games = [];
-        catalogError = "Não foi possível carregar o catálogo.";
-    }
-
-    renderCategories();
-    renderGames();
-}
-
-function renderCategories() {
-    var categories = [
-        "Todos", "Ação", "Aventura",
-        "RPG", "Esporte", "Corrida", "Terror"
-    ];
-
-    el("categories").innerHTML = "";
-
-    categories.forEach(function(category) {
-        var button = document.createElement("button");
-        button.textContent = category;
-
-        if (category === currentCategory) {
-            button.className = "selected";
-        }
-
-        button.onclick = function() {
-            currentCategory = category;
-            renderCategories();
-            renderGames();
-        };
-
-        el("categories").appendChild(button);
-    });
-}
-
-function renderGames() {
-    var grid = el("gameGrid");
-    var search = normalizeText(el("gameSearch").value);
-
-    grid.innerHTML = "";
-
-    var filtered = games.filter(function(game) {
-        var name = game.name || game.title || "";
-        return normalizeText(name).indexOf(search) !== -1 &&
-            (currentCategory === "Todos" ||
-             game.category === currentCategory);
-    });
-
-    el("emptyCatalog").textContent = filtered.length
-        ? ""
-        : catalogError || "Nenhum jogo encontrado.";
-
-    filtered.forEach(function(game) {
-        var card = document.createElement("button");
-        card.className = "game-card";
-
-        var box = document.createElement("div");
-        box.className = "cover-box";
-
-        if (game.cover) {
-            var img = document.createElement("img");
-            img.src = game.cover;
-            img.alt = game.name || game.title;
-
-            img.onerror = function() {
-                box.innerHTML = "";
-                box.textContent = "Sem capa";
-            };
-
-            box.appendChild(img);
-        } else {
-            box.textContent = "Sem capa";
-        }
-
-        var name = document.createElement("div");
-        name.className = "game-name";
-        name.textContent = game.name || game.title;
-
-        card.appendChild(box);
-        card.appendChild(name);
-
-        card.onclick = function() {
-            openGame(game);
-        };
-
-        grid.appendChild(card);
-    });
-}
-
-function openGame(game) {
-    var cover = el("detailCover");
-
-    if (game.cover) {
-        cover.style.display = "block";
-        cover.src = game.cover;
-    } else {
-        cover.style.display = "none";
-    }
-
-    cover.onerror = function() {
-        cover.style.display = "none";
-    };
-
-    var background = game.background || game.cover || "";
-
-    el("detailBackground").style.backgroundImage = background
-        ? "linear-gradient(to bottom,transparent,#080809),url(" +
-          JSON.stringify(background) + ")"
-        : "none";
-
-    el("detailName").textContent = game.name || game.title;
-    el("detailCategory").textContent =
-        (game.platform || "PS4") + " • " + (game.category || "");
-
-    el("detailLanguage").textContent =
-        "Idioma: " + (game.language || "Não informado");
-
-    var base = Array.isArray(game.base) ? game.base : [];
-    var cusa = game.cusa || (base[0] && base[0].cusa);
-    var version = game.latestVersion || game.version;
-
-    el("detailCusa").textContent = cusa ? "CUSA: " + cusa : "";
-    el("detailVersion").textContent =
-        version ? "Versão mais recente: " + version : "";
-
-    el("detailDescription").textContent = game.description || "";
-
-    renderPackages(game, 0);
-
-    el("gameDetails").classList.add("visible");
-    el("gameDetails").scrollTop = 0;
-}
-
-function closeGame() {
-    el("gameDetails").classList.remove("visible");
-}
-
-function renderPackages(game, activeIndex) {
-    var sections = [
-        {title:"Jogo base", items:game.base},
-        {title:"Atualizações", items:game.updates},
-        {title:"DLCs", items:game.dlcs}
-    ];
-
-    var tabs = el("packageTabs");
-    var container = el("gamePackages");
-
-    tabs.innerHTML = "";
-    container.innerHTML = "";
-
-    sections.forEach(function(section, index) {
-        var items = Array.isArray(section.items) ? section.items : [];
-        var button = document.createElement("button");
-
-        button.textContent = section.title + " (" + items.length + ")";
-
-        if (index === activeIndex) {
-            button.className = "selected";
-        }
-
-        button.onclick = function() {
-            renderPackages(game, index);
-        };
-
-        tabs.appendChild(button);
-    });
-
-    var items = sections[activeIndex].items;
-
-    if (!Array.isArray(items) || !items.length) {
-        var empty = document.createElement("div");
-        empty.className = "package-empty";
-        empty.textContent = "Ainda indisponível";
-        container.appendChild(empty);
-        return;
-    }
-
-    items.forEach(function(item) {
-        var card = document.createElement("div");
-        card.className = "package-card";
-
-        var name = document.createElement("strong");
-        name.textContent = item.name || game.name || game.title;
-
-        var info = document.createElement("div");
-        info.className = "package-meta";
-
-        var fields = [
-            ["CUSA", item.cusa],
-            ["Versão", item.version],
-            ["Tamanho", item.size],
-            ["Firmware", item.firmware]
-        ];
-
-        fields.forEach(function(field) {
-            if (field[1]) {
-                var line = document.createElement("div");
-                line.textContent = field[0] + ": " + field[1];
-                info.appendChild(line);
-            }
-        });
-
-        var button = document.createElement("button");
-        button.className = "full red";
-        button.textContent = "Selecionar PKG local";
-
-        button.onclick = function() {
-            showPage("transfers");
-            selectPkg();
-        };
-
-        card.appendChild(name);
-        card.appendChild(info);
-        card.appendChild(button);
-        container.appendChild(card);
-    });
-}
-
-function syncIp(value) {
-    el("ip").value = value;
-    el("homeIp").value = value;
-    resetConnection();
-}
-
-function resetConnection() {
-    if (connecting) return;
-
-    connected = false;
-    setStatus("Desconectado");
-    updateConnectionUI();
-}
-
-function setStatus(message) {
-    el("status").textContent = message;
-    el("homeStatus").textContent = message;
-}
-
-function updateConnectionUI() {
-    var label = "Conectar";
-
-    if (connecting) {
-        label = "Conectando...";
-    } else if (connected) {
-        label = "✓ Conectado";
-    }
-
-    el("connectLabel").textContent = label;
-    el("consoleConnect").textContent = label;
-
-    el("homeConnect").classList.toggle("connected", connected);
-    el("consoleConnect").classList.toggle("connected", connected);
-
-    el("homeConnect").disabled = connecting;
-    el("consoleConnect").disabled = connecting;
-
-    el("homeIp").disabled = connecting;
-    el("ip").disabled = connecting;
-    el("port").disabled = connecting;
-}
-
-function connectPS4() {
-    if (connecting) return;
-
-    var ip = el("ip").value.trim();
-    var port = el("port").value.trim();
-
-    if (!ip) {
-        setStatus("Digite o IP do seu PS4.");
-        return;
-    }
-
-    if (!port || Number(port) < 1 || Number(port) > 65535 ||
-        Math.floor(Number(port)) !== Number(port)) {
-        setStatus("Porta FTP inválida.");
-        return;
-    }
-
-    if (typeof PlayZone === "undefined") {
-        setStatus("Serviço FTP ind
+</body>
+</html>
