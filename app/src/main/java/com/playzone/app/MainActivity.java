@@ -316,6 +316,7 @@ public class MainActivity extends Activity {
                     String file = source.getPath();
                     boolean externalTest = "https://fsn1-speed.hetzner.com/100MB.bin".equals(pkgUrl.trim());
                     if (externalTest) file = "/test-100mb.bin";
+                    if ("https://fsn1-speed.hetzner.com/1GB.bin".equals(pkgUrl.trim())) { externalTest = true; file = "/test-1gb.bin"; }
                     if (!externalTest && (!"https".equals(source.getProtocol()) || !"playzonestore.pages.dev".equals(source.getHost()) ||
                         !("/test.txt".equals(file) || "/test-8mb.bin".equals(file))))
                         throw new Exception("Somente arquivos de teste autorizados nesta versao.");
