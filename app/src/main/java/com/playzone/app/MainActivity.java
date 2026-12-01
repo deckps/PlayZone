@@ -163,95 +163,26 @@ public class MainActivity extends Activity {
         return new JSONObject(result.toString());
     }
 
-    private JSONObject requestRpi(
-        String host,
-        String endpoint,
-        JSONObject body,
-        int timeout
-    ) throws Exception {
-
-        HttpURLConnection conn = null;
-
+    private volatile String pairingToken = "";
+    private JSONObject requestInstaller(String host, String endpoint, String method) throws Exception {
+        if (!validIp(host)) throw new Exception("IP invalido");
+        HttpURLConnection conn = (HttpURLConnection) new URL("http", host, RPI_PORT, endpoint).openConnection();
         try {
-
-            URL url = new URL(
-                "http",
-                host,
-                RPI_PORT,
-                endpoint
-            );
-
-            conn = (HttpURLConnection)
-                url.openConnection();
-
-            conn.setRequestMethod("POST");
+            conn.setRequestMethod(method);
             conn.setConnectTimeout(5000);
-            conn.setReadTimeout(timeout);
+            conn.setReadTimeout(10000);
             conn.setInstanceFollowRedirects(false);
-            conn.setDoOutput(true);
-
-            conn.setRequestProperty(
-                "Content-Type",
-                "application/json"
-            );
-
-            byte[] payload = body.toString()
-                .replace("\\/", "/")
-                .getBytes("UTF-8");
-
-            conn.setFixedLengthStreamingMode(
-                payload.length
-            );
-
-            try (
-                OutputStream output =
-                    conn.getOutputStream()
-            ) {
-
-                output.write(payload);
-                output.flush();
-            }
-
+            conn.setRequestProperty("X-PlayZone-Token", pairingToken);
             int code = conn.getResponseCode();
-
-            String response = readStream(
-                code >= 400
-                    ? conn.getErrorStream()
-                    : conn.getInputStream()
-            );
-
-            JSONObject result =
-                parseRpiResponse(response);
-
-            if (
-                code < 200 || code >= 300 ||
-                !"success".equalsIgnoreCase(
-                    result.optString("status")
-                )
-            ) {
-
-                throw new Exception(
-                    result.optString(
-                        "error",
-                        result.optString(
-                            "error_code",
-                            response
-                        )
-                    )
-                );
-            }
-
-            return result;
-
-        } finally {
-
-            if (conn != null) {
-                conn.disconnect();
-            }
-        }
+            String raw = readStream(code >= 400 ? conn.getErrorStream() : conn.getInputStream());
+            if (code < 200 || code >= 300) throw new Exception(raw);
+            return new JSONObject(raw);
+        } finally { conn.disconnect(); }
     }
 
     public class ConsoleBridge {
+        @JavascriptInterface public void setPairingToken(String token) { pairingToken = token == null ? "" : token.trim(); }
+
         @JavascriptInterface
         public void syncCatalog() {
             new Thread(() -> {
@@ -317,15 +248,10 @@ public class MainActivity extends Activity {
                         "Conectando ao PS4..."
                     );
 
-                    try (Socket socket = new Socket()) {
-
-                        socket.connect(
-                            new InetSocketAddress(
-                                host, RPI_PORT
-                            ),
-                            5000
-                        );
-                    }
+                    JSONObject hello = requestInstaller(host, "/", "GET");
+                    if (!"PlayZone Installer".equals(hello.optString("name")) || !"0.5.0".equals(hello.optString("version")))
+                        throw new Exception("Installer v0.5.0 necessario");
+                    requestInstaller(host, "/catalog", "GET");
 
                     consoleIp = host;
 
@@ -338,7 +264,7 @@ public class MainActivity extends Activity {
                     consoleIp = "";
 
                     updateStatus(
-                        "Erro ao conectar. Abra o RPI no PS4."
+                        "Erro ao conectar. Verifique o token e abra o PlayZone Installer no PS4."
                     );
                 }
 
@@ -379,55 +305,20 @@ public class MainActivity extends Activity {
                         );
                     }
 
-                    URL source = new URL(
-                        pkgUrl.trim()
-                    );
-
-                    String protocol =
-                        source.getProtocol();
-
-                    if (
-                        (!"http".equalsIgnoreCase(protocol)
-                        && !"https".equalsIgnoreCase(protocol))
-                        || source.getHost().isEmpty()
-                        || source.getUserInfo() != null
-                    ) {
-
-                        throw new Exception(
-                            "Endereco do pacote invalido."
-                        );
-                    }
-
-                    updateRemoteStatus(
-                        "Enviando solicitacao ao PS4..."
-                    );
-
-                    JSONObject body = new JSONObject();
-
-                    body.put("type", "direct");
-
-                    JSONArray packages = new JSONArray();
-
-                    packages.put(
-                        source.toExternalForm()
-                    );
-
-                    body.put("packages", packages);
-
-                    JSONObject result = requestRpi(
-                        host,
-                        "/api/install",
-                        body,
-                        30000
-                    );
-
-                    int taskId = result.optInt(
-                        "task_id", -1
-                    );
-
-                    String title = result.optString(
-                        "title", ""
-                    );
+                    URL source = new URL(pkgUrl.trim());
+                    String file = source.getPath();
+                    if (!"https".equals(source.getProtocol()) || !"playzonestore.pages.dev".equals(source.getHost()) ||
+                        !("/test.txt".equals(file) || "/test-8mb.bin".equals(file)))
+                        throw new Exception("Somente arquivos de teste autorizados nesta versao.");
+                    JSONObject current = requestInstaller(host, "/progress", "GET");
+                    String state = current.optString("state");
+                    if ("downloading".equals(state) || "paused".equals(state) || "cancelling".equals(state))
+                        throw new Exception("Aguarde o download atual.");
+                    updateRemoteStatus("Enviando solicitacao ao PS4...");
+                    JSONObject result = requestInstaller(host, "/download?file=" + file.substring(1), "POST");
+                    if (!"success".equals(result.optString("status"))) throw new Exception(result.toString());
+                    int taskId = 1;
+                    String title = file.substring(1);
 
                     JSONObject task = new JSONObject();
 
@@ -444,7 +335,7 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
 
                     updateRemoteStatus(
-                        "Erro RPI: " + e.getMessage()
+                        "Erro PlayZone: " + e.getMessage()
                     );
                 }
 
@@ -477,162 +368,16 @@ public class MainActivity extends Activity {
                         );
                     }
 
-                    JSONObject body =
-                        new JSONObject();
-
-                    body.put("task_id", taskId);
-
-                    JSONObject progress = requestRpi(
-                        host,
-                        "/api/get_task_progress",
-                        body,
-                        8000
-                    );
-
-                    long total = progress.optLong(
-                        "length_total", 0
-                    );
-
-                    long downloaded = progress.optLong(
-                        "transferred_total", 0
-                    );
-
-                    if (total <= 0) {
-
-                        total = progress.optLong(
-                            "length", 0
-                        );
-
-                        downloaded = progress.optLong(
-                            "transferred", 0
-                        );
-                    }
-
-                    int percent = total > 0
-                        ? (int) Math.min(
-                            100,
-                            Math.max(
-                                0,
-                                downloaded * 100.0 / total
-                            )
-                        )
-                        : -1;
-
+                    JSONObject progress = requestInstaller(host, "/progress", "GET");
                     event.put("available", true);
+                    event.put("total", progress.optLong("total", 0));
+                    event.put("downloaded", progress.optLong("downloaded", 0));
+                    event.put("percent", progress.optInt("progress", -1));
+                    event.put("remaining", progress.optDouble("eta_seconds", -1));
+                    event.put("speed", progress.optDouble("speed", 0));
+                    event.put("state", progress.optString("state"));
+                    event.put("verified", progress.optBoolean("verified"));
+                    event.put("installing", -1);
+                    event.put("error", progress.optLong("error", 0));
 
-                    event.put("total", total);
-                    event.put("downloaded", downloaded);
-                    event.put("percent", percent);
 
-                    event.put(
-                        "remaining",
-                        progress.optLong(
-                            "rest_sec_total",
-                            progress.optLong("rest_sec", -1)
-                        )
-                    );
-
-                    event.put(
-                        "preparing",
-                        progress.optInt(
-                            "preparing_percent", -1
-                        )
-                    );
-
-                    event.put(
-                        "installing",
-                        progress.optInt(
-                            "local_copy_percent", -1
-                        )
-                    );
-
-                    event.put(
-                        "error",
-                        progress.optLong("error", 0)
-                    );
-
-                    event.put(
-                        "bits",
-                        progress.optLong("bits", 0)
-                    );
-
-                    event.put(
-                        "timestamp",
-                        System.currentTimeMillis()
-                    );
-
-                } catch (Exception e) {
-
-                    try {
-
-                        event.put("available", false);
-
-                        event.put(
-                            "message",
-                            "Aguardando atualizacao do console."
-                        );
-
-                    } catch (Exception ignored) {}
-                }
-
-                emit("onTaskProgress", event);
-
-            }).start();
-        }
-    }
-
-    private void emit(
-        String callback,
-        JSONObject data
-    ) {
-
-        runOnUiThread(() -> {
-
-            webView.evaluateJavascript(
-
-                "(function(){"
-                + "if(typeof " + callback
-                + "==='function'){"
-                + callback + "("
-                + data.toString()
-                + ");}})()",
-
-                null
-            );
-        });
-    }
-
-    private void updateStatus(String message) {
-
-        runOnUiThread(() -> {
-
-            webView.evaluateJavascript(
-
-                "(function(){"
-                + "var s=document.getElementById('status');"
-                + "if(s)s.textContent="
-                + JSONObject.quote(message)
-                + ";})()",
-
-                null
-            );
-        });
-    }
-
-    private void updateRemoteStatus(String message) {
-
-        runOnUiThread(() -> {
-
-            webView.evaluateJavascript(
-
-                "(function(){"
-                + "if(typeof onRemoteStatus==='function'){"
-                + "onRemoteStatus("
-                + JSONObject.quote(message)
-                + ");}})()",
-
-                null
-            );
-        });
-    }
-                        }
