@@ -851,7 +851,7 @@ function initialize() {
     loadCatalog();
     renderHistory();
 
-    setInterval(pollDownloads, 3000);
+    setInterval(function(){pollDownloads();}, 3000);
 }
 
 if (document.readyState === "loading") {
@@ -1709,7 +1709,7 @@ el("downloadHistory").querySelectorAll(".pz-success").forEach(function(s){
 s.textContent="Download concluído";
 });
 };
-setInterval(pollDownloads,1000);
+
 renderHistory();
 })();
 /* PLAYZONE - ORDEM ALFABETICA */
@@ -1796,4 +1796,61 @@ function onCatalogSynced(data){
   }else{
     sync();
   }
+})();
+
+
+/* PLAYZONE FIX 2.4 */
+(function(){
+    var nextCheck = {};
+    var previousProgress = onTaskProgress;
+
+    pollDownloads = function(){
+        if(!connected || document.hidden) return;
+
+        var ip = el("ip").value.trim();
+        var now = Date.now();
+
+        downloadHistory.forEach(function(item){
+            if(!item.active ||
+               item.ip !== ip ||
+               item.task_id < 0) return;
+
+            var key = taskKey(item);
+
+            if(polling[key]) return;
+            if(now < (nextCheck[key] || 0)) return;
+            if(now < (nextCheck[ip] || 0)) return;
+
+            polling[key] = true;
+            nextCheck[key] = now + 3000;
+
+            try{
+                PlayZone.getTaskProgress(
+                    item.ip, item.task_id
+                );
+            }catch(e){
+                delete polling[key];
+                nextCheck[ip] = Date.now() + 15000;
+            }
+        });
+    };
+
+    onTaskProgress = function(d){
+        previousProgress(d);
+
+        if(!d.available){
+            nextCheck[d.ip] = Date.now() + 15000;
+
+            var item = downloadHistory.find(function(x){
+                return x.active &&
+                taskKey(x) === d.ip + ":" + d.task_id;
+            });
+
+            if(item){
+                item.status = "Monitoramento pausado";
+                saveHistory();
+                renderHistory();
+            }
+        }
+    };
 })();
