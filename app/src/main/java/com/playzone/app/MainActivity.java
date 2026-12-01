@@ -350,6 +350,25 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void controlDownload(String ip, String action) {
+            new Thread(() -> {
+                JSONObject event = new JSONObject();
+                try {
+                    event.put("action", action);
+                    event.put("ip", ip);
+                    if (!ip.equals(consoleIp) || !validIp(ip)) throw new Exception("Console desconectado");
+                    if (!"pause".equals(action) && !"resume".equals(action) && !"cancel".equals(action))
+                        throw new Exception("Comando invalido");
+                    JSONObject result = requestInstaller(ip, "/" + action, "POST");
+                    event.put("ok", "success".equals(result.optString("status")));
+                } catch (Exception e) {
+                    try { event.put("ok", false); event.put("message", e.getMessage()); } catch (Exception ignored) {}
+                }
+                emit("onDownloadControl", event);
+            }).start();
+        }
+
+        @JavascriptInterface
         public void getTaskProgress(
             String ip,
             int taskId
