@@ -1736,3 +1736,34 @@ renderHistory();
   });
 })();
 renderGames();
+/* PLAYZONE - CATALOGO ONLINE */
+(function(){
+  var url="https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/app/src/main/assets/games.json";
+
+  async function syncCatalog(){
+    try{
+      var response=await fetch(url+"?t="+Date.now());
+      if(!response.ok)throw new Error("HTTP");
+      var data=await response.json();
+      if(!Array.isArray(data))return;
+
+      games=data.sort(function(a,b){
+        return (a.name||"").localeCompare(
+          b.name||"","pt-BR",
+          {sensitivity:"base",numeric:true}
+        );
+      });
+
+      renderCategories();
+      renderGames();
+    }catch(e){
+      console.log("Mantendo catalogo local.");
+    }
+  }
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",syncCatalog);
+  }else{
+    syncCatalog();
+  }
+})();
