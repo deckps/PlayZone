@@ -195,14 +195,21 @@ public class MainActivity extends Activity {
                 "application/json"
             );
 
+            byte[] payload = body.toString()
+                .replace("\\/", "/")
+                .getBytes("UTF-8");
+
+            conn.setFixedLengthStreamingMode(
+                payload.length
+            );
+
             try (
                 OutputStream output =
                     conn.getOutputStream()
             ) {
 
-                output.write(
-                    body.toString().getBytes("UTF-8")
-                );
+                output.write(payload);
+                output.flush();
             }
 
             int code = conn.getResponseCode();
@@ -600,4 +607,4 @@ public class MainActivity extends Activity {
             );
         });
     }
-}
+                        }
