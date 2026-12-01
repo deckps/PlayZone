@@ -457,21 +457,21 @@ function onTaskProgress(data) {
 
     item.downloaded = downloaded;
     item.total = total;
-    item.percent = Number(data.percent);
-    item.remaining = Number(data.remaining);
-
-    if (item.remaining < 0 &&
-        item.speed > 0 && total > downloaded) {
-
-        item.remaining =
-            (total - downloaded) / item.speed;
+    item.percent = total > 0
+        ? Math.max(0, Math.min(100, downloaded / total * 100))
+        : Number(data.percent);
+    item.remaining = -1;
+    if (total > downloaded && item.speed > 0) {
+        item.remaining = (total - downloaded) / item.speed;
+    } else if (total > downloaded && Number(data.eta_seconds) > 0) {
+        item.remaining = Number(data.eta_seconds);
     }
 
     if (data.state === "completed" && data.verified) {
         item.status = "Download concluído"; item.active = false; item.speed = null; item.remaining = -1;
     } else if (data.state === "cancelled") {
         item.status = "Cancelado"; item.active = false;
-    } else if (Number(data.error) !== 0) {
+    } else if (Number(data.error || 0) !== 0) {
         item.status = "Erro informado pelo console";
         item.active = false;
         item.speed = null;
