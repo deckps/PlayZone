@@ -252,6 +252,34 @@ public class MainActivity extends Activity {
     }
 
     public class ConsoleBridge {
+        @JavascriptInterface
+        public void syncCatalog() {
+            new Thread(() -> {
+                HttpURLConnection conn = null;
+                try {
+                    URL url = new URL(
+                        "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/app/src/main/assets/games.json?t="
+                        + System.currentTimeMillis()
+                    );
+                    conn = (HttpURLConnection) url.openConnection();
+                    conn.setConnectTimeout(10000);
+                    conn.setReadTimeout(15000);
+                    conn.setUseCaches(false);
+                    if (conn.getResponseCode() != 200) return;
+                    JSONArray catalog = new JSONArray(
+                        readStream(conn.getInputStream())
+                    );
+                    JSONObject event = new JSONObject();
+                    event.put("games", catalog);
+                    emit("onCatalogSynced", event);
+                } catch (Exception e) {
+                    android.util.Log.e("PlayZone", "Catalog sync", e);
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            }).start();
+        }
+
 
         @JavascriptInterface
         public String getGames() {
