@@ -281,7 +281,7 @@ function renderPackages(game, activeIndex) {
 }
 
 function startRemoteDownload(game, item) {
-    if (remoteBusy) {
+    if (remoteBusy || downloadHistory.some(function(x){return x.active;})) {
         alert("Aguarde a solicitação anterior.");
         return;
     }
@@ -467,7 +467,11 @@ function onTaskProgress(data) {
             (total - downloaded) / item.speed;
     }
 
-    if (Number(data.error) !== 0) {
+    if (data.state === "completed" && data.verified) {
+        item.status = "Download concluído"; item.active = false; item.speed = null; item.remaining = -1;
+    } else if (data.state === "cancelled") {
+        item.status = "Cancelado"; item.active = false;
+    } else if (Number(data.error) !== 0) {
         item.status = "Erro informado pelo console";
         item.active = false;
         item.speed = null;
@@ -798,6 +802,9 @@ function connectPS4() {
     setStatus("Conectando ao PS4...");
 
     try {
+        var token = prompt("Token do PlayZone Installer:", "");
+        if (!token || !token.trim()) { connecting = false; setStatus("Desconectado"); updateConnectionUI(); return; }
+        PlayZone.setPairingToken(token.trim());
         PlayZone.connect(ip, "12800");
     } catch (error) {
         connecting = false;
@@ -1854,3 +1861,5 @@ function onCatalogSynced(data){
         }
     };
 })();
+
+(function(){function addTests(){var anchor=el("status");if(!anchor)return;var panel=document.createElement("div");panel.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0";["test.txt","test-8mb.bin"].forEach(function(file){var b=document.createElement("button");b.textContent="Testar "+file;b.style.cssText="background:#c81020;color:white;border:0;border-radius:8px;padding:10px";b.onclick=function(){startRemoteDownload({name:file},{name:file,directUrl:"https://playzonestore.pages.dev/"+file});};panel.appendChild(b);});anchor.insertAdjacentElement("afterend",panel);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addTests);else addTests();})();
