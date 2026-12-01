@@ -249,9 +249,16 @@ public class MainActivity extends Activity {
                     );
 
                     JSONObject hello = requestInstaller(host, "/", "GET");
-                    if (!"PlayZone Installer".equals(hello.optString("name")) || !"0.5.0".equals(hello.optString("version")))
-                        throw new Exception("Installer v0.5.0 necessario");
-                    requestInstaller(host, "/catalog", "GET");
+                    if (!"PlayZone Installer".equals(hello.optString("name")) || !"0.6.0".equals(hello.optString("version")))
+                        throw new Exception("Installer v0.6.0 necessario");
+                    pairingToken = getPreferences(MODE_PRIVATE).getString("pair_" + host, "");
+                    try { requestInstaller(host, "/catalog", "GET"); }
+                    catch (Exception rejected) {
+                        JSONObject paired = requestInstaller(host, "/pair", "POST");
+                        pairingToken = paired.getString("token");
+                        requestInstaller(host, "/catalog", "GET");
+                        getPreferences(MODE_PRIVATE).edit().putString("pair_" + host, pairingToken).apply();
+                    }
 
                     consoleIp = host;
 
@@ -264,7 +271,7 @@ public class MainActivity extends Activity {
                     consoleIp = "";
 
                     updateStatus(
-                        "Erro ao conectar. Verifique o token e abra o PlayZone Installer no PS4."
+                        "Erro ao conectar. Abra o Installer v0.6.0 e segure X no controle enquanto conecta."
                     );
                 }
 
