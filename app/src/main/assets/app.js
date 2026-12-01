@@ -1654,68 +1654,61 @@ if (document.readyState === "loading") {
 
 })();
 
-/* PLAYZONE FIX 2.1 */
+
+/* PLAYZONE FIX 2.3 */
 (function(){
-  var css=document.createElement("style");
-  css.textContent=`
-    #transfers .download-progress-bar{background:#fff!important}
-    #transfers .download-stats strong,#transfers .pz-active{color:#fff!important}
-    #transfers #transferStatus{display:none}
-  `;
-  document.head.appendChild(css);
-  var oldRender=renderHistory;
-  renderHistory=function(){
-    var changed=false;
-    downloadHistory.forEach(function(i){
-      if(i.completed||/erro|falha/i.test(i.status||""))return;
-      if(Number(i.total)>0&&Number(i.downloaded)>=Number(i.total)){
-        i.active=false;
-        i.completed=true;
-        i.percent=100;
-        i.speed=null;
-        i.remaining=0;
-        i.status="Download concluído";
-        delete samples[taskKey(i)];
-        changed=true;
-      }
-    });
-    if(changed)saveHistory();
-    oldRender();
-    el("downloadHistory").querySelectorAll(".pz-success").forEach(function(s){
-      s.textContent="Download concluído";
-    });
-  };
-  renderHistory();
+var css=document.createElement("style");
+css.textContent="#transfers .download-progress-bar{background:#fff!important}";
+document.head.appendChild(css);
+
+onTaskProgress=function(d){
+var key=d.ip+":"+d.task_id;
+delete polling[key];
+var i=downloadHistory.find(function(x){
+return x.active&&taskKey(x)===key;
+});
+if(!i)return;
+if(!d.available){
+i.status="Aguardando console";
+i.speed=null;
+i.remaining=-1;
+delete samples[key];
+}else{
+var t=Number(d.total)||0;
+var b=Number(d.downloaded)||0;
+var n=Number(d.timestamp)||Date.now();
+var p=samples[key];
+i.speed=p&&p.total===t&&n>p.timestamp&&b>=p.downloaded?(b-p.downloaded)*1000/(n-p.timestamp):null;
+samples[key]={total:t,downloaded:b,timestamp:n};
+i.total=t;
+i.downloaded=b;
+i.percent=t>0?Math.min(100,Math.floor(b*100/t)):0;
+i.remaining=Number(d.remaining);
+if(i.remaining>=4294967295||!Number.isFinite(i.remaining))i.remaining=-1;
+if(Number(d.error)!==0){
+i.status="Erro informado pelo console";
+i.active=false;
+}else if(t>0&&b>=t){
+i.status="Download concluído";
+i.completed=true;
+i.active=false;
+i.speed=null;
+i.remaining=0;
+delete samples[key];
+}else{
+i.status=t>0?"Baixando no console":"Preparando download";
+}
+}
+saveHistory();
+renderHistory();
+};
+var render=renderHistory;
+renderHistory=function(){
+render();
+el("downloadHistory").querySelectorAll(".pz-success").forEach(function(s){
+s.textContent="Download concluído";
+});
+};
+setInterval(pollDownloads,1000);
+renderHistory();
 })();
-/* PLAYZONE FIX 2.2 */
-(function(){
-  var progress=onTaskProgress;
-  onTaskProgress=function(d){
-    var i=downloadHistory.find(function(x){
-      return x.active&&x.ip===d.ip&&
-        x.task_id===Number(d.task_id);
-    });
-    if(i&&d.available&&Number(d.error)===0){
-      if(Number(d.installing)!==100){
-        d=Object.assign({},d);
-        if(Number(d.total)>0&&
-           Number(d.downloaded)>=Number(d.total)){
-          d.total=0;
-          d.percent=99;
-        }
-      }
-    }
-    progress(d);
-  };
-  var task=onRemoteTask;
-  onRemoteTask=function(t){
-    task(t);
-    if(pendingDownload){
-      pendingDownload.percent=0;
-      pendingDownload.completed=false;
-    }
-  };
-  setInterval(pollDownloads,1000);
-})();
-/* FIM DA ATUALIZACAO PLAYZONE */
-                        
