@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PlayZone</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -24,6 +26,7 @@ cursor:pointer;
 font-size:14px;
 font-weight:600;
 }
+button:disabled{opacity:.5}
 input{
 width:100%;
 color:white;
@@ -213,6 +216,8 @@ background:#17171a;
 display:flex;
 align-items:center;
 justify-content:center;
+text-align:center;
+padding:0;
 }
 .cover-box img{
 width:100%;
@@ -318,7 +323,10 @@ border-radius:12px;
 padding:14px;
 margin-bottom:10px;
 }
-.package-empty{color:#888;font-size:13px}
+.package-empty{
+color:#888;
+font-size:13px;
+}
 .package-meta{
 font-size:12px;
 color:#aaa;
@@ -329,26 +337,6 @@ margin:10px 0;
 .red{
 background:#a80a13;
 border-color:#df1722;
-}
-.local-transfer{margin-top:20px}
-.progress{
-height:7px;
-background:#303034;
-border-radius:10px;
-overflow:hidden;
-margin:22px 0 12px;
-}
-.progress-bar{
-width:0%;
-height:100%;
-background:#ed101c;
-}
-.transfer-info{
-display:flex;
-justify-content:space-between;
-font-size:12px;
-color:#aaa;
-margin-bottom:20px;
 }
 nav{
 position:fixed;
@@ -381,8 +369,56 @@ color:#ed101c;
 border-top-color:#ed101c;
 }
 .console-field{margin:12px 0}
+.notice{
+display:flex;
+align-items:flex-start;
+gap:12px;
+background:#151517;
+border:1px solid #303034;
+border-radius:12px;
+padding:15px;
+margin-bottom:20px;
+}
+.notice svg{
+color:#ed101c;
+flex-shrink:0;
+}
+.notice strong{
+font-size:14px;
+}
+.notice p{
+font-size:12px;
+line-height:1.6;
+color:#aaa;
+margin:7px 0 0;
+}
+.history-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:24px 0 12px;
+}
+.history-header h3{margin:0}
+.clear-button{
+background:none;
+border:0;
+color:#aaa;
+font-size:12px;
+padding:7px;
+}
+.console-service{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #303034;
+padding:12px 0;
+font-size:12px;
+color:#aaa;
+}
+.console-service strong{color:white}
 </style>
 </head>
+
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -426,7 +462,14 @@ border-top-color:#ed101c;
 <path d="m9 5 7 7-7 7"/>
 </symbol>
 
+<symbol id="bellIcon" viewBox="0 0 24 24">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+<path d="M10 21h4"/>
+</symbol>
+
 </svg>
+
+<!-- INICIO -->
 
 <div id="home" class="page visible">
 
@@ -435,12 +478,16 @@ border-top-color:#ed101c;
 <svg><use href="#gamepad"/></svg>
 <div class="logo">PLAY<span>ZONE</span></div>
 </div>
-<button class="settings" onclick="showPage('console')">⚙</button>
+
+<button class="settings"
+onclick="showPage('console')">⚙</button>
 </div>
 
 <div class="hero">
 <h1>Baixe e instale jogos<br>direto no seu PS4.</h1>
-<p>Explore o catálogo, escolha seu jogo e transfira para o console via FTP.</p>
+<p>
+Explore o catálogo, escolha seu jogo e inicie o download diretamente no console.
+</p>
 </div>
 
 <div class="separator"></div>
@@ -454,6 +501,7 @@ Conecte seu PS4 para começar
 
 <div class="input-wrap">
 <svg><use href="#screenIcon"/></svg>
+
 <input id="homeIp"
 placeholder="Digite o IP do seu PS4"
 inputmode="decimal"
@@ -464,21 +512,30 @@ oninput="syncIp(this.value)">
 <button id="homeConnect"
 class="connect-button"
 onclick="connectPS4()">
+
 <svg><use href="#linkIcon"/></svg>
 <span id="connectLabel">Conectar</span>
+
 </button>
 
-<p id="homeStatus" class="status">Desconectado</p>
+<p id="homeStatus" class="status">
+Desconectado
+</p>
 
 </div>
 
-<button class="explore" onclick="showPage('catalog')">
+<button class="explore"
+onclick="showPage('catalog')">
+
 <svg><use href="#gamepad"/></svg>
 Explorar Catálogo
 <svg><use href="#arrowIcon"/></svg>
+
 </button>
 
 </div>
+
+<!-- CATALOGO -->
 
 <div id="catalog" class="page">
 
@@ -501,6 +558,8 @@ oninput="renderGames()">
 
 </div>
 
+<!-- CONSOLES -->
+
 <div id="console" class="page">
 
 <section>
@@ -520,17 +579,18 @@ PlayStation 4
 class="console-field"
 placeholder="192.168.0.10"
 inputmode="decimal"
+autocomplete="off"
 oninput="syncIp(this.value)">
 
-<label class="status">Porta FTP</label>
+<div class="console-service">
+<span>Serviço</span>
+<strong>Remote Package Installer</strong>
+</div>
 
-<input id="port"
-class="console-field"
-type="number"
-value="2121"
-min="1"
-max="65535"
-oninput="resetConnection()">
+<div class="console-service">
+<span>Porta</span>
+<strong>12800</strong>
+</div>
 
 <button id="consoleConnect"
 class="connect-button"
@@ -538,13 +598,33 @@ onclick="connectPS4()">
 Conectar
 </button>
 
-<p id="status" class="status">Desconectado</p>
+<p id="status" class="status">
+Desconectado
+</p>
+
+</div>
+
+<div class="notice" style="margin-top:20px">
+
+<svg><use href="#linkIcon"/></svg>
+
+<div>
+<strong>Como conectar</strong>
+
+<p>
+Mantenha o celular e o PS4 na mesma rede.
+Abra o Remote Package Installer no console,
+informe o endereço IP e toque em Conectar.
+</p>
+</div>
 
 </div>
 
 </section>
 
 </div>
+
+<!-- DOWNLOADS -->
 
 <div id="transfers" class="page">
 
@@ -552,50 +632,77 @@ Conectar
 
 <h2>Downloads</h2>
 
+<div class="notice">
+
+<svg><use href="#bellIcon"/></svg>
+
+<div>
+
+<strong>Downloads diretamente no PS4</strong>
+
+<p>
+Acompanhe o progresso e a instalação pelas
+notificações do seu console.
+</p>
+
+</div>
+
+</div>
+
 <div class="panel">
 
-<h3>Transferir arquivo PKG</h3>
-
-<p class="status">
-Selecione um arquivo autorizado armazenado no celular.
-</p>
-
-<button class="full red" onclick="selectPkg()">
-Selecionar arquivo
-</button>
-
-<div class="progress">
-<div id="progressBar" class="progress-bar"></div>
+<div class="connection-title">
+<svg><use href="#downloadIcon"/></svg>
+Status da solicitação
 </div>
-
-<div class="transfer-info">
-<span id="percent">0%</span>
-<span id="speed">0 MB/s</span>
-</div>
-
-<button class="full" onclick="cancelTransfer()">
-Cancelar transferência
-</button>
 
 <p id="transferStatus" class="status">
-Aguardando arquivo.
+Nenhum download solicitado.
 </p>
 
+<button class="full red"
+onclick="showPage('catalog')">
+Explorar Catálogo
+</button>
+
 </div>
+
+<div class="history-header">
+
+<h3>Histórico</h3>
+
+<button class="clear-button"
+onclick="clearHistory()">
+Limpar
+</button>
+
+</div>
+
+<div id="downloadHistory"></div>
 
 </section>
 
 </div>
 
+<!-- DETALHES -->
+
 <div id="gameDetails" class="game-details">
 
-<div id="detailBackground" class="detail-background"></div>
+<div id="detailBackground"
+class="detail-background"></div>
 
 <div class="detail-content">
 
 <div class="detail-top">
-<button onclick="closeGame()">← Voltar</button>
-<div class="logo">PLAY<span>ZONE</span></div>
+
+<button onclick="closeGame()">
+← Voltar
+</button>
+
+<div class="logo">
+PLAY<span>ZONE</span>
+</div>
+
 </div>
 
 <div class="detail-header">
@@ -620,46 +727,53 @@ Aguardando arquivo.
 
 </div>
 
-<p id="detailDescription" class="description"></p>
+<p id="detailDescription"
+class="description"></p>
 
-<div id="packageTabs" class="package-tabs"></div>
+<div id="packageTabs"
+class="package-tabs"></div>
 
 <div id="gamePackages"></div>
 
-<button class="full local-transfer"
-onclick="showPage('transfers')">
-Transferir meu arquivo PKG
-</button>
-
 </div>
 
 </div>
+
+<!-- NAVEGACAO -->
 
 <nav>
 
 <button id="nav-home"
 class="active"
 onclick="showPage('home')">
+
 <svg><use href="#homeIcon"/></svg>
 Início
+
 </button>
 
 <button id="nav-catalog"
 onclick="showPage('catalog')">
+
 <svg><use href="#gridIcon"/></svg>
 Catálogo
+
 </button>
 
 <button id="nav-transfers"
 onclick="showPage('transfers')">
+
 <svg><use href="#downloadIcon"/></svg>
 Downloads
+
 </button>
 
 <button id="nav-console"
 onclick="showPage('console')">
+
 <svg><use href="#consoleIcon"/></svg>
 Consoles
+
 </button>
 
 </nav>
