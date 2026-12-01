@@ -820,6 +820,48 @@ function initialize() {
         if (/desconectado|erro|falha/.test(normalized)) {
             connected = false;
  
+            connecting = false;
+        } else if (/\bconectado\b/.test(normalized)) {
+            connected = true;
+            connecting = false;
+            pollDownloads();
+        }
+
+        updateConnectionUI();
+        renderHistory();
+    });
+
+    observer.observe(el("status"), {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+
+    try {
+        var savedIp =
+            localStorage.getItem("playzone_ip") || "";
+
+        if (el("ip")) el("ip").value = savedIp;
+        if (el("homeIp")) el("homeIp").value = savedIp;
+
+    } catch (error) {}
+
+    updateConnectionUI();
+    loadHistory();
+    loadCatalog();
+    renderHistory();
+
+    setInterval(pollDownloads, 3000);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded", initialize
+    );
+} else {
+    initialize();
+}
+
     /* PLAYZONE — VISUAL UPDATE 2.0 */
 
 (function() {
