@@ -1687,5 +1687,35 @@ if (document.readyState === "loading") {
   };
   renderHistory();
 })();
+/* PLAYZONE FIX 2.2 */
+(function(){
+  var progress=onTaskProgress;
+  onTaskProgress=function(d){
+    var i=downloadHistory.find(function(x){
+      return x.active&&x.ip===d.ip&&
+        x.task_id===Number(d.task_id);
+    });
+    if(i&&d.available&&Number(d.error)===0){
+      if(Number(d.installing)!==100){
+        d=Object.assign({},d);
+        if(Number(d.total)>0&&
+           Number(d.downloaded)>=Number(d.total)){
+          d.total=0;
+          d.percent=99;
+        }
+      }
+    }
+    progress(d);
+  };
+  var task=onRemoteTask;
+  onRemoteTask=function(t){
+    task(t);
+    if(pendingDownload){
+      pendingDownload.percent=0;
+      pendingDownload.completed=false;
+    }
+  };
+  setInterval(pollDownloads,1000);
+})();
 /* FIM DA ATUALIZACAO PLAYZONE */
                         
