@@ -1,15 +1,20 @@
-
 var games = [];
 var currentCategory = "Todos";
 var connected = false;
 var connecting = false;
 var remoteBusy = false;
 var pendingDownload = null;
-var catalogError = "";
 var downloadHistory = [];
+var catalogError = "";
+var polling = {};
+var samples = {};
 
 function el(id) {
     return document.getElementById(id);
+}
+
+function setText(id, value) {
+    if (el(id)) el(id).textContent = value;
 }
 
 function showPage(page) {
@@ -28,13 +33,8 @@ function showPage(page) {
 
     window.scrollTo(0, 0);
 
-    if (page === "catalog") {
-        renderGames();
-    }
-
-    if (page === "transfers") {
-        renderHistory();
-    }
+    if (page === "catalog") renderGames();
+    if (page === "transfers") renderHistory();
 }
 
 function normalizeText(value) {
@@ -48,10 +48,9 @@ function loadCatalog() {
     try {
         var data = JSON.parse(PlayZone.getGames());
         games = Array.isArray(data) ? data : [];
-        catalogError = "";
     } catch (error) {
         games = [];
-        catalogError = "Não foi possível carregar o catálogo.";
+        catalogError = "Erro ao carregar catálogo.";
     }
 
     renderCategories();
@@ -77,7 +76,6 @@ function renderCategories() {
         var button = document.createElement("button");
 
         button.textContent = category;
-
         button.className = category === currentCategory
             ? "selected" : "";
 
@@ -104,8 +102,8 @@ function renderGames() {
             game.category === currentCategory);
     });
 
-    el("emptyCatalog").textContent = filtered.length
-        ? "" : catalogError || "Nenhum jogo encontrado.";
+    setText("emptyCatalog", filtered.length
+        ? "" : catalogError || "Nenhum jogo encontrado.");
 
     filtered.forEach(function(game) {
         var card = document.createElement("button");
@@ -116,7 +114,6 @@ function renderGames() {
 
         if (game.cover) {
             var img = document.createElement("img");
-
             img.src = game.cover;
             img.alt = game.name || game.title;
 
@@ -130,7 +127,6 @@ function renderGames() {
         }
 
         var name = document.createElement("div");
-
         name.className = "game-name";
         name.textContent = game.name || game.title;
 
@@ -150,9 +146,7 @@ function openGame(game) {
 
     cover.style.display = game.cover ? "block" : "none";
 
-    if (game.cover) {
-        cover.src = game.cover;
-    }
+    if (game.cover) cover.src = game.cover;
 
     cover.onerror = function() {
         cover.style.display = "none";
@@ -165,26 +159,25 @@ function openGame(game) {
           JSON.stringify(background) + ")"
         : "none";
 
-    el("detailName").textContent = game.name || game.title;
+    setText("detailName", game.name || game.title);
 
-    el("detailCategory").textContent =
-        (game.platform || "PS4") + " • " + (game.category || "");
+    setText("detailCategory",
+        (game.platform || "PS4") + " • " +
+        (game.category || ""));
 
-    el("detailLanguage").textContent =
-        "Idioma: " + (game.language || "Não informado");
+    setText("detailLanguage",
+        "Idioma: " + (game.language || "Não informado"));
 
     var base = Array.isArray(game.base) ? game.base : [];
     var cusa = game.cusa || (base[0] && base[0].cusa);
     var version = game.latestVersion || game.version;
 
-    el("detailCusa").textContent =
-        cusa ? "CUSA: " + cusa : "";
+    setText("detailCusa", cusa ? "CUSA: " + cusa : "");
 
-    el("detailVersion").textContent =
-        version ? "Versão mais recente: " + version : "";
+    setText("detailVersion",
+        version ? "Versão mais recente: " + version : "");
 
-    el("detailDescription").textContent =
-        game.description || "";
+    setText("detailDescription", game.description || "");
 
     renderPackages(game, 0);
 
@@ -245,50 +238,36 @@ function renderPackages(game, activeIndex) {
         card.className = "package-card";
 
         var name = document.createElement("strong");
-
         name.textContent =
             item.name || game.name || game.title;
 
         var info = document.createElement("div");
         info.className = "package-meta";
 
-        var fields = [
+        [
             ["CUSA", item.cusa],
             ["Versão", item.version],
             ["Tamanho", item.size],
             ["Firmware", item.firmware],
             ["Servidor", item.server]
-        ];
-
-        fields.forEach(function(field) {
+        ].forEach(function(field) {
             if (field[1]) {
                 var line = document.createElement("div");
-
-                line.textContent =
-                    field[0] + ": " + field[1];
-
+                line.textContent = field[0] + ": " + field[1];
                 info.appendChild(line);
             }
         });
 
         var button = document.createElement("button");
-
         button.className = "full red";
 
         var available =
-            /^https?:\/\/[^/\s]+\/.+/i.test(
-                item.directUrl || ""
-            );
+            /^https?:\/\/[^/\s]+\/.+/i.test(item.directUrl || "");
 
         button.textContent = available
-            ? "Baixar no PS4"
-            : "Indisponível";
+            ? "Baixar no PS4" : "Indisponível";
 
         button.disabled = !available;
-
-        if (!available) {
-            button.style.opacity = "0.45";
-        }
 
         button.onclick = function() {
             startRemoteDownload(game, item);
@@ -297,7 +276,6 @@ function renderPackages(game, activeIndex) {
         card.appendChild(name);
         card.appendChild(info);
         card.appendChild(button);
-
         container.appendChild(card);
     });
 }
@@ -318,15 +296,24 @@ function startRemoteDownload(game, item) {
     var url = String(item.directUrl || "").trim();
 
     if (!/^https?:\/\/[^/\s]+\/.+/i.test(url)) {
-        alert("Este pacote ainda está indisponível.");
+        alert("Este pacote está indisponível.");
         return;
     }
 
     pendingDownload = {
         name: item.name || game.name || game.title,
+        cover: game.cover || "",
         size: item.size || "",
         version: item.version || "",
         date: new Date().toISOString(),
+        ip: ip,
+        task_id: -1,
+        percent: -1,
+        downloaded: 0,
+        total: 0,
+        speed: null,
+        remaining: -1,
+        active: false,
         status: "Enviando solicitação"
     };
 
@@ -334,32 +321,27 @@ function startRemoteDownload(game, item) {
 
     showPage("transfers");
 
-    setDownloadStatus(
-        "Enviando solicitação ao PS4..."
-    );
+    setText("transferStatus",
+        "Enviando solicitação ao PS4...");
 
     try {
         PlayZone.installRemote(ip, url);
     } catch (error) {
-        onRemoteStatus(
-            "Erro RPI: Não foi possível enviar."
-        );
+        onRemoteStatus("Erro RPI: Falha ao enviar.");
     }
 }
 
-function setDownloadStatus(message) {
-    var status = el("transferStatus");
+function onRemoteTask(task) {
+    if (!pendingDownload) return;
 
-    if (status) {
-        status.textContent = message;
-    }
+    pendingDownload.task_id = Number(task.task_id);
+    pendingDownload.ip = task.ip;
 }
 
 function onRemoteStatus(message) {
     if (message.indexOf("Enviando solicitacao") === 0) {
-        setDownloadStatus(
-            "Enviando solicitação ao PS4..."
-        );
+        setText("transferStatus",
+            "Enviando solicitação ao PS4...");
         return;
     }
 
@@ -368,29 +350,180 @@ function onRemoteStatus(message) {
 
     remoteBusy = false;
 
-    if (success) {
-        setDownloadStatus(
-            "Solicitação aceita! Acompanhe o download " +
-            "pelas notificações do seu PS4."
-        );
-    } else {
-        setDownloadStatus(message);
-    }
+    setText("transferStatus", success
+        ? "Solicitação aceita pelo PS4!"
+        : message);
 
     if (pendingDownload) {
+        pendingDownload.active =
+            success && pendingDownload.task_id >= 0;
+
         pendingDownload.status = success
-            ? "Solicitação aceita"
+            ? pendingDownload.active
+                ? "Aguardando progresso"
+                : "Solicitação aceita"
             : "Falha na solicitação";
 
         downloadHistory.unshift(pendingDownload);
-
-        downloadHistory = downloadHistory.slice(0, 100);
 
         pendingDownload = null;
 
         saveHistory();
         renderHistory();
+        pollDownloads();
     }
+}
+
+function taskKey(item) {
+    return item.ip + ":" + item.task_id;
+}
+
+function pollDownloads() {
+    if (!connected) return;
+
+    var ip = el("ip").value.trim();
+
+    downloadHistory.forEach(function(item) {
+        if (!item.active ||
+            item.ip !== ip ||
+            item.task_id < 0) return;
+
+        var key = taskKey(item);
+
+        if (polling[key]) return;
+
+        polling[key] = true;
+
+        try {
+            PlayZone.getTaskProgress(
+                item.ip, item.task_id
+            );
+        } catch (error) {
+            delete polling[key];
+        }
+    });
+}
+
+function onTaskProgress(data) {
+    var key = data.ip + ":" + data.task_id;
+
+    delete polling[key];
+
+    var item = downloadHistory.find(function(entry) {
+        return entry.active &&
+            entry.task_id === Number(data.task_id) &&
+            entry.ip === data.ip;
+    });
+
+    if (!item) return;
+
+    if (!data.available) {
+        item.status = "Aguardando atualização do console";
+        item.speed = null;
+        item.remaining = -1;
+
+        delete samples[key];
+
+        saveHistory();
+        renderHistory();
+        return;
+    }
+
+    var previous = samples[key];
+
+    var downloaded = Number(data.downloaded) || 0;
+    var total = Number(data.total) || 0;
+    var timestamp = Number(data.timestamp) || Date.now();
+
+    item.speed = null;
+
+    if (previous && previous.total === total) {
+        var elapsed =
+            (timestamp - previous.timestamp) / 1000;
+
+        var difference =
+            downloaded - previous.downloaded;
+
+        if (elapsed > 0 && difference >= 0) {
+            item.speed = difference / elapsed;
+        }
+    }
+
+    samples[key] = {
+        downloaded: downloaded,
+        total: total,
+        timestamp: timestamp
+    };
+
+    item.downloaded = downloaded;
+    item.total = total;
+    item.percent = Number(data.percent);
+    item.remaining = Number(data.remaining);
+
+    if (item.remaining < 0 &&
+        item.speed > 0 && total > downloaded) {
+
+        item.remaining =
+            (total - downloaded) / item.speed;
+    }
+
+    if (Number(data.error) !== 0) {
+        item.status = "Erro informado pelo console";
+        item.active = false;
+        item.speed = null;
+    } else if (Number(data.installing) === 100) {
+        item.status = "Cópia local concluída";
+        item.speed = null;
+        item.remaining = -1;
+    } else if (Number(data.installing) > 0 &&
+               Number(data.installing) < 100) {
+
+        item.status = "Instalando no PS4";
+    } else if (item.percent >= 100) {
+        item.status = "Download completo • Verificando instalação";
+        item.speed = null;
+        item.remaining = -1;
+    } else if (item.percent >= 0) {
+        item.status = "Baixando no console";
+    } else {
+        item.status = "Preparando download";
+    }
+
+    saveHistory();
+    renderHistory();
+}
+
+function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) {
+        return "—";
+    }
+
+    if (bytes >= 1000000000) {
+        return (bytes / 1000000000)
+            .toFixed(2).replace(".", ",") + " GB";
+    }
+
+    if (bytes >= 1000000) {
+        return (bytes / 1000000)
+            .toFixed(1).replace(".", ",") + " MB";
+    }
+
+    return (bytes / 1000).toFixed(1) + " KB";
+}
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) {
+        return "Calculando...";
+    }
+
+    var minutes = Math.ceil(seconds / 60);
+
+    if (minutes >= 60) {
+        return Math.floor(minutes / 60) + "h " +
+            (minutes % 60) + "min restantes";
+    }
+
+    return minutes + " min restantes";
 }
 
 function saveHistory() {
@@ -409,9 +542,24 @@ function loadHistory() {
         );
 
         downloadHistory = Array.isArray(data) ? data : [];
+
+        downloadHistory.forEach(function(item) {
+            item.speed = null;
+            item.remaining = -1;
+        });
+
     } catch (error) {
         downloadHistory = [];
     }
+}
+
+function makeElement(tag, className, text) {
+    var node = document.createElement(tag);
+
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+
+    return node;
 }
 
 function renderHistory() {
@@ -421,43 +569,145 @@ function renderHistory() {
 
     container.innerHTML = "";
 
+    var active = downloadHistory.filter(function(item) {
+        return item.active;
+    });
+
+    setText("activeCount",
+        active.length + " download(s) em acompanhamento");
+
     if (!downloadHistory.length) {
-        var empty = document.createElement("div");
-
-        empty.className = "package-empty";
-        empty.textContent = "Nenhum download solicitado.";
-
-        container.appendChild(empty);
+        container.appendChild(makeElement(
+            "div", "package-empty",
+            "Nenhum download solicitado."
+        ));
         return;
     }
 
-    downloadHistory.forEach(function(item) {
-        var card = document.createElement("div");
-        card.className = "package-card";
+    var ordered = active.concat(
+        downloadHistory.filter(function(item) {
+            return !item.active;
+        })
+    );
 
-        var name = document.createElement("strong");
-        name.textContent = item.name;
+    ordered.forEach(function(item) {
+        var card = makeElement("div", "package-card");
+        var header = makeElement("div", "download-header");
 
-        var meta = document.createElement("div");
-        meta.className = "package-meta";
+        if (item.cover) {
+            var img = makeElement("img", "download-cover");
+            img.src = item.cover;
 
-        meta.textContent = [
-            item.version ? "Versão " + item.version : "",
-            item.size,
-            new Date(item.date).toLocaleString("pt-BR")
-        ].filter(Boolean).join(" • ");
+            img.onerror = function() {
+                img.style.display = "none";
+            };
 
-        var status = document.createElement("div");
-        status.className = "status";
-        status.textContent = item.status;
+            header.appendChild(img);
+        }
 
-        status.style.color =
-            item.status === "Solicitação aceita"
-                ? "#70d99a" : "#ed7078";
+        var details = makeElement("div", "download-details");
 
-        card.appendChild(name);
-        card.appendChild(meta);
-        card.appendChild(status);
+        details.appendChild(makeElement(
+            "strong", "", item.name
+        ));
+
+        details.appendChild(makeElement(
+            "div", "package-meta",
+            ["PS4", item.version, item.size]
+                .filter(Boolean).join(" • ")
+        ));
+
+        var status = makeElement(
+            "div", "status", item.status
+        );
+
+        status.style.color = item.active
+            ? "#ff404b" : "#aaa";
+
+        details.appendChild(status);
+
+        header.appendChild(details);
+        card.appendChild(header);
+
+        if (item.active && item.percent >= 0) {
+            var percent = Math.max(
+                0, Math.min(100, item.percent)
+            );
+
+            var line = makeElement("div", "download-stats");
+
+            line.appendChild(makeElement(
+                "span", "",
+                formatBytes(item.downloaded) + " / " +
+                formatBytes(item.total)
+            ));
+
+            line.appendChild(makeElement(
+                "strong", "", percent + "%"
+            ));
+
+            card.appendChild(line);
+
+            var progress = makeElement(
+                "div", "download-progress"
+            );
+
+            var bar = makeElement(
+                "div", "download-progress-bar"
+            );
+
+            bar.style.width = percent + "%";
+
+            progress.appendChild(bar);
+            card.appendChild(progress);
+
+            var metrics = makeElement(
+                "div", "download-stats"
+            );
+
+            metrics.appendChild(makeElement(
+                "span", "",
+                item.speed == null
+                    ? "Calculando velocidade..."
+                    : formatBytes(item.speed) + "/s"
+            ));
+
+            metrics.appendChild(makeElement(
+                "span", "",
+                formatTime(item.remaining)
+            ));
+
+            card.appendChild(metrics);
+        }
+
+        if (item.active && !connected) {
+            card.appendChild(makeElement(
+                "p", "status",
+                "Reconecte o PS4 para atualizar o progresso."
+            ));
+        }
+
+        if (item.active) {
+            var stop = makeElement(
+                "button", "clear-button",
+                "Parar acompanhamento"
+            );
+
+            stop.onclick = function() {
+                if (!confirm(
+                    "Parar apenas o acompanhamento no celular? " +
+                    "O download continuará no PS4."
+                )) return;
+
+                item.active = false;
+                item.status = "Acompanhamento encerrado";
+
+                saveHistory();
+                renderHistory();
+            };
+
+            card.appendChild(stop);
+        }
 
         container.appendChild(card);
     });
@@ -466,19 +716,21 @@ function renderHistory() {
 function clearHistory() {
     if (remoteBusy) return;
 
-    if (!confirm("Limpar histórico de downloads?")) {
+    if (!confirm("Limpar histórico de solicitações antigas?")) {
         return;
     }
 
-    downloadHistory = [];
+    downloadHistory = downloadHistory.filter(function(item) {
+        return item.active;
+    });
 
     saveHistory();
     renderHistory();
 }
 
 function syncIp(value) {
-    el("ip").value = value;
-    el("homeIp").value = value;
+    if (el("ip")) el("ip").value = value;
+    if (el("homeIp")) el("homeIp").value = value;
 
     try {
         localStorage.setItem("playzone_ip", value);
@@ -491,6 +743,7 @@ function resetConnection() {
     if (connecting) return;
 
     connected = false;
+    samples = {};
 
     try {
         PlayZone.disconnect();
@@ -501,8 +754,8 @@ function resetConnection() {
 }
 
 function setStatus(message) {
-    el("status").textContent = message;
-    el("homeStatus").textContent = message;
+    setText("status", message);
+    setText("homeStatus", message);
 }
 
 function updateConnectionUI() {
@@ -510,21 +763,22 @@ function updateConnectionUI() {
         ? "Conectando..."
         : connected ? "✓ Conectado" : "Conectar";
 
-    el("connectLabel").textContent = label;
-    el("consoleConnect").textContent = label;
+    setText("connectLabel", label);
+    setText("consoleConnect", label);
 
-    el("homeConnect").classList.toggle(
-        "connected", connected
-    );
+    ["homeConnect", "consoleConnect"].forEach(function(id) {
+        if (el(id)) {
+            el(id).classList.toggle("connected", connected);
+            el(id).disabled = connecting;
+        }
+    });
 
-    el("consoleConnect").classList.toggle(
-        "connected", connected
-    );
+    ["homeIp", "ip"].forEach(function(id) {
+        if (el(id)) el(id).disabled = connecting;
+    });
 
-    el("homeConnect").disabled = connecting;
-    el("consoleConnect").disabled = connecting;
-    el("homeIp").disabled = connecting;
-    el("ip").disabled = connecting;
+    setText("homeConsoleLabel",
+        connected ? "PS4 conectado" : "Conectar ao PS4");
 }
 
 function connectPS4() {
@@ -534,11 +788,6 @@ function connectPS4() {
 
     if (!ip) {
         setStatus("Digite o IP do seu PS4.");
-        return;
-    }
-
-    if (typeof PlayZone === "undefined") {
-        setStatus("Serviço RPI indisponível.");
         return;
     }
 
@@ -566,45 +815,8 @@ function initialize() {
         var message = el("status").textContent.trim();
         var normalized = normalizeText(message);
 
-        el("homeStatus").textContent = message;
+        setText("homeStatus", message);
 
         if (/desconectado|erro|falha/.test(normalized)) {
             connected = false;
-            connecting = false;
-        } else if (
-            /\bconectado\b|conexao.*sucesso/.test(normalized)
-        ) {
-            connected = true;
-            connecting = false;
-        }
-
-        updateConnectionUI();
-    });
-
-    observer.observe(el("status"), {
-        childList: true,
-        characterData: true,
-        subtree: true
-    });
-
-    try {
-        var savedIp =
-            localStorage.getItem("playzone_ip") || "";
-
-        el("ip").value = savedIp;
-        el("homeIp").value = savedIp;
-    } catch (error) {}
-
-    updateConnectionUI();
-    loadHistory();
-    loadCatalog();
-    renderHistory();
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener(
-        "DOMContentLoaded", initialize
-    );
-} else {
-    initialize();
-        }
+ 
