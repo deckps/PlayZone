@@ -314,8 +314,10 @@ public class MainActivity extends Activity {
 
                     URL source = new URL(pkgUrl.trim());
                     String file = source.getPath();
-                    if (!"https".equals(source.getProtocol()) || !"playzonestore.pages.dev".equals(source.getHost()) ||
-                        !("/test.txt".equals(file) || "/test-8mb.bin".equals(file)))
+                    boolean externalTest = "https://fsn1-speed.hetzner.com/100MB.bin".equals(pkgUrl.trim());
+                    if (externalTest) file = "/test-100mb.bin";
+                    if (!externalTest && (!"https".equals(source.getProtocol()) || !"playzonestore.pages.dev".equals(source.getHost()) ||
+                        !("/test.txt".equals(file) || "/test-8mb.bin".equals(file))))
                         throw new Exception("Somente arquivos de teste autorizados nesta versao.");
                     JSONObject current = requestInstaller(host, "/progress", "GET");
                     String state = current.optString("state");
