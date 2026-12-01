@@ -58,35 +58,37 @@ radial-gradient(ellipse at bottom right,#240609,transparent 35%),
 #080809;
 }
 .home-header{
-position:relative;
 display:flex;
-justify-content:center;
+justify-content:space-between;
 align-items:center;
-margin:14px 0 28px;
+margin:12px 0 36px;
 }
-.brand{text-align:center}
+.brand{
+display:flex;
+align-items:center;
+gap:9px;
+}
 .brand svg{
-width:48px;
-height:30px;
+width:40px;
+height:36px;
 color:#ed101c;
 }
 .logo{
-font-size:29px;
+font-size:33px;
 font-weight:900;
 font-style:italic;
-letter-spacing:-1.4px;
+letter-spacing:-1.5px;
 }
 .logo span{color:#ed101c}
 .settings{
-position:absolute;
-right:0;
 background:none;
 border:0;
 padding:8px;
+color:#aaa;
 }
 .hero{
 text-align:center;
-padding:24px 12px;
+padding:26px 12px;
 border-radius:12px;
 background:linear-gradient(145deg,#26090c,#090909 50%,#190609);
 border:1px solid #281013;
@@ -124,21 +126,6 @@ font-size:15px;
 font-weight:bold;
 margin-bottom:16px;
 }
-.input-wrap{
-display:flex;
-align-items:center;
-gap:10px;
-background:#0b0b0d;
-border:1px solid #353539;
-border-radius:9px;
-padding:0 12px;
-}
-.input-wrap input{
-background:none;
-border:0;
-padding:13px 0;
-}
-.input-wrap svg{flex-shrink:0}
 .connect-button{
 display:flex;
 align-items:center;
@@ -159,22 +146,28 @@ width:100%;
 display:flex;
 align-items:center;
 justify-content:space-between;
-margin-top:20px;
-padding:14px 17px;
+padding:15px 17px;
 background:linear-gradient(#b90913,#67070c);
 border:1px solid #ff303b;
 box-shadow:0 0 12px #d5000025;
 font-size:15px;
+}
+.console-shortcut{
+width:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-top:12px;
+padding:15px 17px;
+background:#18181b;
+border:1px solid #353539;
+font-size:14px;
 }
 .status{
 font-size:12px;
 color:#a0a0a5;
 line-height:1.5;
 overflow-wrap:anywhere;
-}
-#homeStatus{
-text-align:center;
-margin:10px 0 0;
 }
 section{padding:20px 16px}
 h2{font-size:23px;margin:8px 0 22px}
@@ -217,7 +210,6 @@ display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
-padding:0;
 }
 .cover-box img{
 width:100%;
@@ -377,20 +369,47 @@ background:#151517;
 border:1px solid #303034;
 border-radius:12px;
 padding:15px;
-margin-bottom:20px;
+margin-bottom:16px;
 }
 .notice svg{
 color:#ed101c;
 flex-shrink:0;
 }
-.notice strong{
-font-size:14px;
-}
+.notice strong{font-size:14px}
 .notice p{
 font-size:12px;
 line-height:1.6;
 color:#aaa;
 margin:7px 0 0;
+}
+.tutorial{
+padding-left:18px;
+margin:10px 0 0;
+color:#b5b5b5;
+font-size:12px;
+line-height:1.8;
+}
+.tutorial li{margin-bottom:5px}
+.warning{
+background:linear-gradient(135deg,#310d12,#19090b);
+border:1px solid #70232a;
+border-radius:12px;
+padding:15px;
+margin-top:12px;
+}
+.warning-title{
+display:flex;
+align-items:center;
+gap:9px;
+color:#ff4c55;
+font-size:13px;
+font-weight:bold;
+}
+.warning p{
+font-size:12px;
+color:#e3c5c7;
+line-height:1.7;
+margin:10px 0 0;
 }
 .history-header{
 display:flex;
@@ -403,8 +422,8 @@ margin:24px 0 12px;
 background:none;
 border:0;
 color:#aaa;
-font-size:12px;
-padding:7px;
+font-size:11px;
+padding:9px 0;
 }
 .console-service{
 display:flex;
@@ -414,8 +433,63 @@ border-bottom:1px solid #303034;
 padding:12px 0;
 font-size:12px;
 color:#aaa;
+gap:8px;
 }
 .console-service strong{color:white}
+.download-header{
+display:flex;
+gap:12px;
+align-items:flex-start;
+}
+.download-cover{
+width:64px;
+aspect-ratio:2/3;
+object-fit:cover;
+border-radius:6px;
+}
+.download-details{
+flex:1;
+min-width:0;
+}
+.download-details strong{
+font-size:14px;
+}
+.download-details .package-meta{
+margin:5px 0;
+}
+.download-stats{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+font-size:11px;
+color:#aaa;
+margin-top:12px;
+}
+.download-stats strong{
+font-size:12px;
+color:white;
+}
+.download-progress{
+height:6px;
+border-radius:8px;
+background:#353539;
+overflow:hidden;
+margin-top:9px;
+}
+.download-progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#a90811,#ff2634);
+border-radius:8px;
+transition:width .4s ease;
+}
+#activeCount{
+font-size:12px;
+color:#aaa;
+margin-top:-12px;
+margin-bottom:20px;
+}
 </style>
 </head>
 
@@ -453,11 +527,6 @@ color:#aaa;
 <path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
 </symbol>
 
-<symbol id="screenIcon" viewBox="0 0 24 24">
-<rect x="2" y="3" width="20" height="14" rx="2"/>
-<path d="M12 17v4M7 21h10"/>
-</symbol>
-
 <symbol id="arrowIcon" viewBox="0 0 24 24">
 <path d="m9 5 7 7-7 7"/>
 </symbol>
@@ -467,6 +536,11 @@ color:#aaa;
 <path d="M10 21h4"/>
 </symbol>
 
+<symbol id="warningIcon" viewBox="0 0 24 24">
+<path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+<path d="M12 9v4M12 17h.01"/>
+</symbol>
+
 </svg>
 
 <!-- INICIO -->
@@ -474,6 +548,7 @@ color:#aaa;
 <div id="home" class="page visible">
 
 <div class="home-header">
+
 <div class="brand">
 <svg><use href="#gamepad"/></svg>
 <div class="logo">PLAY<span>ZONE</span></div>
@@ -481,54 +556,39 @@ color:#aaa;
 
 <button class="settings"
 onclick="showPage('console')">⚙</button>
+
 </div>
 
 <div class="hero">
+
 <h1>Baixe e instale jogos<br>direto no seu PS4.</h1>
+
 <p>
 Explore o catálogo, escolha seu jogo e inicie o download diretamente no console.
 </p>
+
 </div>
 
 <div class="separator"></div>
-
-<div class="panel">
-
-<div class="connection-title">
-<svg><use href="#linkIcon"/></svg>
-Conecte seu PS4 para começar
-</div>
-
-<div class="input-wrap">
-<svg><use href="#screenIcon"/></svg>
-
-<input id="homeIp"
-placeholder="Digite o IP do seu PS4"
-inputmode="decimal"
-autocomplete="off"
-oninput="syncIp(this.value)">
-</div>
-
-<button id="homeConnect"
-class="connect-button"
-onclick="connectPS4()">
-
-<svg><use href="#linkIcon"/></svg>
-<span id="connectLabel">Conectar</span>
-
-</button>
-
-<p id="homeStatus" class="status">
-Desconectado
-</p>
-
-</div>
 
 <button class="explore"
 onclick="showPage('catalog')">
 
 <svg><use href="#gamepad"/></svg>
 Explorar Catálogo
+<svg><use href="#arrowIcon"/></svg>
+
+</button>
+
+<button class="console-shortcut"
+onclick="showPage('console')">
+
+<svg><use href="#linkIcon"/></svg>
+
+<span id="homeConsoleLabel">
+Conectar ao PS4
+</span>
+
 <svg><use href="#arrowIcon"/></svg>
 
 </button>
@@ -609,14 +669,43 @@ Desconectado
 <svg><use href="#linkIcon"/></svg>
 
 <div>
+
 <strong>Como conectar</strong>
 
-<p>
-Mantenha o celular e o PS4 na mesma rede.
-Abra o Remote Package Installer no console,
-informe o endereço IP e toque em Conectar.
-</p>
+<ol class="tutorial">
+
+<li>Conecte o celular e o PS4 à mesma rede.</li>
+
+<li>Abra o Remote Package Installer no PS4.</li>
+
+<li>Informe o endereço IP do console e toque em Conectar.</li>
+
+</ol>
+
 </div>
+
+</div>
+
+<div class="warning">
+
+<div class="warning-title">
+
+<svg><use href="#warningIcon"/></svg>
+
+AVISO IMPORTANTE
+
+</div>
+
+<p>
+Mantenha o <strong>Remote Package Installer</strong>
+aberto no seu PS4 durante todo o download
+para favorecer a estabilidade da conexão.
+</p>
+
+<p>
+Evite abrir jogos ou outros aplicativos
+durante o processo.
+</p>
 
 </div>
 
@@ -632,6 +721,10 @@ informe o endereço IP e toque em Conectar.
 
 <h2>Downloads</h2>
 
+<div id="activeCount">
+Nenhum download em acompanhamento
+</div>
+
 <div class="notice">
 
 <svg><use href="#bellIcon"/></svg>
@@ -641,8 +734,9 @@ informe o endereço IP e toque em Conectar.
 <strong>Downloads diretamente no PS4</strong>
 
 <p>
-Acompanhe o progresso e a instalação pelas
-notificações do seu console.
+Acompanhe o progresso pelo PlayZone.
+Você também pode consultar as notificações
+do seu console.
 </p>
 
 </div>
@@ -669,11 +763,11 @@ Explorar Catálogo
 
 <div class="history-header">
 
-<h3>Histórico</h3>
+<h3>Meus downloads</h3>
 
 <button class="clear-button"
 onclick="clearHistory()">
-Limpar
+Limpar histórico
 </button>
 
 </div>
@@ -684,7 +778,7 @@ Limpar
 
 </div>
 
-<!-- DETALHES -->
+<!-- DETALHES DO JOGO -->
 
 <div id="gameDetails" class="game-details">
 
