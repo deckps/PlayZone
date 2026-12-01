@@ -799,12 +799,9 @@ function connectPS4() {
     connecting = true;
 
     updateConnectionUI();
-    setStatus("Conectando ao PS4...");
+    setStatus("Na primeira conexão, segure X no controle do PS4.");
 
     try {
-        var token = prompt("Token do PlayZone Installer:", "");
-        if (!token || !token.trim()) { connecting = false; setStatus("Desconectado"); updateConnectionUI(); return; }
-        PlayZone.setPairingToken(token.trim());
         PlayZone.connect(ip, "12800");
     } catch (error) {
         connecting = false;
