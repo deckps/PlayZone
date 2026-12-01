@@ -380,4 +380,83 @@ public class MainActivity extends Activity {
                     event.put("installing", -1);
                     event.put("error", progress.optLong("error", 0));
 
+                    event.put(
+                        "timestamp",
+                        System.currentTimeMillis()
+                    );
 
+                } catch (Exception e) {
+
+                    try {
+
+                        event.put("available", false);
+
+                        event.put(
+                            "message",
+                            "Aguardando atualizacao do console."
+                        );
+
+                    } catch (Exception ignored) {}
+                }
+
+                emit("onTaskProgress", event);
+
+            }).start();
+        }
+    }
+
+    private void emit(
+        String callback,
+        JSONObject data
+    ) {
+
+        runOnUiThread(() -> {
+
+            webView.evaluateJavascript(
+
+                "(function(){"
+                + "if(typeof " + callback
+                + "==='function'){"
+                + callback + "("
+                + data.toString()
+                + ");}})()",
+
+                null
+            );
+        });
+    }
+
+    private void updateStatus(String message) {
+
+        runOnUiThread(() -> {
+
+            webView.evaluateJavascript(
+
+                "(function(){"
+                + "var s=document.getElementById('status');"
+                + "if(s)s.textContent="
+                + JSONObject.quote(message)
+                + ";})()",
+
+                null
+            );
+        });
+    }
+
+    private void updateRemoteStatus(String message) {
+
+        runOnUiThread(() -> {
+
+            webView.evaluateJavascript(
+
+                "(function(){"
+                + "if(typeof onRemoteStatus==='function'){"
+                + "onRemoteStatus("
+                + JSONObject.quote(message)
+                + ");}})()",
+
+                null
+            );
+        });
+    }
+                        }
