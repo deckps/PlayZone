@@ -1767,3 +1767,33 @@ renderGames();
     syncCatalog();
   }
 })();
+/* PLAYZONE - SINCRONIZACAO NATIVA */
+function onCatalogSynced(data){
+  if(!data||!Array.isArray(data.games))return;
+
+  games=data.games.sort(function(a,b){
+    return (a.name||"").localeCompare(
+      b.name||"","pt-BR",
+      {sensitivity:"base",numeric:true}
+    );
+  });
+
+  renderCategories();
+  renderGames();
+}
+
+(function(){
+  function sync(){
+    try{
+      PlayZone.syncCatalog();
+    }catch(e){
+      console.log("Mantendo catalogo local.");
+    }
+  }
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",sync);
+  }else{
+    sync();
+  }
+})();
