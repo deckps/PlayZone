@@ -19,6 +19,9 @@ import java.net.URL;
 import java.net.HttpURLConnection;
 import java.net.Socket;
 import java.net.InetSocketAddress;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.math.BigInteger;
 
 public class MainActivity extends Activity {
 
@@ -45,7 +48,9 @@ public class MainActivity extends Activity {
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
 
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(
+            new WebChromeClient()
+        );
 
         webView.setWebViewClient(new WebViewClient() {
 
@@ -98,7 +103,9 @@ public class MainActivity extends Activity {
         throws Exception {
 
         if (input == null) {
-            throw new Exception("Resposta indisponivel.");
+            throw new Exception(
+                "Resposta indisponivel."
+            );
         }
 
         try (
@@ -108,6 +115,7 @@ public class MainActivity extends Activity {
         ) {
 
             byte[] buffer = new byte[4096];
+
             int count;
 
             while ((count = stream.read(buffer)) != -1) {
@@ -122,6 +130,117 @@ public class MainActivity extends Activity {
             }
 
             return output.toString("UTF-8");
+        }
+    }
+
+    private JSONObject parseRpiResponse(String raw)
+        throws Exception {
+
+        Pattern pattern = Pattern.compile(
+            "(:\\s*)0[xX]([0-9a-fA-F]+)"
+        );
+
+        Matcher matcher = pattern.matcher(raw);
+
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+
+            String decimal = new BigInteger(
+                matcher.group(2), 16
+            ).toString();
+
+            matcher.appendReplacement(
+                result,
+                Matcher.quoteReplacement(
+                    matcher.group(1) + decimal
+                )
+            );
+        }
+
+        matcher.appendTail(result);
+
+        return new JSONObject(result.toString());
+    }
+
+    private JSONObject requestRpi(
+        String host,
+        String endpoint,
+        JSONObject body,
+        int timeout
+    ) throws Exception {
+
+        HttpURLConnection conn = null;
+
+        try {
+
+            URL url = new URL(
+                "http",
+                host,
+                RPI_PORT,
+                endpoint
+            );
+
+            conn = (HttpURLConnection)
+                url.openConnection();
+
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(5000);
+            conn.setReadTimeout(timeout);
+            conn.setInstanceFollowRedirects(false);
+            conn.setDoOutput(true);
+
+            conn.setRequestProperty(
+                "Content-Type",
+                "application/json"
+            );
+
+            try (
+                OutputStream output =
+                    conn.getOutputStream()
+            ) {
+
+                output.write(
+                    body.toString().getBytes("UTF-8")
+                );
+            }
+
+            int code = conn.getResponseCode();
+
+            String response = readStream(
+                code >= 400
+                    ? conn.getErrorStream()
+                    : conn.getInputStream()
+            );
+
+            JSONObject result =
+                parseRpiResponse(response);
+
+            if (
+                code < 200 || code >= 300 ||
+                !"success".equalsIgnoreCase(
+                    result.optString("status")
+                )
+            ) {
+
+                throw new Exception(
+                    result.optString(
+                        "error",
+                        result.optString(
+                            "error_code",
+                            response
+                        )
+                    )
+                );
+            }
+
+            return result;
+
+        } finally {
+
+            if (conn != null) {
+                conn.disconnect();
+            }
         }
     }
 
@@ -153,6 +272,7 @@ public class MainActivity extends Activity {
                     String host = ip.trim();
 
                     if (!validIp(host)) {
+
                         throw new Exception(
                             "Endereco IP invalido."
                         );
@@ -200,32 +320,36 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void installRemote(
-            String ip, String pkgUrl
+            String ip,
+            String pkgUrl
         ) {
 
             new Thread(() -> {
-
-                HttpURLConnection conn = null;
 
                 try {
 
                     String host = ip.trim();
 
                     if (!validIp(host)) {
+
                         throw new Exception(
                             "Endereco IP invalido."
                         );
                     }
 
                     if (!host.equals(consoleIp)) {
+
                         throw new Exception(
                             "Conecte seu PS4 primeiro."
                         );
                     }
 
-                    URL source = new URL(pkgUrl.trim());
+                    URL source = new URL(
+                        pkgUrl.trim()
+                    );
 
-                    String protocol = source.getProtocol();
+                    String protocol =
+                        source.getProtocol();
 
                     if (
                         (!"http".equalsIgnoreCase(protocol)
@@ -243,94 +367,204 @@ public class MainActivity extends Activity {
                         "Enviando solicitacao ao PS4..."
                     );
 
-                    URL endpoint = new URL(
-                        "http",
-                        host,
-                        RPI_PORT,
-                        "/api/install"
-                    );
-
-                    conn = (HttpURLConnection)
-                        endpoint.openConnection();
-
-                    conn.setRequestMethod("POST");
-                    conn.setConnectTimeout(10000);
-                    conn.setReadTimeout(30000);
-                    conn.setInstanceFollowRedirects(false);
-                    conn.setDoOutput(true);
-
-                    conn.setRequestProperty(
-                        "Content-Type",
-                        "application/json"
-                    );
-
                     JSONObject body = new JSONObject();
 
                     body.put("type", "direct");
 
                     JSONArray packages = new JSONArray();
 
-                    packages.put(source.toExternalForm());
+                    packages.put(
+                        source.toExternalForm()
+                    );
 
                     body.put("packages", packages);
 
-                    try (
-                        OutputStream output =
-                            conn.getOutputStream()
-                    ) {
-
-                        output.write(
-                            body.toString().getBytes("UTF-8")
-                        );
-                    }
-
-                    int code = conn.getResponseCode();
-
-                    String response = readStream(
-                        code >= 400
-                            ? conn.getErrorStream()
-                            : conn.getInputStream()
+                    JSONObject result = requestRpi(
+                        host,
+                        "/api/install",
+                        body,
+                        30000
                     );
 
-                    JSONObject result =
-                        new JSONObject(response);
+                    int taskId = result.optInt(
+                        "task_id", -1
+                    );
 
-                    if (
-                        code >= 200 && code < 300
-                        && "success".equalsIgnoreCase(
-                            result.optString("status")
-                        )
-                    ) {
+                    String title = result.optString(
+                        "title", ""
+                    );
 
-                        updateRemoteStatus(
-                            "Solicitacao aceita pelo PS4!"
-                        );
+                    JSONObject task = new JSONObject();
 
-                    } else {
+                    task.put("task_id", taskId);
+                    task.put("title", title);
+                    task.put("ip", host);
 
-                        updateRemoteStatus(
-                            "Erro RPI: "
-                            + result.optString(
-                                "error", response
-                            )
-                        );
-                    }
+                    emit("onRemoteTask", task);
+
+                    updateRemoteStatus(
+                        "Solicitacao aceita pelo PS4!"
+                    );
 
                 } catch (Exception e) {
 
                     updateRemoteStatus(
                         "Erro RPI: " + e.getMessage()
                     );
-
-                } finally {
-
-                    if (conn != null) {
-                        conn.disconnect();
-                    }
                 }
 
             }).start();
         }
+
+        @JavascriptInterface
+        public void getTaskProgress(
+            String ip,
+            int taskId
+        ) {
+
+            new Thread(() -> {
+
+                JSONObject event = new JSONObject();
+
+                try {
+
+                    String host = ip.trim();
+
+                    event.put("task_id", taskId);
+                    event.put("ip", host);
+
+                    if (!validIp(host)
+                        || !host.equals(consoleIp)
+                        || taskId < 0) {
+
+                        throw new Exception(
+                            "Console desconectado."
+                        );
+                    }
+
+                    JSONObject body =
+                        new JSONObject();
+
+                    body.put("task_id", taskId);
+
+                    JSONObject progress = requestRpi(
+                        host,
+                        "/api/get_task_progress",
+                        body,
+                        8000
+                    );
+
+                    long total = progress.optLong(
+                        "length_total", 0
+                    );
+
+                    long downloaded = progress.optLong(
+                        "transferred_total", 0
+                    );
+
+                    if (total <= 0) {
+
+                        total = progress.optLong(
+                            "length", 0
+                        );
+
+                        downloaded = progress.optLong(
+                            "transferred", 0
+                        );
+                    }
+
+                    int percent = total > 0
+                        ? (int) Math.min(
+                            100,
+                            Math.max(
+                                0,
+                                downloaded * 100.0 / total
+                            )
+                        )
+                        : -1;
+
+                    event.put("available", true);
+
+                    event.put("total", total);
+                    event.put("downloaded", downloaded);
+                    event.put("percent", percent);
+
+                    event.put(
+                        "remaining",
+                        progress.optLong(
+                            "rest_sec_total",
+                            progress.optLong("rest_sec", -1)
+                        )
+                    );
+
+                    event.put(
+                        "preparing",
+                        progress.optInt(
+                            "preparing_percent", -1
+                        )
+                    );
+
+                    event.put(
+                        "installing",
+                        progress.optInt(
+                            "local_copy_percent", -1
+                        )
+                    );
+
+                    event.put(
+                        "error",
+                        progress.optLong("error", 0)
+                    );
+
+                    event.put(
+                        "bits",
+                        progress.optLong("bits", 0)
+                    );
+
+                    event.put(
+                        "timestamp",
+                        System.currentTimeMillis()
+                    );
+
+                } catch (Exception e) {
+
+                    try {
+
+                        event.put("available", false);
+
+                        event.put(
+                            "message",
+                            "Aguardando atualizacao do console."
+                        );
+
+                    } catch (Exception ignored) {}
+                }
+
+                emit("onTaskProgress", event);
+
+            }).start();
+        }
+    }
+
+    private void emit(
+        String callback,
+        JSONObject data
+    ) {
+
+        runOnUiThread(() -> {
+
+            webView.evaluateJavascript(
+
+                "(function(){"
+                + "if(typeof " + callback
+                + "==='function'){"
+                + callback + "("
+                + data.toString()
+                + ");}})()",
+
+                null
+            );
+        });
     }
 
     private void updateStatus(String message) {
