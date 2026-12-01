@@ -1,101 +1,5 @@
 [
   {
-    "id": "ghost-of-tsushima",
-    "name": "Ghost of Tsushima",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_600x900.jpg",
-    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai.",
-    "theme": {
-      "accent": "#d5ae54",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "red-dead-redemption-2",
-    "name": "Red Dead Redemption 2",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
-    "description": "Explore o mundo aberto do Velho Oeste americano.",
-    "theme": {
-      "accent": "#e62929",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "god-of-war-ragnarok",
-    "name": "God of War Ragnarök",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
-    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica.",
-    "theme": {
-      "accent": "#76b8e1",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "gta-v",
-    "name": "Grand Theft Auto V",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg",
-    "description": "Explore Los Santos em uma aventura de mundo aberto.",
-    "theme": {
-      "accent": "#65ad55",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "resident-evil-4",
-    "name": "Resident Evil 4",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
-    "description": "Uma experiência de ação e terror com Leon Kennedy.",
-    "theme": {
-      "accent": "#b39a78",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "gran-turismo-7",
-    "name": "Gran Turismo 7",
-    "category": "Corrida",
-    "platform": "PS4",
-    "cover": "",
-    "description": "Simulação de corrida com diversos carros e circuitos.",
-    "theme": {
-      "accent": "#448aff",
-      "background": ""
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
     "id": "2048-ps4",
     "name": "2048",
     "category": "Puzzle",
@@ -120,5 +24,789 @@
     "dlcs": [],
     "language": "Não informado",
     "latestVersion": "1.00"
+  },
+  {
+    "id": "alien-isolation",
+    "name": "Alien Isolation",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/214490/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#799b87",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/214490/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "assassin-s-creed-odyssey",
+    "name": "Assassin's Creed Odyssey",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#4386b8",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "assassin-s-creed-origins",
+    "name": "Assassin's Creed Origins",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d4ad65",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "assassin-s-creed-valhalla",
+    "name": "Assassin's Creed Valhalla",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#48a79c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "bloodborne",
+    "name": "Bloodborne",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#75464a",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "cyberpunk-2077",
+    "name": "Cyberpunk 2077",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e4d92e",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dark-souls-iii",
+    "name": "Dark Souls III",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#c58043",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "days-gone",
+    "name": "Days Gone",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#62796c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "death-stranding",
+    "name": "Death Stranding",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#8d969c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "detroit-become-human",
+    "name": "Detroit Become Human",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222140/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#54a9dc",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222140/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dirt-rally-2-0",
+    "name": "Dirt Rally 2.0",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/690790/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e34a35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/690790/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dragon-ball-fighterz",
+    "name": "Dragon Ball FighterZ",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/678950/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#ed8426",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/678950/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dragon-ball-z-kakarot",
+    "name": "Dragon Ball Z Kakarot",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/851850/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#f39128",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/851850/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "elden-ring",
+    "name": "Elden Ring",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#c9ae62",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "ghost-of-tsushima",
+    "name": "Ghost of Tsushima",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_600x900.jpg",
+    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai.",
+    "theme": {
+      "accent": "#d5ae54",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "god-of-war",
+    "name": "God of War",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#b34b35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "god-of-war-ragnarok",
+    "name": "God of War Ragnarök",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
+    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica.",
+    "theme": {
+      "accent": "#76b8e1",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "gran-turismo-7",
+    "name": "Gran Turismo 7",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "",
+    "description": "Simulação de corrida com diversos carros e circuitos.",
+    "theme": {
+      "accent": "#448aff",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "gta-v",
+    "name": "Grand Theft Auto V",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg",
+    "description": "Explore Los Santos em uma aventura de mundo aberto.",
+    "theme": {
+      "accent": "#65ad55",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "horizon-forbidden-west",
+    "name": "Horizon Forbidden West",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#db8b48",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "horizon-zero-dawn",
+    "name": "Horizon Zero Dawn",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#528ac4",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "injustice-2",
+    "name": "Injustice 2",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#487eb8",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "little-nightmares",
+    "name": "Little Nightmares",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d4ae35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "little-nightmares-ii",
+    "name": "Little Nightmares II",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#698999",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "marvel-s-spider-man",
+    "name": "Marvel's Spider-Man",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#df2029",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "marvel-s-spider-man-miles-morales",
+    "name": "Marvel's Spider-Man Miles Morales",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#dc243c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "mortal-kombat-11",
+    "name": "Mortal Kombat 11",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d9a32c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "naruto-shippuden-ultimate-ninja-storm-4",
+    "name": "Naruto Shippuden Ultimate Ninja Storm 4",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#f19a35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "need-for-speed-heat",
+    "name": "Need for Speed Heat",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e34391",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "need-for-speed-payback",
+    "name": "Need for Speed Payback",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1262580/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d1a255",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1262580/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "outlast",
+    "name": "Outlast",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/238320/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#526e46",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/238320/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "outlast-2",
+    "name": "Outlast 2",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/414700/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#945b42",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/414700/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "red-dead-redemption-2",
+    "name": "Red Dead Redemption 2",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
+    "description": "Explore o mundo aberto do Velho Oeste americano.",
+    "theme": {
+      "accent": "#e62929",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-2",
+    "name": "Resident Evil 2",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#bf2929",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-3",
+    "name": "Resident Evil 3",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d95d32",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-4",
+    "name": "Resident Evil 4",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
+    "description": "Uma experiência de ação e terror com Leon Kennedy.",
+    "theme": {
+      "accent": "#b39a78",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-7",
+    "name": "Resident Evil 7",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#bba16c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-village",
+    "name": "Resident Evil Village",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#a49a78",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "sekiro-shadows-die-twice",
+    "name": "Sekiro Shadows Die Twice",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#bd7245",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "street-fighter-v",
+    "name": "Street Fighter V",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/310950/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e4b242",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/310950/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "tekken-7",
+    "name": "Tekken 7",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/389730/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d94738",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/389730/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-evil-within",
+    "name": "The Evil Within",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#ab3030",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-evil-within-2",
+    "name": "The Evil Within 2",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#b33a3a",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-last-of-us-part-ii",
+    "name": "The Last of Us Part II",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#739b50",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-last-of-us-remastered",
+    "name": "The Last of Us Remastered",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#65744d",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-witcher-3-wild-hunt",
+    "name": "The Witcher 3 Wild Hunt",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#a53b35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "uncharted-4",
+    "name": "Uncharted 4",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#bc9b68",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "uncharted-the-lost-legacy",
+    "name": "Uncharted The Lost Legacy",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#cb9454",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "until-dawn",
+    "name": "Until Dawn",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#788ea5",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
