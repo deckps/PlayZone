@@ -1712,3 +1712,26 @@ s.textContent="Download concluído";
 setInterval(pollDownloads,1000);
 renderHistory();
 })();
+/* PLAYZONE - ORDEM ALFABETICA */
+(function(){
+  var original = loadCatalog;
+  loadCatalog = function(){
+    original();
+    games.sort(function(a,b){
+      return (a.name||"").localeCompare(
+        b.name||"", "pt-BR", {
+          sensitivity:"base",
+          numeric:true
+        }
+      );
+    });
+  };
+  games.sort(function(a,b){
+    return (a.name||"").localeCompare(
+      b.name||"", "pt-BR", {
+        sensitivity:"base",
+        numeric:true
+      }
+    );
+  });
+})();
