@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
         host = host.toLowerCase(java.util.Locale.ROOT);
         String[] domains = {"doubleclick.net", "googlesyndication.com", "googleadservices.com",
             "adnxs.com", "adform.net", "popads.net", "popcash.net", "propellerads.com",
-            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com"};
+            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com", "adservice.google.com.br", "adroll.com", "adsrvr.org", "criteo.com", "criteo.net", "taboola.com", "outbrain.com", "rubiconproject.com", "pubmatic.com", "openx.net", "smartadserver.com", "hilltopads.net", "onclickads.net", "ad-maven.com", "ad-maven.net", "monetag.com"};
         for (String domain : domains) {
             if (host.equals(domain) || host.endsWith("." + domain)) return true;
         }
@@ -107,53 +107,22 @@ public class MainActivity extends Activity {
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
-                final java.util.concurrent.atomic.AtomicBoolean shield = new java.util.concurrent.atomic.AtomicBoolean(true);
                 browser.getSettings().setSupportMultipleWindows(true);
                 browser.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
                 browser.setWebChromeClient(new WebChromeClient() {
                     @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
-                        if (shield.get() && !isUserGesture) return false;
-                        WebView popup = new WebView(MainActivity.this);
-                        popup.getSettings().setJavaScriptEnabled(true);
-                        popup.getSettings().setAllowFileAccess(false);
-                        popup.getSettings().setAllowContentAccess(false);
-                        android.app.Dialog tab = new android.app.Dialog(MainActivity.this);
-                        android.widget.LinearLayout panel = new android.widget.LinearLayout(MainActivity.this);
-                        panel.setOrientation(android.widget.LinearLayout.VERTICAL);
-                        android.widget.Button closeTab = new android.widget.Button(MainActivity.this);
-                        closeTab.setText("Fechar aba");
-                        closeTab.setOnClickListener(v -> tab.dismiss());
-                        panel.addView(closeTab);
-                        panel.addView(popup, new android.widget.LinearLayout.LayoutParams(-1,0,1));
-                        popup.setWebViewClient(new WebViewClient() {
-                            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
-                            if (shield.get() && isAdvertisingHost(request.getUrl().toString()))
-                                return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
-                            return super.shouldInterceptRequest(v, request);
-                        }
-                        @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                                return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme())
-                                    || (shield.get() && isAdvertisingHost(u));
-                            }
-                        });
-                        tab.setContentView(panel);
-                        tab.setOnDismissListener(v -> { popup.stopLoading(); popup.destroy(); });
-                        tab.show();
-                        tab.getWindow().setLayout(-1,-1);
-                        ((WebView.WebViewTransport) resultMsg.obj).setWebView(popup);
-                        resultMsg.sendToTarget();
-                        return true;
+                        return false;
                     }
                 });
                 browser.setWebViewClient(new WebViewClient() {
                     @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
-                            if (shield.get() && isAdvertisingHost(request.getUrl().toString()))
+                            if (isAdvertisingHost(request.getUrl().toString()))
                                 return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
                             return super.shouldInterceptRequest(v, request);
                         }
                         @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
                         return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme())
-                                    || (shield.get() && isAdvertisingHost(u));
+                                    || (isAdvertisingHost(u));
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this);
@@ -178,13 +147,6 @@ public class MainActivity extends Activity {
                 back.setText("Voltar");
                 back.setOnClickListener(v -> { if (browser.canGoBack()) browser.goBack(); });
                 toolbar.addView(back, new android.widget.LinearLayout.LayoutParams(0,-2,1));
-                android.widget.Button toggle = new android.widget.Button(this);
-                toggle.setText("Shield ON");
-                toggle.setOnClickListener(v -> {
-                    shield.set(!shield.get());
-                    toggle.setText(shield.get() ? "Shield ON" : "Shield OFF");
-                });
-                toolbar.addView(toggle, new android.widget.LinearLayout.LayoutParams(0,-2,1));
                 layout.addView(toolbar);
                 dialog.setOnKeyListener((browserDialog,key,event) -> {
                     if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
