@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private volatile String consoleIp = "";
-    private static final int RPI_PORT = 12800;
+    private static final int RPI_PORT = 8080;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -280,20 +280,35 @@ public class MainActivity extends Activity {
     }
 
     private volatile String pairingToken = "";
-    private JSONObject requestInstaller(String host, String endpoint, String method) throws Exception {
+    private String api(String host, String endpoint, String body) throws Exception {
         if (!validIp(host)) throw new Exception("IP invalido");
-        HttpURLConnection conn = (HttpURLConnection) new URL("http", host, RPI_PORT, endpoint).openConnection();
+        HttpURLConnection c=(HttpURLConnection)new URL("http",host,RPI_PORT,endpoint).openConnection();
         try {
-            conn.setRequestMethod(method);
-            conn.setConnectTimeout(5000);
-            conn.setReadTimeout(10000);
-            conn.setInstanceFollowRedirects(false);
-            conn.setRequestProperty("X-PlayZone-Token", pairingToken);
-            int code = conn.getResponseCode();
-            String raw = readStream(code >= 400 ? conn.getErrorStream() : conn.getInputStream());
-            if (code < 200 || code >= 300) throw new Exception(raw);
-            return new JSONObject(raw);
-        } finally { conn.disconnect(); }
+            c.setConnectTimeout(5000); c.setReadTimeout(10000); c.setInstanceFollowRedirects(false);
+            if(body!=null){ c.setRequestMethod("POST"); c.setDoOutput(true); c.setRequestProperty("Content-Type","application/x-www-form-urlencoded"); try(OutputStream out=c.getOutputStream()){out.write(body.getBytes("UTF-8"));} }
+            int code=c.getResponseCode();
+            String raw=readStream(code>=400?c.getErrorStream():c.getInputStream());
+            if(code!=200) throw new Exception("HTTP "+code+": "+raw);
+            return raw;
+        } finally {c.disconnect();}
+    }
+    private String enc(String s) throws Exception {return java.net.URLEncoder.encode(s,"UTF-8");}
+    private JSONArray jobs(String host) throws Exception {return new JSONArray(api(host,"/api/jobs",null));}
+    private JSONObject requestInstaller(String host,String endpoint,String method) throws Exception {
+        return new JSONObject(api(host,endpoint,null));
+    }
+    private volatile int activeJob=-1;
+    private synchronized void queueTest(String host,String url) throws Exception {
+        if(!host.equals(consoleIp)||!validIp(host)) throw new Exception("Conecte seu PS4 primeiro.");
+        if(!"https://playzonestore.pages.dev/test-8mb.bin".equals(url)) throw new Exception("Use o arquivo autorizado de teste de 8 MB.");
+        JSONArray before=jobs(host);
+        java.util.HashSet<Integer> ids=new java.util.HashSet<>();
+        for(int k=0;k<before.length();k++) ids.add(before.getJSONObject(k).getInt("id"));
+        String name="dark-test-"+System.currentTimeMillis()+".bin";
+        api(host,"/api/add","urls="+enc(url)+"&name="+enc(name)+"&auto=0");
+        JSONArray after=jobs(host);
+        for(int k=0;k<after.length();k++){JSONObject job=after.getJSONObject(k); int id=job.getInt("id"); if(!ids.contains(id)&&name.equals(job.optString("name"))){activeJob=id; JSONObject task=new JSONObject();task.put("task_id",id);task.put("title",name);task.put("ip",host);emit("onRemoteTask",task);updateRemoteStatus("Download enviado ao PS4!");return;}}
+        throw new Exception("Solicitacao aceita, mas tarefa nao identificada. Confira a fila.");
     }
 
     public class ConsoleBridge {
@@ -365,8 +380,8 @@ public class MainActivity extends Activity {
                         "Conectando ao PS4..."
                     );
 
-                    JSONObject hello = requestInstaller(host, "/", "GET");
-                    if (!"Dark PKG Installer".equals(hello.optString("name")))
+                    JSONObject hello = requestInstaller(host, "/api/info", "GET");
+                    if (!hello.has("conns") || !hello.has("role"))
                         throw new Exception("Dark PKG Installer necessario");
                     pairingToken = "";
                     consoleIp = host;
@@ -421,37 +436,7 @@ public class MainActivity extends Activity {
                         );
                     }
 
-                    URL source = new URL(pkgUrl.trim());
-                    String file = source.getPath();
-                    boolean externalTest = "https://fsn1-speed.hetzner.com/100MB.bin".equals(pkgUrl.trim());
-                    if (externalTest) file = "/test-100mb.bin";
-                    if ("https://fsn1-speed.hetzner.com/1GB.bin".equals(pkgUrl.trim())) { externalTest = true; file = "/test-1gb.bin"; }
-                    if (!externalTest && (!"https".equals(source.getProtocol()) || !"playzonestore.pages.dev".equals(source.getHost()) ||
-                        !("/test.txt".equals(file) || "/test-8mb.bin".equals(file))))
-                        throw new Exception("Somente arquivos de teste autorizados nesta versao.");
-                    JSONObject capabilities = requestInstaller(host, "/", "GET");
-                    if (!capabilities.optBoolean("downloads", false)) throw new Exception("Downloads ainda nao disponiveis no Dark PKG Installer.");
-                    JSONObject current = requestInstaller(host, "/progress", "GET");
-                    String state = current.optString("state");
-                    if ("downloading".equals(state) || "paused".equals(state) || "cancelling".equals(state))
-                        throw new Exception("Aguarde o download atual.");
-                    updateRemoteStatus("Enviando solicitacao ao PS4...");
-                    JSONObject result = requestInstaller(host, "/download?file=" + file.substring(1), "POST");
-                    if (!"success".equals(result.optString("status"))) throw new Exception(result.toString());
-                    int taskId = 1;
-                    String title = file.substring(1);
-
-                    JSONObject task = new JSONObject();
-
-                    task.put("task_id", taskId);
-                    task.put("title", title);
-                    task.put("ip", host);
-
-                    emit("onRemoteTask", task);
-
-                    updateRemoteStatus(
-                        "Solicitacao aceita pelo PS4!"
-                    );
+                    queueTest(host,pkgUrl.trim());
 
                 } catch (Exception e) {
 
@@ -473,8 +458,10 @@ public class MainActivity extends Activity {
                     if (!ip.equals(consoleIp) || !validIp(ip)) throw new Exception("Console desconectado");
                     if (!"pause".equals(action) && !"resume".equals(action) && !"cancel".equals(action))
                         throw new Exception("Comando invalido");
-                    JSONObject result = requestInstaller(ip, "/" + action, "POST");
-                    event.put("ok", "success".equals(result.optString("status")));
+                    if(activeJob<0) throw new Exception("Nenhuma tarefa ativa");
+                    if("cancel".equals(action)) throw new Exception("Remova a tarefa pelo console.");
+                    api(ip,"/api/job","id="+activeJob+"&op="+enc(action));
+                    event.put("ok",true);
                 } catch (Exception e) {
                     try { event.put("ok", false); event.put("message", e.getMessage()); } catch (Exception ignored) {}
                 }
@@ -508,18 +495,17 @@ public class MainActivity extends Activity {
                         );
                     }
 
-                    JSONObject progress = requestInstaller(host, "/progress", "GET");
-                    event.put("available", true);
-                    event.put("total", progress.optLong("total", 0));
-                    event.put("downloaded", progress.optLong("downloaded", 0));
-                    event.put("percent", progress.optInt("progress", -1));
-                    event.put("remaining", progress.optDouble("eta_seconds", -1));
-                    event.put("speed", progress.optDouble("speed", 0));
-                    event.put("state", progress.optString("state"));
-                    event.put("verified", progress.optBoolean("verified"));
-                    event.put("installing", -1);
-                    event.put("error", progress.optLong("error", 0));
-
+                    JSONArray list=jobs(host);
+                    JSONObject progress=null;
+                    for(int k=0;k<list.length();k++){JSONObject item=list.getJSONObject(k);if(item.optInt("id",-1)==taskId){progress=item;break;}}
+                    if(progress==null) throw new Exception("Tarefa nao encontrada");
+                    long total=progress.optLong("size"), done=progress.optLong("done"), speed=progress.optLong("speed");
+                    event.put("available",true);
+                    event.put("total",total);event.put("downloaded",done);
+                    event.put("percent",total>0?(int)Math.min(100,100.0*done/total):0);
+                    event.put("remaining",speed>0?Math.max(0,total-done)/speed:-1);
+                    event.put("speed",speed);event.put("state",progress.optString("state").toLowerCase(java.util.Locale.ROOT));
+                    event.put("verified",progress.optBoolean("complete"));event.put("installing",progress.optInt("ipct",-1));event.put("error",0);
                     event.put(
                         "timestamp",
                         System.currentTimeMillis()
