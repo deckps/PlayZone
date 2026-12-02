@@ -1784,3 +1784,30 @@ function criarColecao(nome, arquivos, tamanho) {
 
     return pasta;
 }
+(function(){
+    const original = renderPackages;
+
+    renderPackages = function(game, index){
+        original(game, index);
+
+        if(index !== 2) return;
+
+        const colecoes = game.dlcCollections || [];
+        const container = el("gamePackages");
+
+        if(colecoes.length){
+            const vazio = container.querySelector(".package-empty");
+            if(vazio) vazio.remove();
+        }
+
+        colecoes.forEach(c => {
+            container.appendChild(
+                criarColecao(
+                    c.name,
+                    c.files || [],
+                    c.size || ""
+                )
+            );
+        });
+    };
+})();
