@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PlayZone</title>
+<title>PSx Store</title>
 
 <style>
 *{box-sizing:border-box}
@@ -490,6 +490,37 @@ color:#aaa;
 margin-top:-12px;
 margin-bottom:20px;
 }
+/* PSx Store visual refresh */
+body{background:#09090a;font-family:Arial,sans-serif}
+#home,#console,#transfers{background:linear-gradient(145deg,transparent 24%,#39080d 40%,#10090b 48%,#09090a 65%);min-height:calc(100vh - 76px)}
+.home-header{margin:12px 0 55px}
+.logo{font-style:normal;letter-spacing:-1px;font-size:29px}
+.brand svg{color:white}
+.hero{text-align:left;background:none;border:0;padding:20px 0 30px}
+.hero h1{font-size:38px;line-height:1.12}
+.hero p{font-size:16px;max-width:330px}
+.separator{display:none}
+.explore,.red,.connect-button:not(.connected){background:linear-gradient(180deg,#ef1420,#a80710);border-color:#ed2630;border-radius:18px}
+.console-shortcut{margin-top:18px}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+.cover-box{aspect-ratio:1;border-radius:12px}
+.cover-box img{object-fit:cover}
+.game-name{font-size:14px;font-weight:600}
+#gameSearch{border-radius:24px;background:#19191b;padding:14px 16px}
+.filter{margin:14px 0;color:#aaa;font-size:12px}
+.filter summary{cursor:pointer;text-align:right}
+.detail-background{height:100%;min-height:100vh;opacity:.65;background-position:center top}
+.detail-header{margin-bottom:22px}
+.detail-info h2{font-size:24px}
+.description:empty,.detail-info p:empty{display:none}
+.package-tabs button{border-radius:12px}
+.selected{background:linear-gradient(#e20c18,#9c0710)!important;border-color:#ed101c!important}
+nav{bottom:0;left:0;right:0;border-radius:0;padding:6px 8px 8px;background:#151517;gap:4px}
+nav button{border:0;border-radius:12px;font-size:11px}
+nav button.active{background:linear-gradient(135deg,#48090e,#211013);color:#fff}
+nav button.active svg{color:#ff2634}
+.panel,.package-card{background:#141416e8}
+#transfers .notice{display:none}
 </style>
 </head>
 
@@ -508,6 +539,7 @@ margin-bottom:20px;
 <path d="M3 10 12 2l9 8v11h-7v-7h-4v7H3Z"/>
 </symbol>
 
+<symbol id="bagIcon" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8ZM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
 <symbol id="gridIcon" viewBox="0 0 24 24">
 <rect x="3" y="3" width="7" height="7" rx="1"/>
 <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -551,20 +583,19 @@ margin-bottom:20px;
 
 <div class="brand">
 <svg><use href="#gamepad"/></svg>
-<div class="logo">PLAY<span>ZONE</span></div>
+<div class="logo">PS<span>x</span> Store</div>
 </div>
 
-<button class="settings"
-onclick="showPage('console')">⚙</button>
+
 
 </div>
 
 <div class="hero">
 
-<h1>Baixe e instale jogos<br>direto no seu PS4.</h1>
+<h1>Bem-vindo à<br>PS<span style="color:#ed101c">x</span> Store</h1>
 
 <p>
-Explore o catálogo, escolha seu jogo e inicie o download diretamente no console.
+Explore jogos, homebrews e aplicativos para seu PS4.
 </p>
 
 </div>
@@ -575,7 +606,7 @@ Explore o catálogo, escolha seu jogo e inicie o download diretamente no console
 onclick="showPage('catalog')">
 
 <svg><use href="#gamepad"/></svg>
-Explorar Catálogo
+Acessar Catálogo
 <svg><use href="#arrowIcon"/></svg>
 
 </button>
@@ -605,10 +636,10 @@ Conectar ao PS4
 
 <input id="gameSearch"
 type="search"
-placeholder="Pesquisar jogos..."
+placeholder="Pesquisar jogos, homebrews e aplicativos"
 oninput="renderGames()">
 
-<div id="categories" class="categories"></div>
+<details class="filter"><summary>Filtrar catálogo</summary><div id="categories" class="categories"></div></details>
 
 <div id="gameGrid" class="game-grid"></div>
 
@@ -624,7 +655,7 @@ oninput="renderGames()">
 
 <section>
 
-<h2>Meus consoles</h2>
+<h2>Conectar ao PS4</h2>
 
 <div class="panel">
 
@@ -734,7 +765,7 @@ Nenhum download em acompanhamento
 <strong>Downloads diretamente no PS4</strong>
 
 <p>
-Acompanhe o progresso pelo PlayZone.
+Acompanhe o progresso pela PSx Store.
 Você também pode consultar as notificações
 do seu console.
 </p>
@@ -756,7 +787,7 @@ Nenhum download solicitado.
 
 <button class="full red"
 onclick="showPage('catalog')">
-Explorar Catálogo
+Acessar Catálogo
 </button>
 
 </div>
@@ -794,7 +825,7 @@ class="detail-background"></div>
 </button>
 
 <div class="logo">
-PLAY<span>ZONE</span>
+PS<span>x</span> Store
 </div>
 
 </div>
@@ -849,7 +880,7 @@ Início
 <button id="nav-catalog"
 onclick="showPage('catalog')">
 
-<svg><use href="#gridIcon"/></svg>
+<svg><use href="#bagIcon"/></svg>
 Catálogo
 
 </button>
@@ -858,7 +889,7 @@ Catálogo
 onclick="showPage('transfers')">
 
 <svg><use href="#downloadIcon"/></svg>
-Downloads
+Download
 
 </button>
 
@@ -866,7 +897,7 @@ Downloads
 onclick="showPage('console')">
 
 <svg><use href="#consoleIcon"/></svg>
-Consoles
+Console
 
 </button>
 
