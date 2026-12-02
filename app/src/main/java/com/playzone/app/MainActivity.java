@@ -300,11 +300,12 @@ public class MainActivity extends Activity {
     private volatile int activeJob=-1;
     private synchronized void queueTest(String host,String url) throws Exception {
         if(!host.equals(consoleIp)||!validIp(host)) throw new Exception("Conecte seu PS4 primeiro.");
-        if(!"https://playzonestore.pages.dev/test-8mb.bin".equals(url)) throw new Exception("Use o arquivo autorizado de teste de 8 MB.");
+        boolean apollo = "https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg".equals(url);
+        if(!apollo && !"https://playzonestore.pages.dev/test-8mb.bin".equals(url)) throw new Exception("Use o arquivo autorizado de teste.");
         JSONArray before=jobs(host);
         java.util.HashSet<Integer> ids=new java.util.HashSet<>();
         for(int k=0;k<before.length();k++) ids.add(before.getJSONObject(k).getInt("id"));
-        String name="dark-test-"+System.currentTimeMillis()+".bin";
+        String name="dark-test-"+System.currentTimeMillis()+(apollo?".pkg":".bin");
         api(host,"/api/add","urls="+enc(url)+"&name="+enc(name)+"&auto=0");
         JSONArray after=jobs(host);
         for(int k=0;k<after.length();k++){JSONObject job=after.getJSONObject(k); int id=job.getInt("id"); if(!ids.contains(id)&&name.equals(job.optString("name"))){activeJob=id; JSONObject task=new JSONObject();task.put("task_id",id);task.put("title",name);task.put("ip",host);emit("onRemoteTask",task);updateRemoteStatus("Download enviado ao PS4!");return;}}
@@ -312,7 +313,7 @@ public class MainActivity extends Activity {
     }
 
     public class ConsoleBridge {
-        @JavascriptInterface public void testBrowser() { runOnUiThread(() -> browserTest()); }
+        @JavascriptInterface public void testBrowser() { runOnUiThread(() -> new android.app.AlertDialog.Builder(MainActivity.this).setTitle("Teste de download").setItems(new String[]{"Abrir navegador","Baixar Apollo no PS4"},(d,i)->{if(i==0) browserTest(); else new Thread(()->{try{queueTest(consoleIp,"https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg");}catch(Exception e){runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setMessage(e.getMessage()).setPositiveButton("OK",null).show());}}).start();}).show()); }
         @JavascriptInterface public void setPairingToken(String token) { pairingToken = token == null ? "" : token.trim(); }
 
         @JavascriptInterface
