@@ -5,9 +5,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
-        android:label="PlayZone"
-        android:icon="@drawable/playzone_icon"
-        android:roundIcon="@drawable/playzone_icon"
+        android:label="GameLink"
+        android:icon="@drawable/gamelink_icon"
+        android:roundIcon="@drawable/gamelink_icon"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
