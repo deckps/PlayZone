@@ -33,7 +33,7 @@ function showPage(page) {
 
     window.scrollTo(0, 0);
 
-    if (page === "catalog") renderGames();
+    if (page === "catalog") { renderGames(); refreshOnlineCatalog(); }
     if (page === "transfers") renderHistory();
 }
 
@@ -1687,68 +1687,24 @@ renderHistory();
   });
 })();
 renderGames();
-/* PLAYZONE - CATALOGO ONLINE */
-(function(){
-  var url="https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/app/src/main/assets/games.json";
-
-  async function syncCatalog(){
-    try{
-      var response=await fetch(url+"?t="+Date.now());
-      if(!response.ok)throw new Error("HTTP");
-      var data=await response.json();
-      if(!Array.isArray(data))return;
-
-      games=data.sort(function(a,b){
-        return (a.name||"").localeCompare(
-          b.name||"","pt-BR",
-          {sensitivity:"base",numeric:true}
-        );
-      });
-
-      renderCategories();
-      renderGames();
-    }catch(e){
-      console.log("Mantendo catalogo local.");
-    }
-  }
-
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",syncCatalog);
-  }else{
-    syncCatalog();
-  }
-})();
-/* PLAYZONE - SINCRONIZACAO NATIVA */
+/* Catalog synchronization */
+var catalogSyncPending = false;
+function refreshOnlineCatalog(){
+  if(catalogSyncPending)return;
+  catalogSyncPending=true;
+  try{PlayZone.syncCatalog();}catch(e){catalogSyncPending=false;console.warn("Catalog sync unavailable",e);}
+  setTimeout(function(){catalogSyncPending=false;},26000);
+}
 function onCatalogSynced(data){
+  catalogSyncPending=false;
   if(!data||!Array.isArray(data.games))return;
-
-  games=data.games.sort(function(a,b){
-    return (a.name||"").localeCompare(
-      b.name||"","pt-BR",
-      {sensitivity:"base",numeric:true}
-    );
-  });
-
+  games=data.games.sort(function(a,b){return (a.name||"").localeCompare(b.name||"","pt-BR",{sensitivity:"base",numeric:true});});
   renderCategories();
   renderGames();
 }
-
-(function(){
-  function sync(){
-    try{
-      PlayZone.syncCatalog();
-    }catch(e){
-      console.log("Mantendo catalogo local.");
-    }
-  }
-
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",sync);
-  }else{
-    sync();
-  }
-})();
-
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshOnlineCatalog();});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refreshOnlineCatalog);
+else refreshOnlineCatalog();
 
 /* PLAYZONE FIX 2.4 */
 (function(){
