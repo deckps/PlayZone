@@ -148,7 +148,35 @@ public class MainActivity extends Activity {
                     Dialog dialog =
                         new Dialog(MainActivity.this);
 
-                    dialog.setContentView(browser);
+                    android.widget.LinearLayout layout = new android.widget.LinearLayout(MainActivity.this);
+                    layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+                    android.widget.Button inspect = new android.widget.Button(MainActivity.this);
+                    inspect.setText("Ler informações da página");
+                    layout.addView(inspect);
+                    layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1, 0, 1));
+                    inspect.setOnClickListener(v -> {
+                        Uri currentUrl = Uri.parse(browser.getUrl() == null ? "" : browser.getUrl());
+                        if (!"https".equals(currentUrl.getScheme()) || !"mocha.my".equals(currentUrl.getHost())) return;
+                        browser.evaluateJavascript("(function(){return document.body ? document.body.innerText.slice(0,20000) : '';})()", result -> {
+                            String body;
+                            try { body = new org.json.JSONArray("[" + result + "]").optString(0, ""); }
+                            catch (Exception e) { body = ""; }
+                            if (body.trim().isEmpty()) {
+                                android.widget.Toast.makeText(MainActivity.this, "Página ainda não carregada", android.widget.Toast.LENGTH_SHORT).show();
+                                return;
+                            }
+                            android.widget.EditText preview = new android.widget.EditText(MainActivity.this);
+                            preview.setText(body);
+                            preview.setTextIsSelectable(true);
+                            preview.setMaxLines(15);
+                            new android.app.AlertDialog.Builder(MainActivity.this)
+                                .setTitle("Informações visíveis da coleção")
+                                .setView(preview)
+                                .setPositiveButton("Fechar", null)
+                                .show();
+                        });
+                    });
+                    dialog.setContentView(layout);
 
                     dialog.setOnDismissListener(d -> {
                         browser.stopLoading();
