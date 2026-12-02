@@ -89,7 +89,38 @@ public class MainActivity extends Activity {
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
-                browser.setWebChromeClient(new WebChromeClient());
+                final java.util.concurrent.atomic.AtomicBoolean shield = new java.util.concurrent.atomic.AtomicBoolean(true);
+                browser.getSettings().setSupportMultipleWindows(true);
+                browser.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
+                browser.setWebChromeClient(new WebChromeClient() {
+                    @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
+                        if (shield.get() && !isUserGesture) return false;
+                        WebView popup = new WebView(MainActivity.this);
+                        popup.getSettings().setJavaScriptEnabled(true);
+                        popup.getSettings().setAllowFileAccess(false);
+                        popup.getSettings().setAllowContentAccess(false);
+                        android.app.Dialog tab = new android.app.Dialog(MainActivity.this);
+                        android.widget.LinearLayout panel = new android.widget.LinearLayout(MainActivity.this);
+                        panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                        android.widget.Button closeTab = new android.widget.Button(MainActivity.this);
+                        closeTab.setText("Fechar aba");
+                        closeTab.setOnClickListener(v -> tab.dismiss());
+                        panel.addView(closeTab);
+                        panel.addView(popup, new android.widget.LinearLayout.LayoutParams(-1,0,1));
+                        popup.setWebViewClient(new WebViewClient() {
+                            @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                                return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme());
+                            }
+                        });
+                        tab.setContentView(panel);
+                        tab.setOnDismissListener(v -> { popup.stopLoading(); popup.destroy(); });
+                        tab.show();
+                        tab.getWindow().setLayout(-1,-1);
+                        ((WebView.WebViewTransport) resultMsg.obj).setWebView(popup);
+                        resultMsg.sendToTarget();
+                        return true;
+                    }
+                });
                 browser.setWebViewClient(new WebViewClient() {
                     @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
                         return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme());
@@ -102,6 +133,24 @@ public class MainActivity extends Activity {
                 close.setText("Voltar para Dark Store");
                 close.setOnClickListener(v -> dialog.dismiss());
                 layout.addView(close);
+                android.widget.LinearLayout toolbar = new android.widget.LinearLayout(this);
+                android.widget.Button back = new android.widget.Button(this);
+                back.setText("Voltar");
+                back.setOnClickListener(v -> { if (browser.canGoBack()) browser.goBack(); });
+                toolbar.addView(back, new android.widget.LinearLayout.LayoutParams(0,-2,1));
+                android.widget.Button toggle = new android.widget.Button(this);
+                toggle.setText("Shield ON");
+                toggle.setOnClickListener(v -> {
+                    shield.set(!shield.get());
+                    toggle.setText(shield.get() ? "Shield ON" : "Shield OFF");
+                });
+                toolbar.addView(toggle, new android.widget.LinearLayout.LayoutParams(0,-2,1));
+                layout.addView(toolbar);
+                dialog.setOnKeyListener((d,key,event) -> {
+                    if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
+                    if (event.getAction() == android.view.KeyEvent.ACTION_UP && browser.canGoBack()) browser.goBack();
+                    return true;
+                });
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() ->
                     new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
