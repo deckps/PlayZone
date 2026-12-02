@@ -509,7 +509,7 @@ nav{background:#080d17;border-color:#26374e}nav button.active{color:#0070ff;back
 nav{grid-template-columns:repeat(3,1fr)}
 body,#home{background:#080809}#home.visible{padding:20px 16px 26px;justify-content:flex-start}.home-header{margin:6px 0 24px}.brand svg,.logo span,.hero h1 span{color:#1746a2}.hero{position:relative;isolation:isolate;padding:22px 0 24px;min-height:220px}.hero-console{position:absolute;right:-20px;top:0;width:55%;height:100%;opacity:.65;z-index:-1;mask-image:linear-gradient(to right,transparent,black 45%)}.hero h1{font-size:clamp(23px,6.5vw,34px);max-width:85%;line-height:1.17}.hero h1 em{font-size:.76em;font-style:normal;color:#fff}.hero p{max-width:72%;font-size:13px;color:#b9bbc4}.explore,.red,.connect-button:not(.connected){background:#1746a2;border:1px solid #2853a0;color:white}.console-shortcut{background:#121214;border-color:#303038}.explore,.console-shortcut{justify-content:flex-start;gap:12px;padding:14px 12px;border-radius:12px;min-height:64px;text-align:left}.action-copy{flex:1;min-width:0;font-size:15px}.action-copy small{display:block;font-size:11px;font-weight:400;color:#c6ccda;margin-top:4px}.recent-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.recent-heading h3{margin:0;font-size:17px}.recent-heading button{background:none;border:0;padding:4px}.recent-games{display:flex;gap:9px;overflow-x:auto;min-height:80px}.recent-games .game-card{flex:0 0 27%;min-width:76px}.recent-games .cover-box{font-size:11px}.recent-games .empty{width:100%}nav{background:#101012;border-color:#29292c}nav button.active{color:#4679d7}.panel,.notice,.package-card{background:#121214;border-color:#303034}.selected,.categories button.selected{background:#1746a2!important;border-color:#2853a0!important}.game-details{background:#080809}
 #home .hero{min-height:0;padding:12px 0 22px}#home .hero h1{max-width:100%;margin:0;font-size:clamp(24px,6.5vw,34px)}#home .hero h1 em{font-size:.85em}#home .console-shortcut{margin-top:0;min-height:52px;padding:12px 14px;background:#1746a2;border-color:#2853a0}#home .recent-heading{margin-top:24px}#home .home-header{margin-bottom:20px}#home .recent-games .game-card{flex-basis:30%}
-</style>
+#catalog .catalog-heading{border-left:3px solid #1746a2;padding-left:10px;margin-bottom:4px}#catalog .catalog-sub{color:#aaa;margin:0 0 16px;font-size:13px}#catalog .game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#catalog .cover-box{aspect-ratio:2/3;height:auto;border:1px solid #244b83;border-radius:8px;overflow:hidden}#catalog .cover-box img{width:100%;height:100%;object-fit:contain}#catalog .game-card{min-width:0}#catalog .categories button{border-radius:10px;background:#141820;border:1px solid #303a4b}#catalog .categories button.selected{background:#1746a2}#catalog .catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;font-size:12px}#catalogOrder{background:#141820;color:white;border:1px solid #303a4b;border-radius:8px;padding:8px;font-size:12px}#catalog #gameSearch{border-radius:12px;border-color:#35465e;background:#121620}</style>
 </head>
 
 <body>
@@ -586,7 +586,7 @@ body,#home{background:#080809}#home.visible{padding:20px 16px 26px;justify-conte
 
 <section>
 
-<h2>Catálogo</h2>
+<h2 class="catalog-heading">Catálogo</h2><p class="catalog-sub">Explore e baixe seus jogos favoritos.</p>
 
 <input id="gameSearch"
 type="search"
@@ -595,7 +595,7 @@ oninput="renderGames()">
 
 <div id="categories" class="categories"></div>
 
-<div id="gameGrid" class="game-grid"></div>
+<div class="catalog-tools"><span id="catalogCount"></span><select id="catalogOrder" onchange="renderGames()"><option value="az">Ordem alfabética</option><option value="recent">Mais recentes</option></select></div><div id="gameGrid" class="game-grid"></div>
 
 <div id="emptyCatalog" class="empty"></div>
 
@@ -841,5 +841,5 @@ Consoles
 (function(){function recent(){var root=document.getElementById("recentGames");if(!root||!Array.isArray(games))return;var list=games.slice();var date=function(g){return Date.parse(g.createdAt||g.addedAt||g.publishedAt||"")||0};var dated=list.some(function(g){return date(g)>0});if(dated)list.sort(function(a,b){return date(b)-date(a)});document.getElementById("recentTitle").textContent="Novidades";root.replaceChildren();list.slice(0,8).forEach(function(g){var card=document.createElement("button");card.className="game-card";var box=document.createElement("div");box.className="cover-box";if(g.cover){var img=document.createElement("img");img.src=g.cover;img.alt=g.name||g.title;img.onerror=function(){box.textContent=g.name||g.title};box.appendChild(img)}else box.textContent=g.name||g.title;card.appendChild(box);card.onclick=function(){openGame(g)};root.appendChild(card)});if(!list.length){var empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum jogo disponível.";root.appendChild(empty)}}var original=renderGames;renderGames=function(){original.apply(this,arguments);recent()};recent()})();
 </script>
 
-</body>
+<script>(function(){var old=renderGames;renderGames=function(){var order=document.getElementById("catalogOrder");if(order){var date=function(g){return Date.parse(g.createdAt||g.addedAt||g.publishedAt||"")||0};games.sort(function(a,b){return (order.value==="recent"?date(b)-date(a):0)||String(a.name||a.title||"").localeCompare(String(b.name||b.title||""),"pt-BR")})}old.apply(this,arguments);document.getElementById("catalogCount").textContent=document.getElementById("gameGrid").children.length+" jogos disponíveis"};renderGames()})();</script></body>
 </html>
