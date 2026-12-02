@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
                 });
                 toolbar.addView(toggle, new android.widget.LinearLayout.LayoutParams(0,-2,1));
                 layout.addView(toolbar);
-                dialog.setOnKeyListener((d,key,event) -> {
+                dialog.setOnKeyListener((browserDialog,key,event) -> {
                     if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
                     if (event.getAction() == android.view.KeyEvent.ACTION_UP && browser.canGoBack()) browser.goBack();
                     return true;
