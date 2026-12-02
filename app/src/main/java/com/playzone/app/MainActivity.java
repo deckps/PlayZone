@@ -187,18 +187,43 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    new android.app.AlertDialog.Builder(this).setTitle("Enviar TurboDL ao PS4?")
-                        .setMessage("Servidor: " + server + "\nTamanho (bytes): " + length + "\nSomente download, sem instalar.")
+                    android.widget.EditText ipField = new android.widget.EditText(this);
+                    ipField.setSingleLine(true);
+                    ipField.setHint("IP do PS4");
+                    ipField.setText(validIp(consoleIp) ? consoleIp : "192.168.18.22");
+                    new android.app.AlertDialog.Builder(this).setTitle("Testar instalação via ezRemote?")
+                        .setMessage("TurboDL autorizado. O PS4 pode instalar o pacote e substituir uma versão existente. Deixe o ezRemote aberto.")
+                        .setView(ipField)
                         .setNegativeButton("Cancelar",null)
                         .setPositiveButton("Enviar",(confirm,which) -> {
-                            final String host = consoleIp;
+                            final String host = ipField.getText().toString().trim();
                             new Thread(() -> {
                                 try {
-                                    if (!validIp(host) || !host.equals(consoleIp)) throw new Exception("Conecte seu PS4 primeiro.");
-                                    String result = api(host,"/api/add","urls="+enc(url)+"&name="+enc("Mocha-TurboDL-teste.pkg")+"&auto=0");
-                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando enviado").setMessage("Resposta do PS4: "+result+"\nConfira o progresso no instalador.").setPositiveButton("OK",null).show());
+                                    if (!validIp(host)) throw new Exception("IP inválido.");
+                                    JSONObject payload = new JSONObject();
+                                    payload.put("url",url);
+                                    payload.put("enable_rpi",true);
+                                    payload.put("use_disk_cache",false);
+                                    payload.put("use_alldebrid",false);
+                                    payload.put("use_realdebrid",false);
+                                    HttpURLConnection c = (HttpURLConnection)new URL("http",host,8080,"/__local__/install_url").openConnection();
+                                    try {
+                                        c.setConnectTimeout(5000);
+                                        c.setReadTimeout(60000);
+                                        c.setInstanceFollowRedirects(false);
+                                        c.setRequestMethod("POST");
+                                        c.setDoOutput(true);
+                                        c.setRequestProperty("Content-Type","application/json");
+                                        try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
+                                        int code=c.getResponseCode();
+                                        String raw=readStream(code>=400?c.getErrorStream():c.getInputStream());
+                                        if(code!=200) throw new Exception("HTTP "+code);
+                                        JSONObject result=new JSONObject(raw).getJSONObject("result");
+                                        if(!result.optBoolean("success")) throw new Exception(result.optString("error","Instalação recusada"));
+                                    } finally {c.disconnect();}
+                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando aceito").setMessage("Confira as notificações e o progresso no PS4.").setPositiveButton("OK",null).show());
                                 } catch (Exception e) {
-                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha no envio").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
+                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha no teste ezRemote").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
                                 }
                             }).start();
                         }).show();
