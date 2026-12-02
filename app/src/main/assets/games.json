@@ -759,7 +759,15 @@
         "directUrl": "https://mocha.my/share/xJL_ZNJpImBP5GMI9M3dYmpB3wFTA5bK"
       }
     ],
-    "dlcs": [],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "version": "Nov 2, 2026",
+        "size": "2.97 MB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/Z-VhiAxFjDqriA77rQQhv2RHNevk474j"
+      }
+    ],
     "cusa": "CUSA00552",
     "region": "USA",
     "dubPtBr": true,
