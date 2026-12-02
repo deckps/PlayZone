@@ -177,10 +177,32 @@ public class MainActivity extends Activity {
                     return true;
                 });
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
-                browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() ->
-                    new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                    .setMessage("Tipo de endereco: " + android.net.Uri.parse(url == null ? "" : url).getScheme() + "\nServidor: " + android.net.Uri.parse(url == null ? "" : url).getHost() + "\nMIME: " + mime + "\nTamanho (bytes): " + length + "\nNenhum arquivo foi salvo. Diagnostico apenas.")
-                    .setPositiveButton("OK",null).show()));
+                browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
+                    android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
+                    String server = download.getHost();
+                    boolean testShare = "https://mocha.my/share/jQjZEu4CLv2osvBxPU9UwvxWi7-gYcC6".equals(uri.toString());
+                    if (!testShare || !"https".equalsIgnoreCase(download.getScheme()) || server == null || !server.endsWith(".mochaprox.li")) {
+                        new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
+                            .setMessage("Este teste aceita apenas o compartilhamento autorizado do TurboDL. Nenhum arquivo salvo.")
+                            .setPositiveButton("OK",null).show();
+                        return;
+                    }
+                    new android.app.AlertDialog.Builder(this).setTitle("Enviar TurboDL ao PS4?")
+                        .setMessage("Servidor: " + server + "\nTamanho (bytes): " + length + "\nSomente download, sem instalar.")
+                        .setNegativeButton("Cancelar",null)
+                        .setPositiveButton("Enviar",(confirm,which) -> {
+                            final String host = consoleIp;
+                            new Thread(() -> {
+                                try {
+                                    if (!validIp(host) || !host.equals(consoleIp)) throw new Exception("Conecte seu PS4 primeiro.");
+                                    String result = api(host,"/api/add","urls="+enc(url)+"&name="+enc("Mocha-TurboDL-teste.pkg")+"&auto=0");
+                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando enviado").setMessage("Resposta do PS4: "+result+"\nConfira o progresso no instalador.").setPositiveButton("OK",null).show());
+                                } catch (Exception e) {
+                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha no envio").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
+                                }
+                            }).start();
+                        }).show();
+                }));
                 dialog.setContentView(layout);
                 dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
                 dialog.show();
