@@ -73,6 +73,48 @@ public class MainActivity extends Activity {
         );
     }
 
+    private void browserTest() {
+        android.widget.EditText address = new android.widget.EditText(this);
+        address.setSingleLine(true);
+        address.setInputType(android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        address.setHint("https://...");
+        new android.app.AlertDialog.Builder(this).setTitle("Teste de hospedagem autorizada")
+            .setView(address).setNegativeButton("Cancelar", null)
+            .setPositiveButton("Abrir", (d,w) -> {
+                android.net.Uri uri = android.net.Uri.parse(address.getText().toString().trim());
+                if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost()==null) return;
+                WebView browser = new WebView(this);
+                browser.getSettings().setJavaScriptEnabled(true);
+                browser.getSettings().setDomStorageEnabled(true);
+                browser.getSettings().setAllowFileAccess(false);
+                browser.getSettings().setAllowContentAccess(false);
+                android.webkit.CookieManager.getInstance().setAcceptCookie(true);
+                browser.setWebChromeClient(new WebChromeClient());
+                browser.setWebViewClient(new WebViewClient() {
+                    @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme());
+                    }
+                });
+                android.app.Dialog dialog = new android.app.Dialog(this);
+                android.widget.LinearLayout layout = new android.widget.LinearLayout(this);
+                layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+                android.widget.Button close = new android.widget.Button(this);
+                close.setText("Voltar para Dark Store");
+                close.setOnClickListener(v -> dialog.dismiss());
+                layout.addView(close);
+                layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
+                browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() ->
+                    new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
+                    .setMessage("O navegador detectou uma solicitacao de download. Nenhum arquivo foi salvo. Envio ao PS4 ainda indisponivel.")
+                    .setPositiveButton("OK",null).show()));
+                dialog.setContentView(layout);
+                dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
+                dialog.show();
+                dialog.getWindow().setLayout(-1,-1);
+                browser.loadUrl(uri.toString());
+            }).show();
+    }
+
     private boolean validIp(String ip) {
 
         if (ip == null || !ip.matches(
@@ -181,6 +223,7 @@ public class MainActivity extends Activity {
     }
 
     public class ConsoleBridge {
+        @JavascriptInterface public void testBrowser() { runOnUiThread(() -> browserTest()); }
         @JavascriptInterface public void setPairingToken(String token) { pairingToken = token == null ? "" : token.trim(); }
 
         @JavascriptInterface
