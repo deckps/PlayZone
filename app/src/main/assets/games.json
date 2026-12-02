@@ -407,7 +407,11 @@
         "directUrl": "https://mocha.my/share/Cjg_eZVqHoqViv4rQe7Tw4gkaGbPVjOm"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "cusa": "CUSA05929",
+    "region": "USA",
+    "dubPtBr": false,
+    "subPtBr": true
   },
   {
     "id": "little-nightmares-ii",
