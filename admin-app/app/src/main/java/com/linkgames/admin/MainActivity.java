@@ -172,7 +172,12 @@ public class MainActivity extends Activity {
                             new android.app.AlertDialog.Builder(MainActivity.this)
                                 .setTitle("Informações visíveis da coleção")
                                 .setView(preview)
-                                .setPositiveButton("Fechar", null)
+                                .setNegativeButton("Fechar", null)
+                                .setPositiveButton("Importar arquivos", (d, which) -> {
+                                    String payload = org.json.JSONObject.quote(preview.getText().toString());
+                                    w.evaluateJavascript("(function(t){var lines=t.split(/\\\\r?\\\\n/).map(function(s){return s.trim()});var names=Array.from(new Set(lines.filter(function(s){return /\\\\.pkg$/i.test(s)})));var i=lines.indexOf('SIZE');var size=i>=0?lines.slice(i+1).find(function(s){return s.length>0}):'';var f=document.getElementById('colFiles'),z=document.getElementById('colSize'),n=document.getElementById('colName');if(!names.length||!f||!z||!n)return;f.value=names.join('\\\\n');z.value=size||'';if(!n.value)n.value='Coleção de DLCs';f.scrollIntoView({block:'center'});})("+payload+")", null);
+                                    dialog.dismiss();
+                                })
                                 .show();
                         });
                     });
