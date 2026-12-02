@@ -196,26 +196,27 @@ public class MainActivity extends Activity {
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
-                    boolean testShare = "https://mocha.my/share/jQjZEu4CLv2osvBxPU9UwvxWi7-gYcC6".equals(uri.toString()) || "https://mocha.my/share/77jo7bPJd_SwOg2x5i95DHP1xm-Uc_Of".equals(uri.toString());
-                    if (!testShare || !"https".equalsIgnoreCase(download.getScheme()) || server == null || !server.endsWith(".mochaprox.li")) {
+                    boolean approvedShare = "https".equalsIgnoreCase(uri.getScheme()) && "mocha.my".equalsIgnoreCase(uri.getHost()) && uri.getPath()!=null && uri.getPath().matches("/share/[A-Za-z0-9_-]+/?");
+                    if (!approvedShare || !"https".equalsIgnoreCase(download.getScheme()) || server == null || !server.toLowerCase(java.util.Locale.ROOT).endsWith(".mochaprox.li")) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                            .setMessage("Este teste aceita apenas os compartilhamentos autorizados para teste. Nenhum arquivo salvo.")
+                            .setMessage("Origem não aprovada. Use um compartilhamento autorizado do Mocha.")
                             .setPositiveButton("OK",null).show();
                         return;
                     }
                     android.widget.EditText ipField = new android.widget.EditText(this);
                     ipField.setSingleLine(true);
                     ipField.setHint("IP do PS4");
-                    ipField.setText(validIp(consoleIp) ? consoleIp : "192.168.18.22");
-                    new android.app.AlertDialog.Builder(this).setTitle("Testar instalação via ezRemote?")
-                        .setMessage("PKG de teste autorizado. O PS4 pode instalar o pacote e substituir uma versão existente. Deixe o ezRemote aberto.")
+                    ipField.setText(consoleIp);
+                    ipField.setEnabled(false);
+                    new android.app.AlertDialog.Builder(this).setTitle("Enviar ao PS4?")
+                        .setMessage("Confirme que o pacote é autorizado. Mantenha o Dark PKG Installer aberto até o download iniciar.")
                         .setView(ipField)
                         .setNegativeButton("Cancelar",null)
                         .setPositiveButton("Enviar",(confirm,which) -> {
                             final String host = ipField.getText().toString().trim();
                             new Thread(() -> {
                                 try {
-                                    if (!validIp(host)) throw new Exception("IP inválido.");
+                                    if (!validIp(host) || !host.equals(consoleIp)) throw new Exception("Conecte seu PS4 primeiro.");
                                     JSONObject payload = new JSONObject();
                                     payload.put("url",url);
                                     payload.put("enable_rpi",true);
@@ -239,7 +240,7 @@ public class MainActivity extends Activity {
                                     } finally {c.disconnect();}
                                     runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando aceito").setMessage("Confira as notificações e o progresso no PS4.").setPositiveButton("OK",null).show());
                                 } catch (Exception e) {
-                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha no teste ezRemote").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
+                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha ao enviar ao PS4").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
                                 }
                             }).start();
                         }).show();
