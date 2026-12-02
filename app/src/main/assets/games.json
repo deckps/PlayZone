@@ -735,15 +735,27 @@
     "category": "Aventura",
     "platform": "PS4",
     "cover": "",
-    "description": "",
+    "description": "Acompanhe Joel e Ellie em uma emocionante jornada de sobrevivência em um mundo pós-apocalíptico.",
     "theme": {
       "accent": "#65744d",
       "background": ""
     },
     "editions": [],
-    "base": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "1.00",
+        "size": "40.53 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/p1KUQq9Fy2_VhX7wKyr7U7T5PENLXbp2"
+      }
+    ],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "cusa": "CUSA00552",
+    "region": "USA",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "the-witcher-3-wild-hunt",
