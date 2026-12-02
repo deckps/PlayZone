@@ -42,3 +42,27 @@ $('saveCollection').onclick=()=>{
  status('Coleção salva. Publique o catálogo.');
 };
 </script>
+<script>
+const importBox=document.createElement('div');
+
+importBox.innerHTML=`
+<label>Link da coleção Mocha</label>
+<input id="collectionUrl" type="url"
+placeholder="https://mocha.my/share/...">
+<button id="importCollection">
+Importar coleção do Mocha
+</button>`;
+
+collectionBox.prepend(importBox);
+
+$('importCollection').onclick=()=>{
+ const url=$('collectionUrl').value.trim();
+ if(!/^https:\/\/mocha\.my\/share\/[A-Za-z0-9_-]+\/?$/.test(url))
+ return status('Informe um link válido.');
+
+ if(!window.CollectionBrowser)
+ return status('Atualize o Link Admin.');
+
+ CollectionBrowser.openCollection(url);
+};
+</script>
