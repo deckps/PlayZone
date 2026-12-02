@@ -166,7 +166,8 @@ function openGame(game) {
         (game.category || ""));
 
     var lang = v => v === true ? "Sim" : v === false ? "Não" : "Não informado";
-    setText("detailLanguage", "Região: " + (game.region || "Não informado") + " • Dublagem PT-BR: " + lang(game.dubPtBr) + " • Legendas PT-BR: " + lang(game.subPtBr));
+    setText("detailLanguage", "Região: " + (game.region || "Não informado") + "\nDublagem PT-BR: " + lang(game.dubPtBr) + "\nLegendas PT-BR: " + lang(game.subPtBr));
+    document.getElementById("detailLanguage").style.whiteSpace = "pre-line";
 
     var base = Array.isArray(game.base) ? game.base : [];
     var cusa = game.cusa || (base[0] && base[0].cusa);
