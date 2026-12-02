@@ -179,7 +179,7 @@ public class MainActivity extends Activity {
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() ->
                     new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                    .setMessage("O navegador detectou uma solicitacao de download. Nenhum arquivo foi salvo. Envio ao PS4 ainda indisponivel.")
+                    .setMessage("Tipo de endereco: " + android.net.Uri.parse(url == null ? "" : url).getScheme() + "\nServidor: " + android.net.Uri.parse(url == null ? "" : url).getHost() + "\nMIME: " + mime + "\nTamanho (bytes): " + length + "\nNenhum arquivo foi salvo. Diagnostico apenas.")
                     .setPositiveButton("OK",null).show()));
                 dialog.setContentView(layout);
                 dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
