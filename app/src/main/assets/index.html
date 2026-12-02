@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PlayZone</title>
+<title>PSx Store</title>
 
 <style>
 *{box-sizing:border-box}
@@ -490,6 +490,15 @@ color:#aaa;
 margin-top:-12px;
 margin-bottom:20px;
 }
+
+body{background:linear-gradient(150deg,transparent 55%,#290508 75%,#080809 90%) fixed,#080809}
+#home{padding:16px; background:radial-gradient(circle at 80% 30%,#c20a18 0%,#800610 14%,transparent 15%),linear-gradient(145deg,#080809 60%,#3b080d 85%,#080809)}
+.home-header{margin:8px 0 12px}.logo{font-size:24px;font-style:normal;letter-spacing:-.8px}.brand svg{color:white;width:32px}
+.hero{position:relative;overflow:hidden;text-align:left;padding:115px 4px 20px;background:none;border:0;border-radius:0}.hero:before{content:'';position:absolute;right:5%;top:25px;width:105px;height:100px;background:#100306;clip-path:polygon(0 0,100% 0,96% 8%,80% 8%,80% 25%,95% 25%,95% 32%,80% 32%,80% 100%,70% 100%,70% 32%,30% 32%,30% 100%,20% 100%,20% 32%,5% 32%,5% 25%,20% 25%,20% 8%,4% 8%);opacity:.9}.hero h1{font-size:23px;line-height:1.1}.hero h1 strong{font-size:32px}.hero p{max-width:240px;color:#ddd;line-height:1.45}.separator{display:none}.explore,.red{background:linear-gradient(#ff2635,#a50009);border:1px solid #e52b35;border-radius:14px}.console-shortcut{margin-top:24px}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.cover-box{aspect-ratio: 1.35;border-radius:10px}.cover-box img{object-fit:cover}.game-name{font-size:13px;color:#fff}.game-card:after{content:'PS4';display:inline-block;font-size:10px;background:#252527;border-radius:4px;padding:2px 5px;margin-top:4px}
+section{padding:16px 14px}h2{font-size:23px;margin:8px 0 15px}input{border-radius:22px;background:#19191b;padding:11px 15px}.categories{margin:12px 0}.categories button{padding:6px 12px}
+nav{bottom:0;left:0;right:0;border-radius:14px 14px 0 0;background:#0b0b0d;box-shadow:0 -8px 25px #0008}nav button{padding:10px 2px;gap:4px}nav button.active{background:radial-gradient(ellipse,#9b0815,transparent 75%);border-top-color:transparent;color:#ff3441}
+.detail-background{height:310px;opacity:1;mask-image:linear-gradient(black 45%,transparent)}.detail-top{margin-bottom:190px}.detail-header img{width:70px;aspect-ratio:1;object-fit:cover}.detail-info h2{font-size:19px}.description{border:0;padding:0;color:#ddd}.package-card,.panel,.notice{background:linear-gradient(145deg,#1b1b1d,#101012);border-radius:12px}.download-cover{width:65px;aspect-ratio:1}.download-progress{height:5px}.connect-button{background:#a50913;border-color:#e01b29}.connection-title{justify-content:flex-start}.home-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:28px}.home-tools button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10px;padding:12px 2px;background:#111113;border-color:#222}
 </style>
 </head>
 
@@ -551,7 +560,7 @@ margin-bottom:20px;
 
 <div class="brand">
 <svg><use href="#gamepad"/></svg>
-<div class="logo">PLAY<span>ZONE</span></div>
+<div class="logo">PS<span>x</span> Store</div>
 </div>
 
 <button class="settings"
@@ -561,10 +570,10 @@ onclick="showPage('console')">⚙</button>
 
 <div class="hero">
 
-<h1>Baixe e instale jogos<br>direto no seu PS4.</h1>
+<h1>Bem-vindo à<br><strong>PS<span style="color:#ef1825">x</span> Store</strong></h1>
 
 <p>
-Explore o catálogo, escolha seu jogo e inicie o download diretamente no console.
+Baixe jogos, homebrews e aplicativos para o seu PS4.
 </p>
 
 </div>
@@ -591,11 +600,7 @@ Conectar ao PS4
 
 <svg><use href="#arrowIcon"/></svg>
 
-</button>
-
-</div>
-
-<!-- CATALOGO -->
+</button><div class="home-tools"><button onclick="showPage('catalog')"><svg><use href="#gamepad"/></svg>Jogos</button><button onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg>Homebrews</button><button onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg>Aplicativos</button><button onclick="showPage('console')"><svg><use href="#consoleIcon"/></svg>Ferramentas</button></div></div><!-- CATALOGO -->
 
 <div id="catalog" class="page">
 
@@ -624,7 +629,7 @@ oninput="renderGames()">
 
 <section>
 
-<h2>Meus consoles</h2>
+<h2>Conectar ao PS4</h2>
 
 <div class="panel">
 
@@ -734,7 +739,7 @@ Nenhum download em acompanhamento
 <strong>Downloads diretamente no PS4</strong>
 
 <p>
-Acompanhe o progresso pelo PlayZone.
+Acompanhe o progresso pelo PSx Store.
 Você também pode consultar as notificações
 do seu console.
 </p>
@@ -794,7 +799,7 @@ class="detail-background"></div>
 </button>
 
 <div class="logo">
-PLAY<span>ZONE</span>
+PS<span>x</span> Store
 </div>
 
 </div>
