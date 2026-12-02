@@ -29,7 +29,7 @@ function showPage(page) {
     });
 
     el(page).classList.add("visible");
-    el("nav-" + page).classList.add("active");
+    if (el("nav-" + page)) el("nav-" + page).classList.add("active");
 
     window.scrollTo(0, 0);
 
@@ -262,7 +262,7 @@ function renderPackages(game, activeIndex) {
         button.className = "full red";
 
         var available =
-            /^https?:\/\/[^/\s]+\/.+/i.test(item.directUrl || "");
+            /^https:\/\/[^/\s]+\/.+/i.test(item.directUrl || "");
 
         button.textContent = available
             ? "Baixar no PS4" : "Indisponível";
@@ -281,54 +281,10 @@ function renderPackages(game, activeIndex) {
 }
 
 function startRemoteDownload(game, item) {
-    if (remoteBusy || downloadHistory.some(function(x){return x.active;})) {
-        alert("Aguarde a solicitação anterior.");
-        return;
-    }
-
-    if (!connected) {
-        alert("Conecte seu PS4 primeiro.");
-        showPage("console");
-        return;
-    }
-
-    var ip = el("ip").value.trim();
+    if (!connected) { alert("Conecte seu PS4 primeiro."); showPage("console"); return; }
     var url = String(item.directUrl || "").trim();
-
-    if (!/^https?:\/\/[^/\s]+\/.+/i.test(url)) {
-        alert("Este pacote está indisponível.");
-        return;
-    }
-
-    pendingDownload = {
-        name: item.name || game.name || game.title,
-        cover: game.cover || "",
-        size: item.size || "",
-        version: item.version || "",
-        date: new Date().toISOString(),
-        ip: ip,
-        task_id: -1,
-        percent: -1,
-        downloaded: 0,
-        total: 0,
-        speed: null,
-        remaining: -1,
-        active: false,
-        status: "Enviando solicitação"
-    };
-
-    remoteBusy = true;
-
-    showPage("transfers");
-
-    setText("transferStatus",
-        "Enviando solicitação ao PS4...");
-
-    try {
-        PlayZone.installRemote(ip, url);
-    } catch (error) {
-        onRemoteStatus("Erro RPI: Falha ao enviar.");
-    }
+    if (!/^https:\/\/[^/\s]+\/.+/i.test(url)) { alert("Este pacote está indisponível."); return; }
+    try { PlayZone.openHosting(url); } catch (error) { alert("Não foi possível abrir a hospedagem."); }
 }
 
 function onRemoteTask(task) {
