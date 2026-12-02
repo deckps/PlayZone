@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
                     inspect.setOnClickListener(v -> {
                         Uri currentUrl = Uri.parse(browser.getUrl() == null ? "" : browser.getUrl());
                         if (!"https".equals(currentUrl.getScheme()) || !"mocha.my".equals(currentUrl.getHost())) return;
-                        browser.evaluateJavascript("(function(){return document.body ? document.body.innerText.slice(0,20000) : '';})()", result -> {
+                        browser.evaluateJavascript("(function(){var out=[];function scan(root){if(!root)return;var t=root.innerText||root.textContent||'';if(t.trim())out.push(t.trim());root.querySelectorAll('*').forEach(function(e){if(e.shadowRoot)scan(e.shadowRoot);if(e.tagName==='IFRAME'){try{scan(e.contentDocument.body)}catch(x){}};['title','aria-label','data-filename','download','alt'].forEach(function(a){var v=e.getAttribute(a);if(v&&v.trim())out.push(a+': '+v);});});}scan(document.body);return Array.from(new Set(out)).join('\\n').slice(0,30000);})()", result -> {
                             String body;
                             try { body = new org.json.JSONArray("[" + result + "]").optString(0, ""); }
                             catch (Exception e) { body = ""; }
