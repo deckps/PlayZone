@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+ namespace 'com.linkgames.admin'
+ compileSdk 34
+ defaultConfig { applicationId 'com.linkgames.admin'; minSdk 23; targetSdk 34; versionCode 1; versionName '1.0' }
+}
+tasks.register('copyPanel', Copy) {
+ from '../../admin/index.html'
+ into layout.buildDirectory.dir('generated/panel')
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/panel'))
+tasks.named('preBuild').configure { dependsOn 'copyPanel' }
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
