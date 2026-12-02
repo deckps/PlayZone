@@ -96,7 +96,7 @@ function renderGames() {
     grid.innerHTML = "";
 
     var filtered = games.filter(function(game) {
-        return normalizeText(game.name || game.title)
+        return normalizeText([game.name || game.title, game.cusa, ...["base","updates","dlcs"].flatMap(k => (Array.isArray(game[k]) ? game[k] : []).map(p => p.cusa))].filter(Boolean).join(" "))
             .indexOf(search) !== -1 &&
             (currentCategory === "Todos" ||
             game.category === currentCategory);
@@ -165,14 +165,14 @@ function openGame(game) {
         (game.platform || "PS4") + " • " +
         (game.category || ""));
 
-    setText("detailLanguage",
-        "Idioma: " + (game.language || "Não informado"));
+    var lang = v => v === true ? "Sim" : v === false ? "Não" : "Não informado";
+    setText("detailLanguage", "Região: " + (game.region || "Não informado") + " • Dublagem PT-BR: " + lang(game.dubPtBr) + " • Legendas PT-BR: " + lang(game.subPtBr));
 
     var base = Array.isArray(game.base) ? game.base : [];
     var cusa = game.cusa || (base[0] && base[0].cusa);
     var version = game.latestVersion || game.version;
 
-    setText("detailCusa", cusa ? "CUSA: " + cusa : "");
+    setText("detailCusa", "CUSA: " + (cusa || "Não informado"));
 
     setText("detailVersion",
         version ? "Versão mais recente: " + version : "");
