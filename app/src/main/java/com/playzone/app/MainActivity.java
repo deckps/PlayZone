@@ -180,10 +180,10 @@ public class MainActivity extends Activity {
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
-                    boolean testShare = "https://mocha.my/share/jQjZEu4CLv2osvBxPU9UwvxWi7-gYcC6".equals(uri.toString());
+                    boolean testShare = "https://mocha.my/share/jQjZEu4CLv2osvBxPU9UwvxWi7-gYcC6".equals(uri.toString()) || "https://mocha.my/share/77jo7bPJd_SwOg2x5i95DHP1xm-Uc_Of".equals(uri.toString());
                     if (!testShare || !"https".equalsIgnoreCase(download.getScheme()) || server == null || !server.endsWith(".mochaprox.li")) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                            .setMessage("Este teste aceita apenas o compartilhamento autorizado do TurboDL. Nenhum arquivo salvo.")
+                            .setMessage("Este teste aceita apenas os compartilhamentos autorizados para teste. Nenhum arquivo salvo.")
                             .setPositiveButton("OK",null).show();
                         return;
                     }
@@ -192,7 +192,7 @@ public class MainActivity extends Activity {
                     ipField.setHint("IP do PS4");
                     ipField.setText(validIp(consoleIp) ? consoleIp : "192.168.18.22");
                     new android.app.AlertDialog.Builder(this).setTitle("Testar instalação via ezRemote?")
-                        .setMessage("TurboDL autorizado. O PS4 pode instalar o pacote e substituir uma versão existente. Deixe o ezRemote aberto.")
+                        .setMessage("PKG de teste autorizado. O PS4 pode instalar o pacote e substituir uma versão existente. Deixe o ezRemote aberto.")
                         .setView(ipField)
                         .setNegativeButton("Cancelar",null)
                         .setPositiveButton("Enviar",(confirm,which) -> {
