@@ -249,17 +249,9 @@ public class MainActivity extends Activity {
                     );
 
                     JSONObject hello = requestInstaller(host, "/", "GET");
-                    if (!"PlayZone Installer".equals(hello.optString("name")) || !"0.6.0".equals(hello.optString("version")))
-                        throw new Exception("Installer v0.6.0 necessario");
-                    pairingToken = getPreferences(MODE_PRIVATE).getString("pair_" + host, "");
-                    try { requestInstaller(host, "/catalog", "GET"); }
-                    catch (Exception rejected) {
-                        JSONObject paired = requestInstaller(host, "/pair", "POST");
-                        pairingToken = paired.getString("token");
-                        requestInstaller(host, "/catalog", "GET");
-                        getPreferences(MODE_PRIVATE).edit().putString("pair_" + host, pairingToken).apply();
-                    }
-
+                    if (!"Dark PKG Installer".equals(hello.optString("name")))
+                        throw new Exception("Dark PKG Installer necessario");
+                    pairingToken = "";
                     consoleIp = host;
 
                     updateStatus(
@@ -271,7 +263,7 @@ public class MainActivity extends Activity {
                     consoleIp = "";
 
                     updateStatus(
-                        "Erro ao conectar. Abra o Installer v0.6.0 e segure X no controle enquanto conecta."
+                        "Erro ao conectar. Abra o Dark PKG Installer e confira o IP e a rede."
                     );
                 }
 
@@ -320,6 +312,8 @@ public class MainActivity extends Activity {
                     if (!externalTest && (!"https".equals(source.getProtocol()) || !"playzonestore.pages.dev".equals(source.getHost()) ||
                         !("/test.txt".equals(file) || "/test-8mb.bin".equals(file))))
                         throw new Exception("Somente arquivos de teste autorizados nesta versao.");
+                    JSONObject capabilities = requestInstaller(host, "/", "GET");
+                    if (!capabilities.optBoolean("downloads", false)) throw new Exception("Downloads ainda nao disponiveis no Dark PKG Installer.");
                     JSONObject current = requestInstaller(host, "/progress", "GET");
                     String state = current.optString("state");
                     if ("downloading".equals(state) || "paused".equals(state) || "cancelling".equals(state))
