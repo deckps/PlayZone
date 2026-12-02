@@ -1765,3 +1765,22 @@ else refreshOnlineCatalog();
 
 
 function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console.");pollDownloads();}
+function criarColecao(nome, arquivos, tamanho) {
+    const pasta = document.createElement("details");
+    pasta.className = "package-card";
+
+    const titulo = document.createElement("summary");
+    titulo.textContent =
+        "📁 " + nome + " • " +
+        arquivos.length + " arquivos • " + tamanho;
+
+    pasta.appendChild(titulo);
+
+    arquivos.forEach(arquivo => {
+        const item = document.createElement("p");
+        item.textContent = "📄 " + arquivo.name;
+        pasta.appendChild(item);
+    });
+
+    return pasta;
+}
