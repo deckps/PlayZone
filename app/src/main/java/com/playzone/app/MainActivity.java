@@ -73,6 +73,19 @@ public class MainActivity extends Activity {
         );
     }
 
+    private boolean isAdvertisingHost(String url) {
+        String host = android.net.Uri.parse(url).getHost();
+        if (host == null) return false;
+        host = host.toLowerCase(java.util.Locale.ROOT);
+        String[] domains = {"doubleclick.net", "googlesyndication.com", "googleadservices.com",
+            "adnxs.com", "adform.net", "popads.net", "popcash.net", "propellerads.com",
+            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com"};
+        for (String domain : domains) {
+            if (host.equals(domain) || host.endsWith("." + domain)) return true;
+        }
+        return false;
+    }
+
     private void browserTest() {
         android.widget.EditText address = new android.widget.EditText(this);
         address.setSingleLine(true);
@@ -108,8 +121,14 @@ public class MainActivity extends Activity {
                         panel.addView(closeTab);
                         panel.addView(popup, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                         popup.setWebViewClient(new WebViewClient() {
-                            @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                                return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme());
+                            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
+                            if (shield.get() && isAdvertisingHost(request.getUrl().toString()))
+                                return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
+                            return super.shouldInterceptRequest(v, request);
+                        }
+                        @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                                return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme())
+                                    || (shield.get() && isAdvertisingHost(u));
                             }
                         });
                         tab.setContentView(panel);
@@ -122,8 +141,14 @@ public class MainActivity extends Activity {
                     }
                 });
                 browser.setWebViewClient(new WebViewClient() {
-                    @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme());
+                    @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
+                            if (shield.get() && isAdvertisingHost(request.getUrl().toString()))
+                                return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
+                            return super.shouldInterceptRequest(v, request);
+                        }
+                        @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme())
+                                    || (shield.get() && isAdvertisingHost(u));
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this);
