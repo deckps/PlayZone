@@ -506,6 +506,7 @@ body,#home{background:radial-gradient(ellipse at 100% 35%,#082858 0%,transparent
 .hero{text-align:left;padding:0 0 12px}.hero h1{font-size:clamp(23px,6vw,30px);line-height:1.2;font-style:normal;letter-spacing:-.6px;margin:0 0 14px}.hero p{font-size:15px;font-weight:400;color:#c4cfdf;max-width:none;margin:0;line-height:1.5}.hero-mark{width:100%;height:auto;margin:22px 0 4px}
 .explore,.red,.connect-button:not(.connected){background:linear-gradient(120deg,#0070ff,#003791);color:white;border:1px solid #2488ff;box-shadow:none}.console-shortcut{background:#0b1525;border-color:#0070ff;color:white}.selected,.categories button.selected{background:#004bb8!important;border-color:#0070ff!important;color:white!important}
 nav{background:#080d17;border-color:#26374e}nav button.active{color:#0070ff;background:none}.notice svg{color:#0070ff}.panel,.notice,.package-card{background:linear-gradient(145deg,#111c2d,#0b111d);border-color:#344760}.download-progress-bar{background:#0070ff}input:focus{border-color:#0070ff}.description{border-color:#0070ff}.game-details{background:#080b12}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover-box{aspect-ratio:2/3}.cover-box img{object-fit:contain}
+nav{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 
@@ -841,13 +842,7 @@ Catálogo
 
 </button>
 
-<button id="nav-transfers"
-onclick="showPage('transfers')">
 
-<svg><use href="#downloadIcon"/></svg>
-Downloads
-
-</button>
 
 <button id="nav-console"
 onclick="showPage('console')">
