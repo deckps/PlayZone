@@ -389,8 +389,24 @@
       "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_hero.jpg"
     },
     "editions": [],
-    "base": [],
-    "updates": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "5.05+",
+        "size": "2.38 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/77jo7bPJd_SwOg2x5i95DHP1xm-Uc_Of"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.07",
+        "size": "1.44 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/Cjg_eZVqHoqViv4rQe7Tw4gkaGbPVjOm"
+      }
+    ],
     "dlcs": []
   },
   {
