@@ -14,3 +14,31 @@ $('uploadCover').onclick=async()=>{if(busy)return;const g=current(),f=$('coverFi
 $('removeGame').onclick=()=>{if(busy)return;const g=current();if(!sha||!g)return status('Selecione um jogo.');if(!confirm('Remover '+g.name+' do catálogo, incluindo seus pacotes, atualizações e DLCs?'))return;games=games.filter(x=>x!==g);filter();status('Jogo removido localmente. Publique na aba Início para confirmar.');};
 $('lookupCusa').onclick=async()=>{const c=$('cusa').value.trim().toUpperCase().replace('-','');if(!/^CUSA[0-9]{5}$/.test(c))return status('Informe um CUSA válido.');$('lookupResult').textContent='Consultando...';try{const r=await fetch('https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/admin/cusa-info.json',{cache:'no-store'});if(!r.ok)throw Error('Base indisponível');const d=(await r.json())[c];if(!d){$('lookupResult').textContent='Código ainda não verificado na base. Consulte a PlayStation Store antes de preencher.';return;}if($('cusa').value.trim().toUpperCase().replace('-','')!==c)return;$('cusa').value=c;$('region').value=d.region;$('dub').value=d.dubPtBr===true?'yes':d.dubPtBr===false?'no':'';$('sub').value=d.subPtBr===true?'yes':d.subPtBr===false?'no':'';$('lookupResult').textContent=d.name+' — '+d.source+' (edição original; confira se o pacote preserva os idiomas).';}catch(e){$('lookupResult').textContent=e.message}};
 </script></html>
+<script>
+const collectionBox=document.createElement('section');
+collectionBox.innerHTML=`
+<h2>Coleção de DLCs</h2>
+<label>Nome da coleção</label>
+<input id="colName">
+<label>Tamanho total</label>
+<input id="colSize" placeholder="8 MB">
+<label>Nomes dos arquivos (um por linha)</label>
+<textarea id="colFiles" rows="6"
+style="width:100%;background:#080f1c;color:white"></textarea>
+<button id="saveCollection">Salvar coleção</button>`;
+$('form').after(collectionBox);
+
+$('saveCollection').onclick=()=>{
+ const g=current();
+ if(!g||!sha)return status('Carregue o catálogo primeiro.');
+ const name=$('colName').value.trim();
+ const files=$('colFiles').value.split('\n')
+ .map(s=>s.trim()).filter(Boolean)
+ .map(name=>({name}));
+ if(!name||!files.length)return status('Preencha a coleção.');
+ (g.dlcCollections??=[]).push({
+ name,size:$('colSize').value.trim(),files
+ });
+ status('Coleção salva. Publique o catálogo.');
+};
+</script>
