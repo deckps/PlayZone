@@ -437,7 +437,39 @@
     "cusa": "CUSA05929",
     "region": "USA",
     "dubPtBr": false,
-    "subPtBr": true
+    "subPtBr": true,
+    "dlcCollections": [
+      {
+        "name": "Coleção de DLCs",
+        "size": "8 MB",
+        "files": [
+          {
+            "name": "Little.Nightmares_CUSA05929_Fox.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Scarecrow.Sack_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Secrets.of.The.Maw.Expansion.Pass_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Tengu.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Depths_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Hideaway_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Residence_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Upside-down.teapot_OPOISSO893.pkg"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "little-nightmares-ii",
