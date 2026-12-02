@@ -30,21 +30,32 @@ jobs:
           int sceKernelSendNotificationRequest(int, void *, size_t, int);
           int sceKernelLoadStartModule(const char *, size_t, const void *, unsigned int, const void *, int *);
           int sceKernelDlsym(int, const char *, void **);
+          static void logstep(const char *s) {
+            FILE *f = fopen("/data/dark-bgft.log", "a");
+            if (f) { fprintf(f, "%s\n", s); fclose(f); }
+          }
           int main(void) {
             struct { char pad[45]; char message[3075]; } req = {0};
             void *init = NULL;
+            logstep("probe started");
+            strcpy(req.message, "Dark BGFT probe started");
+            sceKernelSendNotificationRequest(0, &req, sizeof(req), 0);
+            logstep("before module load");
             int h = sceKernelLoadStartModule("/system/common/lib/libSceBgft.sprx", 0, NULL, 0, NULL, NULL);
+            snprintf(req.message, sizeof(req.message), "module=%08x", (unsigned)h);
+            logstep(req.message);
             int r = h < 0 ? h : sceKernelDlsym(h, "sceBgftServiceIntInit", &init);
             snprintf(req.message, sizeof(req.message), "Dark BGFT: module=%08x symbol=%08x found=%s", (unsigned)h, (unsigned)r, init ? "YES" : "NO");
+            logstep(req.message);
             sceKernelSendNotificationRequest(0, &req, sizeof(req), 0);
             return 0;
           }
           EOF
           make -C sdk/samples/hello_world
           mkdir -p output
-          cp sdk/samples/hello_world/hello_world.elf output/dark-bgft.elf
+          cp sdk/samples/hello_world/hello_world.elf output/dark-bgft-debug.elf
       - uses: actions/upload-artifact@v4
         with:
-          name: dark-bgft
-          path: output/dark-bgft.elf
+          name: dark-bgft-debug
+          path: output/dark-bgft-debug.elf
           if-no-files-found: error
