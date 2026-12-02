@@ -1768,6 +1768,7 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
 function criarColecao(nome, arquivos, tamanho) {
     const pasta = document.createElement("details");
     pasta.className = "package-card";
+    pasta.style.display = "block";
 
     const titulo = document.createElement("summary");
     titulo.textContent =
@@ -1790,9 +1791,10 @@ function criarColecao(nome, arquivos, tamanho) {
     renderPackages = function(game, index){
         original(game, index);
 
+        const colecoes = Array.isArray(game.dlcCollections) ? game.dlcCollections : [];
+        const tab = el("packageTabs").children[2];
+        if(tab) tab.textContent = "DLCs (" + ((game.dlcs || []).length + colecoes.reduce((n,c)=>n+(c.files||[]).length,0)) + ")";
         if(index !== 2) return;
-
-        const colecoes = game.dlcCollections || [];
         const container = el("gamePackages");
 
         if(colecoes.length){
