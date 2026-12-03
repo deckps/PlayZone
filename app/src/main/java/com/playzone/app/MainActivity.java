@@ -325,11 +325,39 @@ public class MainActivity extends Activity {
         return new JSONObject(api(host,endpoint,null));
     }
     private volatile int activeJob=-1;
+    private JSONObject rpiRequest(String host,String endpoint,JSONObject payload) throws Exception {
+        HttpURLConnection c=(HttpURLConnection)new URL("http",host,ORIGINAL_RPI_PORT,endpoint).openConnection();
+        try {
+            c.setConnectTimeout(5000); c.setReadTimeout(60000);
+            c.setInstanceFollowRedirects(false); c.setRequestMethod("POST"); c.setDoOutput(true);
+            c.setRequestProperty("Content-Type","application/json");
+            try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
+            int code=c.getResponseCode();
+            String raw=readStream(code>=400?c.getErrorStream():c.getInputStream());
+            if(code!=200) throw new Exception("RPI HTTP "+code+": "+raw);
+            JSONObject result=new JSONObject(raw);
+            if(!"success".equals(result.optString("status"))) throw new Exception("RPI: "+raw);
+            return result;
+        } finally {c.disconnect();}
+    }
     private synchronized void queueTest(String host,String url) throws Exception {
         if(!host.equals(consoleIp)||!validIp(host)) throw new Exception("Conecte seu PS4 primeiro.");
         boolean apollo = "https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg".equals(url);
         if(!apollo && !"https://playzonestore.pages.dev/test-8mb.bin".equals(url)) throw new Exception("Use o arquivo autorizado de teste.");
-        if(connectedPort == ORIGINAL_RPI_PORT) throw new Exception("RPI detectado. API de instalacao ainda em validacao.");
+        if(connectedPort == ORIGINAL_RPI_PORT) {
+            if(!apollo) throw new Exception("Use o PKG Apollo para testar o RPI.");
+            JSONObject request=new JSONObject();
+            request.put("type","direct");
+            request.put("packages",new JSONArray().put(url));
+            JSONObject registered=rpiRequest(host,"/api/install",request);
+            int id=registered.getInt("task_id");
+            if(id<0) throw new Exception("Pacote ja instalado ou tarefa indisponivel.");
+            JSONObject start=new JSONObject().put("task_id",id);
+            rpiRequest(host,"/api/start_task",start);
+            activeJob=-1;
+            updateRemoteStatus("Download iniciado pelo RPI. Confira o progresso no PS4.");
+            return;
+        }
         JSONObject payload = new JSONObject();
         payload.put("url",url);
         payload.put("enable_rpi",true);
