@@ -181,6 +181,15 @@ public class MainActivity extends Activity {
                             new Thread(() -> {
                                 try {
                                     if (!validIp(host) || !host.equals(consoleIp)) throw new Exception("Conecte seu PS4 primeiro.");
+                                    if (connectedPort == ORIGINAL_RPI_PORT) {
+                                        JSONObject request = new JSONObject();
+                                        request.put("type", "direct");
+                                        request.put("packages", new JSONArray().put(url));
+                                        JSONObject registered = rpiRequest(host, "/api/install", request);
+                                        int id = registered.getInt("task_id");
+                                        if (id < 0) throw new Exception("Pacote ja instalado ou tarefa indisponivel.");
+                                        rpiRequest(host, "/api/start_task", new JSONObject().put("task_id", id));
+                                    } else if (connectedPort == RPI_PORT) {
                                     JSONObject payload = new JSONObject();
                                     payload.put("url",url);
                                     payload.put("enable_rpi",true);
@@ -202,6 +211,9 @@ public class MainActivity extends Activity {
                                         JSONObject result=new JSONObject(raw).getJSONObject("result");
                                         if(!result.optBoolean("success")) throw new Exception(result.optString("error","Instalação recusada"));
                                     } finally {c.disconnect();}
+                                    } else {
+                                        throw new Exception("Reconecte o PS4 primeiro.");
+                                    }
                                     runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando aceito").setMessage("Confira as notificações e o progresso no PS4.").setPositiveButton("OK",null).show());
                                 } catch (Exception e) {
                                     runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha ao enviar ao PS4").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
