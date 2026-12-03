@@ -173,7 +173,7 @@ function openGame(game) {
     var cusa = game.cusa || (base[0] && base[0].cusa);
     var version = game.latestVersion || game.version;
 
-    setText("detailCusa", "CUSA: " + (cusa || "Não informado"));
+    setText("detailCusa", cusa ? String(cusa).replace(/^(?:CUSA\s*:?\s*)+/i, "CUSA") : "CUSA não informado");
 
     setText("detailVersion",
         version ? "Versão mais recente: " + version : "");
@@ -1765,3 +1765,45 @@ else refreshOnlineCatalog();
 
 
 function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console.");pollDownloads();}
+
+;(function(){
+ const css=document.createElement("style");
+ css.textContent=`
+ #gameDetails .detail-header img{aspect-ratio:2/3}
+ #gameDetails .package-tabs button,#gameDetails .detail-top button{background:linear-gradient(#282828,#121212);box-shadow:inset 0 1px 0 #ffffff20,0 3px 5px #0007}
+ #gameDetails .package-tabs .selected{background:linear-gradient(150deg,var(--accent),#252525)!important;border-color:var(--accent)!important}
+ #gameDetails .package-card button:not(:disabled){background:linear-gradient(180deg,#ffffff30,#00000025),var(--accent);box-shadow:inset 0 1px 0 #ffffff60,0 3px 5px #0008}
+ #gameDetails .pz-package-icon{border-color:var(--accent)}
+ #gameDetails .description:empty{display:none}
+ #gameDetails .description:not(:empty):before{content:"Descrição";display:block;font-weight:700;color:white;margin-bottom:8px}
+ #gameDetails .pz-gallery{margin-top:24px}
+ #gameDetails .pz-gallery h3{font-size:16px;margin:0 0 12px}
+ #gameDetails .pz-gallery-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+ #gameDetails .pz-gallery-strip button{flex:0 0 46%;padding:0;overflow:hidden;border:1px solid #ffffff35;border-radius:9px;background:#151515}
+ #gameDetails .pz-gallery-strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+ #pz-image-viewer{position:fixed;inset:0;z-index:99999;background:#000e;display:flex;align-items:center;justify-content:center;padding:12px}
+ #pz-image-viewer img{max-width:100%;max-height:85vh;object-fit:contain}
+ #pz-image-viewer button{position:absolute;top:16px;right:16px;background:#222;color:white}
+ `;
+ document.head.appendChild(css);
+ const original=renderPackages;
+ renderPackages=function(game,index){
+ original.apply(this,arguments);
+ let gallery=document.getElementById("pz-gallery");
+ if(gallery)gallery.remove();
+ if(index!==0)return;
+ let urls=Array.isArray(game.screenshots)?game.screenshots:typeof game.screenshots==="string"?game.screenshots.split(/\r?\n/):[];
+ urls=urls.filter(u=>typeof u==="string"&&/^https:\/\//i.test(u.trim())).map(u=>u.trim());
+ if(!urls.length)return;
+ gallery=document.createElement("section");gallery.id="pz-gallery";gallery.className="pz-gallery";
+ const heading=document.createElement("h3");heading.textContent="Capturas de tela";gallery.appendChild(heading);
+ const strip=document.createElement("div");strip.className="pz-gallery-strip";gallery.appendChild(strip);
+ urls.forEach((url,i)=>{
+ const b=document.createElement("button");b.setAttribute("aria-label","Ampliar captura "+(i+1));
+ const img=document.createElement("img");img.src=url;img.alt="Captura "+(i+1);img.loading="lazy";img.onerror=()=>{b.remove();if(!strip.children.length)gallery.remove()};
+ b.appendChild(img);strip.appendChild(b);
+ b.onclick=()=>{const v=document.createElement("div");v.id="pz-image-viewer";const large=document.createElement("img");large.src=url;large.alt=img.alt;const close=document.createElement("button");close.textContent="Fechar";close.onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove()};v.append(large,close);document.body.appendChild(v)};
+ });
+ document.getElementById("gamePackages").after(gallery);
+ };
+})();
