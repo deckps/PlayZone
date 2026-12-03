@@ -327,14 +327,29 @@ public class MainActivity extends Activity {
         if(!host.equals(consoleIp)||!validIp(host)) throw new Exception("Conecte seu PS4 primeiro.");
         boolean apollo = "https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg".equals(url);
         if(!apollo && !"https://playzonestore.pages.dev/test-8mb.bin".equals(url)) throw new Exception("Use o arquivo autorizado de teste.");
-        JSONArray before=jobs(host);
-        java.util.HashSet<Integer> ids=new java.util.HashSet<>();
-        for(int k=0;k<before.length();k++) ids.add(before.getJSONObject(k).getInt("id"));
-        String name="dark-test-"+System.currentTimeMillis()+(apollo?".pkg":".bin");
-        api(host,"/api/add","urls="+enc(url)+"&name="+enc(name)+"&auto=0");
-        JSONArray after=jobs(host);
-        for(int k=0;k<after.length();k++){JSONObject job=after.getJSONObject(k); int id=job.getInt("id"); if(!ids.contains(id)&&name.equals(job.optString("name"))){activeJob=id; JSONObject task=new JSONObject();task.put("task_id",id);task.put("title",name);task.put("ip",host);emit("onRemoteTask",task);updateRemoteStatus("Download enviado ao PS4!");return;}}
-        throw new Exception("Solicitacao aceita, mas tarefa nao identificada. Confira a fila.");
+        JSONObject payload = new JSONObject();
+        payload.put("url",url);
+        payload.put("enable_rpi",true);
+        payload.put("use_disk_cache",false);
+        payload.put("use_alldebrid",false);
+        payload.put("use_realdebrid",false);
+        HttpURLConnection c=(HttpURLConnection)new URL("http",host,RPI_PORT,"/__local__/install_url").openConnection();
+        try {
+            c.setConnectTimeout(5000);
+            c.setReadTimeout(60000);
+            c.setInstanceFollowRedirects(false);
+            c.setRequestMethod("POST");
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type","application/json");
+            try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
+            int code=c.getResponseCode();
+            String raw=readStream(code>=400?c.getErrorStream():c.getInputStream());
+            if(code!=200) throw new Exception("HTTP "+code);
+            JSONObject result=new JSONObject(raw).getJSONObject("result");
+            if(!result.optBoolean("success")) throw new Exception(result.optString("error","Instalacao recusada"));
+            activeJob=-1;
+            updateRemoteStatus("Solicitacao aceita. Confira o progresso no PS4.");
+        } finally {c.disconnect();}
     }
 
     public class ConsoleBridge {
@@ -407,9 +422,9 @@ public class MainActivity extends Activity {
                         "Conectando ao PS4..."
                     );
 
-                    JSONObject hello = requestInstaller(host, "/api/info", "GET");
-                    if (!hello.has("conns") || !hello.has("role"))
-                        throw new Exception("Dark PKG Installer necessario");
+                    try (Socket socket = new Socket()) {
+                        socket.connect(new InetSocketAddress(host, RPI_PORT), 5000);
+                    }
                     pairingToken = "";
                     consoleIp = host;
 
@@ -421,9 +436,7 @@ public class MainActivity extends Activity {
 
                     consoleIp = "";
 
-                    updateStatus(
-                        "Erro ao conectar. Abra o Dark PKG Installer e confira o IP e a rede."
-                    );
+                    updateStatus("Erro ao conectar na porta 8080: " + e.getMessage());
                 }
 
             }).start();
