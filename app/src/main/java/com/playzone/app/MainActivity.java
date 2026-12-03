@@ -28,6 +28,8 @@ public class MainActivity extends Activity {
     private WebView webView;
     private volatile String consoleIp = "";
     private static final int RPI_PORT = 8080;
+    private static final int ORIGINAL_RPI_PORT = 12801;
+    private volatile int connectedPort = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -327,6 +329,7 @@ public class MainActivity extends Activity {
         if(!host.equals(consoleIp)||!validIp(host)) throw new Exception("Conecte seu PS4 primeiro.");
         boolean apollo = "https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg".equals(url);
         if(!apollo && !"https://playzonestore.pages.dev/test-8mb.bin".equals(url)) throw new Exception("Use o arquivo autorizado de teste.");
+        if(connectedPort == ORIGINAL_RPI_PORT) throw new Exception("RPI detectado. API de instalacao ainda em validacao.");
         JSONObject payload = new JSONObject();
         payload.put("url",url);
         payload.put("enable_rpi",true);
@@ -422,21 +425,27 @@ public class MainActivity extends Activity {
                         "Conectando ao PS4..."
                     );
 
-                    try (Socket socket = new Socket()) {
-                        socket.connect(new InetSocketAddress(host, RPI_PORT), 5000);
+                    connectedPort = 0;
+                    for (int candidate : new int[]{RPI_PORT, ORIGINAL_RPI_PORT}) {
+                        try (Socket socket = new Socket()) {
+                            socket.connect(new InetSocketAddress(host, candidate), 2500);
+                            connectedPort = candidate;
+                            break;
+                        } catch (java.io.IOException ignored) {}
                     }
+                    if (connectedPort == 0) throw new Exception("Nenhum instalador encontrado nas portas 8080 e 12801.");
                     pairingToken = "";
                     consoleIp = host;
 
                     updateStatus(
-                        "PS4 conectado com sucesso!"
+                        "PS4 conectado (porta " + connectedPort + ")."
                     );
 
                 } catch (Exception e) {
 
                     consoleIp = "";
 
-                    updateStatus("Erro ao conectar na porta 8080: " + e.getMessage());
+                    updateStatus("Erro ao conectar: " + e.getMessage());
                 }
 
             }).start();
