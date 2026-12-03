@@ -849,5 +849,22 @@ Consoles
 #home button:active,#catalog .categories button:active,#console button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #0007}
 nav{background:linear-gradient(180deg,#26191d,#150e10);border-top:1px solid #4b3039}nav button.active{color:#ff77a6;text-shadow:0 0 10px #c2326988}nav button.active svg{filter:drop-shadow(0 1px 3px #c23269)}
 #home .featured-game{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;min-height:155px;width:100%;margin:18px 0;padding:16px;border:1px solid #623447;border-radius:13px;background-size:cover;background-position:center 35%;color:white;gap:5px}#home .featured-game[hidden]{display:none}#home .featured-game span{font-size:10px;letter-spacing:2px;color:#ffb5ce}#home .featured-game strong{font-size:22px}#home .featured-game small{font-size:12px}#home .home-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 22px}#home .home-categories button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px;border-radius:10px;font-size:11px}#home .home-categories span{font-size:22px;color:#ff9abf}#home .home-category-title{margin:16px 0 0}
+
+/* Dark blue / violet shell; game details retain their own accent. */
+body,#home{background:#08080c}
+#home .premium-hero{background:radial-gradient(ellipse at 90% 10%,#25204b 0%,#121c32 45%,#090b12 85%);border-color:#30334d}
+#home .premium-hero p{color:#c0c2d0}
+#home .console-shortcut,#console .connect-button:not(.connected),#catalog .categories button.selected{background:linear-gradient(120deg,#203d78,#39265f)!important;border-color:#4b477a!important;color:#fff}
+#home .home-categories button,#home .recent-heading button,#catalog .categories button:not(.selected),#catalogOrder{background:linear-gradient(180deg,#20243a,#131424 55%,#0d0e17);border-color:#34364e;color:#e8e8f4}
+#home .home-categories span,#home .featured-game span{color:#aaa9ed}
+#home .featured-game,#catalog .cover-box,#catalog #gameSearch{border-color:#34364e}
+#catalog #gameSearch{background:#11121d}
+#catalog .catalog-heading{border-left-color:#55549a}
+nav{background:linear-gradient(180deg,#161724,#0c0d14);border-top-color:#303148}
+nav button.active{color:#a6a3f0;text-shadow:0 0 10px #454a8a88}
+nav button.active svg{filter:drop-shadow(0 1px 3px #454a8a)}
+#home .brand svg,#home .logo span,#console .notice svg{color:#9999e8}
+#console .panel,#console .notice{background:#12131e;border-color:#30334a}
+#console input:focus,#catalog input:focus{border-color:#6864ac}
 </style><script>(function(){function feature(){var b=document.getElementById('featuredGame');var g=games.find(function(x){return /ghost of tsushima/i.test(x.name||x.title||'')&&x.cover});if(!g){b.hidden=true;return}b.hidden=false;document.getElementById('featuredName').textContent=g.name||g.title;b.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('+JSON.stringify(g.cover)+')';b.onclick=function(){openGame(g)}}var old=renderGames;renderGames=function(){old.apply(this,arguments);feature()};feature()})();</script></body>
 </html>
