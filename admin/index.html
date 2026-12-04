@@ -64,4 +64,22 @@ const b=document.createElement('button');b.type='button';b.className='secondary'
 $('lookupCusa').after(b);
 b.onclick=()=>{const c=$('cusa').value.trim().toUpperCase();const n=$('gameName').value.trim();if(!/^CUSA[0-9]{5}$/.test(c)&&!n)return status('Informe o nome ou CUSA do jogo.');const url=/^CUSA[0-9]{5}$/.test(c)?'https://orbispatches.com/'+c:'https://orbispatches.com/search?q='+encodeURIComponent(n)+'&p=1';if(window.OrbisBrowser){window.OrbisBrowser.open(url)}else{window.open(url,'_blank','noopener,noreferrer')}};
 })();
+</script><script>
+(function(){
+const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Importar dados do Orbis';
+$('lookupCusa').after(b);
+b.onclick=()=>{
+const g=current();if(!g||!sha)return status('Carregue o catálogo e selecione um jogo.');
+const raw=prompt('Cole a URL da página do jogo no Orbis Patches (CUSA).');if(!raw)return;
+let u;try{u=new URL(raw)}catch(e){return status('URL inválida.')}
+if(u.protocol!=='https:'||u.hostname!=='orbispatches.com'||!/^\/CUSA[0-9]{5}\/?$/i.test(u.pathname))return status('Use a página de um CUSA no Orbis Patches.');
+const c=u.pathname.split('/')[1].toUpperCase();
+const region=prompt('Região confirmada na página (deixe vazio para manter a atual):',g.region||'');if(region===null)return;
+const cover=prompt('Cole a URL HTTPS da imagem confirmada na página (opcional):','');if(cover===null)return;
+if(cover){try{if(new URL(cover).protocol!=='https:')throw Error()}catch(e){return status('URL de imagem inválida.');}}
+if(!confirm('Aplicar a '+g.name+'?\nCUSA: '+c+'\nRegião: '+(region||g.region||'Não informada')+'\nCapa: '+(cover||'Manter atual')))return;
+$('cusa').value=c;if(region)$('region').value=region;if(cover)$('cover').value=cover;
+status('Dados preenchidos. Confira e aperte Salvar alterações; depois publique.');
+};
+})();
 </script>
