@@ -927,5 +927,22 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "0ad54c88-d8bc-44e7-b8c3-95154f6a9faa",
+    "name": "Nome do jogo",
+    "cusa": "CUSA12345",
+    "cover": "",
+    "category": "Aventura",
+    "region": "América",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
