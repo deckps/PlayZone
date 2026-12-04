@@ -163,7 +163,7 @@ public class MainActivity extends Activity {
                     boolean approvedShare = "https".equalsIgnoreCase(uri.getScheme()) && "mocha.my".equalsIgnoreCase(uri.getHost()) && uri.getPath()!=null && uri.getPath().matches("/share/[A-Za-z0-9_-]+/?");
                     if (!approvedShare || !"https".equalsIgnoreCase(download.getScheme()) || server == null || !server.toLowerCase(java.util.Locale.ROOT).endsWith(".mochaprox.li")) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                            .setMessage("Origem não aprovada. Use um compartilhamento autorizado do Mocha.")
+                            .setMessage("Diagnóstico de hospedagem\nPágina: " + uri.getHost() + "\nServidor: " + (server == null ? "indisponível" : server) + "\nTipo: " + (mime == null ? "desconhecido" : mime) + "\nTamanho: " + (length < 0 ? "desconhecido" : length + " bytes") + "\nEnvio bloqueado: origem não aprovada.")
                             .setPositiveButton("OK",null).show();
                         return;
                     }
