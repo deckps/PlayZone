@@ -679,47 +679,11 @@ class="detail-background"></div>
 
 <div class="detail-content">
 
-<div class="detail-top">
-
-<button onclick="closeGame()">
-← Voltar
-</button>
-
-<div class="logo">
-DECK<span>'S</span>
-</div>
-
-</div>
-
-<div class="detail-header">
-
-<img id="detailCover" alt="Capa do jogo">
-
-<div class="detail-info">
-
-<span class="platform-tag">PS4</span>
-
-<h2 id="detailName"></h2>
-
-<p id="detailCategory"></p>
-
-<p id="detailLanguage"></p>
-
-<p id="detailCusa"></p>
-
-<p id="detailVersion"></p>
-
-</div>
-
-</div>
-
-<p id="detailDescription"
-class="description"></p>
-
-<div id="packageTabs"
-class="package-tabs"></div>
-
-<div id="gamePackages"></div>
+<div class="detail-top"><button onclick="closeGame()">‹ Voltar</button><button id="dkSound" hidden aria-label="Ativar ou silenciar música"></button></div>
+<span class="platform-tag">PS4</span><h2 id="detailName"></h2><p id="detailCategory"></p>
+<div class="detail-header"><img id="detailCover" alt="Capa do jogo"><div id="detailLanguage"></div></div>
+<p id="detailCusa" hidden></p><p id="detailVersion" hidden></p><p id="detailDescription" hidden></p>
+<div id="decksEditions"></div><div id="packageTabs" class="package-tabs"></div><div id="gamePackages"></div><div id="dkMedia"></div>
 
 </div>
 
@@ -825,3 +789,25 @@ body,#home{background:#08080a}#home.visible{padding:14px 14px 100px}#home .home-
 .decks-social{display:flex;justify-content:center;gap:7px;margin:5px 0 8px;flex-shrink:0}.decks-link{display:flex;align-items:center;justify-content:center;gap:5px;width:auto;min-width:0;min-height:40px;padding:7px 10px;border-radius:10px;color:white;font-size:12px;font-weight:700;box-shadow:inset 0 1px 2px #ffffff35,0 3px 0 #08080a}.decks-link svg{width:20px;height:20px;flex-shrink:0}.decks-link.x,.decks-link.site{background:linear-gradient(#303030,#101010);border:1px solid #555}.decks-link.discord{background:linear-gradient(#303363,#181826);border:1px solid #6669b4}.decks-link.telegram{background:linear-gradient(#17496b,#101f30);border:1px solid #329bd8}.decks-link:disabled{opacity:.65;cursor:default}.decks-site{display:flex;justify-content:center;margin:12px 0}.decks-site button{width:180px}#console.visible{position:fixed;inset:0 0 84px;overflow:auto;padding:12px 14px;box-sizing:border-box}#console section{padding:0!important;margin:0 auto!important}#console h2{margin:0 0 14px}#console .panel{padding:14px;margin:0 0 12px}#console .console-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#console .connection-title,#console #status{margin:0}#console .console-help{padding:12px;border:1px solid #403052;border-radius:12px;background:#15111e;margin-bottom:12px}#console summary{cursor:pointer;font-weight:700}#console .warning{margin:0;padding:12px}#console .warning p{margin:8px 0 0}#console .decks-version{margin:10px 0 12px}#catalog .emulator-grid .cover-box{aspect-ratio:1!important}
 </style><script>(function(){const old=renderGames;renderGames=function(){old.apply(this,arguments);const em=currentCategory==="Emuladores";document.getElementById("catalogOrder").style.display=(em||currentCategory==="Homebrews")?"none":"";document.getElementById("gameGrid").classList.toggle("emulator-grid",em)};renderGames();const buttons=[...document.querySelectorAll("[data-official]")];function apply(data){buttons.forEach(b=>{let u;try{u=new URL(data[b.dataset.official]);if(u.protocol!=="https:"||u.username||u.password)throw Error()}catch(e){b.disabled=true;return}b.disabled=false;b.onclick=()=>{try{PlayZone.openOfficialLink(u.href)}catch(e){alert("Atualize o aplicativo.")}}})}function refresh(){fetch("https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/official-links.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(apply).catch(()=>{})}refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});})();</script><style>#console .installer-hint{text-align:center;font-size:13px;line-height:1.5;color:#ccc;margin:16px 0 0}#console .decks-social{margin:14px 0 12px}#console .decks-site{margin:8px 0 12px}</style><style>#console .warning-more{margin-top:8px}#console .warning-more summary{color:#ff777e;font-size:12px;cursor:pointer}#console .warning-more[open] summary{font-size:0}#console .warning-more[open] summary:after{content:"Ler menos";font-size:12px}</style><style>#console .warning-more{margin-top:16px}#console .warning-more p{margin-top:16px;line-height:1.6}#console .warning-more summary{padding:4px 0}</style></body>
 </html>
+<style>
+#gameDetails{background:#100909!important;isolation:isolate}
+#gameDetails .detail-background{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;background-size:cover!important;background-position:57% center!important;opacity:1!important;z-index:-1!important}
+#gameDetails .detail-content{position:relative!important;padding:16px!important;max-width:480px;margin:auto;background:transparent!important}
+#gameDetails .detail-top{margin:0 0 24px!important;display:flex;justify-content:space-between}
+#gameDetails [hidden]{display:none!important}
+#gameDetails .platform-tag{display:inline-block;background:#151111cc;border:1px solid var(--accent);border-radius:9px;padding:5px 15px;font-weight:bold;color:white}
+#detailName{font-size:26px!important;margin:7px 0 2px!important;color:white}
+#detailCategory{display:inline-block;background:#393939;color:white!important;border:1px solid #555;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;margin:5px 0 0}
+#gameDetails .detail-header{display:flex!important;gap:12px;margin:13px 0;align-items:stretch;padding:0!important;background:none!important}
+#gameDetails #detailCover{width:94px!important;height:141px!important;object-fit:cover;border-radius:7px;border:1px solid var(--accent);flex:none}
+#detailLanguage{flex:1;min-width:0;height:141px;display:flex;flex-direction:column;justify-content:space-between;background:#160f10c9;border:1px solid #765050;border-radius:12px;padding:9px 10px;font-size:12px;color:white;line-height:1.2!important}
+.dk-row{display:flex;align-items:center;gap:5px;white-space:nowrap}.dk-value{margin-left:auto;overflow:hidden;text-overflow:ellipsis}.dk-icon,.dk-status{display:inline-flex;width:21px;height:21px;flex:none;color:var(--accent)}.dk-icon svg,.dk-status svg{width:100%;height:100%}.dk-status{margin-left:auto;width:19px;height:19px;filter:drop-shadow(0 0 2px currentColor)}.dk-status.yes{color:#39ce78}.dk-status.no{color:#ff4545}.dk-status.na,.dk-status.unknown{color:#a1a1aa}
+#gameDetails h3{font-size:17px;border-left:4px solid var(--accent);padding-left:9px;margin:23px 0 12px}
+.dk-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dk-choices small{display:block;color:#c9bcbc;margin-top:5px}
+#gameDetails .dk-choices button,#gameDetails .package-tabs button,#gameDetails .detail-top button,#gameDetails .full.red{min-height:48px;border:1px solid #635050;border-radius:11px;background:linear-gradient(#302727e8,#100c0cef);box-shadow:inset 0 1px 0 #ffffff24,0 4px 8px #0008;color:white;font-weight:650}
+#gameDetails .dk-choices button{min-height:64px}#gameDetails .dk-choices .selected,#gameDetails .package-tabs .selected,#gameDetails .full.red:not(:disabled),.dk-server{border:1px solid var(--accent)!important;background:linear-gradient(#ffffff20,#000b),var(--accent)!important;box-shadow:inset 0 1px 0 #ffffff44,0 4px 8px #0009}
+#gameDetails .package-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 10px}#gameDetails .package-tabs button{font-size:13px;padding:8px 3px}
+#gameDetails .package-card,.dk-about{background:#160f10c9;border:1px solid #765050;border-radius:12px;padding:12px}.dk-server{padding:15px;border-radius:11px;min-height:52px;font-weight:bold}.dk-server:after{content:"✓";float:right}#gameDetails .full.red{width:100%;min-height:54px;margin:12px 0;font-size:16px}.dk-about{margin-top:17px}.dk-about summary{cursor:pointer}.dk-about p{line-height:1.6}
+.dk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}.dk-media-page{flex:0 0 100%;min-width:0;display:grid;gap:9px;scroll-snap-align:start}.dk-dots{display:flex;justify-content:center;gap:9px;margin:12px 0}.dk-dots button{width:8px;height:8px;min-height:0;padding:0;border:0;border-radius:10px;background:#777}.dk-dots button.active{width:20px;background:var(--accent)}.dk-video,.dk-shot{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:#211717}.dk-video img,.dk-shot img{width:100%;height:100%;object-fit:cover}.dk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1px solid var(--accent);background:linear-gradient(#ffffff22,#000b),var(--accent);font-size:24px;color:white}.dk-gameplay{margin-top:10px;background:transparent;border:0;color:white}.dk-overlay{position:fixed;inset:0;z-index:999999;background:#000e;display:grid;place-items:center}.dk-overlay video,.dk-overlay img{max-width:100%;max-height:85vh}.dk-overlay button{position:absolute;top:16px;right:16px}
+@media(max-width:350px){#gameDetails #detailCover{width:84px!important;height:126px!important}#detailLanguage{height:126px;padding:8px 6px;font-size:11px}.dk-icon{width:17px;height:17px}}
+</style>
