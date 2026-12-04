@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);
         s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
+        s.setAllowContentAccess(true);
         s.setSaveFormData(false);
         s.setMixedContentMode(
             WebSettings.MIXED_CONTENT_NEVER_ALLOW
@@ -86,7 +86,9 @@ public class MainActivity extends Activity {
                         android.content.Intent.ACTION_GET_CONTENT
                     );
 
-                intent.setType("image/*");
+                String[] types = params.getAcceptTypes();
+                String type = types != null && types.length == 1 && types[0] != null && types[0].contains("/") ? types[0] : "*/*";
+                intent.setType(type);
                 intent.addCategory(
                     android.content.Intent.CATEGORY_OPENABLE
                 );
