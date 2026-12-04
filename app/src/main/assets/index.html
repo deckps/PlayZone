@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Link Games</title>
+<title>DECK'S</title>
 
 <style>
 *{box-sizing:border-box}
@@ -570,15 +570,15 @@ body,#home{background:#080809}#home.visible{padding:20px 16px 26px;justify-conte
 
 <div class="brand">
 <svg><use href="#gamepad"/></svg>
-<div class="logo">Link <span>Games</span></div>
+<div class="logo">DEC<span>K'S</span></div>
 </div>
 
 
 
 </div>
 
-<div class="hero premium-hero"><div class="hero-copy"><h1>Seu próximo jogo<br>começa aqui.</h1><p>Baixe jogos diretamente no seu PS4 usando apenas o celular.</p></div></div>
-<button class="console-shortcut" onclick="showPage('console')"><svg><use href="#linkIcon"/></svg><span class="action-copy" id="homeConsoleLabel">Conectar ao PS4</span><svg><use href="#arrowIcon"/></svg></button>
+<div class="hero premium-hero"><div class="decks-mark" aria-hidden="true">D<span>K</span></div><div class="hero-copy"><p>Baixe jogos diretamente no seu PS4 usando apenas o celular.</p></div></div>
+<button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span><svg><use href="#arrowIcon"/></svg></button>
 <div class="recent-heading"><h3 id="recentTitle">Novidades</h3><button aria-label="Ver catálogo" onclick="showPage('catalog')"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='Ação';renderCategories();renderGames()"><span>⚔</span>Ação</button><button onclick="showPage('catalog');currentCategory='Aventura';renderCategories();renderGames()"><span>◇</span>Aventura</button><button onclick="showPage('catalog');currentCategory='Terror';renderCategories();renderGames()"><span>☾</span>Terror</button><button onclick="showPage('catalog');currentCategory='Corrida';renderCategories();renderGames()"><span>⚑</span>Corrida</button></div>
 </div><!-- CATALOGO -->
 
@@ -676,7 +676,7 @@ AVISO IMPORTANTE
 </div>
 
 <p>
-Abra o <strong>Dark PKG Installer</strong> no seu PS4 para estabelecer a conexão com o Link Games.</p><p>Após escolher o jogo e confirmar que o download foi iniciado no PS4, você poderá fechar o Dark PKG Installer normalmente, sem interromper o download.
+Abra o <strong>Dark PKG Installer</strong> no seu PS4 para estabelecer a conexão com o DECK'S.</p><p>Após escolher o jogo e confirmar que o download foi iniciado no PS4, você poderá fechar o Dark PKG Installer normalmente, sem interromper o download.
 </p>
 
 </div>
@@ -707,7 +707,7 @@ Nenhum download em acompanhamento
 <strong>Downloads diretamente no PS4</strong>
 
 <p>
-Acompanhe o progresso pelo Link Games.
+Acompanhe o progresso pelo DECK'S.
 Você também pode consultar as notificações
 do seu console.
 </p>
@@ -767,7 +767,7 @@ class="detail-background"></div>
 </button>
 
 <div class="logo">
-Link <span>Games</span>
+DEC<span>K'S</span>
 </div>
 
 </div>
@@ -868,5 +868,22 @@ nav button.active svg{filter:drop-shadow(0 1px 3px #454a8a)}
 #home .brand svg,#home .logo span,#console .notice svg{color:#9999e8}
 #console .panel,#console .notice{background:#12131e;border-color:#30334a}
 #console input:focus,#catalog input:focus{border-color:#6864ac}
-</style><script>(function(){function feature(){var b=document.getElementById('featuredGame');var g=games.find(function(x){return /ghost of tsushima/i.test(x.name||x.title||'')&&x.cover});if(!g){b.hidden=true;return}b.hidden=false;document.getElementById('featuredName').textContent=g.name||g.title;b.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('+JSON.stringify(g.cover)+')';b.onclick=function(){openGame(g)}}var old=renderGames;renderGames=function(){old.apply(this,arguments);feature()};feature()})();</script></body>
+</style><script>(function(){function feature(){var b=document.getElementById('featuredGame');var g=games.find(function(x){return /ghost of tsushima/i.test(x.name||x.title||'')&&x.cover});if(!g){b.hidden=true;return}b.hidden=false;document.getElementById('featuredName').textContent=g.name||g.title;b.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('+JSON.stringify(g.cover)+')';b.onclick=function(){openGame(g)}}var old=renderGames;renderGames=function(){old.apply(this,arguments);feature()};feature()})();</script><style>
+body,#home{background:#09080d}
+#home .premium-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:230px;background:radial-gradient(ellipse at 50% 35%,#39205e,#15101f 55%,#09080d 85%);border:1px solid #39294f}
+#home .premium-hero p{max-width:290px;color:#ddd5e8;font-size:15px}
+.decks-mark{font-size:92px;font-weight:900;font-style:italic;letter-spacing:-12px;padding-right:12px;color:#f5f3fa;line-height:1.1;margin-bottom:20px;text-shadow:0 3px #a6a0b4,0 7px #4b4359,0 12px 20px #000}
+.decks-mark span{color:#a86bff;text-shadow:0 3px #6d35b3,0 7px #3d2066,0 12px 20px #000}
+#home .logo span,.detail-top .logo span,#home .brand svg{color:#a86bff}
+#home .decks-explore,#console .connect-button:not(.connected),#catalog .categories button.selected{width:100%;background:linear-gradient(180deg,#8550d2,#542994 60%,#35195c)!important;border:1px solid #a16ce5!important;color:#fff;box-shadow:inset 0 1px 0 #ffffff35,0 4px 0 #211039,0 7px 15px #0008}
+#home .decks-explore{display:flex;align-items:center}
+#catalog .cover-box,#catalog #gameSearch,#home .featured-game{border-color:#44305d}
+#catalog .catalog-heading{border-left-color:#9b61ed}
+nav{background:linear-gradient(#1c1529,#0d0a13);border-color:#39294f}nav button.active{color:#b98aff}
+#gameDetails .detail-header{align-items:flex-start;gap:16px}
+#gameDetails .detail-header img{width:35%;max-width:150px;border-radius:9px;border:1px solid #ffffff30}
+#gameDetails .description:not(:empty){padding:14px;border:1px solid #ffffff24;border-radius:12px;background:#101016d9}
+#gameDetails .detail-top .logo{font-size:22px}
+#gameDetails .package-card{border-radius:12px;background:#121117e8}
+</style></body>
 </html>
