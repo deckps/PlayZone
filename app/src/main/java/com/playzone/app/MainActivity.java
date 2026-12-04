@@ -397,6 +397,38 @@ public class MainActivity extends Activity {
     }
 
     public class ConsoleBridge {
+        @JavascriptInterface public void openYoutubeTrailer(String id) {
+            if(id==null || !id.matches("[A-Za-z0-9_-]{11}")) return;
+            runOnUiThread(() -> {
+                android.app.Dialog dialog=new android.app.Dialog(MainActivity.this);
+                android.widget.LinearLayout layout=new android.widget.LinearLayout(MainActivity.this);
+                layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+                layout.setBackgroundColor(Color.BLACK);
+                android.widget.Button close=new android.widget.Button(MainActivity.this);
+                close.setText("Fechar trailer");
+                close.setOnClickListener(v -> dialog.dismiss());
+                WebView player=new WebView(MainActivity.this);
+                player.setBackgroundColor(Color.BLACK);
+                player.getSettings().setJavaScriptEnabled(true);
+                player.getSettings().setDomStorageEnabled(true);
+                player.getSettings().setAllowFileAccess(false);
+                player.getSettings().setAllowContentAccess(false);
+                player.setWebChromeClient(new WebChromeClient());
+                player.setWebViewClient(new WebViewClient(){
+                    @Override public boolean shouldOverrideUrlLoading(WebView view,String url){return true;}
+                });
+                layout.addView(close);
+                layout.addView(player,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+                dialog.setContentView(layout);
+                dialog.setOnDismissListener(d -> {player.stopLoading();player.destroy();webView.evaluateJavascript("if(window.dkTrailerClosed){window.dkTrailerClosed();window.dkTrailerClosed=null;}",null);});
+                dialog.show();
+                if(dialog.getWindow()!=null)dialog.getWindow().setLayout(-1,-1);
+                String origin="https://"+getPackageName();
+                String html="<html><head><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='referrer' content='strict-origin-when-cross-origin'></head><body style='margin:0;background:black;display:grid;place-items:center;height:100vh'><iframe title='YouTube trailer' style='width:100%;aspect-ratio:16/9;border:0' src='https://www.youtube.com/embed/"+id+"?playsinline=1' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen></iframe></body></html>";
+                player.loadDataWithBaseURL(origin,html,"text/html","UTF-8",null);
+            });
+        }
+
         @JavascriptInterface public String getAppVersion() { try { return getPackageManager().getPackageInfo(getPackageName(),0).versionName; } catch(Exception e) { return ""; } }
         @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
         @JavascriptInterface public void openOfficialLink(String url) {
