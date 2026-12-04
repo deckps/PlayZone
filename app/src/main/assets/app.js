@@ -32,6 +32,7 @@ function showPage(page) {
     if (el("nav-" + page)) el("nav-" + page).classList.add("active");
 
     window.scrollTo(0, 0);
+    updateCatalogTop();
 
     if (page === "catalog") { renderGames(); refreshOnlineCatalog(); }
     if (page === "transfers") renderHistory();
@@ -74,6 +75,7 @@ function renderCategories() {
  var heading=el("catalogHeading");if(heading)heading.textContent=currentCategory==="PS4"||currentCategory==="PS2"?"Jogos de "+currentCategory:currentCategory;
  el("gameSearch").placeholder="Pesquisar "+(currentCategory==="PS4"||currentCategory==="PS2"?"jogos de "+currentCategory:currentCategory.toLowerCase())+"...";
 }
+var catalogItems=[], catalogLoaded=0, catalogObserver=null;
 function renderGames() {
     var grid = el("gameGrid");
     var search = normalizeText(el("gameSearch").value);
@@ -90,7 +92,24 @@ function renderGames() {
     setText("emptyCatalog", filtered.length
         ? "" : catalogError || "Nenhum jogo encontrado.");
 
-    filtered.forEach(function(game) {
+    catalogItems=filtered; catalogLoaded=0;
+    if(catalogObserver)catalogObserver.disconnect();
+    appendCatalogBatch();
+    var sentinel=el("catalogSentinel");
+    if(!sentinel){
+      sentinel=document.createElement("button");sentinel.id="catalogSentinel";sentinel.textContent="Carregar mais jogos";sentinel.style.cssText="display:block;margin:18px auto 95px;background:#20152e;color:white;border:1px solid #a16aff;border-radius:12px;padding:12px";grid.after(sentinel);
+      sentinel.onclick=appendCatalogBatch;
+    }
+    sentinel.hidden=catalogLoaded>=catalogItems.length;
+    sentinel.style.display=sentinel.hidden?"none":"block";
+    if("IntersectionObserver" in window){catalogObserver=new IntersectionObserver(function(entries){if(entries.some(e=>e.isIntersecting)&&el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible"))appendCatalogBatch();},{rootMargin:"250px"});catalogObserver.observe(sentinel);}
+    if(!el("catalogTop")){var top=document.createElement("button");top.id="catalogTop";top.textContent="↑";top.setAttribute("aria-label","Voltar ao topo");top.style.cssText="position:fixed;right:16px;bottom:96px;z-index:30;background:#382052;color:white;border:1px solid #a16aff;border-radius:50%;width:44px;height:44px;font-size:24px;display:none";document.body.appendChild(top);top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};window.addEventListener("scroll",updateCatalogTop,{passive:true});}
+    updateCatalogTop();
+}
+function updateCatalogTop(){var t=el("catalogTop");if(t)t.style.display=el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible")&&window.scrollY>500?"block":"none";}
+function appendCatalogBatch(){
+    var grid=el("gameGrid");
+    catalogItems.slice(catalogLoaded,catalogLoaded+30).forEach(function(game) {
         var card = document.createElement("button");
         card.className = "game-card";
 
@@ -99,6 +118,8 @@ function renderGames() {
 
         if (game.cover) {
             var img = document.createElement("img");
+            img.loading = "lazy";
+            img.decoding = "async";
             img.src = game.cover;
             img.alt = game.name || game.title;
 
@@ -124,6 +145,9 @@ function renderGames() {
 
         grid.appendChild(card);
     });
+    catalogLoaded=Math.min(catalogLoaded+30,catalogItems.length);
+    var sentinel=el('catalogSentinel');if(sentinel){sentinel.hidden=catalogLoaded>=catalogItems.length;sentinel.style.display=sentinel.hidden?'none':'block';}
+    var count=el('catalogCount');if(count)count.textContent=catalogItems.length+' jogos';
 }
 
 function openGame(game) {
@@ -169,10 +193,12 @@ function openGame(game) {
 
     el("gameDetails").classList.add("visible");
     el("gameDetails").scrollTop = 0;
+    updateCatalogTop();
 }
 
 function closeGame() {
     el("gameDetails").classList.remove("visible");
+    updateCatalogTop();
 }
 
 function renderPackages(game, activeIndex) {
