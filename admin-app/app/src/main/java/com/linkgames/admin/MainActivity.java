@@ -210,6 +210,29 @@ public class MainActivity extends Activity {
             }
         }, "OrbisBrowser");
 
+        w.addJavascriptInterface(new Object() {
+            @JavascriptInterface public String search(String title) {
+                org.json.JSONArray out = new org.json.JSONArray();
+                if (title == null || title.trim().isEmpty() || title.length() > 200) return out.toString();
+                java.net.HttpURLConnection c = null;
+                try {
+                    c = (java.net.HttpURLConnection) new java.net.URL("https://store.steampowered.com/api/storesearch/?term=" + java.net.URLEncoder.encode(title, "UTF-8") + "&l=english&cc=US").openConnection();
+                    c.setConnectTimeout(8000); c.setReadTimeout(8000);
+                    try (java.io.InputStream in = c.getInputStream(); java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream()) {
+                        byte[] buf = new byte[4096]; int n;
+                        while ((n = in.read(buf)) != -1) { b.write(buf,0,n); if(b.size()>1000000) throw new java.io.IOException("Response too large"); }
+                        org.json.JSONArray items = new org.json.JSONObject(b.toString("UTF-8")).optJSONArray("items");
+                        if(items != null) for(int i=0;i<Math.min(10,items.length());i++){
+                            org.json.JSONObject item=items.getJSONObject(i); long id=item.optLong("id",0);
+                            if(id>0) out.put(new org.json.JSONObject().put("name",item.optString("name")).put("url","https://cdn.cloudflare.steamstatic.com/steam/apps/"+id+"/library_600x900.jpg"));
+                        }
+                    }
+                } catch(Exception e) { return "{\"error\":\"Falha na consulta Steam\"}"; }
+                finally { if(c!=null)c.disconnect(); }
+                return out.toString();
+            }
+        }, "SteamCover");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
