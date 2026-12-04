@@ -10,7 +10,16 @@
       "accent": "#799b87",
       "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/214490/library_hero.jpg"
     },
-    "editions": [],
+    "editions": [
+      {
+        "cusa": "CUSA48884",
+        "region": "EUR",
+        "updateVersion": "1.04",
+        "interfacePtBr": true,
+        "subPtBr": true,
+        "dubPtBr": null
+      }
+    ],
     "base": [],
     "updates": [],
     "dlcs": [],
@@ -482,10 +491,24 @@
       "accent": "#698999",
       "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_hero.jpg"
     },
-    "editions": [],
+    "editions": [
+      {
+        "cusa": "CUSA48884",
+        "region": "EUR",
+        "updateVersion": "1.04",
+        "interfacePtBr": true,
+        "subPtBr": true,
+        "dubPtBr": null
+      }
+    ],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "marvel-s-spider-man",
