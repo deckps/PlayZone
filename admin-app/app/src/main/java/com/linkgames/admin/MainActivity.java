@@ -202,6 +202,14 @@ public class MainActivity extends Activity {
 
         }, "CollectionBrowser");
 
+        w.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void open(String url) {
+                Uri u = Uri.parse(url);
+                if (!"https".equals(u.getScheme()) || !"orbispatches.com".equals(u.getHost())) return;
+                runOnUiThread(() -> { try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, u)); } catch (android.content.ActivityNotFoundException e) { android.widget.Toast.makeText(MainActivity.this, "Navegador indisponível", android.widget.Toast.LENGTH_SHORT).show(); } });
+            }
+        }, "OrbisBrowser");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
