@@ -2,7 +2,7 @@ plugins { id 'com.android.application' version '8.5.2' }
 android {
  namespace 'com.linkgames.admin'
  compileSdk 34
- defaultConfig { applicationId 'com.linkgames.admin'; minSdk 23; targetSdk 34; versionCode 1; versionName '1.0' }
+ defaultConfig { applicationId 'com.linkgames.admin'; minSdk 23; targetSdk 34; versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger(); versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '1') }
 }
 tasks.register('copyPanel', Copy) {
  from '../../admin/index.html'
