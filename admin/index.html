@@ -178,3 +178,48 @@ function load(){audio.pause();$('dtListen').textContent='Ouvir música';const g=
 $('dtVideo').onchange=paint;$('dtListen').onclick=()=>{if(!audio.paused){audio.pause();$('dtListen').textContent='Ouvir música';return}const u=safe($('dtMusic').value);if(!u)return status('Informe URL HTTPS da música.');audio.src=u;audio.play().then(()=>$('dtListen').textContent='Silenciar prévia').catch(()=>status('Não foi possível reproduzir a música.'))};$('dtReset').onclick=()=>{for(const [k,l,min,max,d] of fields)$('dt_'+k).value=d;paint()};$('dtSave').onclick=()=>{const g=current();if(!g)return status('Selecione um jogo.');const v=$('dtVideo').value.trim(),m=$('dtMusic').value.trim();if((v&&!safe(v))||(m&&!safe(m)))return status('Use URLs HTTPS.');g.theme={...(g.theme||{}),videoUrl:v};for(const [k] of fields)g.theme[k]=+$('dt_'+k).value;g.musicUrl=m;status('Tema salvo localmente. Publique o catálogo.')};const old=loadMeta;loadMeta=function(){old.apply(this,arguments);load()};load();const tile=document.createElement('button');tile.type='button';tile.innerHTML='<b>▶</b>Tema dinâmico';tile.onclick=()=>{showTab('personal');panel.scrollIntoView({block:'start'});paint()};$('adminTiles').append(tile);const nav=showTab;showTab=function(tab){audio.pause();video.pause();$('dtListen').textContent='Ouvir música';nav.apply(this,arguments)};document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.pause();video.pause();$('dtListen').textContent='Ouvir música'}});
 })();
 </script>
+<style>
+#adminTiles{grid-template-columns:1fr;gap:10px}
+#adminTiles button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;min-height:76px;width:100%}
+#adminTiles b{margin:0;text-align:center}
+#adminTiles strong,#adminTiles small{display:block}
+#adminTiles small{font-size:12px;line-height:1.4;color:#b8c5d6;margin-top:4px;font-weight:400}
+.dk-tool-page>section,.dk-tool-page>div{max-width:100%;box-sizing:border-box}
+</style>
+<script>
+(function(){
+const tiles=$('adminTiles'), gamePage=document.querySelector('[data-page="games"]');
+const tools=[
+ ['games','▦','Jogos','Consulte e edite informações, capas e capturas.'],
+ ['new','＋','Cadastrar jogo','Adicione um novo jogo ao catálogo.'],
+ ['packages','▣','Arquivos','Gerencie os pacotes autorizados, versões e tamanhos.'],
+ ['visual','◈','Fundo e cores','Personalize a imagem de fundo e a cor do jogo.'],
+ ['logo','◇','Logo e capa','Ajuste a arte, o logo transparente e sua posição.'],
+ ['dynamic','▶','Tema dinâmico','Configure vídeo, música e aparência do tema.'],
+ ['import','↓','Importação','Importe informações do catálogo.'],
+ ['links','↗','Links oficiais','Atualize os links oficiais do aplicativo.']
+];
+const panels={visual:$('themeFile').closest('div'),logo:$('logoEditor'),dynamic:$('dynamicThemeEditor')};
+const selectors={};
+for(const key of ['visual','logo','dynamic']){
+ const page=document.createElement('section');page.className='page dk-tool-page';page.dataset.page=key;page.hidden=true;
+ const heading=document.createElement('h2');heading.textContent=tools.find(t=>t[0]===key)[2];
+ const label=document.createElement('label');label.textContent='Selecione o jogo';
+ const search=document.createElement('input');search.type='search';search.placeholder='Pesquisar jogo';
+ const select=document.createElement('select');selectors[key]={select,search};
+ function populate(){const q=search.value.toLowerCase();select.replaceChildren();for(const g of games){const name=g.name||g.title||'';if(!String(name+' '+(g.cusa||'')).toLowerCase().includes(q))continue;const o=document.createElement('option');o.value=g.id;o.textContent=name;select.append(o)}select.value=$('game').value;if(select.selectedIndex<0)select.selectedIndex=-1}
+ search.oninput=populate;
+ select.onchange=()=>{const id=select.value;if(!id)return;$('search').value='';$('availability').value='all';filter();$('game').value=id;resetPackageForm();render();loadMeta()};
+ selectors[key].populate=populate;
+ page.append(heading,label,search,select,panels[key]);gamePage.after(page);
+}
+const previous=showTab;
+showTab=function(tab){previous(tab);if(selectors[tab]){selectors[tab].search.value='';selectors[tab].populate();window.scrollTo(0,0)}};
+tiles.replaceChildren();
+for(const [tab,icon,title,description] of tools){
+ const b=document.createElement('button');b.type='button';
+ const i=document.createElement('b');i.textContent=icon;
+ const copy=document.createElement('span'),t=document.createElement('strong'),d=document.createElement('small');t.textContent=title;d.textContent=description;copy.append(t,d);b.append(i,copy);b.onclick=()=>showTab(tab);tiles.append(b);
+}
+})();
+</script>
