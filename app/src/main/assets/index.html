@@ -811,3 +811,22 @@ body,#home{background:#08080a}#home.visible{padding:14px 14px 100px}#home .home-
 .dk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}.dk-media-page{flex:0 0 100%;min-width:0;display:grid;gap:9px;scroll-snap-align:start}.dk-dots{display:flex;justify-content:center;gap:9px;margin:12px 0}.dk-dots button{width:8px;height:8px;min-height:0;padding:0;border:0;border-radius:10px;background:#777}.dk-dots button.active{width:20px;background:var(--accent)}.dk-video,.dk-shot{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:#211717}.dk-video img,.dk-shot img{width:100%;height:100%;object-fit:cover}.dk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1px solid var(--accent);background:linear-gradient(#ffffff22,#000b),var(--accent);font-size:24px;color:white}.dk-gameplay{margin-top:10px;background:transparent;border:0;color:white}.dk-overlay{position:fixed;inset:0;z-index:999999;background:#000e;display:grid;place-items:center}.dk-overlay video,.dk-overlay img{max-width:100%;max-height:85vh}.dk-overlay button{position:absolute;top:16px;right:16px}
 @media(max-width:350px){#gameDetails #detailCover{width:84px!important;height:126px!important}#detailLanguage{height:126px;padding:8px 6px;font-size:11px}.dk-icon{width:17px;height:17px}}
 </style>
+<style>
+/* Mobile detail sizing: one outer gutter, bounded grid, independent background. */
+#gameDetails{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important}
+#gameDetails .detail-content{box-sizing:border-box!important;width:100%!important;max-width:480px!important;padding:16px 16px 28px!important;margin:0 auto!important;min-width:0}
+#gameDetails .detail-header.dk-art-layout{display:grid!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important;gap:10px!important;align-items:end!important;width:100%!important;min-width:0}
+#gameDetails .dk-art-left,#gameDetails .dk-art-right{min-width:0!important;max-width:100%!important}
+#gameDetails .dk-art-left #detailCover{display:block;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:2/3!important;object-fit:cover!important}
+#gameDetails .dk-art-right #detailName{box-sizing:border-box;min-width:0;max-width:100%;min-height:42px;font-size:clamp(15px,4.8vw,22px)!important;line-height:1.15;overflow-wrap:anywhere}
+#gameDetails .dk-art-right #detailName img{width:100%!important;max-width:100%!important;height:clamp(42px,14vw,65px)!important;object-fit:contain!important}
+#gameDetails .dk-art-right #detailLanguage{width:100%!important;min-width:0;min-height:0!important;height:auto!important;gap:6px;padding:8px 6px!important;font-size:clamp(10px,3vw,12px)!important}
+#gameDetails .dk-row{min-width:0;gap:4px;white-space:normal;align-items:center}
+#gameDetails .dk-row span:not(.dk-icon):not(.dk-status),#gameDetails .dk-row b{min-width:0;overflow-wrap:anywhere}
+#gameDetails .dk-value{text-align:right;white-space:normal;overflow:visible}
+#gameDetails .dk-icon,#gameDetails .dk-status{width:16px;height:16px}
+#gameDetails .package-tabs,#gameDetails .dk-choices,#gameDetails #gamePackages,#gameDetails #dkMedia{min-width:0;max-width:100%}
+#gameDetails .package-card{display:block!important;overflow-wrap:anywhere}
+#gameDetails .package-tabs button,#gameDetails .dk-choices button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(11px,3.4vw,13px)}
+#gameDetails .detail-background{pointer-events:none!important}
+</style>
