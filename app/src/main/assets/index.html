@@ -510,9 +510,15 @@ nav{grid-template-columns:repeat(3,1fr)}
 body,#home{background:#080809}#home.visible{padding:20px 16px 26px;justify-content:flex-start}.home-header{margin:6px 0 24px}.brand svg,.logo span,.hero h1 span{color:#a21746}.hero{position:relative;isolation:isolate;padding:22px 0 24px;min-height:220px}.hero-console{position:absolute;right:-20px;top:0;width:55%;height:100%;opacity:.65;z-index:-1;mask-image:linear-gradient(to right,transparent,black 45%)}.hero h1{font-size:clamp(23px,6.5vw,34px);max-width:85%;line-height:1.17}.hero h1 em{font-size:.76em;font-style:normal;color:#fff}.hero p{max-width:72%;font-size:13px;color:#c4b9bb}.explore,.red,.connect-button:not(.connected){background:#a21746;border:1px solid #a02853;color:white}.console-shortcut{background:#121214;border-color:#383030}.explore,.console-shortcut{justify-content:flex-start;gap:12px;padding:14px 12px;border-radius:12px;min-height:64px;text-align:left}.action-copy{flex:1;min-width:0;font-size:15px}.action-copy small{display:block;font-size:11px;font-weight:400;color:#dac6cc;margin-top:4px}.recent-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.recent-heading h3{margin:0;font-size:17px}.recent-heading button{background:none;border:0;padding:4px}.recent-games{display:flex;gap:9px;overflow-x:auto;min-height:80px}.recent-games .game-card{flex:0 0 27%;min-width:76px}.recent-games .cover-box{font-size:11px}.recent-games .empty{width:100%}nav{background:#101012;border-color:#29292c}nav button.active{color:#d74679}.panel,.notice,.package-card{background:#121214;border-color:#303034}.selected,.categories button.selected{background:#a21746!important;border-color:#a02853!important}.game-details{background:#080809}
 #home .hero{min-height:0;padding:12px 0 22px}#home .hero h1{max-width:100%;margin:0;font-size:clamp(24px,6.5vw,34px)}#home .hero h1 em{font-size:.85em}#home .console-shortcut{margin-top:0;min-height:52px;padding:12px 14px;background:#a21746;border-color:#a02853}#home .recent-heading{margin-top:24px}#home .home-header{margin-bottom:20px}#home .recent-games .game-card{flex-basis:30%}
 #catalog .catalog-heading{border-left:3px solid #a21746;padding-left:10px;margin-bottom:4px}#catalog .catalog-sub{color:#aaa;margin:0 0 16px;font-size:13px}#catalog .game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#catalog .cover-box{aspect-ratio:2/3;height:auto;border:1px solid #83244b;border-radius:8px;overflow:hidden}#catalog .cover-box img{width:100%;height:100%;object-fit:contain}#catalog .game-card{min-width:0}#catalog .categories button{border-radius:10px;background:#201418;border:1px solid #4b303a}#catalog .categories button.selected{background:#a21746}#catalog .catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;font-size:12px}#catalogOrder{background:#201418;color:white;border:1px solid #4b303a;border-radius:8px;padding:8px;font-size:12px}#catalog #gameSearch{border-radius:12px;border-color:#5e3546;background:#201216}</style>
-</head>
+<style>
+#dkSplash{position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#dkSplash[hidden]{display:none}#dkSplash video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}#dkSplash.playing video{opacity:1}#dkSplash.playing .dkMark{display:none}
+.dkMark{font-size:76px;font-weight:900;font-style:italic;letter-spacing:-10px;padding-right:10px;color:white}.dkMark span{color:#9147dc}
+#home{position:relative;isolation:isolate;overflow:hidden}#home .dkBackdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#08080c}#home .dkBackdrop video{width:100%;height:100%;object-fit:cover;filter:blur(9px) brightness(.45);transform:scale(1.08)}#home .dkBackdrop:after{content:"";position:absolute;inset:0;background:#09061155}
+#home .premium-hero{background:#0c081b66}
+</style></head>
 
-<body>
+<body><div id="dkSplash"><div class="dkMark" aria-label="DK">D<span>K</span></div><video id="dkIntro" playsinline preload="auto" src="decks_abertura_hd.mp4"></video></div>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 
@@ -564,7 +570,7 @@ body,#home{background:#080809}#home.visible{padding:20px 16px 26px;justify-conte
 
 <!-- INICIO -->
 
-<div id="home" class="page visible">
+<div id="home" class="page visible"><div class="dkBackdrop"><video id="dkBackground" muted loop playsinline preload="none" src="decks_abertura_hd.mp4"></video></div>
 
 <div class="home-header">
 
@@ -868,5 +874,15 @@ nav button.active svg{filter:drop-shadow(0 1px 3px #454a8a)}
 #home .brand svg,#home .logo span,#console .notice svg{color:#9999e8}
 #console .panel,#console .notice{background:#12131e;border-color:#30334a}
 #console input:focus,#catalog input:focus{border-color:#6864ac}
-</style><script>(function(){function feature(){var b=document.getElementById('featuredGame');var g=games.find(function(x){return /ghost of tsushima/i.test(x.name||x.title||'')&&x.cover});if(!g){b.hidden=true;return}b.hidden=false;document.getElementById('featuredName').textContent=g.name||g.title;b.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('+JSON.stringify(g.cover)+')';b.onclick=function(){openGame(g)}}var old=renderGames;renderGames=function(){old.apply(this,arguments);feature()};feature()})();</script></body>
+</style><script>(function(){function feature(){var b=document.getElementById('featuredGame');var g=games.find(function(x){return /ghost of tsushima/i.test(x.name||x.title||'')&&x.cover});if(!g){b.hidden=true;return}b.hidden=false;document.getElementById('featuredName').textContent=g.name||g.title;b.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('+JSON.stringify(g.cover)+')';b.onclick=function(){openGame(g)}}var old=renderGames;renderGames=function(){old.apply(this,arguments);feature()};feature()})();</script><script>(function(){
+var splash=document.getElementById('dkSplash'),intro=document.getElementById('dkIntro'),home=document.getElementById('home'),bg=document.getElementById('dkBackground'),done=false,timer;
+function sync(){if(done&&home.classList.contains('visible')&&!document.hidden){bg.play().catch(function(){});}else bg.pause();}
+function finish(){if(done)return;done=true;clearTimeout(timer);intro.pause();splash.hidden=true;sync();}
+intro.addEventListener('playing',function(){splash.classList.add('playing');});
+intro.addEventListener('ended',finish);intro.addEventListener('error',finish);
+new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',function(){if(document.hidden){intro.pause();}else if(!done){intro.play().catch(finish);}sync();});
+function start(){setTimeout(function(){if(done)return;timer=setTimeout(finish,60000);intro.play().catch(finish);},900);}
+if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+})();</script></body>
 </html>
