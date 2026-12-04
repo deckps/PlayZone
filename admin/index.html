@@ -82,4 +82,17 @@ $('cusa').value=c;if(region)$('region').value=region;if(cover)$('cover').value=c
 status('Dados preenchidos. Confira e aperte Salvar alterações; depois publique.');
 };
 })();
+</script><script>
+(function(){
+const section=document.createElement('section');section.className='page';section.dataset.page='games';section.hidden=true;
+section.innerHTML='<h2>Edições do jogo</h2><p>Metadados por CUSA. Os pacotes existentes não serão alterados.</p><select id="editionSelect"></select><label>CUSA</label><input id="editionCusa" placeholder="CUSA12345"><label>Região</label><input id="editionRegion"><label>Versão base</label><input id="editionBaseVersion"><label>Versão da atualização</label><input id="editionUpdateVersion"><div id="editionLanguages"></div><button id="editionSave">Salvar edição</button><button class="secondary" id="editionNew">Nova edição</button>';
+document.querySelector('[data-page="games"]').after(section);
+const fields=[['interfacePtBr','Interface PT-BR'],['subPtBr','Legendas PT-BR'],['dubPtBr','Dublagem PT-BR']];
+for(const [k,n] of fields){const l=document.createElement('label');l.textContent=n;const s=document.createElement('select');s.id='edition_'+k;for(const [v,t] of [['','Não informado'],['yes','Sim'],['no','Não'],['na','Não se aplica']]){const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)}$('editionLanguages').append(l,s)}
+function fill(e={}){$('editionCusa').value=e.cusa||'';$('editionRegion').value=e.region||'';$('editionBaseVersion').value=e.baseVersion||'';$('editionUpdateVersion').value=e.updateVersion||'';for(const [k] of fields)$('edition_'+k).value=e[k]===true?'yes':e[k]===false?'no':e[k]==='na'?'na':''}
+function refresh(){const g=current();$('editionSelect').replaceChildren();for(const e of (g?.editions||[])){const o=document.createElement('option');o.value=e.cusa;o.textContent=e.cusa+' — '+(e.region||'Região não informada');$('editionSelect').append(o)}fill((g?.editions||[])[0])}
+$('editionSelect').onchange=()=>fill((current()?.editions||[]).find(e=>e.cusa===$('editionSelect').value));$('editionNew').onclick=()=>fill();
+$('editionSave').onclick=()=>{const g=current();if(!g||!sha)return status('Carregue o catálogo e selecione um jogo.');const c=$('editionCusa').value.trim().toUpperCase();if(!/^CUSA[0-9]{5}$/.test(c))return status('CUSA inválido.');const e={cusa:c,region:$('editionRegion').value.trim(),baseVersion:$('editionBaseVersion').value.trim(),updateVersion:$('editionUpdateVersion').value.trim()};for(const [k] of fields){const v=$('edition_'+k).value;e[k]=v==='yes'?true:v==='no'?false:v==='na'?'na':null}g.editions=Array.isArray(g.editions)?g.editions:[];const i=g.editions.findIndex(x=>x.cusa===c);if(i<0)g.editions.push(e);else g.editions[i]={...g.editions[i],...e};refresh();$('editionSelect').value=c;fill(e);status('Edição salva localmente. Publique na aba Início.');};
+const old=loadMeta;loadMeta=function(){old.apply(this,arguments);refresh()};refresh();
+})();
 </script>
