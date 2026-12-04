@@ -211,7 +211,11 @@ public class MainActivity extends Activity {
                                         String raw=readStream(code>=400?c.getErrorStream():c.getInputStream());
                                         if(code!=200) throw new Exception("HTTP "+code);
                                         JSONObject result=new JSONObject(raw).getJSONObject("result");
-                                        if(!result.optBoolean("success")) throw new Exception(result.optString("error","Instalação recusada"));
+                                        if(!result.optBoolean("success")) {
+                                            String error = result.optString("error","Instalação recusada");
+                                            if (approvedNullTest) throw new Exception("EZ Remote: HTTP " + code + " (API respondeu)\nResultado da instalação: " + error + "\nServidor do arquivo: " + server + "\nMétodo remoto HEAD/GET: não informado pela API.");
+                                            throw new Exception(error);
+                                        }
                                     } finally {c.disconnect();}
                                     } else {
                                         throw new Exception("Reconecte o PS4 primeiro.");
