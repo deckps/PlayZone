@@ -131,4 +131,26 @@ const url='https://api.github.com/repos/nicolasantosps-dev/PlayZone/contents/off
 $('officialLoad').onclick=async()=>{if(busy||!sha)return status('Conecte e carregue o catálogo primeiro.');busy=true;loaded=false;$('officialSave').disabled=true;try{const r=await fetch(url+'?ref=main',{headers:headers(),cache:'no-store'});let data={};if(r.status===404)linkSha=null;else{if(!r.ok)throw Error('GitHub HTTP '+r.status);const f=await r.json();linkSha=f.sha;data=JSON.parse(atob(f.content.replace(/\s/g,'')))}keys.forEach(k=>$('official_'+k).value=data[k]||'');loaded=true;$('officialSave').disabled=false;status('Links carregados.')}catch(e){status(e.message)}finally{busy=false}};
 $('officialSave').onclick=async()=>{if(busy||!loaded)return;const data={};try{for(const k of keys){const v=$('official_'+k).value.trim();if(!v){data[k]='';continue}const u=new URL(v);if(u.protocol!=='https:'||u.username||u.password)throw Error('Use links HTTPS válidos.');data[k]=u.href}}catch(e){return status(e.message)}busy=true;$('officialSave').disabled=true;try{const body={message:'Update official DECKS links',branch:'main',content:btoa(JSON.stringify(data,null,2))};if(linkSha)body.sha=linkSha;const r=await fetch(url,{method:'PUT',headers:headers(),body:JSON.stringify(body)});if(!r.ok)throw Error('GitHub HTTP '+r.status+' — recarregue os links.');linkSha=(await r.json()).content.sha;status('Links publicados. Não é necessário recompilar o DECKS.')}catch(e){status(e.message)}finally{busy=false;$('officialSave').disabled=false}};
 })();
+</script><style>
+body{background:#101216;color:#f1f5f9}section{background:#1b2029;border-color:#34465e}main>h1{font-style:normal}main>h1 span{color:#60a5fa}button{background:linear-gradient(145deg,#245caa,#16365e);border-color:#60a5fa;box-shadow:0 0 9px #398cff30}button.secondary{background:#242a34;border-color:#46566c}#adminTiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}#adminTiles button{text-align:left;min-height:88px;background:#1b2029;border:1px solid #345783;padding:14px}#adminTiles b{display:block;color:#60a5fa;font-size:22px;margin-bottom:6px}#adminBack{width:auto}#adminConnection{color:#4ade80}nav{display:none}main{padding-bottom:30px}#status{bottom:8px}
+</style><script>
+(function(){
+const main=document.querySelector('main'), login=$('token').closest('section'), overview=$('countGames').closest('section'), pub=$('publish').closest('section'), gamesPage=$('game').closest('section'), bulk=$('bulkFile').closest('section'), links=$('official_x').parentElement.closest('div');
+main.querySelector('h1').innerHTML="DECK'S <span>Admin</span>";
+const subtitle=main.querySelector('small');subtitle.textContent='Gerenciamento do catálogo';
+const back=document.createElement('button');back.id='adminBack';back.className='secondary';back.textContent='‹ Painel';back.hidden=true;subtitle.after(back);
+const tiles=document.createElement('div');tiles.id='adminTiles';overview.append(tiles);
+const connection=document.createElement('p');connection.id='adminConnection';connection.textContent='● GitHub conectado';overview.prepend(connection);
+const linkPanel=$('official_x').closest('div');const linkSection=document.createElement('section');linkSection.dataset.page='links';linkSection.className='page';linkSection.hidden=true;pub.after(linkSection);linkSection.append(linkPanel);
+bulk.dataset.page='import';
+const oldShow=showTab;let connected=false;
+function navigate(tab){if(!connected)return;oldShow(tab);login.hidden=true;back.hidden=tab==='home';if(tab==='personal'){oldShow('games');login.hidden=true;back.hidden=false;document.querySelector('[data-meta=images]').click();$('themeFile')?.scrollIntoView({block:'center'});}}
+showTab=navigate;back.onclick=()=>navigate('home');
+for(const [label,icon,tab] of [['Jogos','▦','games'],['Cadastrar','＋','new'],['Arquivos','▣','packages'],['Personalização','◈','personal'],['Importação','↓','import'],['Links oficiais','↗','links']]){const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+icon+'</b>'+label;b.onclick=()=>navigate(tab);tiles.append(b)}
+const disconnect=document.createElement('button');disconnect.className='secondary';disconnect.textContent='Configurações · Desconectar';pub.append(disconnect);
+function lock(){connected=false;document.querySelectorAll('[data-page]').forEach(e=>e.hidden=true);login.hidden=false;back.hidden=true;}
+disconnect.onclick=()=>{if(!confirm('Desconectar? Alterações não publicadas serão perdidas.'))return;$('token').value='';sha='';games=[];filter();lock();status('Desconectado.');};
+const load=$('load').onclick;$('load').onclick=async()=>{if(busy)return;await load();if(sha){connected=true;navigate('home');}};
+lock();
+})();
 </script>
