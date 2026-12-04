@@ -1807,3 +1807,38 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
  document.getElementById("gamePackages").after(gallery);
  };
 })();
+
+/* DECK'S V2: edition-aware details, without changing download transport. */
+(function(){
+ const originalOpen=openGame, originalPackages=renderPackages;
+ const normalize=v=>{const m=String(v||"").trim().match(/^(?:CUSA\s*:?\s*)?(\d{5})$/i);return m?"CUSA"+m[1]:"";};
+ const status=v=>v===true?"✅":v===false?"❌":v==="na"?"Não se aplica":"Não informado";
+ let activeGame=null, selected=null, editions=[];
+ function list(g){
+   const map=new Map();
+   (Array.isArray(g.editions)?g.editions:[]).forEach(e=>{if(!e)return;const id=normalize(e.cusa);if(id&&!map.has(id))map.set(id,Object.assign({},e,{cusa:id}));});
+   const legacy=normalize(g.cusa);
+   if(legacy&&!map.has(legacy))map.set(legacy,{cusa:legacy,region:g.region,interfacePtBr:g.interfacePtBr,dubPtBr:g.dubPtBr,subPtBr:g.subPtBr});
+   ["base","updates","dlcs"].forEach(k=>(Array.isArray(g[k])?g[k]:[]).forEach(p=>{const id=normalize(p&&p.cusa);if(id&&!map.has(id))map.set(id,{cusa:id});}));
+   return Array.from(map.values());
+ }
+ function details(g){
+   const e=selected||g;
+   setText("detailCategory",g.category||"");
+   setText("detailLanguage",["Região: "+(e.region||"Não informado"),"Interface PT-BR: "+status(e.interfacePtBr),"Dublagem PT-BR: "+status(e.dubPtBr),"Legendas PT-BR: "+status(e.subPtBr)].join("\n"));
+   setText("detailCusa",selected?selected.cusa:"CUSA não informado");
+   setText("detailVersion",[e.baseVersion?"Base: "+e.baseVersion:"",e.updateVersion?"Update: "+e.updateVersion:""].filter(Boolean).join(" • "));
+   let root=el("decksEditions");
+   if(!root){root=makeElement("div","decks-editions");root.id="decksEditions";el("packageTabs").before(root);}
+   root.replaceChildren();
+   editions.forEach(e=>{const b=makeElement("button",e===selected?"selected":"",e.cusa+(e.region?" • "+e.region:""));b.setAttribute("aria-pressed",String(e===selected));b.onclick=()=>{selected=e;details(g);renderPackages(g,0);};root.appendChild(b);});
+ }
+ renderPackages=function(g,index){
+   if(g!==activeGame||!selected)return originalPackages(g,index);
+   const view=Object.assign({},g);
+   ["base","updates","dlcs"].forEach(k=>{view[k]=(Array.isArray(g[k])?g[k]:[]).filter(p=>p&&(normalize(p.cusa)===selected.cusa||(!p.cusa&&editions.length===1&&normalize(g.cusa)===selected.cusa)));});
+   return originalPackages(view,index);
+ };
+ openGame=function(g){activeGame=g;editions=list(g);selected=editions[0]||null;originalOpen(g);details(g);};
+ const css=document.createElement("style");css.textContent="#detailLanguage{white-space:pre-line;font-family:Arial,'Noto Color Emoji',sans-serif;line-height:1.7}.decks-editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.decks-editions:empty{display:none}.decks-editions button{font-size:12px;background:#18151e;border-color:#423454}.decks-editions button.selected{border-color:var(--accent)!important;background:#282032!important;color:white!important}";document.head.appendChild(css);
+})();
