@@ -1,8 +1,8 @@
-name: Build Link Games APK
+name: Build Decks APK
 
 on:
   push:
-    branches: [main]
+    branches: [decks-v2]
     paths:
       - 'app/**'
       - '*.gradle*'
@@ -49,7 +49,7 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/playzone.p12"
           test -s "$RUNNER_TEMP/playzone.p12"
 
-      - name: Sign Link Games APK
+      - name: Sign Decks APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.PLAYZONE_KEYSTORE_PASSWORD }}
         run: |
@@ -59,12 +59,12 @@ jobs:
             --ks-key-alias playzone \
             --ks-pass env:KEYSTORE_PASSWORD \
             --key-pass env:KEYSTORE_PASSWORD \
-            --out LinkGames.apk \
+            --out Decks.apk \
             app/build/outputs/apk/debug/app-debug.apk
 
       - name: Verify APK signature
         run: |
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs LinkGames.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs Decks.apk
 
       - name: Remove temporary keystore
         if: always()
@@ -73,13 +73,13 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: LinkGames-APK
-          path: LinkGames.apk
+          name: Decks-APK
+          path: Decks.apk
           if-no-files-found: error
 
       - name: Publish direct APK download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="linkgames-build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" LinkGames.apk --target "$GITHUB_SHA" --title "Link Games - Build ${GITHUB_RUN_NUMBER}" --notes "APK Android assinado." --latest
+          tag="decks-test-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" Decks.apk --target "$GITHUB_SHA" --title "Decks - Build ${GITHUB_RUN_NUMBER}" --notes "APK Android assinado." --prerelease --latest=false
