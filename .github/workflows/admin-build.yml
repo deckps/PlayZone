@@ -33,13 +33,13 @@ jobs:
           im = Image.open('admin-app/admindk.png').convert('RGB')
           root = Path('admin-app/app/src/main/res')
           for folder in root.glob('drawable*'):
-              for old in folder.glob('ic_launcher.*'):
+              for old in folder.glob('admindk_launcher.*'):
                   old.unlink()
           for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               folder = root / ('drawable-' + density)
               folder.mkdir(parents=True, exist_ok=True)
               icon = ImageOps.pad(im, (size,size), color='black', method=Image.Resampling.LANCZOS)
-              icon.save(folder / 'ic_launcher.png')
+              icon.save(folder / 'admindk_launcher.png')
           PY
       - run: gradle -p admin-app assembleDebug --stacktrace
       - name: Sign APK
