@@ -1,0 +1,51 @@
+name: Validate catalog covers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/validate-covers.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public Steam cover candidates
+        shell: python
+        run: |
+          import json, urllib.request, urllib.parse, re, unicodedata, time
+          def norm(s):
+              return ''.join(c for c in unicodedata.normalize('NFKD',s.casefold()) if c.isascii() and c.isalnum())
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'LinkGamesCatalogValidation/1.0'}),timeout=15) as r:
+                  return r.read(),r.headers.get('Content-Type','')
+          data=json.load(open('app/src/main/assets/games.json'))
+          games=data if isinstance(data,list) else data['games']
+          report=[]
+          for g in games:
+              if g.get('cover'): continue
+              name=g.get('name','')
+              row={'name':name,'status':'not_found'}
+              try:
+                  if name=='Nome do jogo': continue
+                  raw,_=get('https://store.steampowered.com/api/storesearch/?'+urllib.parse.urlencode({'term':name,'l':'english','cc':'us'}))
+                  matches=[x for x in json.loads(raw).get('items',[]) if norm(x.get('name',''))==norm(name) and x.get('type')=='app']
+                  if len(matches)==1:
+                      app=matches[0]['id']
+                      url=f'https://cdn.cloudflare.steamstatic.com/steam/apps/{app}/library_600x900.jpg'
+                      img,typ=get(url)
+                      if typ.startswith('image/') and img.startswith(bytes([255,216])):
+                          row.update(status='candidate',steam_id=app,cover=url,bytes=len(img))
+              except Exception as e:
+                  row.update(status='error',error=str(e))
+              report.append(row)
+              print(name,row['status'],flush=True)
+              time.sleep(0.5)
+          json.dump(report,open('cover-report.json','w'),ensure_ascii=False,indent=2)
+          print('Candidates:',sum(r['status']=='candidate' for r in report),'of',len(report))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cover-validation-report
+          path: cover-report.json
