@@ -1,5 +1,5 @@
 var games = [];
-var currentCategory = "Todos";
+var currentCategory = "PS4";
 var connected = false;
 var connecting = false;
 var remoteBusy = false;
@@ -57,38 +57,23 @@ function loadCatalog() {
     renderGames();
 }
 
-function renderCategories() {
-    var categories = [
-        "Todos", "Ação", "Aventura",
-        "RPG", "Esporte", "Corrida", "Terror"
-    ];
-
-    games.forEach(function(game) {
-        if (game.category &&
-            categories.indexOf(game.category) === -1) {
-            categories.push(game.category);
-        }
-    });
-
-    el("categories").innerHTML = "";
-
-    categories.forEach(function(category) {
-        var button = document.createElement("button");
-
-        button.textContent = category;
-        button.className = category === currentCategory
-            ? "selected" : "";
-
-        button.onclick = function() {
-            currentCategory = category;
-            renderCategories();
-            renderGames();
-        };
-
-        el("categories").appendChild(button);
-    });
+function platformCategory(game) {
+ var c=normalizeText(String(game.category||"")+" "+String(game.type||""));
+ if(c.includes("emulador")||c.includes("emulator"))return "Emuladores";
+ if(c.includes("homebrew"))return "Homebrews";
+ if(c.includes("aplicativo")||c.includes("application"))return "Aplicativos";
+ return /ps2|playstation 2/i.test(String(game.platform||game.category||""))?"PS2":"PS4";
 }
-
+function renderCategories() {
+ var root=el("categories");root.innerHTML="";
+ [["🎮","PS4"],["🎮","PS2"],["⚒","Homebrews"],["▦","Aplicativos"],["▣","Emuladores"]].forEach(function(pair){
+ var button=document.createElement("button"),icon=document.createElement("span");icon.textContent=pair[0];button.appendChild(icon);button.appendChild(document.createTextNode(pair[1]));
+ button.className=pair[1]===currentCategory?"selected":"";
+ button.onclick=function(){currentCategory=pair[1];renderCategories();renderGames();};root.appendChild(button);
+ });
+ var heading=el("catalogHeading");if(heading)heading.textContent=currentCategory==="PS4"||currentCategory==="PS2"?"Jogos de "+currentCategory:currentCategory;
+ el("gameSearch").placeholder="Pesquisar "+(currentCategory==="PS4"||currentCategory==="PS2"?"jogos de "+currentCategory:currentCategory.toLowerCase())+"...";
+}
 function renderGames() {
     var grid = el("gameGrid");
     var search = normalizeText(el("gameSearch").value);
@@ -99,7 +84,7 @@ function renderGames() {
         return normalizeText([game.name || game.title, game.cusa, ...["base","updates","dlcs"].flatMap(k => (Array.isArray(game[k]) ? game[k] : []).map(p => p.cusa))].filter(Boolean).join(" "))
             .indexOf(search) !== -1 &&
             (currentCategory === "Todos" ||
-            game.category === currentCategory);
+            platformCategory(game) === currentCategory);
     });
 
     setText("emptyCatalog", filtered.length
