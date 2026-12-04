@@ -127,21 +127,21 @@ public class MainActivity extends Activity {
                                     || (isAdvertisingHost(u));
                     }
                 });
-                android.app.Dialog dialog = new android.app.Dialog(this);
+                android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
                 android.widget.LinearLayout layout = new android.widget.LinearLayout(this);
                 layout.setOrientation(android.widget.LinearLayout.VERTICAL);
-                layout.setBackgroundColor(Color.parseColor("#080b12"));
-                layout.setPadding(12,12,12,12);
+                layout.setBackgroundColor(Color.parseColor("#09090b"));
+                layout.setPadding(0,0,0,0);
                 android.widget.TextView heading = new android.widget.TextView(this);
-                heading.setText("LINK GAMES  •  Navegador integrado");
-                heading.setTextColor(Color.parseColor("#449aff")); heading.setTextSize(19); heading.setPadding(12,12,12,12);
+                heading.setText("DECK\'S  •  Navegador integrado");
+                heading.setTextColor(Color.parseColor("#a16aff")); heading.setTextSize(19); heading.setPadding(12,12,12,12);
                 layout.addView(heading);
                 android.widget.TextView domain = new android.widget.TextView(this);
                 domain.setText(uri.getHost()); domain.setTextColor(Color.WHITE); domain.setPadding(12,8,12,8); layout.addView(domain);
                 android.widget.TextView connection = new android.widget.TextView(this);
-                connection.setText(validIp(consoleIp) ? "PlayStation 4 • Conectado" : "PlayStation 4 • Desconectado"); connection.setTextColor(Color.parseColor("#a5afc0")); connection.setPadding(12,8,12,8); layout.addView(connection);
+                connection.setText(validIp(consoleIp) && connectedPort != 0 ? "PlayStation 4 • Conectado" : "PlayStation 4 • Desconectado"); connection.setTextColor(Color.parseColor("#a5afc0")); connection.setPadding(12,8,12,8); layout.addView(connection);
                 android.widget.Button close = new android.widget.Button(this);
-                close.setText("Fechar navegador"); close.setTextColor(Color.WHITE); close.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#003791")));
+                close.setText("Fechar navegador"); close.setTextColor(Color.WHITE); close.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#542994")));
                 close.setOnClickListener(v -> dialog.dismiss());
                 layout.addView(close);
                 android.widget.LinearLayout toolbar = new android.widget.LinearLayout(this);
@@ -173,7 +173,7 @@ public class MainActivity extends Activity {
                     ipField.setText(consoleIp);
                     ipField.setEnabled(false);
                     new android.app.AlertDialog.Builder(this).setTitle("Enviar ao PS4?")
-                        .setMessage("Confirme que o pacote é autorizado. Mantenha o Dark PKG Installer aberto até o download iniciar.")
+                        .setMessage("Confirme que o pacote é autorizado. Mantenha o PKG Installer aberto até o download iniciar.")
                         .setView(ipField)
                         .setNegativeButton("Cancelar",null)
                         .setPositiveButton("Enviar",(confirm,which) -> {
@@ -224,6 +224,7 @@ public class MainActivity extends Activity {
                 dialog.setContentView(layout);
                 dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
                 dialog.show();
+                dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#09090b")));
                 dialog.getWindow().setLayout(-1,-1);
                 browser.loadUrl(uri.toString());
     }
@@ -396,6 +397,7 @@ public class MainActivity extends Activity {
     }
 
     public class ConsoleBridge {
+        @JavascriptInterface public String getAppVersion() { try { return getPackageManager().getPackageInfo(getPackageName(),0).versionName; } catch(Exception e) { return ""; } }
         @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
         @JavascriptInterface public void testBrowser() { runOnUiThread(() -> new android.app.AlertDialog.Builder(MainActivity.this).setTitle("Teste de download").setItems(new String[]{"Abrir navegador","Baixar Apollo no PS4"},(d,i)->{if(i==0) browserTest(); else new Thread(()->{try{queueTest(consoleIp,"https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg");}catch(Exception e){runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setMessage(e.getMessage()).setPositiveButton("OK",null).show());}}).start();}).show()); }
         @JavascriptInterface public void setPairingToken(String token) { pairingToken = token == null ? "" : token.trim(); }
