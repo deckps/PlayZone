@@ -67,7 +67,7 @@ function platformCategory(game) {
 }
 function renderCategories() {
  var root=el("categories");root.innerHTML="";
- [["🎮","PS4"],["🎮","PS2"],["⚒","Homebrews"],["▦","Aplicativos"],["▣","Emuladores"]].forEach(function(pair){
+ [["🎮","PS4"],["🎮","PS2"],["⚒","Homebrews"],["▣","Emuladores"]].forEach(function(pair){
  var button=document.createElement("button"),icon=document.createElement("span");icon.textContent=pair[0];button.appendChild(icon);button.appendChild(document.createTextNode(pair[1]));
  button.className=pair[1]===currentCategory?"selected":"";
  button.onclick=function(){currentCategory=pair[1];renderCategories();renderGames();};root.appendChild(button);
@@ -1852,4 +1852,41 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
  };
  openGame=function(g){activeGame=g;editions=list(g);selected=editions[0]||null;originalOpen(g);details(g);};
  const css=document.createElement("style");css.textContent="#detailLanguage{white-space:pre-line;font-family:Arial,'Noto Color Emoji',sans-serif;line-height:1.7}.decks-editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.decks-editions:empty{display:none}.decks-editions button{font-size:12px;background:#18151e;border-color:#423454}.decks-editions button.selected{border-color:var(--accent)!important;background:#282032!important;color:white!important}";document.head.appendChild(css);
+})();
+
+(function(){
+ const original=renderGames;
+ renderGames=function(){
+ const grid=el("gameGrid"),order=el("catalogOrder");
+ let area=el("homebrewSections");
+ if(!area){area=document.createElement("div");area.id="homebrewSections";grid.after(area);}
+ const special=currentCategory==="Homebrews";
+ area.hidden=!special;grid.style.display=special?"none":"";
+ order.style.visibility=special?"hidden":"visible";
+ if(!special){original.apply(this,arguments);return;}
+ if(catalogObserver)catalogObserver.disconnect();
+ const sentinel=el("catalogSentinel");if(sentinel)sentinel.style.display="none";
+ grid.replaceChildren();area.replaceChildren();setText("emptyCatalog","");
+ el("gameSearch").placeholder="Pesquisar homebrews e aplicativos...";
+ const q=normalizeText(el("gameSearch").value);
+ ["Homebrews","Aplicativos"].forEach(function(type,index){
+ const items=games.filter(g=>platformCategory(g)===type&&normalizeText(g.name||g.title).includes(q));
+ const section=document.createElement("section");section.className="hb-section";
+ if(index){const h=document.createElement("h2");h.className="catalog-heading";h.textContent=type;section.append(h);}
+ const track=document.createElement("div");track.className="hb-track";section.append(track);
+ const dots=document.createElement("div");dots.className="hb-dots";section.append(dots);
+ if(!items.length){const p=document.createElement("p");p.textContent="Nenhum item encontrado.";p.className="hb-empty";track.append(p);}
+ for(let i=0;i<items.length;i+=3){
+ const page=document.createElement("div");page.className="hb-page";
+ items.slice(i,i+3).forEach(g=>{const b=document.createElement("button");b.className="hb-card";const icon=document.createElement("div");icon.className="hb-icon";if(g.cover){const img=document.createElement("img");img.loading="lazy";img.src=g.cover;img.alt=g.name||g.title;img.onerror=()=>{img.remove();icon.textContent="▣"};icon.append(img)}else icon.textContent="▣";const label=document.createElement("span");label.textContent=g.name||g.title;b.append(icon,label);b.onclick=()=>openGame(g);page.append(b);});track.append(page);
+ const dot=document.createElement("button");dot.className=i===0?"active":"";dot.setAttribute("aria-label","Página "+(i/3+1));dot.onclick=()=>track.scrollTo({left:page.offsetLeft-track.offsetLeft,behavior:"smooth"});dots.append(dot);
+ }
+ dots.hidden=items.length<=3;
+ track.addEventListener("scroll",()=>{const n=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));Array.from(dots.children).forEach((d,i)=>d.classList.toggle("active",i===n));},{passive:true});
+ area.append(section);
+ });
+ };
+ const style=document.createElement("style");style.textContent="#home .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}#home .home-categories button{min-height:104px;font-size:14px}#home .home-categories button span{font-size:30px}#catalog .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hb-section{padding:12px 0 20px}.hb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}.hb-track::-webkit-scrollbar{display:none}.hb-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;scroll-snap-align:start}.hb-card{min-width:0;background:none;border:0;color:white;padding:0;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:12px}.hb-icon{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#202024;border-radius:12px;overflow:hidden;font-size:32px;color:#a16aff}.hb-icon img{width:100%;height:100%;object-fit:cover}.hb-dots{display:flex;justify-content:center;gap:6px;margin:15px 0}.hb-dots[hidden]{display:none}.hb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#555}.hb-dots button.active{background:#a16aff}.hb-empty{width:100%;text-align:center;color:#888;padding:35px 0}";document.head.append(style);
+ const home=document.querySelector(".home-categories");if(home){Array.from(home.children).filter(b=>b.textContent.includes("Aplicativos")).forEach(b=>b.remove());}
+ renderCategories();
 })();
