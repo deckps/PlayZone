@@ -233,6 +233,41 @@ public class MainActivity extends Activity {
             }
         }, "SteamCover");
 
+        w.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void open(String url) {
+                Uri u=Uri.parse(url);
+                if(!"https".equals(u.getScheme()) || u.getHost()==null) return;
+                runOnUiThread(()->{
+                    Dialog d=new Dialog(MainActivity.this);
+                    WebView page=new WebView(MainActivity.this);
+                    page.getSettings().setJavaScriptEnabled(true);
+                    page.getSettings().setDomStorageEnabled(true);
+                    page.getSettings().setAllowFileAccess(false);
+                    page.getSettings().setAllowContentAccess(false);
+                    page.setWebViewClient(new WebViewClient(){
+                        @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req){
+                            return !"https".equals(req.getUrl().getScheme()) || !u.getHost().equals(req.getUrl().getHost());
+                        }
+                    });
+                    android.widget.LinearLayout layout=new android.widget.LinearLayout(MainActivity.this);
+                    layout.setOrientation(1);
+                    android.widget.Button read=new android.widget.Button(MainActivity.this);
+                    read.setText("Ler informações da página");
+                    layout.addView(read);
+                    layout.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+                    read.setOnClickListener(v->page.evaluateJavascript("document.body ? document.body.innerText.slice(0,50000) : ''", result->{
+                        try {
+                            String body=new org.json.JSONArray("["+result+"]").optString(0,"");
+                            if(body.trim().isEmpty())return;
+                            w.evaluateJavascript("window.receiveMetadata("+org.json.JSONObject.quote(body)+")",null);
+                            d.dismiss();
+                        } catch(Exception e){android.widget.Toast.makeText(MainActivity.this,"Falha na leitura",0).show();}
+                    }));
+                    d.setContentView(layout);d.setOnDismissListener(x->{page.stopLoading();page.destroy();});d.show();if(d.getWindow()!=null)d.getWindow().setLayout(-1,-1);page.loadUrl(url);
+                });
+            }
+        }, "MetadataBrowser");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
