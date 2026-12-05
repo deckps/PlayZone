@@ -111,4 +111,20 @@ let selectedId=null,creating=false,draft=null;const newButton=document.createEle
 const original=$('addGame').onclick;$('addGame').onclick=()=>{if(!draft)return original();const name=$('newName').value.trim();if(!sha||!name)return status('Informe o nome do jogo.');if(games.some(g=>String(g.name||g.title).trim().toLowerCase()===name.toLowerCase()))return status('Jogo já cadastrado. Use a aba Jogos.');const before=games.length;original();if(games.length===before+1){const g=games[games.length-1];Object.assign(g,draft);draft=null;preview.textContent='';loadMeta();const quick=[...$('editorCover').parentElement.querySelectorAll('button')].find(x=>x.textContent==='Buscar capa na Steam');if(quick)quick.click();}};
 })();
 </script>
+
+<script>
+(function(){
+const cover=$('cover');
+const label=document.createElement('label');label.textContent='Capa interna (vertical 2:3)';
+const field=document.createElement('input');field.id='detailCoverUrl';field.type='url';field.placeholder='https://...';
+const preview=document.createElement('img');preview.alt='Prévia da capa interna';preview.style.cssText='display:block;width:100px;aspect-ratio:2/3;object-fit:contain;border-radius:8px;margin:8px 0';preview.hidden=true;
+const note=document.createElement('small');note.textContent='Se ficar vazia, será usada a capa do catálogo.';
+cover.before(Object.assign(document.createElement('small'),{textContent:'Capa do catálogo (quadrada 1:1)'}));
+cover.parentElement.append(label,field,preview,note);
+function refresh(){const v=field.value.trim();preview.style.display=/^https:\/\//i.test(v)?'block':'none';if(preview.style.display==='block'){preview.hidden=false;preview.src=v;}else{preview.removeAttribute('src');preview.hidden=true;}}
+field.addEventListener('input',refresh);preview.onerror=()=>{preview.style.display='none';};
+const previousLoad=loadMeta;loadMeta=function(){previousLoad.apply(this,arguments);field.value=current()?.detailCover||'';refresh();};
+const previousSave=$('saveMeta').onclick;$('saveMeta').onclick=function(){const g=current();if(!g)return previousSave.apply(this,arguments);const v=field.value.trim();if(v){try{if(new URL(v).protocol!=='https:')throw Error();}catch(e){return status('Use uma URL HTTPS válida para a capa interna.');}}const name=$('gameName').value.trim(),c=$('cusa').value.trim().toUpperCase();if(!name||(c&&!/^CUSA[0-9]{5}$/.test(c)))return previousSave.apply(this,arguments);const values=[$('cover').value.trim(),...$('screenshots').value.split(/\r?\n/).map(x=>x.trim()),$('trailerUrl').value.trim(),$('trailerCover').value.trim()];if(values.some(x=>x&&!/^https:\/\//i.test(x)))return previousSave.apply(this,arguments);g.detailCover=v;return previousSave.apply(this,arguments);};
+})();
+</script>
 </html>
