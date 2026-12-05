@@ -9,4 +9,18 @@ export default {async fetch(req,env){const u=new URL(req.url),secret=env.ADMIN_P
 if(u.pathname==='/login'&&req.method==='POST'){if(!sameOrigin)return new Response('Forbidden',{status:403,headers});if(Number(req.headers.get('Content-Length')||0)>4096)return new Response('Too large',{status:413,headers});let p;try{p=String((await req.formData()).get('password')||'')}catch{return login('Solicitação inválida.',400)}if(!equal(await mac(secret,p),await mac(secret,secret)))return login('Senha incorreta.',401);const v=String(Date.now()+3600000)+'.'+crypto.randomUUID();return new Response(null,{status:303,headers:{...headers,Location:'/','Set-Cookie':cookie(v+'.'+await mac(secret,v),3600)}})}
 if(u.pathname==='/logout'&&req.method==='POST'&&sameOrigin)return new Response(null,{status:303,headers:{...headers,Location:'/','Set-Cookie':cookie('',0)}});
 const raw=(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-lg_session=([^;]+)/)?.[1]||'';const [exp,nonce,sig]=raw.split('.');if(!exp||!nonce||!sig||Number(exp)<=Date.now()||!equal(sig,await mac(secret,exp+'.'+nonce)))return login();
+if(u.pathname==='/api/sgdb'&&req.method==='GET'){
+const reply=(data,status=200)=>Response.json(data,{status,headers});
+if(!env.SGDB_API_KEY)return reply({error:'SteamGridDB não configurado'},503);
+const kind=u.searchParams.get('kind'),id=u.searchParams.get('id')||'',name=(u.searchParams.get('name')||'').trim();
+let endpoint;
+if(kind==='search'&&name.length>0&&name.length<=150)endpoint='/search/autocomplete/'+encodeURIComponent(name);
+else if(/^[0-9]{1,12}$/.test(id)&&['cover','clean','logo','background'].includes(kind)){
+const routes={cover:'grids',clean:'grids',logo:'logos',background:'heroes'};
+endpoint='/'+routes[kind]+'/game/'+id;
+if(kind==='cover'||kind==='clean')endpoint+='?dimensions=600x900';
+if(kind==='logo')endpoint+='?mimes=image%2Fpng';
+}else return reply({error:'Consulta inválida'},400);
+try{const r=await fetch('https://www.steamgriddb.com/api/v2'+endpoint,{headers:{Authorization:'Bearer '+env.SGDB_API_KEY},redirect:'error'});if(!r.ok)return reply({error:'SteamGridDB: '+r.status},502);const j=await r.json();return reply({data:Array.isArray(j.data)?j.data.slice(0,60):[]});}catch{return reply({error:'Falha na consulta'},502);}
+}
 if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers});if(u.pathname!=='/'&&u.pathname!=='/index.html')return new Response('Not found',{status:404,headers});const r=await env.ASSETS.fetch(new Request(new URL('/index.html',u),req));let h=new Headers(r.headers);for(const [k,v] of Object.entries(headers))h.set(k,v);h.set('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; form-action 'self'; frame-ancestors 'none'");return new Response(req.method==='HEAD'?null:(await r.text()).replace('</main>','<form method="post" action="/logout"><button class="secondary">Sair</button></form></main>'),{status:r.status,headers:h})}};
