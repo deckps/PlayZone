@@ -935,5 +935,21 @@ track.id='dkHomeThemes';cats.after(heading,track);
 heading.querySelector('button').onclick=function(){currentCategory='Temas';document.getElementById('gameSearch').value='';showPage('catalog');renderCategories();renderGames()};
 function themes(){track.replaceChildren();const list=games.filter(g=>platformCategory(g)==='Temas');list.slice(0,3).forEach(g=>{const b=document.createElement('button');b.setAttribute('aria-label',g.name||g.title||'Tema');if(g.cover){const img=document.createElement('img');img.src=g.cover;img.alt=g.name||g.title||'Tema';img.onerror=()=>{b.textContent=g.name||g.title||'Tema'};b.append(img)}else b.textContent=g.name||g.title||'Tema';b.onclick=()=>openGame(g);track.append(b)});if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Em breve, novos temas.';track.append(e)}}
 const old=renderGames;renderGames=function(){old.apply(this,arguments);themes()};themes();
+})();</script><style id="dkThemeCatalogStyle">
+#catalog.dk-themes #categories{display:none!important}
+#catalog.dk-themes #gameGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#catalog.dk-themes #gameGrid .cover-box{aspect-ratio:16/9!important;height:auto!important;max-height:none!important;width:100%!important}
+#catalog.dk-themes #gameGrid .cover-box img{width:100%;height:100%;object-fit:cover!important}
+#catalog.dk-themes #gameGrid .game-card{height:auto!important;min-width:0}
+#catalog.dk-themes #gameGrid .game-name{white-space:normal!important}
+#dkThemesBack{display:none;margin:0 0 8px;padding:8px 12px;border:1px solid #51465f;border-radius:10px;background:#211d29;color:white}
+#catalog.dk-themes #dkThemesBack{display:block}
+</style><script>(function(){
+const catalog=document.getElementById('catalog'),back=document.createElement('button'),search=document.getElementById('gameSearch');
+back.id='dkThemesBack';back.textContent='‹ Voltar';search.before(back);
+back.onclick=function(){currentCategory='PS4';search.value='';renderCategories();renderGames();showPage('home')};
+function sync(){const active=currentCategory==='Temas';catalog.classList.toggle('dk-themes',active);if(active){document.getElementById('catalogHeading').textContent='Temas';search.placeholder='Pesquisar temas...';const count=document.getElementById('catalogCount');if(count)count.textContent=catalogItems.length+' temas disponíveis';const empty=document.getElementById('emptyCatalog');if(empty&&!catalogItems.length)empty.textContent='Nenhum tema encontrado.'}}
+const old=renderGames;renderGames=function(){old.apply(this,arguments);sync()};sync();
+const nav=document.getElementById('nav-catalog');if(nav)nav.addEventListener('click',function(){if(currentCategory==='Temas'){currentCategory='PS4';search.value='';renderCategories();renderGames()}},true);
 })();</script></body>
 </html>
