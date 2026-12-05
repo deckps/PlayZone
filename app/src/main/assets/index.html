@@ -907,7 +907,7 @@ if(status)new MutationObserver(()=>{if(!pending)return;const msg=status.textCont
 #home .preview-banner{width:100%;height:auto;max-height:17vh;object-fit:contain;display:block}
 #home .hero-copy p{font-size:14px!important}
 #home .decks-explore{width:100%;margin:0!important;background:linear-gradient(135deg,#58209b,#14101e 60%,#401777)!important;border:1px solid #a76af5!important;box-shadow:inset 0 0 10px #9d4ee9!important}
-#home .recent-games{flex:0 1 auto!important;min-height:0!important;align-items:start!important}
+#home .recent-games{flex:0 0 auto!important;min-height:0!important;align-items:start!important;overflow:visible!important}
 #home .recent-games .game-card{height:auto!important}
 #home .recent-games .cover-box{aspect-ratio:1!important;height:auto!important;max-height:22vh!important}
 #home .recent-games img{width:100%;height:100%;object-fit:cover!important}
@@ -918,7 +918,7 @@ if(status)new MutationObserver(()=>{if(!pending)return;const msg=status.textCont
 #catalog #categories button.active{background:#382253!important;border-color:#a16aff!important}
 #catalog .cover-box{aspect-ratio:1!important}
 </style><style id="dkSquareHomeCategories">
-#home .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:min(100%, 40vh);align-self:center;margin-inline:auto!important}
+#home .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:min(100%, 28vh)!important;flex:0 0 auto!important;align-self:center;margin-inline:auto!important}
 #home .home-categories button{aspect-ratio:1!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:8px!important}
 #home .home-categories button svg{width:30px!important;height:30px!important;flex-shrink:0}
 </style>
