@@ -917,5 +917,10 @@ if(status)new MutationObserver(()=>{if(!pending)return;const msg=status.textCont
 #catalog #categories button{min-height:44px!important;background:linear-gradient(#25232d,#121116)!important}
 #catalog #categories button.active{background:#382253!important;border-color:#a16aff!important}
 #catalog .cover-box{aspect-ratio:1!important}
-</style></body>
+</style><style id="dkSquareHomeCategories">
+#home .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:min(100%, 40vh);align-self:center;margin-inline:auto!important}
+#home .home-categories button{aspect-ratio:1!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:8px!important}
+#home .home-categories button svg{width:30px!important;height:30px!important;flex-shrink:0}
+</style>
+</body>
 </html>
