@@ -1,5 +1,109 @@
 [
   {
+    "id": "514915ba-f585-4a70-b3c7-8493818522b2",
+    "name": "A Hat in Time",
+    "cusa": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA09267_aeeb81904f26c829c4f9ae6e62b7b455188c987401397f6a933c3d29dbbb7c88/icon0.webp",
+    "category": "",
+    "region": "América",
+    "description": "",
+    "size": "7.21 GiB",
+    "version": "1.04",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": []
+  },
+  {
+    "id": "edfeddb8-1c25-4579-8ec9-832dbbaf94b7",
+    "name": "A Plague Tale Innocence",
+    "cusa": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA10812_700f26e88ac07a7b5f1e3b9e67defab5e80ae46595d67f120111538dd6d76285/icon0.webp",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "35.59 GiB",
+    "version": "1.09",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": []
+  },
+  {
+    "id": "2c08d669-ae3a-466d-911d-d2559a27f6d3",
+    "name": "A Short Hike",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "0.29 GiB",
+    "version": "1.01",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "009c48a2-4fe7-421a-9e00-c1178eff68c5",
+    "name": "A Way Out",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "América",
+    "description": "",
+    "size": "16.21 GiB",
+    "version": "1.01",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "e6fcfe77-477a-4d87-b027-db3a544231bf",
+    "name": "ABZU",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "2.15 GiB",
+    "version": "1.01",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "aa11ff94-3f11-4444-ab8d-743d9d2286d7",
+    "name": "Alan Wake",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "28.38 GiB",
+    "version": "1.05",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "alien-isolation",
     "name": "Alien Isolation",
     "category": "Terror",
@@ -74,1076 +178,6 @@
     "subPtBr": null
   },
   {
-    "id": "assassin-s-creed-odyssey",
-    "name": "Assassin's Creed Odyssey",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#4386b8",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "assassin-s-creed-origins",
-    "name": "Assassin's Creed Origins",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d4ad65",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "assassin-s-creed-valhalla",
-    "name": "Assassin's Creed Valhalla",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#48a79c",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "bloodborne",
-    "name": "Bloodborne",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA00207_b260a65fde65b97d66e713ce724a0ea0e2a285245e69dfedc342fb166b6141b7/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#75464a",
-      "background": ""
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "cyberpunk-2077",
-    "name": "Cyberpunk 2077",
-    "category": "RPG",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA16496_04082f154e4ff80a4f11398deeb6eff577ddde8e83bdb72a0ed66516bfdbaa4c/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#e4d92e",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "dark-souls-iii",
-    "name": "Dark Souls III",
-    "category": "RPG",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA01368_642f2815e81d8233a1378a9d73b5189618f7c9be712dbc0dd5b815baa878b202/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#c58043",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "days-gone",
-    "name": "Days Gone",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA08966_49102a88ae60f97f7e553796ba515c23c03a27eb87bcea10d86bcbf4aef22a44/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#62796c",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "death-stranding",
-    "name": "Death Stranding",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA11260_ec035209f1ac1ef5e3082c345275ef6cb4aa13fc106be53d5ce910ec0fe33799/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#8d969c",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "detroit-become-human",
-    "name": "Detroit Become Human",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA08374_354b5178cdc7d8d3aeccfd5e56a977642cc5e76102a7e5a18133899c15fa0c8b/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#54a9dc",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222140/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "dirt-rally-2-0",
-    "name": "Dirt Rally 2.0",
-    "category": "Corrida",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/690790/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#e34a35",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/690790/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "dragon-ball-fighterz",
-    "name": "Dragon Ball FighterZ",
-    "category": "Luta",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA08870_28987d4ba4abfe5397b258e6e943daf87ef96422308469a5496d4f9c2f2726ea/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#ed8426",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/678950/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "dragon-ball-z-kakarot",
-    "name": "Dragon Ball Z Kakarot",
-    "category": "RPG",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA14655_52da11cef146b02a16495b34ba6bfd14eed755a377b6a34523f40e28a8fbfa21/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#f39128",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/851850/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "elden-ring",
-    "name": "Elden Ring",
-    "category": "RPG",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA18581_94493ef78ce7a75f1439f2eebb4d7b13cefbc118c767a850ea59221c1bcad469/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#c9ae62",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "ghost-of-tsushima",
-    "name": "Ghost of Tsushima",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA11456_e98d83330f4e3e7ce344735f94de87f29c540c974d92e6655a7eb09c8c92c3dd/icon0.webp",
-    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai.",
-    "theme": {
-      "accent": "#d5ae54",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "god-of-war",
-    "name": "God of War",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA07408_2f703466618017eb718816d70fd691d3cf17750d9552835ce22d40d6f31bf54d/icon0.webp",
-    "description": "",
-    "theme": {
-      "accent": "#b34b35",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "god-of-war-ragnarok",
-    "name": "God of War Ragnarök",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA34388_fbfa8ea903e2bf4db437e3ae7204cbe3757999214c1a35cb5c2e1652303c0ca8/icon0.webp",
-    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica.",
-    "theme": {
-      "accent": "#76b8e1",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "gran-turismo-7",
-    "name": "Gran Turismo 7",
-    "category": "Corrida",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA24767_b6db81259c01ffdaa2bc54b675244955979b0bd22fb01e39f703c85de1953c1b/icon0.webp",
-    "description": "Simulação de corrida com diversos carros e circuitos.",
-    "theme": {
-      "accent": "#448aff",
-      "background": ""
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "gta-v",
-    "name": "Grand Theft Auto V",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.orbispatches.com/titles/CUSA00411_740ae1bff010cfefc9eb213ff7307df452f884c0af46721ae732c3c4d8ed675a/icon0.webp",
-    "description": "Explore Los Santos em uma aventura de mundo aberto.",
-    "theme": {
-      "accent": "#65ad55",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "horizon-forbidden-west",
-    "name": "Horizon Forbidden West",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#db8b48",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "horizon-zero-dawn",
-    "name": "Horizon Zero Dawn",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#528ac4",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "injustice-2",
-    "name": "Injustice 2",
-    "category": "Luta",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#487eb8",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "little-nightmares",
-    "name": "Little Nightmares",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d4ae35",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [
-      {
-        "name": "Game Base",
-        "version": "5.05+",
-        "size": "2.38 GB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/77jo7bPJd_SwOg2x5i95DHP1xm-Uc_Of"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update",
-        "version": "v1.07",
-        "size": "1.44 GB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/Cjg_eZVqHoqViv4rQe7Tw4gkaGbPVjOm"
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLC",
-        "version": "",
-        "size": "",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/4MAZQcahwS31_JY3v6AAyTWi69DMno4X"
-      }
-    ],
-    "cusa": "CUSA05929",
-    "region": "USA",
-    "dubPtBr": false,
-    "subPtBr": true,
-    "dlcCollections": [
-      {
-        "name": "Coleção de DLCs",
-        "size": "8 MB",
-        "files": [
-          {
-            "name": "Little.Nightmares_CUSA05929_Fox.Mask_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Scarecrow.Sack_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Secrets.of.The.Maw.Expansion.Pass_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Tengu.Mask_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_The.Depths_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_The.Hideaway_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_The.Residence_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Upside-down.teapot_OPOISSO893.pkg"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "little-nightmares-ii",
-    "name": "Little Nightmares II",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#698999",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_hero.jpg"
-    },
-    "editions": [
-      {
-        "cusa": "CUSA48884",
-        "region": "EUR",
-        "updateVersion": "1.04",
-        "interfacePtBr": true,
-        "subPtBr": true,
-        "dubPtBr": null
-      }
-    ],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "",
-    "region": "",
-    "dubPtBr": null,
-    "subPtBr": null
-  },
-  {
-    "id": "marvel-s-spider-man",
-    "name": "Marvel's Spider-Man",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#df2029",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "marvel-s-spider-man-miles-morales",
-    "name": "Marvel's Spider-Man Miles Morales",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#dc243c",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "mortal-kombat-11",
-    "name": "Mortal Kombat 11",
-    "category": "Luta",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d9a32c",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "naruto-shippuden-ultimate-ninja-storm-4",
-    "name": "Naruto Shippuden Ultimate Ninja Storm 4",
-    "category": "Luta",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#f19a35",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "need-for-speed-heat",
-    "name": "Need for Speed Heat",
-    "category": "Corrida",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#e34391",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "need-for-speed-payback",
-    "name": "Need for Speed Payback",
-    "category": "Corrida",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1262580/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d1a255",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1262580/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "outlast",
-    "name": "Outlast",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/238320/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#526e46",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/238320/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "outlast-2",
-    "name": "Outlast 2",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/414700/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#945b42",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/414700/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "red-dead-redemption-2",
-    "name": "Red Dead Redemption 2",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
-    "description": "Explore o mundo aberto do Velho Oeste americano.",
-    "theme": {
-      "accent": "#e62929",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "resident-evil-2",
-    "name": "Resident Evil 2",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#bf2929",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "resident-evil-3",
-    "name": "Resident Evil 3",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d95d32",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "resident-evil-4",
-    "name": "Resident Evil 4",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
-    "description": "Uma experiência de ação e terror com Leon Kennedy.",
-    "theme": {
-      "accent": "#000659",
-      "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
-      "videoUrl": "",
-      "volume": 91,
-      "darkness": 35,
-      "blur": 6,
-      "logoShadow": 5,
-      "panelOpacity": 83
-    },
-    "editions": [],
-    "base": [],
-    "updates": [
-      {
-        "name": "Update",
-        "version": "v1.11",
-        "size": "13.37 GB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
-      }
-    ],
-    "dlcs": [],
-    "screenshots": [],
-    "cusa": "CUSA33387",
-    "region": "América",
-    "dubPtBr": true,
-    "subPtBr": true,
-    "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
-    "detailCover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/d970f3e7-1237-4efc-ac57-30bc4efd9ee4.jpg",
-    "titleLogo": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/dd0f9ac7-dace-4137-847d-be06ab21ac1e.jpg",
-    "logoTransform": {
-      "zoom": 100,
-      "x": 0,
-      "y": 0
-    },
-    "musicUrl": ""
-  },
-  {
-    "id": "resident-evil-7",
-    "name": "Resident Evil 7",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#bba16c",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "resident-evil-village",
-    "name": "Resident Evil Village",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#a49a78",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "sekiro-shadows-die-twice",
-    "name": "Sekiro Shadows Die Twice",
-    "category": "Ação",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#bd7245",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "street-fighter-v",
-    "name": "Street Fighter V",
-    "category": "Luta",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/310950/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#e4b242",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/310950/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "tekken-7",
-    "name": "Tekken 7",
-    "category": "Luta",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/389730/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d94738",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/389730/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "the-evil-within",
-    "name": "The Evil Within",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#ab3030",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "the-evil-within-2",
-    "name": "The Evil Within 2",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#b33a3a",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "the-last-of-us-part-ii",
-    "name": "The Last of Us Part II",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#739b50",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "the-last-of-us-remastered",
-    "name": "The Last of Us Remastered",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/covers/72bcf64a-1ece-4059-acfa-2ac00d808ca7.jpg",
-    "description": "Acompanhe Joel e Ellie em uma emocionante jornada de sobrevivência em um mundo pós-apocalíptico.",
-    "theme": {
-      "accent": "#65744d",
-      "background": ""
-    },
-    "editions": [],
-    "base": [
-      {
-        "name": "Game Base",
-        "version": "1.00",
-        "size": "40.53 GB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/p1KUQq9Fy2_VhX7wKyr7U7T5PENLXbp2"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update",
-        "version": "v1.11",
-        "size": "354.06 MB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/xJL_ZNJpImBP5GMI9M3dYmpB3wFTA5bK"
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLC",
-        "version": "Nov 2, 2026",
-        "size": "2.97 MB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/Z-VhiAxFjDqriA77rQQhv2RHNevk474j"
-      }
-    ],
-    "cusa": "CUSA00552",
-    "region": "USA",
-    "dubPtBr": true,
-    "subPtBr": true
-  },
-  {
-    "id": "the-witcher-3-wild-hunt",
-    "name": "The Witcher 3 Wild Hunt",
-    "category": "RPG",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#a53b35",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_hero.jpg"
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "uncharted-4",
-    "name": "Uncharted 4",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "",
-    "description": "",
-    "theme": {
-      "accent": "#bc9b68",
-      "background": ""
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "uncharted-the-lost-legacy",
-    "name": "Uncharted The Lost Legacy",
-    "category": "Aventura",
-    "platform": "PS4",
-    "cover": "",
-    "description": "",
-    "theme": {
-      "accent": "#cb9454",
-      "background": ""
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "until-dawn",
-    "name": "Until Dawn",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "",
-    "description": "",
-    "theme": {
-      "accent": "#788ea5",
-      "background": ""
-    },
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "0ad54c88-d8bc-44e7-b8c3-95154f6a9faa",
-    "name": "Nome do jogo",
-    "cusa": "CUSA12345",
-    "cover": "",
-    "category": "Aventura",
-    "region": "América",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "e6fcfe77-477a-4d87-b027-db3a544231bf",
-    "name": "ABZU",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "2.15 GiB",
-    "version": "1.01",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "514915ba-f585-4a70-b3c7-8493818522b2",
-    "name": "A Hat in Time",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "América",
-    "description": "",
-    "size": "7.21 GiB",
-    "version": "1.04",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "aa11ff94-3f11-4444-ab8d-743d9d2286d7",
-    "name": "Alan Wake",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "28.38 GiB",
-    "version": "1.05",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "edfeddb8-1c25-4579-8ec9-832dbbaf94b7",
-    "name": "A Plague Tale Innocence",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "35.59 GiB",
-    "version": "1.09",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "2c08d669-ae3a-466d-911d-d2559a27f6d3",
-    "name": "A Short Hike",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "0.29 GiB",
-    "version": "1.01",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
     "id": "74b6b8f9-4635-409c-a84a-b04301ad8af9",
     "name": "Assassin's Creed III",
     "cusa": "",
@@ -1190,6 +224,38 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "assassin-s-creed-odyssey",
+    "name": "Assassin's Creed Odyssey",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#4386b8",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "assassin-s-creed-origins",
+    "name": "Assassin's Creed Origins",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d4ad65",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -1263,18 +329,17 @@
     "dlcs": []
   },
   {
-    "id": "009c48a2-4fe7-421a-9e00-c1178eff68c5",
-    "name": "A Way Out",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "América",
-    "description": "",
-    "size": "16.21 GiB",
-    "version": "1.01",
+    "id": "assassin-s-creed-valhalla",
+    "name": "Assassin's Creed Valhalla",
+    "category": "Aventura",
     "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#48a79c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -1465,6 +530,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "bloodborne",
+    "name": "Bloodborne",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00207_b260a65fde65b97d66e713ce724a0ea0e2a285245e69dfedc342fb166b6141b7/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#75464a",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "17ce7ed2-0025-4b00-8031-d659cacafcde",
@@ -1892,6 +978,82 @@
     "dlcs": []
   },
   {
+    "id": "cyberpunk-2077",
+    "name": "Cyberpunk 2077",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA16496_04082f154e4ff80a4f11398deeb6eff577ddde8e83bdb72a0ed66516bfdbaa4c/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#e4d92e",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
+    "id": "73731a3a-0058-4284-ab42-602e8ab65290",
+    "name": "DARK SOULS",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "6.75 GiB",
+    "version": "1.03",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "1aaf31d1-1ab4-44cc-b0b1-4a643d9c7497",
+    "name": "DARK SOULS II",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "10.61 GiB",
+    "version": "1.02",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dark-souls-iii",
+    "name": "Dark Souls III",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA01368_642f2815e81d8233a1378a9d73b5189618f7c9be712dbc0dd5b815baa878b202/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#c58043",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "3815848d-7836-44fb-897c-6625ef17d0fb",
     "name": "Darksiders",
     "cusa": "",
@@ -1960,40 +1122,6 @@
     "dlcs": []
   },
   {
-    "id": "73731a3a-0058-4284-ab42-602e8ab65290",
-    "name": "DARK SOULS",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "6.75 GiB",
-    "version": "1.03",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "1aaf31d1-1ab4-44cc-b0b1-4a643d9c7497",
-    "name": "DARK SOULS II",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "10.61 GiB",
-    "version": "1.02",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
     "id": "90db639a-d91e-4855-b711-7d8911031ab3",
     "name": "DAVE THE DIVER",
     "cusa": "",
@@ -2009,6 +1137,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "days-gone",
+    "name": "Days Gone",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA08966_49102a88ae60f97f7e553796ba515c23c03a27eb87bcea10d86bcbf4aef22a44/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#62796c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "5df8e4a2-8994-4417-aee8-656eb4ca73e9",
@@ -2045,6 +1194,27 @@
     "dlcs": []
   },
   {
+    "id": "death-stranding",
+    "name": "Death Stranding",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA11260_ec035209f1ac1ef5e3082c345275ef6cb4aa13fc106be53d5ce910ec0fe33799/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#8d969c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "66cd430e-59c6-40f6-8465-e008fc4114ba",
     "name": "Death's Door",
     "cusa": "",
@@ -2062,6 +1232,27 @@
     "dlcs": []
   },
   {
+    "id": "detroit-become-human",
+    "name": "Detroit Become Human",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA08374_354b5178cdc7d8d3aeccfd5e56a977642cc5e76102a7e5a18133899c15fa0c8b/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#54a9dc",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222140/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "84d6fa54-e745-4670-af95-86a2d67fde9f",
     "name": "Devil May Cry 5",
     "cusa": "",
@@ -2074,6 +1265,22 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dirt-rally-2-0",
+    "name": "Dirt Rally 2.0",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/690790/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e34a35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/690790/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -2113,6 +1320,27 @@
     "dlcs": []
   },
   {
+    "id": "dragon-ball-fighterz",
+    "name": "Dragon Ball FighterZ",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA08870_28987d4ba4abfe5397b258e6e943daf87ef96422308469a5496d4f9c2f2726ea/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#ed8426",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/678950/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "0cd938b6-f870-4bf9-84e0-cf42cf908b2f",
     "name": "DRAGON BALL XENOVERSE 2",
     "cusa": "",
@@ -2128,6 +1356,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "dragon-ball-z-kakarot",
+    "name": "Dragon Ball Z Kakarot",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA14655_52da11cef146b02a16495b34ba6bfd14eed755a377b6a34523f40e28a8fbfa21/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#f39128",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/851850/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "61a72f3a-95a5-4eed-a5fb-ecf746c497ef",
@@ -2230,6 +1479,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "elden-ring",
+    "name": "Elden Ring",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA18581_94493ef78ce7a75f1439f2eebb4d7b13cefbc118c767a850ea59221c1bcad469/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#c9ae62",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "6bd9baa2-881d-4681-ab4a-269d898e1804",
@@ -2402,23 +1672,6 @@
     "dlcs": []
   },
   {
-    "id": "5035ea07-b669-4d7e-adc4-6b96befe54bf",
-    "name": "FINAL FANTASY XV",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "79.94 GiB",
-    "version": "1.29",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
     "id": "e2a2d147-a2f1-4d2f-8122-9b6f19ab1664",
     "name": "FINAL FANTASY X X-2",
     "cusa": "",
@@ -2428,6 +1681,23 @@
     "description": "",
     "size": "29.89 GiB",
     "version": "1.01",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "5035ea07-b669-4d7e-adc4-6b96befe54bf",
+    "name": "FINAL FANTASY XV",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "79.94 GiB",
+    "version": "1.29",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
@@ -2487,6 +1757,27 @@
     "dlcs": []
   },
   {
+    "id": "ghost-of-tsushima",
+    "name": "Ghost of Tsushima",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA11456_e98d83330f4e3e7ce344735f94de87f29c540c974d92e6655a7eb09c8c92c3dd/icon0.webp",
+    "description": "Explore o Japão feudal na jornada do samurai Jin Sakai.",
+    "theme": {
+      "accent": "#d5ae54",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "94e5cb98-98bd-4918-85e3-444a1ac245e2",
     "name": "Goat Simulator 3",
     "cusa": "",
@@ -2504,6 +1795,27 @@
     "dlcs": []
   },
   {
+    "id": "god-of-war",
+    "name": "God of War",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA07408_2f703466618017eb718816d70fd691d3cf17750d9552835ce22d40d6f31bf54d/icon0.webp",
+    "description": "",
+    "theme": {
+      "accent": "#b34b35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "2c09c9e2-6741-4d52-b946-abc4a0c6d2c2",
     "name": "God of War III",
     "cusa": "",
@@ -2519,6 +1831,69 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "god-of-war-ragnarok",
+    "name": "God of War Ragnarök",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA34388_fbfa8ea903e2bf4db437e3ae7204cbe3757999214c1a35cb5c2e1652303c0ca8/icon0.webp",
+    "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica.",
+    "theme": {
+      "accent": "#76b8e1",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
+    "id": "gran-turismo-7",
+    "name": "Gran Turismo 7",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA24767_b6db81259c01ffdaa2bc54b675244955979b0bd22fb01e39f703c85de1953c1b/icon0.webp",
+    "description": "Simulação de corrida com diversos carros e circuitos.",
+    "theme": {
+      "accent": "#448aff",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
+    "id": "gta-v",
+    "name": "Grand Theft Auto V",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00411_740ae1bff010cfefc9eb213ff7307df452f884c0af46721ae732c3c4d8ed675a/icon0.webp",
+    "description": "Explore Los Santos em uma aventura de mundo aberto.",
+    "theme": {
+      "accent": "#65ad55",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "abd24fe0-15fa-4b99-b18f-a0a7970d27e3",
@@ -2623,6 +1998,38 @@
     "dlcs": []
   },
   {
+    "id": "horizon-forbidden-west",
+    "name": "Horizon Forbidden West",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#db8b48",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "horizon-zero-dawn",
+    "name": "Horizon Zero Dawn",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#528ac4",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "5347e393-3fb9-4a97-b898-2e12a261fb10",
     "name": "Hotline Miami",
     "cusa": "",
@@ -2686,6 +2093,22 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "injustice-2",
+    "name": "Injustice 2",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#487eb8",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -2946,6 +2369,112 @@
     "dlcs": []
   },
   {
+    "id": "little-nightmares",
+    "name": "Little Nightmares",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d4ae35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "5.05+",
+        "size": "2.38 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/77jo7bPJd_SwOg2x5i95DHP1xm-Uc_Of"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.07",
+        "size": "1.44 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/Cjg_eZVqHoqViv4rQe7Tw4gkaGbPVjOm"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "version": "",
+        "size": "",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/4MAZQcahwS31_JY3v6AAyTWi69DMno4X"
+      }
+    ],
+    "cusa": "CUSA05929",
+    "region": "USA",
+    "dubPtBr": false,
+    "subPtBr": true,
+    "dlcCollections": [
+      {
+        "name": "Coleção de DLCs",
+        "size": "8 MB",
+        "files": [
+          {
+            "name": "Little.Nightmares_CUSA05929_Fox.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Scarecrow.Sack_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Secrets.of.The.Maw.Expansion.Pass_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Tengu.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Depths_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Hideaway_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Residence_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Upside-down.teapot_OPOISSO893.pkg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "little-nightmares-ii",
+    "name": "Little Nightmares II",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#698999",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/860510/library_hero.jpg"
+    },
+    "editions": [
+      {
+        "cusa": "CUSA48884",
+        "region": "EUR",
+        "updateVersion": "1.04",
+        "interfacePtBr": true,
+        "subPtBr": true,
+        "dubPtBr": null
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
+  },
+  {
     "id": "a136c747-338c-4ae2-acbf-090e70f83ece",
     "name": "LittleBigPlanet 3",
     "cusa": "",
@@ -3048,6 +2577,38 @@
     "dlcs": []
   },
   {
+    "id": "marvel-s-spider-man",
+    "name": "Marvel's Spider-Man",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#df2029",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "marvel-s-spider-man-miles-morales",
+    "name": "Marvel's Spider-Man Miles Morales",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#dc243c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "3c882dd7-16a4-4a0e-9267-ad96eb9364f9",
     "name": "METAL GEAR SOLID V",
     "cusa": "",
@@ -3116,6 +2677,22 @@
     "dlcs": []
   },
   {
+    "id": "mortal-kombat-11",
+    "name": "Mortal Kombat 11",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d9a32c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "dff310b6-e531-4b88-a6eb-d2b20d82434b",
     "name": "Mortal Kombat X",
     "cusa": "",
@@ -3150,6 +2727,22 @@
     "dlcs": []
   },
   {
+    "id": "naruto-shippuden-ultimate-ninja-storm-4",
+    "name": "Naruto Shippuden Ultimate Ninja Storm 4",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#f19a35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "8aac2898-e7cf-4f8e-ad91-453bf2fa2ceb",
     "name": "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS",
     "cusa": "",
@@ -3162,6 +2755,38 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "need-for-speed-heat",
+    "name": "Need for Speed Heat",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e34391",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "need-for-speed-payback",
+    "name": "Need for Speed Payback",
+    "category": "Corrida",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1262580/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d1a255",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1262580/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -3269,6 +2894,23 @@
     "dlcs": []
   },
   {
+    "id": "0ad54c88-d8bc-44e7-b8c3-95154f6a9faa",
+    "name": "Nome do jogo",
+    "cusa": "CUSA12345",
+    "cover": "",
+    "category": "Aventura",
+    "region": "América",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "ee598a43-3cbb-4c0a-a3e3-0d77fba48769",
     "name": "Outer Wilds",
     "cusa": "",
@@ -3281,6 +2923,38 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "outlast",
+    "name": "Outlast",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/238320/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#526e46",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/238320/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "outlast-2",
+    "name": "Outlast 2",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/414700/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#945b42",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/414700/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -3456,6 +3130,98 @@
     "dlcs": []
   },
   {
+    "id": "red-dead-redemption-2",
+    "name": "Red Dead Redemption 2",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
+    "description": "Explore o mundo aberto do Velho Oeste americano.",
+    "theme": {
+      "accent": "#e62929",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-2",
+    "name": "Resident Evil 2",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#bf2929",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-3",
+    "name": "Resident Evil 3",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d95d32",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-4",
+    "name": "Resident Evil 4",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
+    "description": "Uma experiência de ação e terror com Leon Kennedy.",
+    "theme": {
+      "accent": "#000659",
+      "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
+      "videoUrl": "",
+      "volume": 91,
+      "darkness": 35,
+      "blur": 6,
+      "logoShadow": 5,
+      "panelOpacity": 83
+    },
+    "editions": [],
+    "base": [],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.11",
+        "size": "13.37 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
+      }
+    ],
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "CUSA33387",
+    "region": "América",
+    "dubPtBr": true,
+    "subPtBr": true,
+    "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
+    "detailCover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/d970f3e7-1237-4efc-ac57-30bc4efd9ee4.jpg",
+    "titleLogo": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/dd0f9ac7-dace-4137-847d-be06ab21ac1e.jpg",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    },
+    "musicUrl": ""
+  },
+  {
     "id": "ed986821-9fbd-49f4-8fa5-aa84059d0d18",
     "name": "resident evil 4 (2005)",
     "cusa": "",
@@ -3502,6 +3268,22 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-7",
+    "name": "Resident Evil 7",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#bba16c",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -3558,6 +3340,22 @@
     "dlcs": []
   },
   {
+    "id": "resident-evil-village",
+    "name": "Resident Evil Village",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#a49a78",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "b7df81b5-5012-40f6-b88b-c2b4ec87642b",
     "name": "Rise of the Tomb Raider",
     "cusa": "",
@@ -3587,6 +3385,22 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "sekiro-shadows-die-twice",
+    "name": "Sekiro Shadows Die Twice",
+    "category": "Ação",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#bd7245",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -3830,23 +3644,6 @@
     "dlcs": []
   },
   {
-    "id": "525f6033-bc3b-4afd-8a6d-89a6140e8494",
-    "name": "Stardew Valley",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "América",
-    "description": "",
-    "size": "0.33 GiB",
-    "version": "1.62",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
     "id": "02155aae-9c8e-40b0-bdac-4be4ccf532ff",
     "name": "STAR WARS Jedi Fallen Order",
     "cusa": "",
@@ -3873,6 +3670,23 @@
     "description": "",
     "size": "48.53 GiB",
     "version": "1.03",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "525f6033-bc3b-4afd-8a6d-89a6140e8494",
+    "name": "Stardew Valley",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "América",
+    "description": "",
+    "size": "0.33 GiB",
+    "version": "1.62",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
@@ -3932,6 +3746,22 @@
     "dlcs": []
   },
   {
+    "id": "street-fighter-v",
+    "name": "Street Fighter V",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/310950/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#e4b242",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/310950/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "54f55972-fadf-48a3-a767-2ab8b440ac35",
     "name": "Streets of Rage 4",
     "cusa": "",
@@ -3966,23 +3796,6 @@
     "dlcs": []
   },
   {
-    "id": "60b86191-7665-41b0-973a-3e5f15fc4359",
-    "name": "Superliminal",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "América",
-    "description": "",
-    "size": "3.91 GiB",
-    "version": "1.07",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
     "id": "8526ab97-a5c6-43f0-90b6-eab471eb5e21",
     "name": "Super Meat Boy!",
     "cusa": "",
@@ -3992,6 +3805,23 @@
     "description": "",
     "size": "0.13 GiB",
     "version": "1.03",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "60b86191-7665-41b0-973a-3e5f15fc4359",
+    "name": "Superliminal",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "América",
+    "description": "",
+    "size": "3.91 GiB",
+    "version": "1.07",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
@@ -4012,6 +3842,22 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "tekken-7",
+    "name": "Tekken 7",
+    "category": "Luta",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/389730/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d94738",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/389730/library_hero.jpg"
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -4051,6 +3897,38 @@
     "dlcs": []
   },
   {
+    "id": "the-evil-within",
+    "name": "The Evil Within",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#ab3030",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-evil-within-2",
+    "name": "The Evil Within 2",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#b33a3a",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "6ac81ba5-9a0c-4ce3-a747-fdb46ec2fbea",
     "name": "The Forest",
     "cusa": "",
@@ -4083,6 +3961,66 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "the-last-of-us-part-ii",
+    "name": "The Last of Us Part II",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#739b50",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "the-last-of-us-remastered",
+    "name": "The Last of Us Remastered",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/covers/72bcf64a-1ece-4059-acfa-2ac00d808ca7.jpg",
+    "description": "Acompanhe Joel e Ellie em uma emocionante jornada de sobrevivência em um mundo pós-apocalíptico.",
+    "theme": {
+      "accent": "#65744d",
+      "background": ""
+    },
+    "editions": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "1.00",
+        "size": "40.53 GB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/p1KUQq9Fy2_VhX7wKyr7U7T5PENLXbp2"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.11",
+        "size": "354.06 MB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/xJL_ZNJpImBP5GMI9M3dYmpB3wFTA5bK"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "version": "Nov 2, 2026",
+        "size": "2.97 MB",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/Z-VhiAxFjDqriA77rQQhv2RHNevk474j"
+      }
+    ],
+    "cusa": "CUSA00552",
+    "region": "USA",
+    "dubPtBr": true,
+    "subPtBr": true
   },
   {
     "id": "60467a79-fee8-4a38-bb35-0ef024752c83",
@@ -4119,6 +4057,22 @@
     "dlcs": []
   },
   {
+    "id": "the-witcher-3-wild-hunt",
+    "name": "The Witcher 3 Wild Hunt",
+    "category": "RPG",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#a53b35",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_hero.jpg"
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "2e245900-82a1-4f69-b247-cd025372c067",
     "name": "Titanfall 2",
     "cusa": "",
@@ -4128,23 +4082,6 @@
     "description": "",
     "size": "39.07 GiB",
     "version": "1.13",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "56a8f882-c782-47c0-8936-1dff9c66b1b3",
-    "name": "Tomb Raider",
-    "cusa": "",
-    "cover": "",
-    "category": "",
-    "region": "Europa",
-    "description": "",
-    "size": "9.71 GiB",
-    "version": "1.01",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
@@ -4170,6 +4107,23 @@
     "dlcs": []
   },
   {
+    "id": "56a8f882-c782-47c0-8936-1dff9c66b1b3",
+    "name": "Tomb Raider",
+    "cusa": "",
+    "cover": "",
+    "category": "",
+    "region": "Europa",
+    "description": "",
+    "size": "9.71 GiB",
+    "version": "1.01",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "ede275e3-c6ce-460c-99c0-5180bb35ae88",
     "name": "Tony Hawk's Pro Skater 1+2",
     "cusa": "",
@@ -4182,6 +4136,38 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "uncharted-4",
+    "name": "Uncharted 4",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#bc9b68",
+      "background": ""
+    },
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "uncharted-the-lost-legacy",
+    "name": "Uncharted The Lost Legacy",
+    "category": "Aventura",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#cb9454",
+      "background": ""
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
@@ -4250,6 +4236,22 @@
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "until-dawn",
+    "name": "Until Dawn",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "",
+    "description": "",
+    "theme": {
+      "accent": "#788ea5",
+      "background": ""
+    },
+    "editions": [],
     "base": [],
     "updates": [],
     "dlcs": []
