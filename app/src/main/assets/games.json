@@ -694,8 +694,8 @@
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
     "description": "Uma experiência de ação e terror com Leon Kennedy.",
     "theme": {
-      "accent": "#397bea",
-      "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/60bcee70-bfd3-4c7b-89cb-20ca8a88a417.jpg",
+      "accent": "#000659",
+      "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
       "videoUrl": "",
       "volume": 91,
       "darkness": 35,
@@ -720,13 +720,13 @@
     "region": "América",
     "dubPtBr": true,
     "subPtBr": true,
-    "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/60bcee70-bfd3-4c7b-89cb-20ca8a88a417.jpg",
-    "detailCover": "",
+    "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
+    "detailCover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/d970f3e7-1237-4efc-ac57-30bc4efd9ee4.jpg",
     "titleLogo": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/dd0f9ac7-dace-4137-847d-be06ab21ac1e.jpg",
     "logoTransform": {
-      "zoom": 96,
-      "x": 3,
-      "y": -5
+      "zoom": 100,
+      "x": 0,
+      "y": 0
     },
     "musicUrl": ""
   },
