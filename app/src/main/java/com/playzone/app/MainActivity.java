@@ -30,11 +30,38 @@ public class MainActivity extends Activity {
     private static final int RPI_PORT = 8080;
     private static final int ORIGINAL_RPI_PORT = 12801;
     private volatile int connectedPort = 0;
+ 
+    private final java.util.concurrent.ScheduledExecutorService decksHeartbeat =
+        java.util.concurrent.Executors.newSingleThreadScheduledExecutor();
+
+    private void sendDecksHeartbeat() {
+        String host = consoleIp;
+        if (host.isEmpty() || connectedPort != RPI_PORT) return;
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL("http", host, RPI_PORT, "/decks/heartbeat").openConnection();
+            c.setConnectTimeout(1500);
+            c.setReadTimeout(1500);
+            c.setRequestMethod("GET");
+            c.getResponseCode();
+        } catch (Exception ignored) {
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        decksHeartbeat.shutdownNow();
+        super.onDestroy();
+    }
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        decksHeartbeat.scheduleWithFixedDelay(this::sendDecksHeartbeat, 0, 5, java.util.concurrent.TimeUnit.SECONDS);
 
         getWindow().setStatusBarColor(
             Color.parseColor("#101014")
