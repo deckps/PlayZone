@@ -694,8 +694,8 @@
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
     "description": "Uma experiência de ação e terror com Leon Kennedy.",
     "theme": {
-      "accent": "#b39a78",
-      "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/21d5aaac-8186-4a0e-94c1-8c7525498137.jpg"
+      "accent": "#397bea",
+      "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/f5bbf9e3-228f-483d-b1c5-1e2a655f5149.jpg"
     },
     "editions": [],
     "base": [],
@@ -714,7 +714,14 @@
     "region": "América",
     "dubPtBr": true,
     "subPtBr": true,
-    "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/21d5aaac-8186-4a0e-94c1-8c7525498137.jpg"
+    "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/f5bbf9e3-228f-483d-b1c5-1e2a655f5149.jpg",
+    "detailCover": "",
+    "titleLogo": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/dd0f9ac7-dace-4137-847d-be06ab21ac1e.jpg",
+    "logoTransform": {
+      "zoom": 96,
+      "x": 3,
+      "y": -5
+    }
   },
   {
     "id": "resident-evil-7",
