@@ -443,7 +443,97 @@ public class MainActivity extends Activity {
         } finally {c.disconnect();}
     }
 
+
+    private static final int FTP_PICK = 7341;
+    private String ftpHost;
+    private int ftpPort;
+    private boolean ftpBusy;
+    private void chooseFtp() {
+        if (ftpBusy) return;
+        android.widget.LinearLayout fields = new android.widget.LinearLayout(this);
+        fields.setOrientation(1); fields.setPadding(24,8,24,8);
+        android.widget.EditText ip = new android.widget.EditText(this);
+        ip.setSingleLine(true); ip.setHint("IP do PS4"); ip.setText(consoleIp);
+        android.widget.EditText port = new android.widget.EditText(this);
+        port.setInputType(2); port.setText("2121"); port.setHint("Porta FTP");
+        fields.addView(ip); fields.addView(port);
+        new android.app.AlertDialog.Builder(this).setTitle("Transferência FTP")
+            .setMessage("Ative o FTP no PS4. Envio anônimo, sem criptografia, pela rede local.")
+            .setView(fields).setNegativeButton("Cancelar",null).setPositiveButton("Selecionar PKG",(d,w)->{
+                try {
+                    String h=ip.getText().toString().trim(); int p=Integer.parseInt(port.getText().toString());
+                    if(!validIp(h)||p<1||p>65535) throw new Exception("IP ou porta inválidos");
+                    ftpHost=h; ftpPort=p;
+                    android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
+                    intent.setType("*/*"); intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+                    startActivityForResult(intent,FTP_PICK);
+                } catch(Exception e) { new android.app.AlertDialog.Builder(this).setMessage(e.getMessage()).setPositiveButton("OK",null).show(); }
+            }).show();
+    }
+    @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
+        super.onActivityResult(request,result,data);
+        if(request!=FTP_PICK||result!=RESULT_OK||data==null||data.getData()==null||ftpBusy)return;
+        final android.net.Uri file=data.getData();
+        String name=null; long size=-1;
+        try(android.database.Cursor c=getContentResolver().query(file,null,null,null,null)) {
+            if(c!=null&&c.moveToFirst()){
+                int n=c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME), z=c.getColumnIndex(android.provider.OpenableColumns.SIZE);
+                if(n>=0)name=c.getString(n); if(z>=0&&!c.isNull(z))size=c.getLong(z);
+            }
+        } catch(Exception ignored){}
+        if(name==null||!name.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")||name.contains("/")||name.contains("\\")||name.matches(".*[\\p{Cntrl}].*")){
+            new android.app.AlertDialog.Builder(this).setMessage("Selecione um arquivo .pkg válido.").setPositiveButton("OK",null).show();return;
+        }
+        final String filename=name, host=ftpHost; final int port=ftpPort; final long total=size;
+        new android.app.AlertDialog.Builder(this).setTitle("Enviar PKG autorizado?")
+            .setMessage(filename+"\nDestino: /data/pkg/\nMantenha o aplicativo aberto. Instalação manual.")
+            .setNegativeButton("Cancelar",null).setPositiveButton("Enviar",(d,w)->uploadFtp(file,filename,total,host,port)).show();
+    }
+    private void uploadFtp(android.net.Uri file,String filename,long total,String host,int port) {
+        if(ftpBusy)return; ftpBusy=true;
+        android.app.ProgressDialog progress=new android.app.ProgressDialog(this);
+        progress.setTitle("Transferência FTP");progress.setMessage("Conectando...");
+        progress.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);progress.setMax(100);
+        progress.setIndeterminate(total<=0);progress.setCancelable(false);progress.show();
+        new Thread(()->{
+            org.apache.commons.net.ftp.FTPClient ftp=new org.apache.commons.net.ftp.FTPClient();
+            String temp="decks-"+java.util.UUID.randomUUID()+".part"; boolean stored=false; String error=null;
+            try {
+                ftp.setConnectTimeout(5000);ftp.setDefaultTimeout(30000);ftp.setDataTimeout(java.time.Duration.ofSeconds(30));
+                ftp.setControlEncoding("UTF-8");ftp.connect(host,port);ftp.setSoTimeout(30000);
+                if(!org.apache.commons.net.ftp.FTPReply.isPositiveCompletion(ftp.getReplyCode())||!ftp.login("anonymous","anonymous@"))throw new Exception("Conexão FTP recusada");
+                ftp.enterLocalPassiveMode();ftp.setIpAddressFromPasvResponse(false);
+                if(!ftp.setFileType(org.apache.commons.net.ftp.FTP.BINARY_FILE_TYPE))throw new Exception("Modo binário recusado");
+                if(!ftp.changeWorkingDirectory("/data/pkg")){
+                    if(!ftp.changeWorkingDirectory("/data")||!ftp.makeDirectory("pkg")||!ftp.changeWorkingDirectory("pkg"))throw new Exception("Pasta /data/pkg indisponível");
+                }
+                if(ftp.listFiles(filename).length>0)throw new Exception("Já existe um arquivo com esse nome");
+                try(InputStream input=getContentResolver().openInputStream(file)){
+                    if(input==null)throw new Exception("Arquivo indisponível");
+                    OutputStream stream=ftp.storeFileStream(temp);if(stream==null)throw new Exception("Envio recusado");
+                    long sent=0,start=android.os.SystemClock.elapsedRealtime(),last=0;
+                    try(OutputStream out=stream){
+                        byte[] buffer=new byte[65536];int n;
+                        while((n=input.read(buffer))!=-1){
+                            out.write(buffer,0,n);sent+=n;long now=android.os.SystemClock.elapsedRealtime();
+                            if(now-last>=500){last=now;final long bytes=sent;final double speed=bytes/1048576.0/Math.max(0.001,(now-start)/1000.0);
+                                runOnUiThread(()->{if(total>0)progress.setProgress((int)Math.min(100,bytes*100.0/total));progress.setMessage(String.format(java.util.Locale.US,"%.1f MB • %.2f MB/s",bytes/1048576.0,speed));});}
+                        }
+                    }
+                    if(!ftp.completePendingCommand()||(total>=0&&sent!=total))throw new Exception("Transferência incompleta");
+                }
+                if(ftp.listFiles(filename).length>0||!ftp.rename(temp,filename))throw new Exception("Não foi possível finalizar o arquivo");
+                stored=true;
+            }catch(Exception e){error=String.valueOf(e.getMessage());}
+            finally{if(ftp.isConnected()){if(!stored)try{ftp.deleteFile(temp);}catch(Exception ignored){}try{ftp.disconnect();}catch(Exception ignored){}}}
+            final String message=stored?"Arquivo enviado para /data/pkg/. Instale manualmente no PS4.":"Falha FTP: "+error;
+            runOnUiThread(()->{ftpBusy=false;progress.dismiss();new android.app.AlertDialog.Builder(this).setMessage(message).setPositiveButton("OK",null).show();});
+        }).start();
+    }
+
     public class ConsoleBridge {
+        @JavascriptInterface public void openFtp() { runOnUiThread(() -> chooseFtp()); }
+
         @JavascriptInterface public void openYoutubeTrailer(String id) {
             if(id==null || !id.matches("[A-Za-z0-9_-]{11}")) return;
             runOnUiThread(() -> {
