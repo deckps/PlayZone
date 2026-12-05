@@ -6,8 +6,8 @@
 
     <application
         android:label="Deck's"
-        android:icon="@drawable/gamelink_icon"
-        android:roundIcon="@drawable/gamelink_icon"
+        android:icon="@drawable/decks_dk_icon"
+        android:roundIcon="@drawable/decks_dk_icon"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
