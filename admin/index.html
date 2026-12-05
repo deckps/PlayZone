@@ -223,3 +223,27 @@ for(const [tab,icon,title,description] of tools){
 }
 })();
 </script>
+
+<script>
+(function(){
+const cover=$('cover'), panel=document.createElement('div');
+panel.style.cssText='border:1px solid #454b55;border-radius:10px;padding:10px;margin:8px 0';
+panel.innerHTML='<h3>Capas PS4</h3><input id="dkCoverQuery" placeholder="Nome ou CUSA"><button type="button" id="dkCoverSearch">Buscar no catálogo</button><button type="button" class="secondary" id="dkCoverOfficial">Pesquisar na PlayStation Store</button><label>URL HTTPS da imagem encontrada</label><input id="dkCoverCandidate" type="url"><button type="button" class="secondary" id="dkCoverCheck">Verificar capa</button><div id="dkCoverResults"></div><small>Somente imagens quadradas. Use artes que você tem autorização para reutilizar.</small>';
+cover.after(panel);
+const out=$('dkCoverResults');let generation=0;
+function candidate(url,name,gameId,run){
+ try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return;}catch{return}
+ const row=document.createElement('article'),img=document.createElement('img'),label=document.createElement('p'),pick=document.createElement('button');
+ img.style.cssText='width:120px;aspect-ratio:1;object-fit:contain';img.alt=name;img.referrerPolicy='no-referrer';label.textContent=name+' — verificando';pick.type='button';pick.textContent='Usar capa';pick.disabled=true;
+ img.onload=()=>{const square=img.naturalWidth===img.naturalHeight;label.textContent=name+' — '+img.naturalWidth+' × '+img.naturalHeight+(square?'':' (não quadrada)');pick.disabled=!square};
+ img.onerror=()=>{label.textContent=name+' — imagem indisponível'};
+ pick.onclick=()=>{if(run!==generation||current()?.id!==gameId)return status('Selecione novamente o jogo.');if(cover.value&&cover.value!==url&&!confirm('Substituir a capa atual?'))return;cover.value=url;const editor=$('editorCover');if(editor){editor.src=url;editor.hidden=false}status('Capa selecionada. Salve as informações e publique.');};
+ row.append(img,label,pick);out.append(row);img.src=url;
+}
+function reset(){generation++;out.replaceChildren();$('dkCoverQuery').value=$('gameName').value||$('cusa').value;$('dkCoverCandidate').value=''}
+$('dkCoverSearch').onclick=()=>{const q=$('dkCoverQuery').value.trim().toLowerCase();out.replaceChildren();const run=++generation,id=current()?.id;if(!id||!q)return status('Selecione um jogo e informe nome ou CUSA.');const seen=new Set();for(const g of games){if(![g.name,g.title,g.cusa,...(g.editions||[]).map(e=>e.cusa)].join(' ').toLowerCase().includes(q)||!g.cover||seen.has(g.cover))continue;seen.add(g.cover);candidate(g.cover,g.name||g.title,id,run);if(seen.size>=20)break}if(!out.children.length)out.textContent='Nenhuma capa local. Pesquise na loja oficial e cole a URL da imagem.'};
+$('dkCoverOfficial').onclick=()=>{const q=$('dkCoverQuery').value.trim()||$('gameName').value.trim();if(q)window.open('https://store.playstation.com/pt-br/search/'+encodeURIComponent(q),'_blank','noopener,noreferrer')};
+$('dkCoverCheck').onclick=()=>{out.replaceChildren();const run=++generation,id=current()?.id;if(!id)return status('Selecione um jogo.');candidate($('dkCoverCandidate').value.trim(),'Capa externa',id,run);if(!out.children.length)out.textContent='Informe uma URL HTTPS válida.'};
+const old=loadMeta;loadMeta=function(){old.apply(this,arguments);reset()};reset();
+})();
+</script>
