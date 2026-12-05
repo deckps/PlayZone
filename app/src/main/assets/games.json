@@ -126,7 +126,7 @@
     "name": "Bloodborne",
     "category": "Ação",
     "platform": "PS4",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00207_b260a65fde65b97d66e713ce724a0ea0e2a285245e69dfedc342fb166b6141b7/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#75464a",
@@ -135,14 +135,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "cyberpunk-2077",
     "name": "Cyberpunk 2077",
     "category": "RPG",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA16496_04082f154e4ff80a4f11398deeb6eff577ddde8e83bdb72a0ed66516bfdbaa4c/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#e4d92e",
@@ -151,14 +156,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "dark-souls-iii",
     "name": "Dark Souls III",
     "category": "RPG",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA01368_642f2815e81d8233a1378a9d73b5189618f7c9be712dbc0dd5b815baa878b202/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#c58043",
@@ -167,14 +177,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "days-gone",
     "name": "Days Gone",
     "category": "Aventura",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA08966_49102a88ae60f97f7e553796ba515c23c03a27eb87bcea10d86bcbf4aef22a44/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#62796c",
@@ -183,14 +198,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "death-stranding",
     "name": "Death Stranding",
     "category": "Aventura",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA11260_ec035209f1ac1ef5e3082c345275ef6cb4aa13fc106be53d5ce910ec0fe33799/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#8d969c",
@@ -199,14 +219,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "detroit-become-human",
     "name": "Detroit Become Human",
     "category": "Aventura",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222140/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA08374_354b5178cdc7d8d3aeccfd5e56a977642cc5e76102a7e5a18133899c15fa0c8b/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#54a9dc",
@@ -215,7 +240,12 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "dirt-rally-2-0",
@@ -238,7 +268,7 @@
     "name": "Dragon Ball FighterZ",
     "category": "Luta",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/678950/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA08870_28987d4ba4abfe5397b258e6e943daf87ef96422308469a5496d4f9c2f2726ea/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#ed8426",
@@ -247,14 +277,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "dragon-ball-z-kakarot",
     "name": "Dragon Ball Z Kakarot",
     "category": "RPG",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/851850/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA14655_52da11cef146b02a16495b34ba6bfd14eed755a377b6a34523f40e28a8fbfa21/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#f39128",
@@ -263,14 +298,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "elden-ring",
     "name": "Elden Ring",
     "category": "RPG",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA18581_94493ef78ce7a75f1439f2eebb4d7b13cefbc118c767a850ea59221c1bcad469/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#c9ae62",
@@ -279,14 +319,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "ghost-of-tsushima",
     "name": "Ghost of Tsushima",
     "category": "Ação",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA11456_e98d83330f4e3e7ce344735f94de87f29c540c974d92e6655a7eb09c8c92c3dd/icon0.webp",
     "description": "Explore o Japão feudal na jornada do samurai Jin Sakai.",
     "theme": {
       "accent": "#d5ae54",
@@ -295,14 +340,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "god-of-war",
     "name": "God of War",
     "category": "Ação",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA07408_2f703466618017eb718816d70fd691d3cf17750d9552835ce22d40d6f31bf54d/icon0.webp",
     "description": "",
     "theme": {
       "accent": "#b34b35",
@@ -311,14 +361,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "god-of-war-ragnarok",
     "name": "God of War Ragnarök",
     "category": "Ação",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA34388_fbfa8ea903e2bf4db437e3ae7204cbe3757999214c1a35cb5c2e1652303c0ca8/icon0.webp",
     "description": "Acompanhe Kratos e Atreus pelos reinos da mitologia nórdica.",
     "theme": {
       "accent": "#76b8e1",
@@ -327,14 +382,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "gran-turismo-7",
     "name": "Gran Turismo 7",
     "category": "Corrida",
     "platform": "PS4",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA24767_b6db81259c01ffdaa2bc54b675244955979b0bd22fb01e39f703c85de1953c1b/icon0.webp",
     "description": "Simulação de corrida com diversos carros e circuitos.",
     "theme": {
       "accent": "#448aff",
@@ -343,14 +403,19 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "gta-v",
     "name": "Grand Theft Auto V",
     "category": "Ação",
     "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00411_740ae1bff010cfefc9eb213ff7307df452f884c0af46721ae732c3c4d8ed675a/icon0.webp",
     "description": "Explore Los Santos em uma aventura de mundo aberto.",
     "theme": {
       "accent": "#65ad55",
@@ -359,7 +424,12 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": [],
+    "cusa": "",
+    "region": "",
+    "dubPtBr": null,
+    "subPtBr": null
   },
   {
     "id": "horizon-forbidden-west",
