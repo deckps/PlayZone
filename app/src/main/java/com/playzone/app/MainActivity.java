@@ -234,17 +234,7 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    android.widget.EditText ipField = new android.widget.EditText(this);
-                    ipField.setSingleLine(true);
-                    ipField.setHint("IP do PS4");
-                    ipField.setText(consoleIp);
-                    ipField.setEnabled(false);
-                    new android.app.AlertDialog.Builder(this).setTitle("Enviar ao PS4?")
-                        .setMessage((ownTestShare ? "Teste do PKG Installer experimental. " : "") + "Confirme que o pacote é autorizado. Mantenha o PKG Installer aberto até o download iniciar." + diagnostics)
-                        .setView(ipField)
-                        .setNegativeButton("Cancelar",null)
-                        .setPositiveButton("Enviar",(confirm,which) -> {
-                            final String host = ipField.getText().toString().trim();
+                    final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
                                 try {
@@ -293,7 +283,6 @@ public class MainActivity extends Activity {
                                     runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha ao enviar ao PS4").setMessage(failure).setPositiveButton("OK",null).show());
                                 }
                             }).start();
-                        }).show();
                 }));
                 dialog.setContentView(layout);
                 dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
