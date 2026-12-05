@@ -87,13 +87,13 @@ function renderGames() {
         return normalizeText([game.name || game.title, game.cusa, ...["base","updates","dlcs"].flatMap(k => (Array.isArray(game[k]) ? game[k] : []).map(p => p.cusa))].filter(Boolean).join(" "))
             .indexOf(search) !== -1 &&
             (currentCategory === "Todos" ||
-            platformCategory(game) === currentCategory || (currentCategory === "Homebrews" && ["Aplicativos","Temas"].includes(platformCategory(game))));
+            platformCategory(game) === currentCategory || (currentCategory === "Homebrews" && ["Aplicativos"].includes(platformCategory(game))));
     });
 
     setText("emptyCatalog", filtered.length
         ? "" : catalogError || "Nenhum jogo encontrado.");
 
-    if(currentCategory==="Homebrews"){const order=["Homebrews","Aplicativos","Temas"];filtered.sort((a,b)=>order.indexOf(platformCategory(a))-order.indexOf(platformCategory(b)));}
+    if(currentCategory==="Homebrews"){const order=["Homebrews","Aplicativos"];filtered.sort((a,b)=>order.indexOf(platformCategory(a))-order.indexOf(platformCategory(b)));}
     catalogItems=filtered; catalogLoaded=0;
     if(catalogObserver)catalogObserver.disconnect();
     appendCatalogBatch();
@@ -149,7 +149,7 @@ function appendCatalogBatch(){
         grid.appendChild(card);
     });
     catalogLoaded=Math.min(catalogLoaded+30,catalogItems.length);
-    if(currentCategory==="Homebrews" && catalogLoaded===catalogItems.length){["Aplicativos","Temas"].forEach(function(group){if(!catalogItems.some(g=>platformCategory(g)===group)){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";const e=document.createElement("div");e.textContent="Ainda indisponível";e.style.cssText="grid-column:1/-1;color:#aaa";if(group==="Aplicativos"){const next=Array.from(grid.querySelectorAll("h3")).find(n=>n.textContent==="Temas");if(next){grid.insertBefore(h,next);grid.insertBefore(e,next);return;}}grid.append(h,e);}});}
+    if(currentCategory==="Homebrews" && catalogLoaded===catalogItems.length){["Aplicativos"].forEach(function(group){if(!catalogItems.some(g=>platformCategory(g)===group)){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";const e=document.createElement("div");e.textContent="Ainda indisponível";e.style.cssText="grid-column:1/-1;color:#aaa";if(group==="Aplicativos"){const next=Array.from(grid.querySelectorAll("h3")).find(n=>n.textContent==="Temas");if(next){grid.insertBefore(h,next);grid.insertBefore(e,next);return;}}grid.append(h,e);}});}
     var sentinel=el('catalogSentinel');if(sentinel){sentinel.hidden=catalogLoaded>=catalogItems.length;sentinel.style.display=sentinel.hidden?'none':'block';}
     var count=el('catalogCount');if(count)count.textContent=catalogItems.length+' jogos';
 }
