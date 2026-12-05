@@ -18,7 +18,7 @@ $('lookupCusa').onclick=async()=>{const c=$('cusa').value.trim().toUpperCase().r
 (function(){
 const box=document.createElement('section');
 box.className='page';box.dataset.page='new';box.hidden=true;
-box.innerHTML='<h2>Cadastro em massa</h2><p>Importe até 2000 jogos por vez. Links de download serão adicionados manualmente.</p><label>Arquivo JSON</label><input type="file" id="bulkFile" accept=".json,application/json"><label>Ou cole o JSON</label><textarea id="bulkJson" rows="7" style="width:100%;background:#080f1c;color:white"></textarea><button class="secondary" id="bulkExample">Preencher modelo</button><button id="bulkPreview">Verificar jogos</button><div id="bulkResults"></div><button id="bulkAdd" disabled>Adicionar jogos ao catálogo</button>';
+box.innerHTML='<h2>Cadastro em massa</h2><p>Importe até 100 jogos por vez, revise os registros e publique.</p><label>Arquivo JSON ou CSV</label><input type="file" id="bulkFile" accept=".json,.csv,application/json,text/csv"><label>Ou cole o JSON ou CSV</label><textarea id="bulkJson" rows="7" style="width:100%;background:#080f1c;color:white"></textarea><button class="secondary" id="bulkExample">Preencher modelo</button><button id="bulkPreview">Verificar jogos</button><div id="bulkResults"></div><button id="bulkAdd" disabled>Adicionar jogos ao catálogo</button>';
 document.querySelector('[data-page="new"]').after(box);
 let pending=[];
 function clear(){pending=[];$('bulkAdd').disabled=true;$('bulkResults').replaceChildren()}
@@ -27,10 +27,12 @@ $('bulkFile').onchange=async()=>{clear();try{const f=$('bulkFile').files[0];if(!
 $('bulkExample').onclick=()=>{clear();$('bulkJson').value=JSON.stringify([{name:'Nome do jogo',category:'Aventura',cusa:'CUSA12345',region:'América',cover:'',description:'',dubPtBr:null,subPtBr:null}],null,2)};
 $('bulkPreview').onclick=()=>{clear();try{
 if(!sha)throw Error('Carregue o catálogo primeiro.');
-const parsed=JSON.parse($('bulkJson').value);const data=Array.isArray(parsed)?parsed:parsed.games;
-if(!Array.isArray(data)||!data.length||data.length>2000)throw Error('Use uma lista JSON com 1 a 2000 jogos.');
+const raw=$('bulkJson').value.trim();
+function csv(raw){let rows=[],row=[],field='',quoted=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){if(quoted&&raw[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===','||c==='\n')){row.push(field.trim());field='';if(c==='\n'){rows.push(row);row=[];}}else if(c!=='\r'||quoted)field+=c;}if(quoted)throw Error('CSV com aspas abertas.');row.push(field.trim());rows.push(row);const keys=rows.shift();return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]||''])));}
+const parsed=/^[\[{]/.test(raw)?JSON.parse(raw):csv(raw);const data=Array.isArray(parsed)?parsed:parsed.games;
+if(!Array.isArray(data)||!data.length||data.length>100)throw Error('Use JSON ou CSV com 1 a 100 jogos.');
 const norm=s=>String(s||'').trim().toLowerCase();
-const seen=new Set(games.map(g=>norm(g.name||g.title)));
+const seen=new Set(games.filter(g=>!g.cusa).map(g=>norm(g.name||g.title)));
 const codes=new Set(games.map(g=>norm(g.cusa)).filter(Boolean));
 let skipped=0;
 for(const [i,g] of data.entries()){
@@ -38,11 +40,11 @@ if(!g||typeof g.name!=='string'||!g.name.trim())throw Error('Jogo '+(i+1)+': nom
 const name=g.name.trim(),cusa=String(g.cusa||'').trim().toUpperCase(),cover=String(g.cover||'').trim();
 if(cusa&&!/^CUSA[0-9]{5}$/.test(cusa))throw Error(name+': CUSA inválido.');
 if(cover&&new URL(cover).protocol!=='https:')throw Error(name+': capa deve usar HTTPS.');
-if(seen.has(norm(name))||(cusa&&codes.has(norm(cusa)))){skipped++;continue;}
-seen.add(norm(name));if(cusa)codes.add(norm(cusa));
+if((!cusa&&seen.has(norm(name)))||(cusa&&codes.has(norm(cusa)))){skipped++;continue;}
+if(!cusa)seen.add(norm(name));if(cusa)codes.add(norm(cusa));
 pending.push({id:crypto.randomUUID(),name,cusa,cover,category:String(g.category||''),region:String(g.region||''),description:String(g.description||''),size:String(g.size||''),version:String(g.version||''),platform:'PS4',dubPtBr:typeof g.dubPtBr==='boolean'?g.dubPtBr:null,subPtBr:typeof g.subPtBr==='boolean'?g.subPtBr:null,base:[],updates:[],dlcs:[]});
 }
-for(const g of pending){const p=document.createElement('p');p.textContent=g.name+(g.cusa?' • '+g.cusa:'');$('bulkResults').append(p)}
+for(const g of pending){const p=document.createElement('p');p.textContent=g.name+(g.cusa?' • '+g.cusa:'');const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remover';remove.onclick=()=>{pending=pending.filter(x=>x!==g);p.remove();$('bulkAdd').disabled=!pending.length;status(pending.length+' jogos selecionados.');};p.append(remove);$('bulkResults').append(p)}
 $('bulkAdd').disabled=!pending.length;status(pending.length+' jogos válidos; '+skipped+' duplicados ignorados.');
 }catch(e){clear();status(e.message)}};
 $('bulkAdd').onclick=()=>{if(!sha||busy||!pending.length)return;const n=pending.length;if(!confirm('Adicionar '+n+' jogos?'))return;games.push(...pending);clear();$('bulkJson').value='';$('bulkFile').value='';$('search').value='';filter();status(n+' jogos adicionados localmente. Publique na aba Início.');};
