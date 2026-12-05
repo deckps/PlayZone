@@ -102,6 +102,20 @@ public class MainActivity extends Activity {
             }).show();
     }
 
+    private int browserDp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+    private android.graphics.drawable.GradientDrawable browserShape(String top,String bottom,String stroke,int radius) {
+        android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,new int[]{Color.parseColor(top),Color.parseColor(bottom)});
+        shape.setCornerRadius(browserDp(radius)); shape.setStroke(browserDp(1),Color.parseColor(stroke)); return shape;
+    }
+    private void styleBrowserButton(android.widget.Button button,String label,boolean purple) {
+        button.setText(label); button.setAllCaps(false); button.setTextColor(Color.WHITE); button.setTextSize(14);
+        button.setTypeface(android.graphics.Typeface.DEFAULT,android.graphics.Typeface.BOLD);
+        button.setMinHeight(0); button.setMinimumHeight(0); button.setMinWidth(0); button.setMinimumWidth(0);
+        button.setPadding(browserDp(6),0,browserDp(6),0);
+        button.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),browserShape(purple?"#a43bff":"#453951",purple?"#5310b0":"#241c30",purple?"#bd6aff":"#665477",12),null));
+        button.setElevation(browserDp(3));
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
                 WebView browser = new WebView(this);
                 browser.getSettings().setJavaScriptEnabled(true);
@@ -132,31 +146,47 @@ public class MainActivity extends Activity {
                 layout.setOrientation(android.widget.LinearLayout.VERTICAL);
                 layout.setBackgroundColor(Color.parseColor("#09090b"));
                 layout.setPadding(0,0,0,0);
+                layout.setPadding(browserDp(10),browserDp(8),browserDp(10),browserDp(8));
+                android.widget.LinearLayout header = new android.widget.LinearLayout(this);
+                header.setGravity(android.view.Gravity.CENTER_VERTICAL);
                 android.widget.TextView heading = new android.widget.TextView(this);
-                heading.setText("DECK\'S  •  Navegador integrado");
-                heading.setTextColor(Color.parseColor("#a16aff")); heading.setTextSize(19); heading.setPadding(12,12,12,12);
-                layout.addView(heading);
-                android.widget.TextView domain = new android.widget.TextView(this);
-                domain.setText(uri.getHost()); domain.setTextColor(Color.WHITE); domain.setPadding(12,8,12,8); layout.addView(domain);
+                heading.setText("DECK'S"); heading.setTextColor(Color.parseColor("#b77aff")); heading.setTextSize(24);
+                heading.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD_ITALIC);
+                header.addView(heading,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+                boolean connected = validIp(consoleIp) && connectedPort != 0;
                 android.widget.TextView connection = new android.widget.TextView(this);
-                connection.setText(validIp(consoleIp) && connectedPort != 0 ? "PlayStation 4 • Conectado" : "PlayStation 4 • Desconectado"); connection.setTextColor(Color.parseColor("#a5afc0")); connection.setPadding(12,8,12,8); layout.addView(connection);
-                android.widget.Button close = new android.widget.Button(this);
-                close.setText("Fechar navegador"); close.setTextColor(Color.WHITE); close.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#542994")));
-                close.setOnClickListener(v -> dialog.dismiss());
-                layout.addView(close);
+                connection.setText(connected ? "● PS4 Conectado" : "● PS4 Desconectado");
+                connection.setTextColor(Color.parseColor(connected ? "#4ade80" : "#a5afc0"));
+                connection.setTextSize(12);
+                connection.setPadding(browserDp(10),browserDp(8),browserDp(10),browserDp(8));
+                connection.setBackground(browserShape("#20152f","#14101d","#39234f",12));
+                header.addView(connection); layout.addView(header);
+                android.widget.TextView domain = new android.widget.TextView(this);
+                domain.setText("🔒  " + uri.getHost()); domain.setTextColor(Color.WHITE); domain.setTextSize(14);
+                domain.setSingleLine(true); domain.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                domain.setPadding(browserDp(14),browserDp(9),browserDp(14),browserDp(9));
+                domain.setBackground(browserShape("#21182d","#15101f","#7937b9",18));
+                android.widget.LinearLayout.LayoutParams addressParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
+                addressParams.setMargins(0,browserDp(8),0,browserDp(8)); layout.addView(domain,addressParams);
                 android.widget.LinearLayout toolbar = new android.widget.LinearLayout(this);
                 android.widget.Button back = new android.widget.Button(this);
-                back.setText("Voltar");
+                styleBrowserButton(back,"‹  Voltar",false);
                 back.setOnClickListener(v -> { if (browser.canGoBack()) browser.goBack(); });
-                toolbar.addView(back, new android.widget.LinearLayout.LayoutParams(0,-2,1));
-                layout.addView(toolbar);
+                android.widget.LinearLayout.LayoutParams backParams = new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1);
+                backParams.setMargins(0,0,browserDp(8),0); toolbar.addView(back,backParams);
+                android.widget.Button close = new android.widget.Button(this);
+                styleBrowserButton(close,"×  Fechar",true);
+                close.setOnClickListener(v -> dialog.dismiss());
+                toolbar.addView(close,new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1));
+                android.widget.LinearLayout.LayoutParams toolbarParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
+                toolbarParams.bottomMargin=browserDp(10); layout.addView(toolbar,toolbarParams);
                 dialog.setOnKeyListener((browserDialog,key,event) -> {
                     if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
                     if (event.getAction() == android.view.KeyEvent.ACTION_UP) { if(browser.canGoBack()) browser.goBack(); else dialog.dismiss(); }
                     return true;
                 });
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
-                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#b5c4d9")); hint.setPadding(12,16,12,16); layout.addView(hint);
+                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#b5c4d9")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#21152f","#15101e","#42265d",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
