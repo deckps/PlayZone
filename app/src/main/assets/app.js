@@ -922,7 +922,7 @@ if (document.readyState === "loading") {
     }
 
     #detailCategory {
-        color: var(--accent) !important;
+        color: #ffffff !important;
         font-weight: bold;
     }
 
@@ -1920,7 +1920,7 @@ const style=document.createElement("style");style.textContent=`
 #gameDetails .dk-art-right #detailName,#gameDetails .dk-art-right #detailName img{border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
 #gameDetails .dk-art-left .platform-tag{margin:0 0 12px!important;padding:5px 12px!important;border:1px solid var(--accent)!important;background:#101014bb!important;border-radius:9px!important;color:white!important;font-style:italic;letter-spacing:2px}
 #gameDetails .dk-art-right #detailCategory{display:flex!important;align-self:flex-start;gap:5px;align-items:center;background:#101014bb;border:1px solid var(--accent);margin:0!important}
-#gameDetails .dk-icon{color:var(--accent)!important}
+#gameDetails .dk-icon{color:#b8b8bd!important}
 #gameDetails #detailLanguage,#gameDetails .dk-about,#gameDetails #detailCover{border-color:var(--accent)!important}
 #gameDetails .detail-background{position:fixed!important;inset:0!important;height:100%!important;background-size:cover!important}
 #gameDetails .detail-content{background:transparent!important}
@@ -1928,3 +1928,5 @@ const style=document.createElement("style");style.textContent=`
 const old=openGame;
 openGame=function(g){old.apply(this,arguments);const cat=el("detailCategory"),info=el("detailLanguage");el("detailName").after(cat);cat.textContent=g.category||"";cat.style.setProperty("visibility",g.category?"visible":"hidden");const clean=()=>{const row=info.firstElementChild;if(row&&row.textContent.includes("Categoria"))row.remove()};clean();if(!info.dkCategoryObserver){info.dkCategoryObserver=new MutationObserver(clean);info.dkCategoryObserver.observe(info,{childList:true})}};
 })();
+
+;(()=>{const style=document.createElement('style');style.textContent='#gameDetails #detailCategory{color:#fff!important}#gameDetails #detailLanguage .dk-icon{color:#b8b8bd!important}';document.head.append(style);})();
