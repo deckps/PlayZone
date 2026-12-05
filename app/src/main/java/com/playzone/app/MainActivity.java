@@ -141,6 +141,7 @@ public class MainActivity extends Activity {
         button.setPadding(browserDp(6),0,browserDp(6),0);
         button.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),browserShape(purple?"#a43bff":"#453951",purple?"#5310b0":"#241c30",purple?"#bd6aff":"#665477",12),null));
         button.setElevation(browserDp(3));
+        button.setEnabled(true); button.setClickable(true); button.setFocusable(true);
     }
 
     private void openHostingBrowser(android.net.Uri uri) {
@@ -198,12 +199,12 @@ public class MainActivity extends Activity {
                 android.widget.LinearLayout toolbar = new android.widget.LinearLayout(this);
                 android.widget.Button back = new android.widget.Button(this);
                 styleBrowserButton(back,"‹  Voltar",false);
-                back.setOnClickListener(v -> { if (browser.canGoBack()) browser.goBack(); });
+                back.setOnClickListener(v -> { if (browser.canGoBack()) browser.goBack(); else dialog.dismiss(); });
                 android.widget.LinearLayout.LayoutParams backParams = new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1);
                 backParams.setMargins(0,0,browserDp(8),0); toolbar.addView(back,backParams);
                 android.widget.Button close = new android.widget.Button(this);
                 styleBrowserButton(close,"×  Fechar",true);
-                close.setOnClickListener(v -> dialog.dismiss());
+                close.setOnClickListener(v -> { browser.stopLoading(); dialog.dismiss(); });
                 toolbar.addView(close,new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1));
                 android.widget.LinearLayout.LayoutParams toolbarParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
                 toolbarParams.bottomMargin=browserDp(10); layout.addView(toolbar,toolbarParams);
@@ -213,6 +214,8 @@ public class MainActivity extends Activity {
                     return true;
                 });
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
+                toolbar.setElevation(browserDp(12));
+                browser.setElevation(0);
                 android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#b5c4d9")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#21152f","#15101e","#42265d",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
