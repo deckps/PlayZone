@@ -56,7 +56,7 @@
     "id": "009c48a2-4fe7-421a-9e00-c1178eff68c5",
     "name": "A Way Out",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA07995_10376d2316fc0b87dcce6769d8a8b4ba081623968b390b58260808e3bd81ff7d/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -67,13 +67,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "e6fcfe77-477a-4d87-b027-db3a544231bf",
     "name": "ABZU",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA03349_031c2598b686bb0cd897c73645ba3c0483465a921767986246e2802bb105c42a/icon0.webp",
     "category": "",
     "region": "Europa",
     "description": "",
@@ -84,7 +85,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "aa11ff94-3f11-4444-ab8d-743d9d2286d7",
@@ -348,7 +350,7 @@
     "id": "d2126dbd-8951-4226-943f-0ba5592dcbd3",
     "name": "Balatro",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA47499_717ca23c107ff0d773a5edb3f6deb2124f9b0b8b0a218ac7d84e683c3878f98f/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -359,7 +361,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "8311b964-a031-4adb-95e9-72f213c02102",
@@ -399,7 +402,7 @@
     "id": "cecb86c0-0a2a-46d1-9963-94f57d0604cb",
     "name": "BATMAN ARKHAM KNIGHT",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00133_b008c18830ea944c0e472fc8bfbc3d1e085408a4c2dba6947c68a0437e5f4adf/icon0.webp",
     "category": "",
     "region": "Europa",
     "description": "",
@@ -410,13 +413,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "eb4e6f9c-8adc-4a47-b938-3194731ff596",
     "name": "Battlefield 1",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA02429_513220249c498c4fa985c56a50d76142525b271372b7e533154aca1308bf22f8/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -427,13 +431,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "d3743d0f-93eb-4358-9974-3aa2eb2b9bf4",
     "name": "Battlefield 4",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00049_3ec72f813a09aa797a6a9053da00fda4da9108b2f5e92b0851a7213f015c5ea2/icon0.webp",
     "category": "",
     "region": "Europa",
     "description": "",
@@ -444,7 +449,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "8fed1b22-b7ff-4c23-a7bc-74d53913a063",
@@ -467,7 +473,7 @@
     "id": "bcc0f576-7d4a-4635-afd7-29e7aa363819",
     "name": "Battlefield V",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA13204_98221bd949ac3df87451653d412014aadcb5c804a69acdbe8a255154fd9e3f30/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -478,13 +484,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "e2e2488c-df2b-4398-816d-c7e30751324f",
     "name": "BioShock The Collection",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA03979_c603bbb5824019d0dad0ddbbdf93fca28d1588f690509a29b4872acb85da284a/icon0.webp",
     "category": "",
     "region": "Europa",
     "description": "",
@@ -495,13 +502,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "f00f67ad-3d76-43ac-925e-d2cb005639c7",
     "name": "Blasphemous",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA16261_7119bbc7965032cc5e06b36b720524baf39dbfebf3a226ce93e1bf7b8e47a9d3/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -512,13 +520,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "12f51897-5a31-4a08-96b6-236baba0918a",
     "name": "Blasphemous 2",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA44317_04817c48d725dd58ce5c96a00228b86d3ceef9c3ec31955b20c7aa2d1c7be554/icon0.webp",
     "category": "",
     "region": "Europa",
     "description": "",
@@ -529,7 +538,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "bloodborne",
@@ -556,7 +566,7 @@
     "id": "17ce7ed2-0025-4b00-8031-d659cacafcde",
     "name": "Borderlands",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00860_0dadeb4773f363feb299d018e0031ee7b78cf38e9c618ecc04b7565beeb07be3/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -567,13 +577,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "c6ed10fc-7d8b-4d12-ba63-1707ebde1b15",
     "name": "Borderlands 3",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA07823_1c141f96070a2dd886afcfa155e089996a275ea21427b6dcea698b26869bf036/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -584,13 +595,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "d6e8ef78-a8bb-48b9-944e-30066b8a150f",
     "name": "Broforce",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00911_8e7ed263bf8c0ac37afba7f04e7a14ebdded98da752e89f2931f7edb22a7af52/icon0.webp",
     "category": "",
     "region": "Europa",
     "description": "",
@@ -601,7 +613,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "fa18a9d6-c001-4ee8-808b-80e98c2213cd",
@@ -624,7 +637,7 @@
     "id": "7e7ef633-1e0b-44d5-90e6-e35f7a3d60d2",
     "name": "Burnout Paradise",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA10851_44db0f921b2242c2dba20702fc8cedd5d14bc371a26c03612c0789e0b306388a/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -635,13 +648,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "56a531b5-bad3-44d1-b02e-be6dadf16df6",
     "name": "Call of Duty Advanced Warfare",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00803_97815b6acdacd1354c07e6aeff3fc22404029bc5264b3070f2152ff5600ffe70/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -652,13 +666,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "ba58a1fd-fcab-41a8-842b-52d07cd34e75",
     "name": "Call of Duty Black Ops 4",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA11100_c2490c330889a0cbbffb2338bea112eeb638de9a5f8d5ac5b12193b2c0ae3168/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -669,13 +684,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "0cbceb29-85cf-4871-a2c6-3b30d30d893f",
     "name": "Call of Duty Black Ops 6",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA58477_fb61607acc25a5c47ec106a23cb066b18adb78544cff633569c7b32a19a9e9db/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -686,13 +702,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "37918bcf-67fb-4d00-8820-05905449f37c",
     "name": "Call of Duty Black Ops Cold War",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA20047_aa67848e45b26712f398bbb47192d46f8e6dc110128f74fb234d28d5c97ef1dc/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -703,7 +720,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "fb3d7e35-ef13-4317-ae77-039fa57561b1",
@@ -726,7 +744,7 @@
     "id": "9f82ec3d-c814-4a79-a1f1-c6705363f972",
     "name": "Call of Duty Ghosts",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA00018_5a0fd4b3570fde9b42b2beda50e3322e4f6677debccccbcd830724aa6eb7d5c1/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -737,13 +755,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "c81583bb-d969-470b-a98b-beedafcc94c1",
     "name": "Call of Duty Infinite Warfare",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA04762_a234a2f2f95ccc2c1ca366ed7ed830d20bf1cba4b2fcde88e05fc17c340796dc/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -754,13 +773,14 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "0fefb1a3-5368-4984-aecf-6763046b2bfc",
     "name": "Call of Duty Modern Warfare",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA06341_f4851de7bea3c9af8890a7b56b11ecabfc0ab7e56e5c201037d1e451f11780a3/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -771,7 +791,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "f8603f49-264f-4fd9-a60a-0a0e4713f528",
@@ -964,7 +985,7 @@
     "id": "6189be15-4824-4762-94d3-67ed3539c93f",
     "name": "Cuphead",
     "cusa": "",
-    "cover": "",
+    "cover": "https://cdn.orbispatches.com/titles/CUSA20469_cc88466b13dded85d8a8c4b5ce7e8317a778664cc065109318f843d8c148a0a7/icon0.webp",
     "category": "",
     "region": "América",
     "description": "",
@@ -975,7 +996,8 @@
     "subPtBr": null,
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "screenshots": []
   },
   {
     "id": "cyberpunk-2077",
