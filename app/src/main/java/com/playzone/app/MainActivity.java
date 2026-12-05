@@ -219,15 +219,18 @@ public class MainActivity extends Activity {
                         .setPositiveButton("Enviar",(confirm,which) -> {
                             final String host = ipField.getText().toString().trim();
                             new Thread(() -> {
+                                String stage = "Validação da conexão";
                                 try {
                                     if (!validIp(host) || !host.equals(consoleIp)) throw new Exception("Conecte seu PS4 primeiro.");
                                     if (connectedPort == ORIGINAL_RPI_PORT) {
                                         JSONObject request = new JSONObject();
                                         request.put("type", "direct");
                                         request.put("packages", new JSONArray().put(url));
+                                        stage = "RPI /api/install";
                                         JSONObject registered = rpiRequest(host, "/api/install", request);
                                         int id = registered.getInt("task_id");
                                         if (id < 0) throw new Exception("Pacote ja instalado ou tarefa indisponivel.");
+                                        stage = "RPI /api/start_task";
                                         rpiRequest(host, "/api/start_task", new JSONObject().put("task_id", id));
                                     } else if (connectedPort == RPI_PORT) {
                                     JSONObject payload = new JSONObject();
@@ -236,6 +239,7 @@ public class MainActivity extends Activity {
                                     payload.put("use_disk_cache",false);
                                     payload.put("use_alldebrid",false);
                                     payload.put("use_realdebrid",false);
+                                    stage = "EZ Remote :8080 /__local__/install_url";
                                     HttpURLConnection c = (HttpURLConnection)new URL("http",host,8080,"/__local__/install_url").openConnection();
                                     try {
                                         c.setConnectTimeout(5000);
@@ -247,8 +251,10 @@ public class MainActivity extends Activity {
                                         try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
                                         int code=c.getResponseCode();
                                         String raw=readStream(code>=400?c.getErrorStream():c.getInputStream());
-                                        if(code!=200) throw new Exception("HTTP "+code);
+                                        stage += " | HTTP local " + code;
+                                        if(code!=200) throw new Exception("Resposta HTTP do PS4: "+code);
                                         JSONObject result=new JSONObject(raw).getJSONObject("result");
+                                        stage += " | resposta JSON recebida";
                                         if(!result.optBoolean("success")) throw new Exception(result.optString("error","Instalação recusada"));
                                     } finally {c.disconnect();}
                                     } else {
@@ -256,7 +262,8 @@ public class MainActivity extends Activity {
                                     }
                                     runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando aceito").setMessage("Confira as notificações e o progresso no PS4.").setPositiveButton("OK",null).show());
                                 } catch (Exception e) {
-                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha ao enviar ao PS4").setMessage(e.getMessage()).setPositiveButton("OK",null).show());
+                                    final String failure = "Etapa: " + stage + "\nPorta: " + connectedPort + "\nErro: " + String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+", "[URL omitida]") + "\nServidor do arquivo: " + server;
+                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha ao enviar ao PS4").setMessage(failure).setPositiveButton("OK",null).show());
                                 }
                             }).start();
                         }).show();
