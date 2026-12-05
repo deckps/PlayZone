@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
     public void onCreate(Bundle b) {
         super.onCreate(b);
 
-        getWindow().setFlags(8192, 8192);
+        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
 
         WebView w = new WebView(this);
         setContentView(w);
