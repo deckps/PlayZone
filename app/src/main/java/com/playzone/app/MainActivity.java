@@ -191,9 +191,19 @@ public class MainActivity extends Activity {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
                     boolean approvedShare = "https".equalsIgnoreCase(uri.getScheme()) && "mocha.my".equalsIgnoreCase(uri.getHost()) && uri.getPath()!=null && uri.getPath().matches("/share/[A-Za-z0-9_-]+/?");
-                    if (!approvedShare || !"https".equalsIgnoreCase(download.getScheme()) || server == null || !server.toLowerCase(java.util.Locale.ROOT).endsWith(".mochaprox.li")) {
+                    String fileName = android.webkit.URLUtil.guessFileName(url, disposition, mime);
+                    String diagnostics = "\n\nDiagnóstico:\nDomínio do compartilhamento: " + String.valueOf(uri.getHost()) + "\nDomínio do download: " + String.valueOf(server) + "\nProtocolo: " + String.valueOf(download.getScheme()) + "\nArquivo: " + fileName + "\nTamanho (bytes): " + length;
+                    boolean ownTestShare = "https".equalsIgnoreCase(uri.getScheme())
+                        && ("vikingfile.com".equalsIgnoreCase(uri.getHost()) || "vik1ngf1le.online".equalsIgnoreCase(uri.getHost()))
+                        && "/f/fUtG2I3SKg".equals(uri.getPath())
+                        && "https".equalsIgnoreCase(download.getScheme())
+                        && "charming-glaser.s3.bhs.io.cloud.ovh.net".equalsIgnoreCase(server)
+                        && "UP9000-ORBT00003_00-PKGINSTALLER0001.pkg".equalsIgnoreCase(fileName)
+                        && length == 110690304L;
+                    boolean approvedMocha = approvedShare && "https".equalsIgnoreCase(download.getScheme()) && server != null && server.toLowerCase(java.util.Locale.ROOT).endsWith(".mochaprox.li");
+                    if (!approvedMocha && !ownTestShare) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                            .setMessage("Origem não aprovada. Use um compartilhamento autorizado do Mocha.\n\nDiagnóstico (somente leitura):\nDomínio do compartilhamento: " + String.valueOf(uri.getHost()) + "\nDomínio do download: " + String.valueOf(server) + "\nProtocolo: " + String.valueOf(download.getScheme()) + "\nTamanho (bytes): " + length)
+                            .setMessage("Origem não aprovada para envio." + diagnostics)
                             .setPositiveButton("OK",null).show();
                         return;
                     }
@@ -203,7 +213,7 @@ public class MainActivity extends Activity {
                     ipField.setText(consoleIp);
                     ipField.setEnabled(false);
                     new android.app.AlertDialog.Builder(this).setTitle("Enviar ao PS4?")
-                        .setMessage("Confirme que o pacote é autorizado. Mantenha o PKG Installer aberto até o download iniciar.")
+                        .setMessage((ownTestShare ? "Teste do PKG Installer experimental. " : "") + "Confirme que o pacote é autorizado. Mantenha o PKG Installer aberto até o download iniciar." + diagnostics)
                         .setView(ipField)
                         .setNegativeButton("Cancelar",null)
                         .setPositiveButton("Enviar",(confirm,which) -> {
