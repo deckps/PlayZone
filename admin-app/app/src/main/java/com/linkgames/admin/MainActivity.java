@@ -234,6 +234,32 @@ public class MainActivity extends Activity {
         }, "SteamCover");
 
         w.addJavascriptInterface(new Object() {
+            @JavascriptInterface public String search(String cusa) {
+                if (cusa == null) return "";
+                cusa = cusa.trim().toUpperCase(java.util.Locale.ROOT);
+                if (!cusa.matches("CUSA[0-9]{5}")) return "";
+                java.net.HttpURLConnection c = null;
+                try {
+                    c = (java.net.HttpURLConnection) new java.net.URL("https://orbispatches.com/" + cusa).openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(10000);
+                    c.setRequestProperty("User-Agent", "Mozilla/5.0");
+                    try (java.io.InputStream in = c.getInputStream(); java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream()) {
+                        byte[] buf = new byte[4096]; int n;
+                        while ((n = in.read(buf)) != -1) {
+                            b.write(buf, 0, n);
+                            if (b.size() > 2000000) return "";
+                        }
+                        java.util.regex.Matcher m = java.util.regex.Pattern.compile("https://cdn\\.orbispatches\\.com/titles/" + cusa + "_[a-fA-F0-9]{64}/").matcher(b.toString("UTF-8"));
+                        if (m.find()) return m.group() + "icon0.webp";
+                    }
+                } catch (Exception e) { return ""; }
+                finally { if (c != null) c.disconnect(); }
+                return "";
+            }
+        }, "OrbisCover");
+
+
+        w.addJavascriptInterface(new Object() {
             @JavascriptInterface public void open(String url) {
                 Uri u=Uri.parse(url);
                 if(!"https".equals(u.getScheme()) || u.getHost()==null) return;
