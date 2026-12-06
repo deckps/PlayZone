@@ -1280,3 +1280,51 @@ loadMeta();
  render();
 })();
 </script>
+<script id="dkHomebrewImportPilot">
+(function(){
+
+function parseHomebrew2048(raw){
+ const t=String(raw||'').replace(/\u00a0/g,' ').trim();
+ if(!/\bSKID02048\b/i.test(t)||!/\b2048\s+Game\b/i.test(t))throw Error('Não foi possível reconhecer a página do 2048. Confira a página e tente ler novamente.');
+ const versions=[...new Set([...t.matchAll(/\b(1\.\d{2})\b/g)].map(m=>m[1]))].sort((a,b)=>b.localeCompare(a));
+ const fw=t.match(/\b(5\.05\+)(?!\w)/);
+ return {name:'2048 Game (PS4 Native)',titleId:'SKID02048',platform:'PS4',category:'Homebrews',versions,firmware:fw?fw[1]:'',sourceUrl:'https://pkg-zone.com/details/SKID02048'};
+}
+
+ const page=document.querySelector('[data-page="import"]');if(!page)return;
+ const make=(tag,t='',id='')=>{const e=document.createElement(tag);if(t)e.textContent=t;if(id)e.id=id;return e};
+ const panel=make('section','','dkHomebrewImportPilotPanel');panel.style.cssText='padding:14px;border:1px solid #55466d;border-radius:14px;margin-bottom:16px';
+ const text=make('textarea');text.rows=4;text.placeholder='Se a leitura falhar, cole o texto visível da página do 2048 aqui.';
+ const output=make('div'),msg=make('p');let pending=false,record=null;
+ const say=t=>{msg.textContent=t;status(t)};
+ const btn=(t,fn)=>{const e=make('button',t);e.type='button';e.onclick=fn;return e};
+ const source='https://pkg-zone.com/details/SKID02048';
+ const previous=window.receiveMetadata;
+ window.receiveMetadata=function(raw){if(pending&&!page.hidden){pending=false;read(raw);return}pending=false;if(typeof previous==='function')return previous.apply(this,arguments)};
+ function read(raw){
+  record=null;output.replaceChildren();
+  try{record=parseHomebrew2048(raw);draw();say('Metadados lidos. Confira antes de cadastrar.')}catch(e){say(e.message)}
+ }
+ function draw(){
+  const d=record;if(!d)return;const version=make('select');const empty=make('option','Não informada');empty.value='';version.append(empty);
+  for(const v of d.versions){const o=make('option',v);o.value=v;version.append(o)}if(d.versions.length)version.value=d.versions[0];
+  const link=make('input');link.type='url';link.placeholder='https://mocha.my/share/... (opcional)';
+  const size=make('input');size.placeholder='Tamanho, se conhecido (opcional)';
+  const auth=make('input');auth.type='checkbox';auth.style.width='auto';const al=make('label');al.append(auth,document.createTextNode(' Tenho autorização para distribuir este arquivo.'));
+  output.append(make('h3',d.name),make('p','Title ID: '+d.titleId+' • '+d.platform+' • '+d.category),make('p','Firmware: '+(d.firmware||'Não informado')),make('label','Versão do arquivo'),version,make('label','Link de hospedagem autorizado'),link,make('label','Tamanho'),size,al);
+  output.append(btn('Adicionar ao catálogo local',()=>{
+   if(record!==d||!sha||busy)return say('Carregue o catálogo primeiro.');
+   const raw=link.value.trim();let u;
+   if(raw){if(!auth.checked)return say('Confirme a autorização do arquivo.');try{u=new URL(raw);if(u.protocol!=='https:'||u.hostname!=='mocha.my'||u.username||u.password||!/^\/share\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))throw Error()}catch(e){return say('Link Mocha inválido.')}}
+   const same=games.filter(g=>String(g.titleId||g.cusa||'').toUpperCase()===d.titleId||String(g.name||g.title||'').trim().toLowerCase()===d.name.toLowerCase());
+   if(same.length)return say('Este homebrew já existe. Nenhum registro foi alterado; use Arquivos para gerenciar os links.');
+   if(!confirm('Adicionar 2048 ao catálogo local? '+(u?'O link informado será associado à versão escolhida.':'Nenhum arquivo de download será associado.')))return;
+   const g={id:crypto.randomUUID(),name:d.name,titleId:d.titleId,platform:d.platform,category:d.category,description:'',cover:'',sourceUrl:d.sourceUrl,version:version.value,firmware:d.firmware,base:[],updates:[],dlcs:[]};
+   if(u)g.base.push({name:'Game Base',version:version.value,firmware:d.firmware,size:size.value.trim(),server:'Mocha',directUrl:u.href,cusa:''});
+   games.push(g);$('search').value='';$('availability').value='all';filter();$('game').value=g.id;resetPackageForm();render();loadMeta();output.replaceChildren();record=null;say('Homebrew cadastrado localmente. Confira o catálogo e publique quando estiver pronto.');
+  }));
+ }
+ panel.append(make('h2','Importação automática — teste Homebrew'),make('p','2048: ler dados da página do PKG-Zone. O arquivo hospedado é associado separadamente.'),btn('Abrir página e ler informações',()=>{if(!sha)return say('Conecte o catálogo primeiro.');if(!window.MetadataBrowser)return say('Navegador de leitura indisponível. Use o texto da página.');pending=true;MetadataBrowser.open(source)}),text,btn('Ler texto da página',()=>{pending=false;read(text.value)}),msg,output);
+ page.prepend(panel);
+})();
+</script>
