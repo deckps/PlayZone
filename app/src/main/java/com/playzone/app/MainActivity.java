@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
-        decksHeartbeat.scheduleWithFixedDelay(this::sendDecksHeartbeat, 0, 5, java.util.concurrent.TimeUnit.SECONDS);
+        // Heartbeat temporarily disabled to isolate Mocha download failures.
 
         getWindow().setStatusBarColor(
             Color.parseColor("#101014")
