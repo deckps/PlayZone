@@ -99,13 +99,13 @@ function renderGames() {
     appendCatalogBatch();
     var sentinel=el("catalogSentinel");
     if(!sentinel){
-      sentinel=document.createElement("button");sentinel.id="catalogSentinel";sentinel.textContent="Carregar mais jogos";sentinel.style.cssText="display:block;margin:18px auto 95px;background:#20152e;color:white;border:1px solid #a16aff;border-radius:12px;padding:12px";grid.after(sentinel);
+      sentinel=document.createElement("button");sentinel.id="catalogSentinel";sentinel.textContent="Carregar mais jogos";sentinel.style.cssText="display:block;margin:18px auto 95px;background:#252525;color:white;border:1px solid #bcbcbc;border-radius:12px;padding:12px";grid.after(sentinel);
       sentinel.onclick=appendCatalogBatch;
     }
     sentinel.hidden=catalogLoaded>=catalogItems.length;
     sentinel.style.display=sentinel.hidden?"none":"block";
     if("IntersectionObserver" in window){catalogObserver=new IntersectionObserver(function(entries){if(entries.some(e=>e.isIntersecting)&&el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible"))appendCatalogBatch();},{rootMargin:"250px"});catalogObserver.observe(sentinel);}
-    if(!el("catalogTop")){var top=document.createElement("button");top.id="catalogTop";top.textContent="↑";top.setAttribute("aria-label","Voltar ao topo");top.style.cssText="position:fixed;right:16px;bottom:96px;z-index:30;background:#382052;color:white;border:1px solid #a16aff;border-radius:50%;width:44px;height:44px;font-size:24px;display:none";document.body.appendChild(top);top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};window.addEventListener("scroll",updateCatalogTop,{passive:true});}
+    if(!el("catalogTop")){var top=document.createElement("button");top.id="catalogTop";top.textContent="↑";top.setAttribute("aria-label","Voltar ao topo");top.style.cssText="position:fixed;right:16px;bottom:96px;z-index:30;background:#353535;color:white;border:1px solid #bcbcbc;border-radius:50%;width:44px;height:44px;font-size:24px;display:none";document.body.appendChild(top);top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};window.addEventListener("scroll",updateCatalogTop,{passive:true});}
     updateCatalogTop();
 }
 function updateCatalogTop(){var t=el("catalogTop");if(t)t.style.display=el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible")&&window.scrollY>120?"block":"none";}
@@ -863,7 +863,7 @@ if (document.readyState === "loading") {
 
     style.textContent = `
     #gameDetails {
-        --accent: #ed101c;
+        --accent: #888888;
         background: #080809;
         padding: 15px 14px 30px;
     }
@@ -1161,10 +1161,10 @@ if (document.readyState === "loading") {
         var color =
             theme.accent ||
             themes[game.id] ||
-            "#ed101c";
+            "#888888";
 
         if (!/^#[0-9a-f]{6}$/i.test(color)) {
-            color = "#ed101c";
+            color = "#888888";
         }
 
         el("gameDetails").style.setProperty(
@@ -1884,7 +1884,7 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
  area.append(section);
  });
  };
- const style=document.createElement("style");style.textContent="#home .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}#home .home-categories button{min-height:104px;font-size:14px}#home .home-categories button span{font-size:30px}#catalog .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hb-section{padding:12px 0 20px}.hb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}.hb-track::-webkit-scrollbar{display:none}.hb-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;scroll-snap-align:start}.hb-card{min-width:0;background:none;border:0;color:white;padding:0;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:12px}.hb-icon{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#202024;border-radius:12px;overflow:hidden;font-size:32px;color:#a16aff}.hb-icon img{width:100%;height:100%;object-fit:cover}.hb-dots{display:flex;justify-content:center;gap:6px;margin:15px 0}.hb-dots[hidden]{display:none}.hb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#555}.hb-dots button.active{background:#a16aff}.hb-empty{width:100%;text-align:center;color:#888;padding:35px 0}";document.head.append(style);
+ const style=document.createElement("style");style.textContent="#home .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}#home .home-categories button{min-height:104px;font-size:14px}#home .home-categories button span{font-size:30px}#catalog .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hb-section{padding:12px 0 20px}.hb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}.hb-track::-webkit-scrollbar{display:none}.hb-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;scroll-snap-align:start}.hb-card{min-width:0;background:none;border:0;color:white;padding:0;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:12px}.hb-icon{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#202024;border-radius:12px;overflow:hidden;font-size:32px;color:#bcbcbc}.hb-icon img{width:100%;height:100%;object-fit:cover}.hb-dots{display:flex;justify-content:center;gap:6px;margin:15px 0}.hb-dots[hidden]{display:none}.hb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#555}.hb-dots button.active{background:#bcbcbc}.hb-empty{width:100%;text-align:center;color:#888;padding:35px 0}";document.head.append(style);
  const home=document.querySelector(".home-categories");if(home){Array.from(home.children).filter(b=>b.textContent.includes("Aplicativos")).forEach(b=>b.remove());}
  renderCategories();
 })();
@@ -1989,7 +1989,7 @@ function media(){
  }
 }
 function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(editions.length){root.append(node("h3","",editions.length>1?"Selecione o CUSA":"CUSA"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>x.classList.toggle("selected",x===b));draw(0)};grid.append(b)});root.append(grid)}}
-openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#a855f7");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
+openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
 window.dkRefreshOpenEdition=function(){if(!game||!el("gameDetails").classList.contains("visible"))return;const fresh=games.find(g=>String(g.id)===String(game.id));if(!fresh)return;if(JSON.stringify(game)===JSON.stringify(fresh))return;const code=edition?.cusa,oldMedia=JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]);game=fresh;editions=dkEditionRecords(fresh);edition=editions.find(e=>e.cusa===code)||editions[0]||null;dkRenderEditionChoices();draw(dkActivePackageTab);if(oldMedia!==JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]))media()};
 closeGame=function(){stop();document.querySelectorAll(".dk-overlay").forEach(n=>n.remove());close()};
 window.addEventListener("dkAudioSettings",()=>{if(localStorage.getItem("dkThemeAudio")==="off"){if(audio)audio.pause();return}if(document.getElementById("gameDetails").classList.contains("visible")&&game&&url(game.musicUrl)&&(!audio||audio.paused))document.getElementById("dkSound").click()});
@@ -2024,7 +2024,7 @@ openGame=function(g){previous.apply(this,arguments);const root=el("gameDetails")
 /* Full-screen dynamic theme */
 (function(){
 function dkDarkThemeColor(accent){
- const value=/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#a855f7";
+ const value=/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888";
  const rgb=[1,3,5].map(i=>Math.round(parseInt(value.slice(i,i+2),16)*.14+7));
  return "rgb("+rgb.join(",")+")";
 }

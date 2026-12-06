@@ -64,11 +64,11 @@ public class MainActivity extends Activity {
         decksHeartbeat.scheduleWithFixedDelay(this::sendDecksHeartbeat, 0, 5, java.util.concurrent.TimeUnit.SECONDS);
 
         getWindow().setStatusBarColor(
-            Color.parseColor("#101014")
+            Color.parseColor("#101010")
         );
 
         getWindow().setNavigationBarColor(
-            Color.parseColor("#101014")
+            Color.parseColor("#101010")
         );
 
         webView = new WebView(this);
@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
         button.setTypeface(android.graphics.Typeface.DEFAULT,android.graphics.Typeface.BOLD);
         button.setMinHeight(0); button.setMinimumHeight(0); button.setMinWidth(0); button.setMinimumWidth(0);
         button.setPadding(browserDp(6),0,browserDp(6),0);
-        button.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),browserShape(purple?"#a43bff":"#453951",purple?"#5310b0":"#241c30",purple?"#bd6aff":"#665477",12),null));
+        button.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),browserShape(purple?"#5f5f5f":"#3d3d3d",purple?"#2a2a2a":"#1f1f1f",purple?"#868686":"#5a5a5a",12),null));
         button.setElevation(browserDp(3));
         button.setEnabled(true); button.setClickable(true); button.setFocusable(true);
     }
@@ -190,28 +190,28 @@ public class MainActivity extends Activity {
                 android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
                 android.widget.LinearLayout layout = new android.widget.LinearLayout(this);
                 layout.setOrientation(android.widget.LinearLayout.VERTICAL);
-                layout.setBackgroundColor(Color.parseColor("#09090b"));
+                layout.setBackgroundColor(Color.parseColor("#090909"));
                 layout.setPadding(0,0,0,0);
                 layout.setPadding(browserDp(10),browserDp(8),browserDp(10),browserDp(8));
                 android.widget.LinearLayout header = new android.widget.LinearLayout(this);
                 header.setGravity(android.view.Gravity.CENTER_VERTICAL);
                 android.widget.TextView heading = new android.widget.TextView(this);
-                heading.setText("DECK'S"); heading.setTextColor(Color.parseColor("#b77aff")); heading.setTextSize(24);
+                heading.setText("DECK'S"); heading.setTextColor(Color.parseColor("#919191")); heading.setTextSize(24);
                 heading.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD_ITALIC);
                 header.addView(heading,new android.widget.LinearLayout.LayoutParams(0,-2,1));
                 boolean connected = validIp(consoleIp) && connectedPort != 0;
                 android.widget.TextView connection = new android.widget.TextView(this);
                 connection.setText(connected ? "● PS4 Conectado" : "● PS4 Desconectado");
-                connection.setTextColor(Color.parseColor(connected ? "#4ade80" : "#a5afc0"));
+                connection.setTextColor(Color.parseColor(connected ? "#4ade80" : "#aeaeae"));
                 connection.setTextSize(12);
                 connection.setPadding(browserDp(10),browserDp(8),browserDp(10),browserDp(8));
-                connection.setBackground(browserShape("#20152f","#14101d","#39234f",12));
+                connection.setBackground(browserShape("#191919","#121212","#2b2b2b",12));
                 header.addView(connection); layout.addView(header);
                 android.widget.TextView domain = new android.widget.TextView(this);
                 domain.setText("🔒  " + uri.getHost()); domain.setTextColor(Color.WHITE); domain.setTextSize(14);
                 domain.setSingleLine(true); domain.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 domain.setPadding(browserDp(14),browserDp(9),browserDp(14),browserDp(9));
-                domain.setBackground(browserShape("#21182d","#15101f","#7937b9",18));
+                domain.setBackground(browserShape("#1b1b1b","#121212","#4e4e4e",18));
                 android.widget.LinearLayout.LayoutParams addressParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
                 addressParams.setMargins(0,browserDp(8),0,browserDp(8)); layout.addView(domain,addressParams);
                 android.widget.LinearLayout toolbar = new android.widget.LinearLayout(this);
@@ -234,7 +234,7 @@ public class MainActivity extends Activity {
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                 toolbar.setElevation(browserDp(12));
                 browser.setElevation(0);
-                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#b5c4d9")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#21152f","#15101e","#42265d",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
+                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
@@ -310,7 +310,7 @@ public class MainActivity extends Activity {
                 dialog.setContentView(layout);
                 dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
                 dialog.show();
-                dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#09090b")));
+                dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#090909")));
                 dialog.getWindow().setLayout(-1,-1);
                 browser.loadUrl(uri.toString());
     }
@@ -328,9 +328,9 @@ public class MainActivity extends Activity {
         android.widget.LinearLayout card=new android.widget.LinearLayout(this);
         card.setOrientation(android.widget.LinearLayout.VERTICAL);
         card.setPadding(browserDp(20),browserDp(20),browserDp(20),browserDp(16));
-        card.setBackground(browserShape("#321747","#21102f","#9252cb",18));
+        card.setBackground(browserShape("#202020","#161616","#686868",18));
         android.widget.TextView title=new android.widget.TextView(this);
-        title.setText("Download identificado");title.setTextColor(Color.parseColor("#d6a0ff"));title.setTextSize(20);title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(title);
+        title.setText("Download identificado");title.setTextColor(Color.parseColor("#b2b2b2"));title.setTextSize(20);title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(title);
         android.widget.TextView body=new android.widget.TextView(this);
         body.setText(name+"\n"+(length>0?android.text.format.Formatter.formatFileSize(this,length)+"\n":"")+"\nDeseja enviar o download ao PS4?");
         body.setTextColor(Color.WHITE);body.setTextSize(14);body.setPadding(0,browserDp(14),0,browserDp(14));card.addView(body);
@@ -338,7 +338,7 @@ public class MainActivity extends Activity {
         popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));popup.setElevation(browserDp(12));popup.setOutsideTouchable(false);
         android.widget.LinearLayout buttons=new android.widget.LinearLayout(this);
         android.widget.Button cancel=new android.widget.Button(this), confirm=new android.widget.Button(this);
-        styleNoticeButton(cancel,"Cancelar","#39333f");styleNoticeButton(confirm,"Enviar ao PS4","#793ac4");
+        styleNoticeButton(cancel,"Cancelar","#353535");styleNoticeButton(confirm,"Enviar ao PS4","#515151");
         android.widget.LinearLayout.LayoutParams left=new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1);left.rightMargin=browserDp(8);
         buttons.addView(cancel,left);buttons.addView(confirm,new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1));card.addView(buttons);
         cancel.setOnClickListener(v->popup.dismiss());confirm.setOnClickListener(v->{confirm.setEnabled(false);popup.dismiss();send.run();});
@@ -349,7 +349,7 @@ public class MainActivity extends Activity {
         android.widget.LinearLayout card = new android.widget.LinearLayout(this);
         card.setOrientation(android.widget.LinearLayout.VERTICAL);
         card.setPadding(browserDp(16),browserDp(14),browserDp(16),browserDp(12));
-        card.setBackground(browserShape("#321747","#21102f","#7545a0",16));
+        card.setBackground(browserShape("#202020","#161616","#565656",16));
         android.widget.TextView heading = new android.widget.TextView(this);
         heading.setText((error?"✕  ":"✓  ")+title);
         heading.setTextColor(Color.parseColor(error?"#ff7777":"#52e5a0"));
@@ -362,11 +362,11 @@ public class MainActivity extends Activity {
         popup.setElevation(browserDp(10));popup.setOutsideTouchable(true);
         if(error){
             android.widget.TextView details = new android.widget.TextView(this);
-            details.setText(message);details.setTextColor(Color.parseColor("#d1c0df"));details.setTextSize(12);
+            details.setText(message);details.setTextColor(Color.parseColor("#c6c6c6"));details.setTextSize(12);
             android.widget.ScrollView scroll = new android.widget.ScrollView(this);
             scroll.addView(details);scroll.setVisibility(android.view.View.GONE);
             android.widget.Button expand = new android.widget.Button(this);
-            styleNoticeButton(expand,"Ver detalhes","#39333f");
+            styleNoticeButton(expand,"Ver detalhes","#353535");
             expand.setOnClickListener(v->{boolean open=scroll.getVisibility()!=android.view.View.VISIBLE;scroll.setVisibility(open?android.view.View.VISIBLE:android.view.View.GONE);expand.setText(open?"Ocultar detalhes":"Ver detalhes");});
             card.addView(expand);card.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,browserDp(160)));
         }
@@ -598,18 +598,18 @@ public class MainActivity extends Activity {
         android.widget.LinearLayout card=new android.widget.LinearLayout(this);
         card.setOrientation(android.widget.LinearLayout.VERTICAL);
         card.setPadding(browserDp(20),browserDp(20),browserDp(20),browserDp(18));
-        card.setBackground(browserShape("#2b1b3a","#20132e","#664285",16));
+        card.setBackground(browserShape("#212121","#181818","#4e4e4e",16));
         android.widget.TextView heading=new android.widget.TextView(this);
         heading.setText("Transferência FTP");heading.setTextSize(19);heading.setTextColor(Color.WHITE);
         heading.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(heading);
         android.widget.TextView status=new android.widget.TextView(this);
-        status.setText("Conectando...");status.setTextSize(14);status.setTextColor(Color.parseColor("#d0bfdf"));
+        status.setText("Conectando...");status.setTextSize(14);status.setTextColor(Color.parseColor("#c5c5c5"));
         status.setPadding(0,browserDp(12),0,browserDp(12));card.addView(status);
         android.widget.ProgressBar bar=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);bar.setIndeterminate(total<=0);
-        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#b779f3")));
-        bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#b779f3")));
-        bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#503c60")));
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#8f8f8f")));
+        bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#8f8f8f")));
+        bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#434343")));
         card.addView(bar,new android.widget.LinearLayout.LayoutParams(-1,browserDp(12)));
         android.widget.TextView percent=new android.widget.TextView(this);
         percent.setText(total>0?"0%":"Transferindo...");percent.setTextColor(Color.WHITE);percent.setTextSize(14);

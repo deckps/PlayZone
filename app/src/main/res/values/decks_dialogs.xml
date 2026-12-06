@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="DecksTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:colorAccent">#B779F3</item>
+        <item name="android:colorAccent">#8f8f8f</item>
         <item name="android:alertDialogTheme">@style/DecksAlertTheme</item>
     </style>
     <style name="DecksAlertTheme" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">#C58CFB</item>
-        <item name="android:colorBackgroundFloating">#281B36</item>
+        <item name="android:colorAccent">#a0a0a0</item>
+        <item name="android:colorBackgroundFloating">#202020</item>
         <item name="android:windowBackground">@drawable/decks_alert_background</item>
         <item name="android:textColorPrimary">#FFFFFF</item>
-        <item name="android:textColorSecondary">#D0BFDF</item>
+        <item name="android:textColorSecondary">#c5c5c5</item>
         <item name="android:windowMinWidthMinor">88%</item>
         <item name="android:windowMinWidthMajor">60%</item>
         <item name="android:backgroundDimAmount">0.65</item>
