@@ -2473,7 +2473,16 @@
           }
         ]
       }
-    ]
+    ],
+    "homeCover": "",
+    "catalogCover": "",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/bb997292e2545f3c79efb7eecdf5dece.png",
+    "logoTransform": {
+      "zoom": 144,
+      "x": -5,
+      "y": 0
+    }
   },
   {
     "id": "little-nightmares-ii",
