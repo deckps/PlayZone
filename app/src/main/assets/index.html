@@ -1238,5 +1238,34 @@ body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{gap:5px!important
 #gameDetails #gamePackages button.full.red{min-height:54px!important;margin:15px 0 10px!important;font-weight:800!important;border-radius:12px!important}
 #gameDetails #gamePackages .package-card{background:linear-gradient(#222225e8,#151517e8)!important;border-color:#444448!important;box-shadow:0 3px 6px #0005!important}
 #gameDetails #gamePackages .package-meta{line-height:1.5!important;color:#bdb9be!important}
+</style><style id="dkDetailFinalRefine">
+/* Approved compact information panel, wordmark and package buttons */
+#gameDetails .dk-art-left .platform-tag{border:1px solid var(--accent)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:7px 12px!important;min-height:25px!important;box-sizing:border-box!important}
+#gameDetails .dk-art-left .platform-tag img{display:block!important;width:44px!important;height:12px!important;max-width:none!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important}
+#gameDetails .dk-art-right #detailCategory{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 2px!important;margin:4px 0 1px!important;color:#c8c4c7!important;line-height:1.35!important;font-size:12px!important;font-weight:500!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#gameDetails .dk-art-right #detailCategory[hidden]{display:none!important}
+#gameDetails .dk-art-right #detailLanguage{border:0!important;border-radius:12px!important;box-shadow:0 3px 0 #070709a6,0 7px 13px #0006,inset 0 1px 0 #ffffff10!important}
+#gameDetails #detailLanguage .dk-row{gap:3px!important;flex-wrap:nowrap!important}
+#gameDetails #detailLanguage .dk-info-label{white-space:nowrap!important;overflow-wrap:normal!important;flex:0 0 auto!important;font-size:clamp(9px,2.9vw,12px)!important}
+#gameDetails #detailLanguage .dk-info-label b{white-space:nowrap!important}
+#gameDetails #detailLanguage .dk-icon{width:clamp(15px,4vw,20px)!important;height:clamp(15px,4vw,20px)!important}
+#gameDetails #detailLanguage .dk-status{width:clamp(15px,4vw,19px)!important;height:clamp(15px,4vw,19px)!important}
+#gameDetails #decksEditions .dk-choices button,#gameDetails #packageTabs button,#gameDetails #gamePackages .dk-server{
+ background:linear-gradient(180deg,#39393d,#27272b 42%,#151517 100%)!important;
+ box-shadow:inset 0 1px 0 #ffffff32,inset 0 -2px 0 #ffffff09,0 4px 0 #080809,0 6px 8px #0006!important;
+ border-color:#515156!important;
+}
+#gameDetails #decksEditions .dk-choices button.selected,#gameDetails #packageTabs button.selected,#gameDetails #gamePackages .dk-server.selected,#gameDetails #gamePackages button.full.red:not(:disabled){
+ background:linear-gradient(180deg,#ffffff15,#0005 39%,#000a 100%),color-mix(in srgb,var(--accent) 72%,#17171a)!important;
+ border-color:color-mix(in srgb,var(--accent) 75%,#777777)!important;
+ box-shadow:inset 0 1px 0 #ffffff45,inset 0 -2px 0 #ffffff0d,0 4px 0 #080809,0 7px 8px #0007!important;
+}
+#gameDetails #gamePackages .package-card{padding:10px 12px!important}
+#gameDetails #gamePackages .dk-package-meta{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important}
+#gameDetails #gamePackages .dk-package-line{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 0;color:#c4c0c6;font-size:12px}
+#gameDetails #gamePackages .dk-package-line+.dk-package-line{border-top:1px solid #ffffff10}
+#gameDetails #gamePackages .dk-package-line .dk-icon{width:18px!important;height:18px!important}
+#gameDetails #gamePackages .dk-package-line b{margin-left:auto;color:white;text-align:right;overflow-wrap:anywhere}
+#gameDetails #gamePackages .dk-package-name{display:block;margin-bottom:5px;font-size:12px;color:#e8e4eb}
 </style></body>
 </html>
