@@ -879,7 +879,7 @@ Conexão
 <script>
 (function(){
 const bg=document.createElement('div');bg.id='dkShellTheme';bg.setAttribute('aria-hidden','true');
-bg.innerHTML='<div class="dk-fog-layer dk-fog-a"></div><div class="dk-fog-layer dk-fog-b"></div><div class="dk-fog-vignette"></div>';
+bg.innerHTML='<div class="dk-fog-layer dk-fog-a"></div><div class="dk-fog-layer dk-fog-b"></div><div class="dk-storm-light"></div><svg class="dk-storm-bolt" viewBox="0 0 240 440" aria-hidden="true"><path d="M157 -12 L119 58 136 76 90 144 111 155 61 232 79 245 35 324 45 351 13 426 M90 144 L48 158 19 198 M61 232 L114 263 132 299" fill="none" stroke="#b8a5d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dk-fog-vignette"></div>';
 if(localStorage.getItem('dkMotion')===null)localStorage.setItem('dkMotion','on');
 const pauseFog=()=>bg.classList.toggle('dk-fog-paused',document.hidden||document.getElementById('gameDetails').classList.contains('visible'));
 document.addEventListener('visibilitychange',pauseFog);
@@ -1381,5 +1381,54 @@ body #catalog:not(.dk-themes) #gameGrid .game-card:active{
  #home .dk-welcome-panel{padding-bottom:6px!important}
  #home .dk-welcome-panel .hero-copy{margin-top:3px!important}
 }
-</style></body>
+</style><style id="dkPurpleStormHome">
+/* Purple Storm: gentle, isolated illumination, no strobe or sound. */
+#dkShellTheme .dk-storm-light{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 16% 22%,#aa91d05c 0%,#8871ad26 23%,transparent 66%)}
+#dkShellTheme .dk-storm-bolt{position:absolute;top:0;left:5%;width:43%;height:61%;opacity:0;pointer-events:none;filter:blur(.6px) drop-shadow(0 0 7px #aa85ec)}
+#dkShellTheme.dk-storm-right .dk-storm-light{transform:scaleX(-1)}
+#dkShellTheme.dk-storm-right .dk-storm-bolt{left:auto;right:5%;transform:scaleX(-1)}
+#dkShellTheme.dk-storm-active .dk-storm-light{animation:dkStormLight 2.2s ease-in-out both}
+#dkShellTheme.dk-storm-active .dk-storm-bolt{animation:dkStormBolt 2.2s ease-in-out both}
+@keyframes dkStormLight{0%{opacity:0}23%{opacity:.68}45%{opacity:.43}100%{opacity:0}}
+@keyframes dkStormBolt{0%{opacity:0}20%{opacity:.44}40%{opacity:.16}100%{opacity:0}}
+body:not(.dk-static).dk-storm-reflect #home .dk-welcome-panel::before{animation:dkStormPanel 2.2s ease-in-out both}
+@keyframes dkStormPanel{0%,100%{border-color:#ae64ee25}23%{border-color:#c9b1e767}55%{border-color:#ae64ee35}}
+@media(prefers-reduced-motion:reduce){#dkShellTheme .dk-storm-light,#dkShellTheme .dk-storm-bolt{display:none!important;animation:none!important}body.dk-storm-reflect #home .dk-welcome-panel::before{animation:none!important}}
+/* Approved home card treatment, shared between both background modes. */
+#home .recent-heading h3,#home .home-category-title{border-left:0!important;padding-left:0!important;font-weight:700!important;text-shadow:none!important;color:#e9e3f0!important}
+#home .home-categories button{
+ background:linear-gradient(150deg,#442359,#20142d 42%,#130b20 78%,#2a1240)!important;
+ border:1px solid #9455c3a0!important;border-radius:13px!important;
+ box-shadow:inset 0 1px 1px #ddadff4a,inset 0 -2px 3px #6f359e45,0 4px 0 #10091c,0 0 9px #9f43ef59,0 6px 9px #05030888!important;
+ color:white!important;
+}
+#home .recent-games .game-card{box-sizing:border-box!important;min-width:0!important;padding:3px!important;border-radius:12px!important;border:1px solid #9455c3a0!important;background:linear-gradient(150deg,#442359,#20142d 42%,#130b20 78%,#2a1240)!important;box-shadow:inset 0 1px 1px #ddadff4a,0 3px 0 #10091c,0 0 8px #9f43ef45!important}
+#home .recent-games .game-card .cover-box{width:100%!important;box-sizing:border-box!important;aspect-ratio:2/3!important;border-radius:8px!important;overflow:hidden!important;box-shadow:none!important}
+#home .recent-games .game-card .game-name,#home .recent-games .game-card::after{display:none!important;content:none!important}
+#home .recent-games .game-card:active,#home .home-categories button:active{transform:translateY(2px)}
+</style><script>
+(function(){
+ const bg=document.getElementById('dkShellTheme'),detail=document.getElementById('gameDetails');
+ if(!bg||!detail)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let timer=null,finish=null;
+ const enabled=()=>!document.hidden&&!reduced.matches&&!document.body.classList.contains('dk-static')&&localStorage.getItem('dkMotion')!=='off'&&!detail.classList.contains('visible');
+ function stop(){clearTimeout(timer);clearTimeout(finish);timer=finish=null;bg.classList.remove('dk-storm-active');document.body.classList.remove('dk-storm-reflect')}
+ function schedule(){
+   if(!enabled()||timer!==null||finish!==null)return;
+   timer=setTimeout(()=>{
+     timer=null;if(!enabled())return;
+     bg.classList.toggle('dk-storm-right',Math.random()>.5);
+     bg.classList.add('dk-storm-active');document.body.classList.add('dk-storm-reflect');
+     finish=setTimeout(()=>{finish=null;bg.classList.remove('dk-storm-active');document.body.classList.remove('dk-storm-reflect');schedule()},2200);
+   },15000+Math.random()*15000);
+ }
+ function sync(){if(enabled())schedule();else stop()}
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('dkAudioSettings',sync);
+ new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:['class']});
+ if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);
+ sync();
+})();
+</script></body>
 </html>
