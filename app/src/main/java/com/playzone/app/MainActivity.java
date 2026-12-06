@@ -729,29 +729,46 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void setPairingToken(String token) { pairingToken = token == null ? "" : token.trim(); }
 
         @JavascriptInterface
-        public void syncCatalog() {
+        public void syncCatalog() { syncCatalogInternal(false); }
+
+        @JavascriptInterface
+        public void syncCatalogFresh() { syncCatalogInternal(true); }
+
+        private JSONArray fetchCatalog(String address, boolean api) throws Exception {
+            HttpURLConnection conn = (HttpURLConnection) new URL(address).openConnection();
+            try {
+                conn.setConnectTimeout(7000);
+                conn.setReadTimeout(10000);
+                conn.setUseCaches(false);
+                conn.setRequestProperty("Cache-Control", "no-cache");
+                conn.setRequestProperty("Pragma", "no-cache");
+                conn.setRequestProperty("User-Agent", "Decks-Android");
+                if (api) conn.setRequestProperty("Accept", "application/vnd.github.raw+json");
+                if (conn.getResponseCode() != 200) throw new java.io.IOException("Catalog HTTP " + conn.getResponseCode());
+                try (java.io.InputStream in = conn.getInputStream()) {
+                    return new JSONArray(readStream(in));
+                }
+            } finally { conn.disconnect(); }
+        }
+
+        private void syncCatalogInternal(boolean fresh) {
             new Thread(() -> {
-                HttpURLConnection conn = null;
+                JSONObject event = new JSONObject();
                 try {
-                    URL url = new URL(
-                        "https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t="
-                        + System.currentTimeMillis()
-                    );
-                    conn = (HttpURLConnection) url.openConnection();
-                    conn.setConnectTimeout(10000);
-                    conn.setReadTimeout(15000);
-                    conn.setUseCaches(false);
-                    if (conn.getResponseCode() != 200) return;
-                    JSONArray catalog = new JSONArray(
-                        readStream(conn.getInputStream())
-                    );
-                    JSONObject event = new JSONObject();
+                    JSONArray catalog = null;
+                    if (fresh) {
+                        try {
+                            catalog = fetchCatalog("https://api.github.com/repos/deckps/PlayZone/contents/app/src/main/assets/games.json?ref=main&t=" + System.currentTimeMillis(), true);
+                        } catch (Exception e) {
+                            android.util.Log.w("PlayZone", "Direct catalog unavailable; using raw", e);
+                        }
+                    }
+                    if (catalog == null) catalog = fetchCatalog("https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t=" + System.currentTimeMillis(), false);
                     event.put("games", catalog);
-                    emit("onCatalogSynced", event);
                 } catch (Exception e) {
                     android.util.Log.e("PlayZone", "Catalog sync", e);
                 } finally {
-                    if (conn != null) conn.disconnect();
+                    emit("onCatalogSynced", event);
                 }
             }).start();
         }

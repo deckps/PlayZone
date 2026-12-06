@@ -1709,24 +1709,52 @@ renderHistory();
 })();
 renderGames();
 /* Catalog synchronization */
-var catalogSyncPending = false;
-function refreshOnlineCatalog(){
-  if(catalogSyncPending)return;
-  catalogSyncPending=true;
-  try{PlayZone.syncCatalog();}catch(e){catalogSyncPending=false;console.warn("Catalog sync unavailable",e);}
-  setTimeout(function(){catalogSyncPending=false;},26000);
+var catalogSyncPending=false, catalogLastChecked=0, catalogManualQueued=false, catalogLastMessage="Catálogo: aguardando sincronização";
+function catalogSyncStatus(message){
+ catalogLastMessage=message;var label=el("dkCatalogSyncStatus"),button=el("dkCatalogSyncButton");if(label)label.textContent=message;if(button){button.disabled=catalogSyncPending;button.textContent=catalogSyncPending?"Sincronizando…":"Atualizar catálogo";}
+}
+function refreshOnlineCatalog(manual){
+ if(document.hidden&&!manual)return;
+ if(catalogSyncPending){if(manual)catalogManualQueued=true;return;}
+ if(!manual&&Date.now()-catalogLastChecked<10000)return;
+ catalogSyncPending=true;catalogLastChecked=Date.now();catalogSyncStatus("Consultando catálogo…");
+ try{if(manual&&typeof PlayZone.syncCatalogFresh==="function")PlayZone.syncCatalogFresh();else PlayZone.syncCatalog();}
+ catch(e){catalogSyncPending=false;catalogSyncStatus("Não foi possível sincronizar. Tente novamente.");}
 }
 function onCatalogSynced(data){
-  catalogSyncPending=false;
-  if(!data||!Array.isArray(data.games))return;
-  games=data.games.sort(function(a,b){return (a.name||"").localeCompare(b.name||"","pt-BR",{sensitivity:"base",numeric:true});});
-  renderCategories();
-  renderGames();
-  if(window.dkRefreshOpenEdition)window.dkRefreshOpenEdition();
+ catalogSyncPending=false;
+ if(!data||!Array.isArray(data.games)){catalogSyncStatus("Falha na atualização. Catálogo anterior mantido.");}
+ else{
+  var next=data.games.sort(function(a,b){return (a.name||"").localeCompare(b.name||"","pt-BR",{sensitivity:"base",numeric:true});});
+  var changed=JSON.stringify(next)!==JSON.stringify(games);
+  if(changed){
+   var oldCount=catalogLoaded,oldY=window.scrollY;
+   games=next;
+   renderCategories();renderGames();
+   if(el("catalog").classList.contains("visible")&&currentCategory!=="Homebrews"&&!el("gameDetails").classList.contains("visible")){
+    while(catalogLoaded<oldCount&&catalogLoaded<catalogItems.length){var before=catalogLoaded;appendCatalogBatch();if(catalogLoaded<=before)break;}
+    window.scrollTo(0,oldY);
+   }
+   if(window.dkRefreshOpenEdition)window.dkRefreshOpenEdition();
+  }
+  catalogSyncStatus((changed?"Catálogo atualizado":"Catálogo conferido")+" às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
+ }
+ if(catalogManualQueued){catalogManualQueued=false;refreshOnlineCatalog(true);}
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshOnlineCatalog();});
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refreshOnlineCatalog);
-else refreshOnlineCatalog();
+function dkInstallCatalogSync(){
+ var search=el("gameSearch");if(search&&!el("dkCatalogSyncButton")){
+  var row=document.createElement("div"),label=document.createElement("small"),button=document.createElement("button");
+  row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 9px";
+  label.id="dkCatalogSyncStatus";label.style.cssText="font-size:11px;opacity:.72;flex:1";
+  button.id="dkCatalogSyncButton";button.type="button";button.style.cssText="width:auto;flex-shrink:0;padding:7px 10px;font-size:11px;border-radius:9px;background:#152a3d;color:#e1e9f0;border:1px solid #354b60";
+  button.onclick=function(){refreshOnlineCatalog(true)};row.append(label,button);search.after(row);catalogSyncStatus(catalogLastMessage);
+ }
+ refreshOnlineCatalog(false);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){catalogLastChecked=0;refreshOnlineCatalog(false);}});
+setInterval(function(){if(!document.hidden)refreshOnlineCatalog(false);},30000);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",dkInstallCatalogSync);
+else dkInstallCatalogSync();
 
 /* PLAYZONE FIX 2.4 */
 (function(){
@@ -1969,7 +1997,7 @@ function media(){
 }
 function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(editions.length){root.append(node("h3","",editions.length>1?"Selecione o CUSA":"CUSA"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>x.classList.toggle("selected",x===b));draw(0)};grid.append(b)});root.append(grid)}}
 openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#a855f7");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
-window.dkRefreshOpenEdition=function(){if(!game||!el("gameDetails").classList.contains("visible"))return;const fresh=games.find(g=>String(g.id)===String(game.id));if(!fresh)return;const code=edition?.cusa;game=fresh;editions=dkEditionRecords(fresh);edition=editions.find(e=>e.cusa===code)||editions[0]||null;dkRenderEditionChoices();draw(dkActivePackageTab)};
+window.dkRefreshOpenEdition=function(){if(!game||!el("gameDetails").classList.contains("visible"))return;const fresh=games.find(g=>String(g.id)===String(game.id));if(!fresh)return;if(JSON.stringify(game)===JSON.stringify(fresh))return;const code=edition?.cusa,oldMedia=JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]);game=fresh;editions=dkEditionRecords(fresh);edition=editions.find(e=>e.cusa===code)||editions[0]||null;dkRenderEditionChoices();draw(dkActivePackageTab);if(oldMedia!==JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]))media()};
 closeGame=function(){stop();document.querySelectorAll(".dk-overlay").forEach(n=>n.remove());close()};
 window.addEventListener("dkAudioSettings",()=>{if(localStorage.getItem("dkThemeAudio")==="off"){if(audio)audio.pause();return}if(document.getElementById("gameDetails").classList.contains("visible")&&game&&url(game.musicUrl)&&(!audio||audio.paused))document.getElementById("dkSound").click()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&audio){audio.pause();el("dkSound").replaceChildren(svg(paths.mute))}});
