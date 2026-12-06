@@ -3226,7 +3226,7 @@
     "description": "Uma experiência de ação e terror com Leon Kennedy.",
     "theme": {
       "accent": "#000659",
-      "background": "https://cdn2.steamgriddb.com/grid/7028f4485d09b66b65be3757e07c214c.png",
+      "background": "https://cdn2.steamgriddb.com/grid/91afe0aa3bd368a118c8dc2ac2283988.png",
       "videoUrl": "",
       "volume": 91,
       "darkness": 35,
@@ -3251,12 +3251,12 @@
     "region": "América",
     "dubPtBr": true,
     "subPtBr": true,
-    "background": "https://cdn2.steamgriddb.com/grid/7028f4485d09b66b65be3757e07c214c.png",
-    "detailCover": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
+    "background": "https://cdn2.steamgriddb.com/grid/91afe0aa3bd368a118c8dc2ac2283988.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/7028f4485d09b66b65be3757e07c214c.png",
     "titleLogo": "https://cdn2.steamgriddb.com/logo/047fa8363682f54fa65b443edd7cf07d.png",
     "logoTransform": {
       "zoom": 100,
-      "x": 0,
+      "x": 1,
       "y": 0
     },
     "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
