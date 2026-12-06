@@ -954,3 +954,11 @@ const login=$('login');if(login)new MutationObserver(()=>{if(!sha){ready=false;d
 fill();
 })();
 </script>
+<script id="dkIntegratedBrowserUI">
+(function(){
+ const tiles=$('adminTiles');if(!tiles)return;
+ const open=()=>{if(!window.DKIntegratedBrowser){status('Atualize o AdminDK para usar o navegador.');return}DKIntegratedBrowser.open()};
+ const tile=document.createElement('button');tile.type='button';tile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><strong>Navegador</strong><small>Pesquisar e copiar links autorizados</small>';tile.onclick=open;tiles.append(tile);
+ const field=$('url');if(field){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Abrir navegador';button.onclick=open;field.after(button)}
+})();
+</script>

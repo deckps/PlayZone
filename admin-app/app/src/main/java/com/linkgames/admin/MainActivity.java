@@ -12,6 +12,190 @@ public class MainActivity extends Activity {
 
     private ValueCallback<Uri[]> picker;
 
+    private interface BrowserNavigate {void accept(String raw);}
+    // Independent browsing session: never expose the administration JavaScript bridges.
+    private static final String[] DK_AD_DOMAINS={
+        "doubleclick.net","googlesyndication.com","googleadservices.com",
+        "adservice.google.com","adnxs.com","adsrvr.org","advertising.com",
+        "taboola.com","outbrain.com","popads.net","popcash.net","propellerads.com",
+        "adsterra.com","exoclick.com","adform.net","criteo.com","criteo.net",
+        "pubmatic.com","rubiconproject.com","openx.net","smartadserver.com",
+        "revcontent.com","adroll.com","trafficjunky.net"
+    };
+    private boolean dkAdDomain(String host){
+        if(host==null)return false;
+        host=host.toLowerCase(java.util.Locale.ROOT);
+        if(host.endsWith("."))host=host.substring(0,host.length()-1);
+        for(String domain:DK_AD_DOMAINS)if(host.equals(domain)||host.endsWith("."+domain))return true;
+        return false;
+    }
+    private boolean dkBrowserUrl(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);
+            String host=u.getHost();
+            return "https".equalsIgnoreCase(u.getScheme())&&host!=null&&u.getUserInfo()==null
+                &&!host.equalsIgnoreCase("appassets.androidplatform.net")
+                &&!host.equalsIgnoreCase("appassets.androidplatform.net.");
+        }catch(Exception e){return false;}
+    }
+    private int dkBrowserDp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
+    private android.widget.Button dkBrowserButton(String title){
+        android.widget.Button b=new android.widget.Button(this);
+        b.setText(title);b.setAllCaps(false);b.setTextColor(0xfff5efff);b.setTextSize(12);
+        b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(dkBrowserDp(40));b.setMinimumHeight(dkBrowserDp(40));
+        b.setPadding(dkBrowserDp(4),0,dkBrowserDp(4),0);
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xff302341);bg.setCornerRadius(dkBrowserDp(9));bg.setStroke(dkBrowserDp(1),0xff644b83);
+        b.setBackground(bg);return b;
+    }
+    private void dkBrowserCopy(String url){
+        if(!dkBrowserUrl(url)){
+            android.widget.Toast.makeText(this,"Nenhum endereço HTTPS válido para copiar.",android.widget.Toast.LENGTH_SHORT).show();return;
+        }
+        android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+        if(clipboard!=null){clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link",url));android.widget.Toast.makeText(this,"Link copiado.",android.widget.Toast.LENGTH_SHORT).show();}
+    }
+    private void dkOpenBrowser(){
+        final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
+        android.widget.LinearLayout root=new android.widget.LinearLayout(this);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
+        android.widget.LinearLayout top=new android.widget.LinearLayout(this);top.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        top.setPadding(dkBrowserDp(9),dkBrowserDp(8),dkBrowserDp(9),dkBrowserDp(5));
+        android.widget.TextView title=new android.widget.TextView(this);title.setText("Navegador AdminDK");title.setTextColor(0xfff5efff);title.setTextSize(17);title.setTypeface(null,android.graphics.Typeface.BOLD);
+        top.addView(title,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+        android.widget.Button close=dkBrowserButton("Fechar");top.addView(close,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(66),dkBrowserDp(40)));close.setOnClickListener(v->dialog.dismiss());
+        root.addView(top,new android.widget.LinearLayout.LayoutParams(-1,-2));
+
+        android.widget.LinearLayout location=new android.widget.LinearLayout(this);
+        location.setGravity(android.view.Gravity.CENTER_VERTICAL);location.setPadding(dkBrowserDp(9),0,dkBrowserDp(9),dkBrowserDp(5));
+        android.widget.EditText address=new android.widget.EditText(this);
+        address.setSingleLine(true);address.setTextSize(13);address.setTextColor(0xfff5efff);address.setHintTextColor(0xffc6b4d8);
+        address.setHint("URL HTTPS ou pesquisa");address.setSelectAllOnFocus(true);
+        address.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        address.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        android.graphics.drawable.GradientDrawable field=new android.graphics.drawable.GradientDrawable();
+        field.setColor(0xff20182d);field.setCornerRadius(dkBrowserDp(10));field.setStroke(dkBrowserDp(1),0xff644b83);
+        address.setBackground(field);address.setPadding(dkBrowserDp(10),0,dkBrowserDp(10),0);
+        location.addView(address,new android.widget.LinearLayout.LayoutParams(0,dkBrowserDp(45),1));
+        android.widget.Button go=dkBrowserButton("Ir");android.widget.LinearLayout.LayoutParams goLp=new android.widget.LinearLayout.LayoutParams(dkBrowserDp(48),dkBrowserDp(45));goLp.leftMargin=dkBrowserDp(6);location.addView(go,goLp);
+        root.addView(location,new android.widget.LinearLayout.LayoutParams(-1,-2));
+
+        android.widget.LinearLayout controls=new android.widget.LinearLayout(this);
+        controls.setPadding(dkBrowserDp(6),0,dkBrowserDp(6),dkBrowserDp(5));
+        android.widget.Button back=dkBrowserButton("‹"),next=dkBrowserButton("›"),reload=dkBrowserButton("Recarregar"),ads=dkBrowserButton("Anúncios: OFF"),copy=dkBrowserButton("Copiar URL");
+        back.setContentDescription("Voltar");next.setContentDescription("Avançar");
+        for(android.widget.Button b:new android.widget.Button[]{back,next,reload,ads,copy}){
+            android.widget.LinearLayout.LayoutParams lp=new android.widget.LinearLayout.LayoutParams(0,dkBrowserDp(40),(b==back||b==next) ? .55f : b==ads ? 1.65f : 1.25f);
+            lp.setMargins(dkBrowserDp(2),0,dkBrowserDp(2),0);controls.addView(b,lp);
+        }
+        root.addView(controls,new android.widget.LinearLayout.LayoutParams(-1,-2));
+        android.widget.ProgressBar progress=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(100);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xffa66af0));progress.setVisibility(android.view.View.GONE);root.addView(progress,new android.widget.LinearLayout.LayoutParams(-1,dkBrowserDp(3)));
+        android.widget.TextView info=new android.widget.TextView(this);info.setTextSize(11);info.setTextColor(0xffcbb8de);info.setPadding(dkBrowserDp(10),dkBrowserDp(5),dkBrowserDp(10),dkBrowserDp(5));info.setText("Bloqueio ativo. Segure um link para copiá-lo.");root.addView(info,new android.widget.LinearLayout.LayoutParams(-1,-2));
+        final WebView page=new WebView(this);
+        page.setBackgroundColor(0xff100d17);
+        root.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+        WebSettings s=page.getSettings();
+        s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setSupportMultipleWindows(true);s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setGeolocationEnabled(false);s.setMediaPlaybackRequiresUserGesture(true);
+        s.setBuiltInZoomControls(true);s.setDisplayZoomControls(false);s.setSupportZoom(true);
+        s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setSaveFormData(false);
+        if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(page,false);
+        final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(true);
+        final java.util.concurrent.atomic.AtomicInteger count=new java.util.concurrent.atomic.AtomicInteger(0);
+        final java.util.concurrent.atomic.AtomicBoolean closed=new java.util.concurrent.atomic.AtomicBoolean(false);
+        Runnable update=()->{
+            if(closed.get())return;
+            back.setEnabled(page.canGoBack());next.setEnabled(page.canGoForward());
+            back.setAlpha(back.isEnabled()?1f:.45f);next.setAlpha(next.isEnabled()?1f:.45f);
+            ads.setText(block.get()?"Anúncios: OFF":"Anúncios: ON");
+            info.setText(block.get()?"Bloqueio ativo • "+count.get()+" solicitações bloqueadas.":"Bloqueio desativado nesta sessão.");
+        };
+        BrowserNavigate navigate=raw->{
+            String input=raw==null?"":raw.trim();if(input.isEmpty())return;
+            if(!input.contains("://")){
+                if(input.matches("(?i)^[a-z0-9.-]+\\.[a-z]{2,}(:[0-9]+)?([/?#].*)?$"))input="https://"+input;
+                else input="https://duckduckgo.com/?q="+Uri.encode(input);
+            }
+            if(!dkBrowserUrl(input)){info.setText("Somente páginas HTTPS públicas são aceitas.");return;}
+            if(block.get()&&dkAdDomain(Uri.parse(input).getHost())){info.setText("Domínio de publicidade bloqueado.");return;}
+            address.clearFocus();android.view.inputmethod.InputMethodManager keyboard=(android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);if(keyboard!=null)keyboard.hideSoftInputFromWindow(address.getWindowToken(),0);
+            page.loadUrl(input);
+        };
+        page.setWebViewClient(new WebViewClient(){
+            private boolean deny(String url){
+                return !dkBrowserUrl(url)||(block.get()&&dkAdDomain(Uri.parse(url).getHost()));
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest request){
+                if(deny(request.getUrl().toString())){if(request.isForMainFrame())info.setText("Navegação bloqueada: publicidade ou endereço não permitido.");return true;}
+                return false;
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return deny(url);}
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest request){
+                String url=request.getUrl().toString();
+                if(url.startsWith("data:")||url.startsWith("blob:"))return null;
+                if(!dkBrowserUrl(url)||(block.get()&&dkAdDomain(request.getUrl().getHost()))){
+                    if(block.get()&&dkAdDomain(request.getUrl().getHost())){int n=count.incrementAndGet();if(n<=5||n%5==0)runOnUiThread(update);}
+                    return new WebResourceResponse("text/plain","UTF-8",204,"No Content",java.util.Collections.emptyMap(),new java.io.ByteArrayInputStream(new byte[0]));
+                }
+                return null;
+            }
+            @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap favicon){
+                if(dkBrowserUrl(url)&&!address.hasFocus())address.setText(url);
+                count.set(0);progress.setVisibility(android.view.View.VISIBLE);update.run();
+            }
+            @Override public void onPageFinished(WebView v,String url){
+                if(dkBrowserUrl(url)&&!address.hasFocus())address.setText(url);progress.setVisibility(android.view.View.GONE);update.run();
+            }
+            @Override public void onReceivedSslError(WebView v,SslErrorHandler handler,android.net.http.SslError error){handler.cancel();info.setText("Certificado HTTPS inválido. A navegação foi interrompida.");}
+            @Override public void onReceivedError(WebView v,WebResourceRequest request,WebResourceError error){if(request.isForMainFrame()){progress.setVisibility(android.view.View.GONE);info.setText("Não foi possível carregar a página. Confira a URL ou tente novamente.");}}
+        });
+        page.setWebChromeClient(new WebChromeClient(){
+            @Override public void onProgressChanged(WebView v,int p){progress.setProgress(p);progress.setVisibility(p>=100?android.view.View.GONE:android.view.View.VISIBLE);}
+            @Override public boolean onCreateWindow(WebView v,boolean isDialog,boolean gesture,android.os.Message result){info.setText("Janela extra bloqueada. Use a mesma aba.");return false;}
+            @Override public void onPermissionRequest(PermissionRequest request){request.deny();}
+            @Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback callback){callback.invoke(origin,false,false);}
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){cb.onReceiveValue(null);return true;}
+        });
+        page.setOnLongClickListener(v->{
+            WebView.HitTestResult hit=page.getHitTestResult();if(hit==null)return false;
+            int type=hit.getType();String link=hit.getExtra();
+            if(type==WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE){
+                android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper(),msg->{
+                    if(closed.get())return true;String u=msg.getData().getString("url");if(dkBrowserUrl(u))new android.app.AlertDialog.Builder(this).setTitle("Link da imagem").setMessage(u).setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(u)).setNegativeButton("Cancelar",null).show();return true;
+                });page.requestFocusNodeHref(handler.obtainMessage());return true;
+            }
+            if(type!=WebView.HitTestResult.SRC_ANCHOR_TYPE||!dkBrowserUrl(link))return false;
+            new android.app.AlertDialog.Builder(this).setTitle("Link encontrado").setMessage(link)
+                .setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(link)).setNegativeButton("Cancelar",null).show();return true;
+        });
+        page.setDownloadListener((url,userAgent,disposition,mime,length)->{
+            if(!dkBrowserUrl(url))return;
+            new android.app.AlertDialog.Builder(this).setTitle("Link de arquivo")
+                .setMessage("Copiar o endereço disponibilizado pelo site? Alguns links expiram ou precisam da sessão autenticada.")
+                .setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(url)).setNegativeButton("Cancelar",null).show();
+        });
+        go.setOnClickListener(v->navigate.accept(address.getText().toString()));
+        address.setOnEditorActionListener((v,action,event)->{if(action==android.view.inputmethod.EditorInfo.IME_ACTION_GO){navigate.accept(address.getText().toString());return true;}return false;});
+        back.setOnClickListener(v->{if(page.canGoBack())page.goBack();});next.setOnClickListener(v->{if(page.canGoForward())page.goForward();});
+        reload.setOnClickListener(v->{if(dkBrowserUrl(page.getUrl()))page.reload();else navigate.accept(address.getText().toString());});
+        ads.setOnClickListener(v->{block.set(!block.get());count.set(0);update.run();if(dkBrowserUrl(page.getUrl()))page.reload();});
+        copy.setOnClickListener(v->dkBrowserCopy(page.getUrl()));
+        dialog.setContentView(root);
+        dialog.setOnKeyListener((d,key,event)->{if(key==android.view.KeyEvent.KEYCODE_BACK&&event.getAction()==android.view.KeyEvent.ACTION_UP&&page.canGoBack()){page.goBack();return true;}return false;});
+        dialog.setOnDismissListener(d->{closed.set(true);page.stopLoading();root.removeView(page);page.destroy();});
+        dialog.show();
+        if(dialog.getWindow()!=null){dialog.getWindow().setLayout(-1,-1);dialog.getWindow().setStatusBarColor(0xff100d17);dialog.getWindow().setNavigationBarColor(0xff100d17);dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);}
+        root.setFocusableInTouchMode(true);root.requestFocus();update.run();
+        // Start with a local page; no browsing request until the user chooses an address.
+        page.loadDataWithBaseURL(null,"<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='background:#100d17;color:#e5d7f4;font:16px sans-serif;padding:24px'><h2>Navegue com o AdminDK</h2><p>Digite um endereço ou pesquise na barra acima.</p><p>Use Copiar URL ou pressione um link para copiar. Utilize apenas arquivos que voc&ecirc; tem autoriza&ccedil;&atilde;o para acessar.</p></body></html>","text/html","UTF-8",null);
+    }
+
+
     @Override
     protected void onActivityResult(int request, int result,
             android.content.Intent data) {
@@ -502,6 +686,10 @@ public class MainActivity extends Activity {
                 });
             }
         },"DKSteamMetadata");
+
+        w.addJavascriptInterface(new Object(){
+            @JavascriptInterface public void open(){runOnUiThread(()->dkOpenBrowser());}
+        },"DKIntegratedBrowser");
 
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
