@@ -297,6 +297,15 @@ public class MainActivity extends Activity {
                 browser.loadUrl(uri.toString());
     }
 
+    private void styleNoticeButton(android.widget.Button button,String label,String color) {
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();
+        bg.setColor(Color.parseColor(color));bg.setCornerRadius(browserDp(12));
+        button.setBackgroundTintList(null);button.setBackground(bg);
+        button.setText(label);button.setTextColor(Color.WHITE);button.setTextSize(14);
+        button.setAllCaps(false);button.setElevation(0);button.setStateListAnimator(null);
+        button.setPadding(browserDp(8),0,browserDp(8),0);
+    }
+
     private void showDownloadConfirmation(android.view.Window window,String name,long length,Runnable send) {
         android.widget.LinearLayout card=new android.widget.LinearLayout(this);
         card.setOrientation(android.widget.LinearLayout.VERTICAL);
@@ -311,7 +320,7 @@ public class MainActivity extends Activity {
         popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));popup.setElevation(browserDp(12));popup.setOutsideTouchable(false);
         android.widget.LinearLayout buttons=new android.widget.LinearLayout(this);
         android.widget.Button cancel=new android.widget.Button(this), confirm=new android.widget.Button(this);
-        styleBrowserButton(cancel,"Cancelar",false);styleBrowserButton(confirm,"Enviar ao PS4",true);
+        styleNoticeButton(cancel,"Cancelar","#39333f");styleNoticeButton(confirm,"Enviar ao PS4","#793ac4");
         android.widget.LinearLayout.LayoutParams left=new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1);left.rightMargin=browserDp(8);
         buttons.addView(cancel,left);buttons.addView(confirm,new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1));card.addView(buttons);
         cancel.setOnClickListener(v->popup.dismiss());confirm.setOnClickListener(v->{confirm.setEnabled(false);popup.dismiss();send.run();});
@@ -339,12 +348,12 @@ public class MainActivity extends Activity {
             android.widget.ScrollView scroll = new android.widget.ScrollView(this);
             scroll.addView(details);scroll.setVisibility(android.view.View.GONE);
             android.widget.Button expand = new android.widget.Button(this);
-            styleBrowserButton(expand,"Ver detalhes",false);
+            styleNoticeButton(expand,"Ver detalhes","#39333f");
             expand.setOnClickListener(v->{boolean open=scroll.getVisibility()!=android.view.View.VISIBLE;scroll.setVisibility(open?android.view.View.VISIBLE:android.view.View.GONE);expand.setText(open?"Ocultar detalhes":"Ver detalhes");});
             card.addView(expand);card.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,browserDp(160)));
         }
         android.widget.Button close = new android.widget.Button(this);
-        styleBrowserButton(close,"Fechar",true);close.setOnClickListener(v->popup.dismiss());card.addView(close,new android.widget.LinearLayout.LayoutParams(-1,browserDp(48)));
+        styleNoticeButton(close,"Fechar",error?"#a52e46":"#18794e");close.setOnClickListener(v->popup.dismiss());card.addView(close,new android.widget.LinearLayout.LayoutParams(-1,browserDp(48)));
         android.view.View anchor=window.getDecorView();
         if(!anchor.isAttachedToWindow())return;
         popup.showAtLocation(anchor,android.view.Gravity.CENTER,0,0);
