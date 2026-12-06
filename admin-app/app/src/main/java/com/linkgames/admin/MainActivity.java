@@ -349,15 +349,11 @@ public class MainActivity extends Activity {
                     else if("home".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("catalog".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("detail".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
-                    else if("background".equals(kind))path="heroes/game/"+id+"?types=static&nsfw=false&humor=false";
+                    else if("background".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
                     else return "[]";
                     org.json.JSONArray rows=request(key,path),out=new org.json.JSONArray();
                     boolean alternative=false;
-                    if("background".equals(kind)&&rows.length()==0){
-                        rows=request(key,"grids/game/"+id+"?dimensions=920x430,460x215,600x900,660x930&types=static&nsfw=false&humor=false");
-                        alternative=true;
-                    }
-                    for(int i=0;i<Math.min(40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
+                    for(int i=0;i<Math.min(40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;if("background".equals(kind)&&(g.optInt("width")!=600||g.optInt("height")!=900))continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
                     return out.toString();
                 }catch(Exception e){return error(e);}
             }
