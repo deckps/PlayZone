@@ -357,6 +357,81 @@ public class MainActivity extends Activity {
             }
         }, "SteamGridArt");
 
+
+        w.addJavascriptInterface(new Object() {
+            private final java.util.concurrent.ExecutorService pool =
+                java.util.concurrent.Executors.newFixedThreadPool(2);
+
+            private org.json.JSONObject getJson(String address) throws Exception {
+                java.net.HttpURLConnection c=null;
+                try {
+                    c=(java.net.HttpURLConnection)new java.net.URL(address).openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(8000);c.setReadTimeout(10000);
+                    c.setRequestProperty("Accept","application/json");
+                    c.setRequestProperty("User-Agent","AdminDK/1.0 (soundtrack search)");
+                    int code=c.getResponseCode();
+                    if(code!=200)throw new java.io.IOException("HTTP "+code);
+                    try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream b=new java.io.ByteArrayOutputStream()){
+                        byte[] buf=new byte[4096];int count;
+                        while((count=in.read(buf))!=-1){b.write(buf,0,count);if(b.size()>2000000)throw new java.io.IOException("Resposta muito grande");}
+                        return new org.json.JSONObject(b.toString("UTF-8"));
+                    }
+                }finally{if(c!=null)c.disconnect();}
+            }
+            private boolean https(String u) {
+                try{java.net.URI x=new java.net.URI(u);return "https".equalsIgnoreCase(x.getScheme())&&x.getHost()!=null&&x.getUserInfo()==null;}catch(Exception e){return false;}
+            }
+            private void emit(int request,String provider,org.json.JSONArray rows,String error) {
+                try {
+                    String json=new org.json.JSONObject().put("items",rows).put("error",error).toString();
+                    String code="window.dkMusicResults&&window.dkMusicResults("+request+","+org.json.JSONObject.quote(provider)+","+org.json.JSONObject.quote(json)+")";
+                    runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(code,null);});
+                }catch(Exception ignored){}
+            }
+            @JavascriptInterface public void search(String query,int request) {
+                if(query==null||query.trim().isEmpty()||query.length()>180)return;
+                final String q=query.trim();
+                pool.execute(()->{
+                    org.json.JSONArray out=new org.json.JSONArray();String err="";
+                    try {
+                        String term=java.net.URLEncoder.encode(q,"UTF-8");
+                        org.json.JSONArray a=getJson("https://api.openverse.org/v1/audio/?q="+term+"&category=music&license=cc0,pdm&page_size=20").optJSONArray("results");
+                        if(a!=null)for(int i=0;i<Math.min(a.length(),20);i++){
+                            org.json.JSONObject x=a.optJSONObject(i);if(x==null)continue;
+                            String license=x.optString("license"),url=x.optString("url"),page=x.optString("foreign_landing_url");
+                            if(!("cc0".equals(license)||"pdm".equals(license))||!https(url)||!https(page)||x.optBoolean("mature",false))continue;
+                            out.put(new org.json.JSONObject().put("title",x.optString("title","Sem título")).put("creator",x.optString("creator","")).put("url",url).put("page",page).put("license",license).put("source",x.optString("source","Openverse")));
+                        }
+                    }catch(Exception e){err="Openverse indisponível: "+(e.getMessage()==null?"falha de conexão":e.getMessage());}
+                    emit(request,"open",out,err);
+                });
+                pool.execute(()->{
+                    org.json.JSONArray out=new org.json.JSONArray();String err="";
+                    try {
+                        String term=java.net.URLEncoder.encode(q,"UTF-8");
+                        org.json.JSONArray a=getJson("https://ostdb.net/api/v1/soundtracks?q="+term+"&limit=10").optJSONArray("data");
+                        if(a!=null)for(int i=0;i<Math.min(a.length(),10);i++){
+                            org.json.JSONObject x=a.optJSONObject(i);if(x==null)continue;
+                            String url=x.optString("album_link_url","");
+                            if(!https(url))url=x.optString("spotify_url","");
+                            if(!https(url))url=x.optString("apple_music_url","");
+                            if(!https(url))continue;
+                            out.put(new org.json.JSONObject().put("title",x.optString("album_name","Trilha oficial")).put("page",url));
+                        }
+                    }catch(Exception e){err="OSTDB indisponível: "+(e.getMessage()==null?"falha de conexão":e.getMessage());}
+                    emit(request,"official",out,err);
+                });
+            }
+            @JavascriptInterface public void openSource(String url) {
+                if(!https(url))return;
+                runOnUiThread(()->{
+                    try {startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,Uri.parse(url)));}
+                    catch(Exception e){android.widget.Toast.makeText(MainActivity.this,"Não foi possível abrir a fonte",0).show();}
+                });
+            }
+        }, "DKMusicSearch");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );

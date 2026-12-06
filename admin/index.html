@@ -475,3 +475,85 @@ refresh();
 #dkAdminDock small{letter-spacing:.05px}
 @media(max-width:340px){#dkGamePickerBar #dkChangeGame{font-size:11px!important;padding:8px!important}.dk-art-card{grid-template-columns:1fr}.dk-art-card .dk-art-thumb{width:100px}}
 </style>
+<style id="dkMusicSearchStyle">
+#dkMusicSearchBox{margin:0 0 15px;padding:12px;border:1px solid #55416f;border-radius:12px;background:#21192c}
+#dkMusicSearchBox h3{font-size:15px;margin:0 0 6px}
+#dkMusicSearchBox p{font-size:12px;margin:6px 0 10px;line-height:1.45}
+#dkMusicSearchBox label{margin-top:6px}
+#dkMusicSearchBox .dk-track-result{padding:10px;margin:8px 0;border:1px solid #4b3a61;border-radius:10px;background:#15111d}
+#dkMusicSearchBox .dk-track-result strong,#dkMusicSearchBox .dk-track-result small{display:block;overflow-wrap:anywhere}
+#dkMusicSearchBox .dk-track-result small{font-size:11px;margin:5px 0 8px}
+#dkMusicSearchBox .dk-track-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#dkMusicSearchBox .dk-track-buttons button{margin:0!important;font-size:12px!important;min-height:37px}
+#dkMusicSearchBox .dk-track-result .dk-source{min-height:30px;font-size:11px!important;margin:6px 0 0!important;background:transparent!important;box-shadow:none!important}
+#dkMusicSearchBox details{margin-top:10px;border-top:1px solid #4b3a61;padding-top:9px}
+#dkMusicSearchBox summary{cursor:pointer;font-size:13px;font-weight:600;color:#d7c0ff}
+#dkMusicSearchBox audio{width:100%;margin:8px 0}
+</style>
+<script id="dkMusicSearchUI">
+(function(){
+ const group=document.querySelector('#dynamicThemeEditor [data-admin-group="music"]');
+ if(!group)return;
+ const make=(tag,id,text)=>{const e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;return e};
+ const button=(text,fn,secondary=true)=>{const b=make('button','',text);b.type='button';b.className=secondary?'secondary':'';b.onclick=fn;return b};
+ const panel=make('div','dkMusicSearchBox'),title=make('h3','','Busca automática de música');
+ const explain=make('p','','Busca pelo jogo selecionado. As faixas disponíveis para uso direto são de licença CC0 ou domínio público. Confira a fonte e se a faixa corresponde ao jogo.');
+ const label=make('label','','Nome do jogo ou da faixa'),query=make('input','dkMusicQuery');query.type='search';query.placeholder='Nome do jogo ou música';
+ const statusLine=make('p','dkMusicSearchStatus',''),results=make('div','dkMusicOpenResults');
+ const official=make('details','dkMusicOfficial'),summary=make('summary','','Trilhas oficiais — OSTDB'),officialResults=make('div','dkMusicOfficialResults');official.append(summary,make('p','','Links para ouvir ou identificar o álbum oficial. Não são arquivos diretos para música ambiente.'),officialResults,button('Fonte: OSTDB (CC BY-SA 4.0)',()=>DKMusicSearch.openSource('https://ostdb.net/')));
+ const player=make('audio','dkMusicSearchPlayer');player.controls=true;player.preload='none';player.hidden=true;
+ let serial=0,owner=null,last='',pending=0,previewUrl='',errorCount=0;
+ const stop=()=>{player.pause();player.removeAttribute('src');player.load();player.hidden=true;previewUrl=''};
+ const say=t=>{statusLine.textContent=t};
+ const search=button('Buscar músicas',()=>run(false),false);
+ panel.append(title,explain,label,query,search,statusLine,player,results,official);group.prepend(panel);
+ const manual=make('h3','','Adicionar manualmente');manual.style.marginTop='16px';panel.after(manual);
+ const isVisible=()=>!group.hidden&&!!group.closest('[data-page="dynamic"]')&&!group.closest('[data-page="dynamic"]').hidden;
+ function run(auto){
+  const g=current();if(!g||!sha){say('Selecione um jogo para buscar músicas.');return}
+  if(!window.DKMusicSearch){say('Busca disponível no APK atualizado. Use o envio manual.');return}
+  const name=(query.value||g.name||g.title||'').trim();if(!name)return;
+  const key=String(g.id)+'|'+name;if(auto&&last===key)return;
+  last=key;owner=g.id;const id=++serial;pending=2;errorCount=0;stop();results.replaceChildren();officialResults.replaceChildren();official.open=false;search.disabled=true;say('Buscando músicas para '+name+'…');
+  try{DKMusicSearch.search(name.slice(0,180),id)}catch(e){pending=0;search.disabled=false;say('Não foi possível buscar. Use a opção manual.')}
+ }
+ function sync(){
+  if(!isVisible()){stop();return}
+  const g=current();if(!g)return;
+  if(owner!==g.id){query.value=g.name||g.title||'';last='';run(true)}
+  else if(!last){run(true)}
+ }
+ window.dkMusicResults=function(id,provider,raw){
+  if(id!==serial||current()?.id!==owner)return;
+  let payload;try{payload=JSON.parse(raw)}catch(e){payload={items:[],error:'Resposta inválida'}}
+  const target=provider==='open'?results:officialResults;
+  target.replaceChildren();const rows=Array.isArray(payload.items)?payload.items:[];
+  if(payload.error){target.append(make('p','',payload.error));errorCount++}
+  else if(!rows.length)target.append(make('p','',provider==='open'?'Nenhuma faixa com licença adequada encontrada. Tente outro nome ou adicione manualmente.':'Nenhuma trilha oficial encontrada.'));
+  for(const item of rows){
+   const row=make('article');row.className='dk-track-result';row.append(make('strong','',item.title||'Sem título'));
+   if(provider==='open'){
+    if(!['cc0','pdm'].includes(item.license)||!/^https:\/\//i.test(item.url||''))continue;
+    row.append(make('small','',[item.creator,item.license==='cc0'?'CC0':'Domínio público',item.source].filter(Boolean).join(' · ')));
+    const actions=make('div');actions.className='dk-track-buttons';
+    const listen=button('Ouvir',()=>{if(current()?.id!==owner)return;player.hidden=false;if(previewUrl===item.url&&!player.paused){player.pause();return}const old=$('dtListen');if(old?.textContent==='Silenciar prévia')old.click();if(previewUrl!==item.url){player.src=item.url;previewUrl=item.url}player.play().catch(()=>say('Áudio indisponível para reprodução. Confira a fonte ou escolha outra faixa.'))});
+    const choose=button('Usar áudio',()=>{if(current()?.id!==owner||busy)return;if(!confirm('Usar esta faixa como música de fundo? Confira a licença e a correspondência com o jogo.'))return;stop();$('dtMusic').value=item.url;$('dtMusic').dispatchEvent(new Event('input',{bubbles:true}));$('dkMusicFileInfo').textContent='Selecionada: '+item.title+' · '+(item.license==='cc0'?'CC0':'domínio público');say('Música selecionada. Salve o tema e publique o catálogo.');status('Música selecionada. Salve o tema e publique.');},false);
+    actions.append(listen,choose);row.append(actions);
+   }
+   if(/^https:\/\//i.test(item.page||'')){const source=button(provider==='open'?'Ver fonte e licença':'Abrir trilha oficial',()=>DKMusicSearch.openSource(item.page));source.classList.add('dk-source');row.append(source)}
+   target.append(row);
+  }
+  if(provider==='official')summary.textContent='Trilhas oficiais — OSTDB ('+rows.length+')';
+  pending=Math.max(0,pending-1);
+  if(!pending){search.disabled=false;say(errorCount?'Consulta concluída com falha em uma ou mais fontes. A opção manual continua disponível.':'Busca concluída. Confira os resultados e escolha uma faixa.')}
+ };
+ player.addEventListener('error',()=>say('Não foi possível reproduzir essa URL. Escolha outra faixa.'));
+ $('dtListen')?.addEventListener('click',()=>stop());
+ query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run(false)}});
+ const page=group.closest('[data-page="dynamic"]');
+ if(page){const observer=new MutationObserver(sync);observer.observe(group,{attributes:true,attributeFilter:['hidden']});observer.observe(page,{attributes:true,attributeFilter:['hidden']});}
+ const oldLoad=loadMeta;loadMeta=function(){oldLoad.apply(this,arguments);if(current()?.id!==owner){++serial;owner=null;last='';stop();results.replaceChildren();officialResults.replaceChildren();search.disabled=false;say('')}sync()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ sync();
+})();
+</script>
