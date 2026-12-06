@@ -3281,7 +3281,17 @@
         "directUrl": "https://mocha.my/share/4Zejo65UY0rJnEV1cY4uBDkc9pLbqVAF"
       }
     ],
-    "dlcs": [],
+    "dlcs": [
+      {
+        "name": "DLCs",
+        "version": "",
+        "firmware": "",
+        "size": "7.33 GB",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/0lO2E4zeCqcddDCJQcBqPCjlIM12xgGU"
+      }
+    ],
     "screenshots": [],
     "cusa": "CUSA33388",
     "region": "Europa",
