@@ -105,9 +105,10 @@ function renderGames() {
     sentinel.hidden=catalogLoaded>=catalogItems.length;
     sentinel.style.display=sentinel.hidden?"none":"block";
     if("IntersectionObserver" in window){catalogObserver=new IntersectionObserver(function(entries){if(entries.some(e=>e.isIntersecting)&&el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible"))appendCatalogBatch();},{rootMargin:"250px"});catalogObserver.observe(sentinel);}
+    if(!el("catalogTop")){var top=document.createElement("button");top.id="catalogTop";top.textContent="↑";top.setAttribute("aria-label","Voltar ao topo");top.style.cssText="position:fixed;right:16px;bottom:96px;z-index:30;background:#382052;color:white;border:1px solid #a16aff;border-radius:50%;width:44px;height:44px;font-size:24px;display:none";document.body.appendChild(top);top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};window.addEventListener("scroll",updateCatalogTop,{passive:true});}
     updateCatalogTop();
 }
-function updateCatalogTop(){}
+function updateCatalogTop(){var t=el("catalogTop");if(t)t.style.display=el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible")&&window.scrollY>120?"block":"none";}
 function dkArtwork(g,kind){
  const keys=kind==="home"?["homeCover","cover","catalogCover"]:kind==="detail"?["detailCover","cover","homeCover","catalogCover"]:["catalogCover","cover","homeCover"];
  return [...new Set(keys.map(k=>g?.[k]).filter(v=>typeof v==="string"&&/^https:\/\//i.test(v.trim())).map(v=>v.trim()))];

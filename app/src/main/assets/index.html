@@ -721,7 +721,7 @@ body:has(#gameDetails.visible) #dkShellAudio{display:none}
 
 </div>
 
-<div class="hero premium-hero"><div class="dk-welcome-panel"><img class="preview-banner dk-welcome-art" alt="Bem-vindo ao Decks" src="decks-welcome.webp"><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span><svg><use href="#arrowIcon"/></svg></button></div>
+<div class="hero premium-hero"><div class="dk-welcome-panel"><img class="preview-banner dk-welcome-art" alt="Bem-vindo ao Decks" src="decks-welcome.webp"><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span></button></div>
 <div class="recent-heading"><h3 id="recentTitle">Novidades</h3><button aria-label="Ver novidades" onclick="dkOpenRecent()"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='PS4';renderCategories();renderGames()"><span>🎮</span>PS4</button><button onclick="showPage('catalog');currentCategory='PS2';renderCategories();renderGames()"><span>🎮</span>PS2</button><button onclick="showPage('catalog');currentCategory='Homebrews';renderCategories();renderGames()"><span>⚒</span>Homebrews</button><button onclick="showPage('catalog');currentCategory='Aplicativos';renderCategories();renderGames()"><span>▦</span>Aplicativos</button><button onclick="showPage('catalog');currentCategory='Temas';renderCategories();renderGames()"><span>▣</span>Temas</button></div>
 </div><!-- CATALOGO -->
 
@@ -1453,7 +1453,6 @@ body nav button.active{background:linear-gradient(#7830adeb,#4f197deb)!important
 
 </script><style id="dkFixedHomeFinal">
 /* Keep the home screen within the available viewport, without scroll bounce. */
-#catalogTop{display:none!important}
 body:has(#home.visible){overflow:hidden!important;overscroll-behavior:none}
 #home.visible{
  inset:0 0 var(--dk-home-nav-height,84px)!important;
@@ -1507,4 +1506,4 @@ body:has(#home.visible){overflow:hidden!important;overscroll-behavior:none}
 })();
 </script></body>
 </html>
-<style id="dkPS2LegacyCleanStyle">#dkShellTheme{background:#07050d!important}#dkPS2LegacyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#dkShellTheme .dk-legacy-shade{position:absolute;inset:0;background:#08050c12;pointer-events:none}</style>
+<style id="dkPS2LegacyCleanStyle">#dkShellTheme{background:#07050d!important}#dkPS2LegacyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#dkShellTheme .dk-legacy-shade{position:absolute;inset:0;background:#08050c12;pointer-events:none}</style><style id="dkExploreWithoutChevron">#home .decks-explore{position:relative!important;justify-content:center!important}#home .decks-explore>svg:first-child{position:absolute;left:12px}#home .decks-explore .action-copy{flex:0 1 auto!important;text-align:center!important;margin:0 36px!important}</style>
