@@ -237,6 +237,7 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
+                    showDownloadConfirmation(dialog.getWindow(),fileName,length,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
@@ -286,6 +287,7 @@ public class MainActivity extends Activity {
                                     runOnUiThread(() -> decksNotice(dialog.getWindow(),"Falha ao enviar ao PS4",failure,true));
                                 }
                             }).start();
+                    });
                 }));
                 dialog.setContentView(layout);
                 dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
@@ -293,6 +295,27 @@ public class MainActivity extends Activity {
                 dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#09090b")));
                 dialog.getWindow().setLayout(-1,-1);
                 browser.loadUrl(uri.toString());
+    }
+
+    private void showDownloadConfirmation(android.view.Window window,String name,long length,Runnable send) {
+        android.widget.LinearLayout card=new android.widget.LinearLayout(this);
+        card.setOrientation(android.widget.LinearLayout.VERTICAL);
+        card.setPadding(browserDp(20),browserDp(20),browserDp(20),browserDp(16));
+        card.setBackground(browserShape("#321747","#21102f","#9252cb",18));
+        android.widget.TextView title=new android.widget.TextView(this);
+        title.setText("Download identificado");title.setTextColor(Color.parseColor("#d6a0ff"));title.setTextSize(20);title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(title);
+        android.widget.TextView body=new android.widget.TextView(this);
+        body.setText(name+"\n"+(length>0?android.text.format.Formatter.formatFileSize(this,length)+"\n":"")+"\nDeseja enviar o download ao PS4?");
+        body.setTextColor(Color.WHITE);body.setTextSize(14);body.setPadding(0,browserDp(14),0,browserDp(14));card.addView(body);
+        android.widget.PopupWindow popup=new android.widget.PopupWindow(card,getResources().getDisplayMetrics().widthPixels-browserDp(32),-2,true);
+        popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));popup.setElevation(browserDp(12));popup.setOutsideTouchable(false);
+        android.widget.LinearLayout buttons=new android.widget.LinearLayout(this);
+        android.widget.Button cancel=new android.widget.Button(this), confirm=new android.widget.Button(this);
+        styleBrowserButton(cancel,"Cancelar",false);styleBrowserButton(confirm,"Enviar ao PS4",true);
+        android.widget.LinearLayout.LayoutParams left=new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1);left.rightMargin=browserDp(8);
+        buttons.addView(cancel,left);buttons.addView(confirm,new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1));card.addView(buttons);
+        cancel.setOnClickListener(v->popup.dismiss());confirm.setOnClickListener(v->{confirm.setEnabled(false);popup.dismiss();send.run();});
+        android.view.View anchor=window.getDecorView();if(anchor.isAttachedToWindow())popup.showAtLocation(anchor,android.view.Gravity.CENTER,0,0);
     }
 
     private void decksNotice(android.view.Window window, String title, String message, boolean error) {
@@ -307,7 +330,7 @@ public class MainActivity extends Activity {
         android.widget.TextView body = new android.widget.TextView(this);
         body.setText(error?"Não foi possível enviar o arquivo.":message);
         body.setTextColor(Color.WHITE);body.setTextSize(14);card.addView(body);
-        android.widget.PopupWindow popup = new android.widget.PopupWindow(card,-1,-2,true);
+        android.widget.PopupWindow popup = new android.widget.PopupWindow(card,getResources().getDisplayMetrics().widthPixels-browserDp(32),-2,true);
         popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
         popup.setElevation(browserDp(10));popup.setOutsideTouchable(true);
         if(error){
@@ -321,10 +344,10 @@ public class MainActivity extends Activity {
             card.addView(expand);card.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,browserDp(160)));
         }
         android.widget.Button close = new android.widget.Button(this);
-        styleBrowserButton(close,"Fechar",true);close.setOnClickListener(v->popup.dismiss());card.addView(close);
+        styleBrowserButton(close,"Fechar",true);close.setOnClickListener(v->popup.dismiss());card.addView(close,new android.widget.LinearLayout.LayoutParams(-1,browserDp(48)));
         android.view.View anchor=window.getDecorView();
         if(!anchor.isAttachedToWindow())return;
-        popup.showAtLocation(anchor,android.view.Gravity.BOTTOM,0,browserDp(16));
+        popup.showAtLocation(anchor,android.view.Gravity.CENTER,0,0);
         if(!error)new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->{if(popup.isShowing())popup.dismiss();},4500);
     }
 
