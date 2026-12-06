@@ -3238,7 +3238,7 @@
     "editions": [
       {
         "cusa": "CUSA33388",
-        "region": "América",
+        "region": "Europa",
         "size": "26.34 GB",
         "dubPtBr": true,
         "subPtBr": true,
@@ -3259,7 +3259,17 @@
         "updateVersion": ""
       }
     ],
-    "base": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "5.05+",
+        "size": "24.36 GB",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/ZnvsL_UakQHzODAM0fzWLr-W-zInS5tf"
+      }
+    ],
     "updates": [
       {
         "name": "Update",
@@ -3300,7 +3310,7 @@
     ],
     "screenshots": [],
     "cusa": "CUSA33388",
-    "region": "América",
+    "region": "Europa",
     "dubPtBr": true,
     "subPtBr": true,
     "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
