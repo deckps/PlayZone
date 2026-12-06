@@ -314,6 +314,49 @@ public class MainActivity extends Activity {
             }
         }, "MetadataBrowser");
 
+
+        w.addJavascriptInterface(new Object() {
+            private org.json.JSONArray request(String key,String path) throws Exception {
+                if(key==null||!key.matches("[A-Za-z0-9_-]{8,256}"))throw new Exception("Chave SteamGridDB inválida.");
+                java.net.HttpURLConnection c=null;
+                try{
+                    c=(java.net.HttpURLConnection)new java.net.URL("https://www.steamgriddb.com/api/v2/"+path).openConnection();
+                    c.setInstanceFollowRedirects(false);c.setConnectTimeout(9000);c.setReadTimeout(12000);
+                    c.setRequestProperty("Authorization","Bearer "+key);c.setRequestProperty("Accept","application/json");
+                    int code=c.getResponseCode();
+                    if(code==401||code==403)throw new Exception("Chave SteamGridDB recusada.");
+                    if(code==429)throw new Exception("Limite de consultas atingido.");
+                    if(code!=200)throw new Exception("SteamGridDB HTTP "+code);
+                    try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream b=new java.io.ByteArrayOutputStream()){
+                        byte[] buf=new byte[4096];int count;while((count=in.read(buf))!=-1){b.write(buf,0,count);if(b.size()>3000000)throw new Exception("Resposta muito grande.");}
+                        org.json.JSONArray data=new org.json.JSONObject(b.toString("UTF-8")).optJSONArray("data");return data==null?new org.json.JSONArray():data;
+                    }
+                }finally{if(c!=null)c.disconnect();}
+            }
+            private String error(Exception e){try{return new org.json.JSONObject().put("error",e.getMessage()==null?"Falha na consulta SteamGridDB":e.getMessage()).toString();}catch(Exception ignored){return "{\"error\":\"Falha na consulta\"}";}}
+            @JavascriptInterface public String search(String key,String name){
+                try{
+                    if(name==null||name.trim().isEmpty()||name.length()>200)return "[]";
+                    org.json.JSONArray rows=request(key,"search/autocomplete/"+java.net.URLEncoder.encode(name.trim(),"UTF-8").replace("+","%20")),out=new org.json.JSONArray();
+                    for(int i=0;i<Math.min(20,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g!=null&&g.optLong("id")>0)out.put(new org.json.JSONObject().put("id",g.optLong("id")).put("name",g.optString("name")));}
+                    return out.toString();
+                }catch(Exception e){return error(e);}
+            }
+            @JavascriptInterface public String art(String key,String id,String kind){
+                try{
+                    if(id==null||!id.matches("[0-9]{1,12}"))return "[]";String path;
+                    if("logo".equals(kind))path="logos/game/"+id+"?types=static&mimes=image%2Fpng&nsfw=false&humor=false";
+                    else if("home".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
+                    else if("catalog".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
+                    else if("detail".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
+                    else return "[]";
+                    org.json.JSONArray rows=request(key,path),out=new org.json.JSONArray();
+                    for(int i=0;i<Math.min(40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u));}
+                    return out.toString();
+                }catch(Exception e){return error(e);}
+            }
+        }, "SteamGridArt");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
