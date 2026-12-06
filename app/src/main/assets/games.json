@@ -15,7 +15,16 @@
     "base": [],
     "updates": [],
     "dlcs": [],
-    "screenshots": []
+    "screenshots": [],
+    "homeCover": "",
+    "catalogCover": "",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/b27416b4650db0b348d5ce259521f749.png",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 29,
+      "y": 23
+    }
   },
   {
     "id": "edfeddb8-1c25-4579-8ec9-832dbbaf94b7",
@@ -3235,13 +3244,15 @@
     "subPtBr": true,
     "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
     "detailCover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/d970f3e7-1237-4efc-ac57-30bc4efd9ee4.jpg",
-    "titleLogo": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/dd0f9ac7-dace-4137-847d-be06ab21ac1e.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/047fa8363682f54fa65b443edd7cf07d.png",
     "logoTransform": {
       "zoom": 100,
       "x": 0,
       "y": 0
     },
-    "musicUrl": ""
+    "musicUrl": "",
+    "homeCover": "",
+    "catalogCover": ""
   },
   {
     "id": "ed986821-9fbd-49f4-8fa5-aa84059d0d18",
