@@ -1417,38 +1417,17 @@ function rng(n){return (Math.sin(n*127.1+311.7)*43758.5453%1+1)%1}
 function drawPS2(t){if(!W||!H)return;g.fillStyle='#07050d';g.fillRect(0,0,W,H);let x=W*.5,y=H*.47;glow(x,y,H*.65,[[0,'#200b36'],[.65,'#10071f'],[1,'#07050d00']]);
 for(let i=0;i<16;i++){let px=W*(rng(i+11)*1.2-.1),py=H*(.22+rng(i+100)*.67),h=H*(.12+rng(i+90)*.22),w=S*(.04+rng(i+55)*.095),d=w*.36,dy=Math.sin(t*.35+i)*14;py+=dy;let a=.22+rng(i+9)*.40;poly([[px,py],[px+w,py],[px+w,py-h],[px,py-h]],`rgba(46,21,81,${a})`,'#9d70d65c');poly([[px+w,py],[px+w+d,py-d],[px+w+d,py-h-d],[px+w,py-h]],'#1e113a99','#7751ac56');poly([[px,py-h],[px+w,py-h],[px+w+d,py-h-d],[px+d,py-h-d]],'#7e49be7a','#bc8bff66')}for(let i=0;i<3;i++){let px=W*(.23+.27*i+.05*Math.sin(t*.4+i)),py=H*(.22+.55*((t*.08+i/3)%1));glow(px,py,S*.07,[[0,'#e0c6ff'],[.18,'#b462ffbb'],[1,'#a455ff00']])}
 let v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'#05030a38');v.addColorStop(.5,'#05030a00');v.addColorStop(1,'#05030a64');g.fillStyle=v;g.fillRect(0,0,W,H)}
-
-const fogLayers=[];
-function texture(seed,cr,cg,cb){
- const n=256,m=192,out=document.createElement('canvas');out.width=n;out.height=m;const ctx=out.getContext('2d');if(!ctx)return null;
- const img=ctx.createImageData(n,m);
- const hash=(x,y,k)=>{const a=Math.sin(x*127.1+y*311.7+k*74.7+seed*19.31)*43758.5453123;return a-Math.floor(a)};
- const smooth=x=>x*x*(3-2*x);
- function noise(x,y,k){let ix=Math.floor(x),iy=Math.floor(y),fx=smooth(x-ix),fy=smooth(y-iy);let a=hash(ix,iy,k),b=hash(ix+1,iy,k),c=hash(ix,iy+1,k),d=hash(ix+1,iy+1,k);return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy}
- for(let y=0;y<m;y++)for(let x=0;x<n;x++){
-  let u=x/n,v=y/m,a=0,amp=.55,f=3;for(let k=0;k<5;k++){a+=amp*noise(u*f,v*f*.8,k);amp*=.5;f*=2}
-  const envelope=Math.pow(Math.max(0,Math.sin(Math.PI*u)*Math.sin(Math.PI*v)),.6);
-  const density=Math.pow(Math.max(0,(a-.27)/.73),1.65)*envelope;
-  const i=(y*n+x)*4;img.data[i]=cr;img.data[i+1]=cg;img.data[i+2]=cb;img.data[i+3]=Math.min(210,Math.round(density*320));
- }
- ctx.putImageData(img,0,0);return out;
-}
-fogLayers.push(texture(11,59,94,118),texture(53,35,69,91),texture(91,78,108,126));
-function drawFog(t){
- if(!W||!H)return;
- g.globalAlpha=1;g.fillStyle='#060a0e';g.fillRect(0,0,W,H);
- glow(W*.38,H*.45,H*.68,[[0,'#182a36'],[.5,'#0d1b24'],[1,'#060a0e00']]);
- for(let i=0;i<fogLayers.length;i++){const tex=fogLayers[i];if(!tex)continue;const x=W*(-.52+.34*i+.15*Math.sin(t*.055+i*2.4)),y=H*(-.34+.28*i+.09*Math.cos(t*.046+i*2));g.globalAlpha=[.86,.86,.58][i];g.drawImage(tex,x,y,W*1.85,H*.94)}
- g.globalAlpha=1;let v=g.createRadialGradient(W*.5,H*.46,S*.12,W*.5,H*.5,H*.68);v.addColorStop(0,'#02060900');v.addColorStop(1,'#020609b5');g.fillStyle=v;g.fillRect(0,0,W,H);
-}
-function draw(t){if(device.classList.contains('dk-legacy-ps2'))drawPS2(t);else drawFog(t)}
+function drawBluePS2(t){if(!W||!H)return;g.fillStyle='#070c11';g.fillRect(0,0,W,H);let x=W*.5,y=H*.47;glow(x,y,H*.65,[[0,'#142b3b'],[.65,'#0c1923'],[1,'#070c1100']]);
+for(let i=0;i<16;i++){let px=W*(rng(i+11)*1.2-.1),py=H*(.22+rng(i+100)*.67),h=H*(.12+rng(i+90)*.22),w=S*(.04+rng(i+55)*.095),d=w*.36,dy=Math.sin(t*.35+i)*14;py+=dy;let a=.22+rng(i+9)*.40;poly([[px,py],[px+w,py],[px+w,py-h],[px,py-h]],`rgba(36,65,83,${a})`,'#739eb65c');poly([[px+w,py],[px+w+d,py-d],[px+w+d,py-h-d],[px+w,py-h]],'#14293699','#527b9556');poly([[px,py-h],[px+w,py-h],[px+w+d,py-h-d],[px+d,py-h-d]],'#456f897a','#a1c6de66')}for(let i=0;i<3;i++){let px=W*(.23+.27*i+.05*Math.sin(t*.4+i)),py=H*(.22+.55*((t*.08+i/3)%1));glow(px,py,S*.07,[[0,'#d0e9f5'],[.18,'#739fb8bb'],[1,'#739fb800']])}
+let v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'#04090e38');v.addColorStop(.5,'#04090e00');v.addColorStop(1,'#04090e64');g.fillStyle=v;g.fillRect(0,0,W,H)}
+function draw(t){if(device.classList.contains('dk-legacy-ps2'))drawPS2(t);else drawBluePS2(t)}
 
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let frame=null,last=null,elapsed=0;
 const enabled=()=>!document.hidden&&!reduced.matches&&localStorage.getItem('dkMotion')!=='off'&&!detail.classList.contains('visible')&&!device.classList.contains('dk-remote-background');
 function loop(t){frame=null;if(!enabled()){last=null;return}if(last!==null)elapsed+=t-last;last=t;draw(elapsed/1000);frame=requestAnimationFrame(loop)}
 function sync(){if(enabled()){if(frame===null){last=null;frame=requestAnimationFrame(loop)}}else{if(frame!==null)cancelAnimationFrame(frame);frame=null;last=null}}
 resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(device);
-document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',()=>{resize();sync()});new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{draw(elapsed/1000);sync()}).observe(device,{attributes:true,attributeFilter:['class']});if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);sync();
+document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',()=>{resize();sync()});new MutationObserver(()=>{if(!detail.classList.contains('visible'))resize();sync()}).observe(detail,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{draw(elapsed/1000);sync()}).observe(device,{attributes:true,attributeFilter:['class']});if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);sync();
 })();
 </script><style id="dkFinalDarkGlass">
 /* Approved dark glass finish: tint the background, never the text or cover art. */
