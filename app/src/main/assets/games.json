@@ -3239,8 +3239,10 @@
     "base": [
       {
         "name": "Game Base",
-        "version": "v1.11",
-        "size": "27 GB",
+        "version": "",
+        "firmware": "",
+        "size": "",
+        "cusa": "CUSA33388",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/ZnvsL_UakQHzODAM0fzWLr-W-zInS5tf"
       }
@@ -3252,6 +3254,15 @@
         "size": "13.37 GB",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
+      },
+      {
+        "name": "Update",
+        "version": "v1.11",
+        "firmware": "5.05+",
+        "size": "6.05 GB",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/FzfCuN80llFhJlGcqo3_gMM9R0PTxUJb"
       }
     ],
     "dlcs": [
@@ -3260,7 +3271,16 @@
         "version": "",
         "firmware": "",
         "size": "7.33 GB",
-        "cusa": "CUSA33387",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/0lO2E4zeCqcddDCJQcBqPCjlIM12xgGU"
+      },
+      {
+        "name": "DLCs",
+        "version": "",
+        "firmware": "",
+        "size": "7.33 GB",
+        "cusa": "CUSA33388",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/0lO2E4zeCqcddDCJQcBqPCjlIM12xgGU"
       }
