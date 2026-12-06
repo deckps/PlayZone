@@ -3260,16 +3260,20 @@
       },
       {
         "cusa": "CUSA33387",
-        "region": "América",
         "size": "24.36",
-        "baseVersion": "",
+        "region": "América",
         "dubPtBr": true,
         "subPtBr": true,
+        "baseVersion": "",
         "audioLanguages": [
-          "pt-br"
+          "pt-br",
+          "en",
+          "es"
         ],
         "subtitleLanguages": [
-          "pt-br"
+          "pt-br",
+          "en",
+          "es"
         ]
       }
     ],
