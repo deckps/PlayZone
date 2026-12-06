@@ -3226,7 +3226,7 @@
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
     "description": "Uma experiência de ação e terror com Leon Kennedy.",
     "theme": {
-      "accent": "#09006e",
+      "accent": "#4d0606",
       "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
       "videoUrl": "",
       "volume": 91,
@@ -3256,9 +3256,9 @@
     "detailCover": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
     "titleLogo": "https://cdn2.steamgriddb.com/logo/4f9c1e3870b83122432f4f15ac9bc9ca.png",
     "logoTransform": {
-      "zoom": 109,
-      "x": 2,
-      "y": 13
+      "zoom": 160,
+      "x": 0,
+      "y": 14
     },
     "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
     "homeCover": "",
