@@ -3257,6 +3257,20 @@
         "interfacePtBr": true,
         "baseVersion": "",
         "updateVersion": ""
+      },
+      {
+        "cusa": "CUSA33387",
+        "region": "América",
+        "size": "24.36",
+        "baseVersion": "",
+        "dubPtBr": true,
+        "subPtBr": true,
+        "audioLanguages": [
+          "pt-br"
+        ],
+        "subtitleLanguages": [
+          "pt-br"
+        ]
       }
     ],
     "base": [
@@ -3268,6 +3282,15 @@
         "cusa": "CUSA33388",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/ZnvsL_UakQHzODAM0fzWLr-W-zInS5tf"
+      },
+      {
+        "name": "DLCs",
+        "version": "",
+        "firmware": "",
+        "size": "24.36 GB",
+        "cusa": "CUSA33387",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/eBHKzxc8-_gwJvOWNXWvolgUtS0-OxR5"
       }
     ],
     "updates": [
@@ -3279,6 +3302,15 @@
         "cusa": "CUSA33388",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/4Zejo65UY0rJnEV1cY4uBDkc9pLbqVAF"
+      },
+      {
+        "name": "DLCs",
+        "version": "v1.11",
+        "firmware": "9.00+",
+        "size": "13.37 GB",
+        "cusa": "CUSA33387",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
       }
     ],
     "dlcs": [
