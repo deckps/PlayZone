@@ -6,13 +6,13 @@
       "custom": false,
       "accent": "#8a38db",
       "opacity": 90,
-      "radius": 13,
+      "radius": 17,
       "glow": false,
       "mode": "image",
       "color1": "#040038",
       "color2": "#02003d",
       "media": "https://raw.githubusercontent.com/deckps/PlayZone/main/interface-media/64013679-36ed-4000-b8d2-123096e42d3e.jpg",
-      "darkness": 69
+      "darkness": 58
     },
     "catalog": {
       "custom": false,
@@ -21,10 +21,10 @@
       "radius": 13,
       "glow": true,
       "mode": "legacy",
-      "color1": "#100919",
-      "color2": "#291442",
+      "color1": "#000a54",
+      "color2": "#11008f",
       "media": "",
-      "darkness": 35
+      "darkness": 33
     },
     "nav": {
       "custom": false,
@@ -43,8 +43,54 @@
     "columns": 3,
     "showNames": false
   },
-  "publishedAt": "2026-12-06T19:13:18.015Z",
+  "publishedAt": "2026-12-06T19:16:35.001Z",
   "history": [
+    {
+      "date": "2026-12-06T19:13:18.015Z",
+      "settings": {
+        "version": "",
+        "home": {
+          "custom": false,
+          "accent": "#8a38db",
+          "opacity": 90,
+          "radius": 13,
+          "glow": false,
+          "mode": "image",
+          "color1": "#040038",
+          "color2": "#02003d",
+          "media": "https://raw.githubusercontent.com/deckps/PlayZone/main/interface-media/64013679-36ed-4000-b8d2-123096e42d3e.jpg",
+          "darkness": 69
+        },
+        "catalog": {
+          "custom": false,
+          "accent": "#8a38db",
+          "opacity": 90,
+          "radius": 13,
+          "glow": true,
+          "mode": "legacy",
+          "color1": "#100919",
+          "color2": "#291442",
+          "media": "",
+          "darkness": 35
+        },
+        "nav": {
+          "custom": false,
+          "accent": "#8a38db",
+          "opacity": 90,
+          "radius": 13,
+          "glow": true,
+          "mode": "legacy",
+          "color1": "#100919",
+          "color2": "#291442",
+          "media": "",
+          "darkness": 35
+        },
+        "autoGameColor": false,
+        "gameColors": {},
+        "columns": 3,
+        "showNames": false
+      }
+    },
     {
       "date": "2026-12-06T15:53:36.708Z",
       "settings": {
