@@ -3238,7 +3238,13 @@
     "editions": [
       {
         "cusa": "CUSA33388",
-        "region": "EUR"
+        "region": "América",
+        "size": "26.34 GB",
+        "baseVersion": "",
+        "updateVersion": "",
+        "interfacePtBr": true,
+        "subPtBr": true,
+        "dubPtBr": true
       }
     ],
     "base": [
@@ -3291,7 +3297,7 @@
       }
     ],
     "screenshots": [],
-    "cusa": "CUSA33387",
+    "cusa": "CUSA33388",
     "region": "América",
     "dubPtBr": true,
     "subPtBr": true,
@@ -3305,7 +3311,8 @@
     },
     "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
     "homeCover": "",
-    "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg"
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg",
+    "size": "26.34 GB"
   },
   {
     "id": "ed986821-9fbd-49f4-8fa5-aa84059d0d18",
