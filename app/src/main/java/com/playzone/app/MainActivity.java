@@ -102,6 +102,22 @@ public class MainActivity extends Activity {
         );
     }
 
+    @Override
+    public void onBackPressed() {
+        if (webView == null) {
+            super.onBackPressed();
+            return;
+        }
+        webView.evaluateJavascript(
+            "typeof window.dkHandleAndroidBack === 'function' && window.dkHandleAndroidBack()",
+            handled -> {
+                if (!"true".equals(handled) && !isFinishing()) {
+                    MainActivity.super.onBackPressed();
+                }
+            }
+        );
+    }
+
     private boolean isAdvertisingHost(String url) {
         String host = android.net.Uri.parse(url).getHost();
         if (host == null) return false;

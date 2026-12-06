@@ -1140,5 +1140,64 @@ document.addEventListener('focusin',()=>{if(isEditing()){baseline=Math.max(basel
 document.addEventListener('focusout',()=>setTimeout(keyboard,250));
 window.addEventListener('orientationchange',()=>{document.body.classList.remove('dk-keyboard-open');setTimeout(()=>{baseline=window.innerHeight;keyboard()},350)});
 })();
+</script><style id="dkLastPolish">
+/* Approved final visual polish */
+#home .premium-hero .decks-welcome{
+ color:#fff!important;font-weight:850!important;
+ text-shadow:0 1px 0 #cfc6da,0 2px 0 #a99ab9,0 3px 0 #79618f,0 4px 0 #59416e,0 5px 0 #3b244e,0 6px 0 #241332,0 8px 9px #090510b3!important;
+}
+.dk-catalog-head button{
+ width:40px!important;height:40px!important;min-height:40px!important;box-sizing:border-box!important;padding:9px!important;
+ display:grid!important;place-items:center!important;border:1px solid #71528a!important;border-radius:11px!important;
+ background:linear-gradient(#3b2b4a,#20152e)!important;box-shadow:inset 0 1px 0 #ffffff29,0 3px 0 #11091d,0 5px 7px #10091b55!important;
+}
+.dk-catalog-head button svg{width:22px!important;height:22px!important;fill:none;stroke:currentColor;stroke-width:1.7}
+#home .recent-heading button{width:36px!important;height:36px!important;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:7px!important;padding:8px!important}
+#home .recent-heading button svg{width:19px!important;height:19px!important}
+#catalogTop{width:36px!important;height:36px!important;right:7px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;border-radius:50%!important;background:rgba(40,24,57,.43)!important;border:1px solid rgba(191,156,227,.38)!important;box-shadow:none!important;opacity:.78!important}
+#catalogTop::before{width:18px!important;height:18px!important}
+#catalogTop:active{opacity:1!important;background:rgba(51,27,72,.85)!important}
+body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{gap:5px!important;padding-inline:9px!important;background:#160e22!important}
+#catalog.visible #gameSearch{
+ width:100%!important;min-height:55px!important;height:55px!important;font-size:16px!important;padding:12px 13px 12px 44px!important;
+ border:1px solid #9670b9!important;border-radius:10px!important;background-size:21px 21px,100% 100%!important;
+ box-shadow:0 4px 0 #10091a,inset 0 1px 0 #ffffff23!important;
+}
+#catalog.visible #gameSearch::placeholder{color:#c9bbd5!important}
+#gameDetails .detail-top>button[onclick="closeGame()"],#dkThemeBack{display:none!important}
+#gameDetails .detail-top{justify-content:flex-end!important}
+</style><script>
+(function(){
+ const priorShow=showPage;
+ const stack=[];
+ let restoring=false;
+ const visiblePage=()=>document.querySelector('.page.visible')?.id||'home';
+ const snapshot=()=>({page:visiblePage(),category:currentCategory,query:el('gameSearch').value,order:el('catalogOrder').value,scroll:window.scrollY||0});
+ showPage=function(page){
+   const current=visiblePage();
+   if(!restoring&&page!==current){
+     if(page==='home')stack.length=0;
+     else {stack.push(snapshot());if(stack.length>40)stack.shift()}
+   }
+   priorShow.apply(this,arguments);
+ };
+ window.dkHandleAndroidBack=function(){
+   const active=document.activeElement;
+   if(document.body.classList.contains('dk-keyboard-open')&&active&&typeof active.blur==='function'){active.blur();return true}
+   const menu=el('dkGearMenu');if(menu&&!menu.hidden){menu.hidden=true;return true}
+   const overlays=document.querySelectorAll('.dk-overlay,#pz-image-viewer');
+   if(overlays.length){const overlay=overlays[overlays.length-1],buttons=overlay.querySelectorAll('button'),close=Array.from(buttons).find(b=>/fechar|voltar/i.test(b.textContent||''));if(close)close.click();else{overlay.querySelectorAll('video,audio').forEach(media=>media.pause());overlay.remove()}return true}
+   if(el('gameDetails').classList.contains('visible')){closeGame();return true}
+   const page=visiblePage();if(page==='home'){stack.length=0;return false}
+   const last=stack.pop()||{page:page==='themeDetail'?'catalog':'home',category:currentCategory,query:'',order:el('catalogOrder').value,scroll:0};
+   restoring=true;
+   try{
+     if(last.page==='catalog'){currentCategory=last.category;el('gameSearch').value=last.query;el('catalogOrder').value=last.order;renderCategories()}
+     priorShow(last.page);
+     if(last.page==='catalog')requestAnimationFrame(()=>window.scrollTo(0,last.scroll));
+   }finally{restoring=false}
+   return true;
+ };
+})();
 </script></body>
 </html>

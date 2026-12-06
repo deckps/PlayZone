@@ -108,7 +108,7 @@ function renderGames() {
     if(!el("catalogTop")){var top=document.createElement("button");top.id="catalogTop";top.textContent="↑";top.setAttribute("aria-label","Voltar ao topo");top.style.cssText="position:fixed;right:16px;bottom:96px;z-index:30;background:#382052;color:white;border:1px solid #a16aff;border-radius:50%;width:44px;height:44px;font-size:24px;display:none";document.body.appendChild(top);top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};window.addEventListener("scroll",updateCatalogTop,{passive:true});}
     updateCatalogTop();
 }
-function updateCatalogTop(){var t=el("catalogTop");if(t)t.style.display=el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible")&&window.scrollY>500?"block":"none";}
+function updateCatalogTop(){var t=el("catalogTop");if(t)t.style.display=el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible")&&window.scrollY>120?"block":"none";}
 function appendCatalogBatch(){
     var grid=el("gameGrid");
     catalogItems.slice(catalogLoaded,catalogLoaded+30).forEach(function(game,index) {
