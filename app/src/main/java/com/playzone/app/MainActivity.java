@@ -734,7 +734,7 @@ public class MainActivity extends Activity {
                 HttpURLConnection conn = null;
                 try {
                     URL url = new URL(
-                        "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/app/src/main/assets/games.json?t="
+                        "https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t="
                         + System.currentTimeMillis()
                     );
                     conn = (HttpURLConnection) url.openConnection();
