@@ -3235,7 +3235,12 @@
       "logoShadow": 5,
       "panelOpacity": 83
     },
-    "editions": [],
+    "editions": [
+      {
+        "cusa": "CUSA33388",
+        "region": "EUR"
+      }
+    ],
     "base": [
       {
         "name": "Game Base",
