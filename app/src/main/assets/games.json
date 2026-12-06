@@ -3252,16 +3252,16 @@
     "dubPtBr": true,
     "subPtBr": true,
     "background": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/backgrounds/4367919f-a4c6-4580-8c9a-2c11a1cfc0bf.jpg",
-    "detailCover": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-art/d970f3e7-1237-4efc-ac57-30bc4efd9ee4.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
     "titleLogo": "https://cdn2.steamgriddb.com/logo/047fa8363682f54fa65b443edd7cf07d.png",
     "logoTransform": {
       "zoom": 100,
       "x": 0,
       "y": 0
     },
-    "musicUrl": "",
+    "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
     "homeCover": "",
-    "catalogCover": ""
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg"
   },
   {
     "id": "ed986821-9fbd-49f4-8fa5-aa84059d0d18",
