@@ -1184,6 +1184,7 @@ body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{gap:5px!important
  window.dkHandleAndroidBack=function(){
    const active=document.activeElement;
    if(document.body.classList.contains('dk-keyboard-open')&&active&&typeof active.blur==='function'){active.blur();return true}
+   const languageHint=document.querySelector('.dk-language-hint');if(languageHint){languageHint.remove();document.querySelectorAll('.dk-language-flag[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));return true}
    const menu=el('dkGearMenu');if(menu&&!menu.hidden){menu.hidden=true;return true}
    const overlays=document.querySelectorAll('.dk-overlay,#pz-image-viewer');
    if(overlays.length){const overlay=overlays[overlays.length-1],buttons=overlay.querySelectorAll('button'),close=Array.from(buttons).find(b=>/fechar|voltar/i.test(b.textContent||''));if(close)close.click();else{overlay.querySelectorAll('video,audio').forEach(media=>media.pause());overlay.remove()}return true}
@@ -1296,5 +1297,17 @@ body.dk-static #home .premium-hero:before{content:none!important;display:none!im
  #home .dk-welcome-panel .hero-copy{margin:3px 0 2px!important}
  #home .dk-welcome-panel::before{inset:9px 0 0;border-radius:16px}
 }
+</style><style id="dkLanguageFlags">
+/* Language metadata: flags with compact tap-to-identify labels */
+#gameDetails #gamePackages .dk-language-line{align-items:center;gap:7px;min-height:35px;overflow:visible}
+#gameDetails #gamePackages .dk-language-line>span:not(.dk-icon){white-space:nowrap;flex-shrink:0}
+#gameDetails #gamePackages .dk-language-values{margin-left:auto;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 6px}
+#gameDetails #gamePackages .dk-language-item{position:relative;display:inline-flex;flex:none}
+#gameDetails #gamePackages .dk-language-flag{border:0!important;box-shadow:none!important;background:transparent!important;padding:2px 3px!important;margin:0!important;width:auto!important;min-width:30px!important;min-height:29px!important;font-size:21px!important;line-height:1.1!important;border-radius:5px!important;cursor:pointer;font-family:"Noto Color Emoji",sans-serif!important}
+#gameDetails #gamePackages .dk-language-flag[aria-expanded=true]{background:#ffffff14!important}
+#gameDetails #gamePackages .dk-language-hint{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:80;max-width:200px;width:max-content;white-space:normal;pointer-events:none;background:#29232f;color:#fff;border:1px solid #695d75;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:500;box-shadow:0 4px 10px #000a;text-align:center}
+#gameDetails #gamePackages .dk-language-empty,#gameDetails #gamePackages .dk-language-partial{font-size:10px;color:#aaa6ad;text-align:right}
+#gameDetails #gamePackages .dk-language-partial{flex-basis:100%}
+#gameDetails #gamePackages .package-card:has(.dk-language-line){overflow:visible!important}
 </style></body>
 </html>
