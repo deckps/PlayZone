@@ -721,7 +721,7 @@ body:has(#gameDetails.visible) #dkShellAudio{display:none}
 
 </div>
 
-<div class="hero premium-hero"><img class="preview-banner" alt="Mascote Decks" src="mascot.svg"><h1 class="decks-welcome">Bem-vindo ao <span>Decks</span></h1><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span><svg><use href="#arrowIcon"/></svg></button></div>
+<div class="hero premium-hero"><div class="dk-welcome-panel"><img class="preview-banner" alt="Mascote Decks" src="mascot.svg"><h1 class="decks-welcome">Bem-vindo ao <span>Decks</span></h1><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span><svg><use href="#arrowIcon"/></svg></button></div>
 <div class="recent-heading"><h3 id="recentTitle">Novidades</h3><button aria-label="Ver novidades" onclick="dkOpenRecent()"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='PS4';renderCategories();renderGames()"><span>🎮</span>PS4</button><button onclick="showPage('catalog');currentCategory='PS2';renderCategories();renderGames()"><span>🎮</span>PS2</button><button onclick="showPage('catalog');currentCategory='Homebrews';renderCategories();renderGames()"><span>⚒</span>Homebrews</button><button onclick="showPage('catalog');currentCategory='Aplicativos';renderCategories();renderGames()"><span>▦</span>Aplicativos</button><button onclick="showPage('catalog');currentCategory='Temas';renderCategories();renderGames()"><span>▣</span>Temas</button></div>
 </div><!-- CATALOGO -->
 
@@ -1267,5 +1267,35 @@ body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{gap:5px!important
 #gameDetails #gamePackages .dk-package-line .dk-icon{width:18px!important;height:18px!important}
 #gameDetails #gamePackages .dk-package-line b{margin-left:auto;color:white;text-align:right;overflow-wrap:anywhere}
 #gameDetails #gamePackages .dk-package-name{display:block;margin-bottom:5px;font-size:12px;color:#e8e4eb}
+</style><style id="dkWelcomeAuraPanel">
+/* Approved floating mascot welcome panel; no changes to the other home sections. */
+#home .premium-hero{overflow:visible!important;gap:7px!important;isolation:isolate}
+body.dk-static #home .premium-hero:before{content:none!important;display:none!important}
+#home .dk-welcome-panel{
+ position:relative;isolation:isolate;width:100%;box-sizing:border-box;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:0 5px 5px;gap:0;min-width:0;overflow:visible;
+}
+#home .dk-welcome-panel::before{
+ content:"";position:absolute;z-index:-1;inset:11px 0 0;border-radius:19px;
+ background:radial-gradient(ellipse at 50% 0%,#45246666,transparent 70%),linear-gradient(155deg,#32184d9e,#21122fbb 65%,#35184d9e);
+ border:1px solid #ae64ee25;
+ box-shadow:inset 0 1px 12px #a34cf233,inset 0 -4px 15px #8b3cd132,0 0 16px #9b42e645,0 4px 0 #13091f88,0 8px 13px #09050f66;
+ pointer-events:none;
+}
+#home .dk-welcome-panel .preview-banner{flex:none;align-self:center}
+#home .premium-hero .dk-welcome-panel .decks-welcome{
+ margin:-5px 0 5px!important;padding:0!important;
+ font-size:clamp(22px,7.8vw,35px)!important;white-space:normal!important;
+}
+#home .dk-welcome-panel .hero-copy{margin:4px 0 3px!important;padding:0!important;position:relative;z-index:2;width:100%;text-align:center}
+#home .dk-welcome-panel .hero-copy p{max-width:none!important;font-size:clamp(10px,3.15vw,13px)!important}
+#home .premium-hero>.decks-explore{position:relative;margin-top:0!important;flex-shrink:0}
+@media(max-height:740px){
+ #home .premium-hero{gap:5px!important}
+ #home .dk-welcome-panel{padding-bottom:3px}
+ #home .dk-welcome-panel .hero-copy{margin:3px 0 2px!important}
+ #home .dk-welcome-panel::before{inset:9px 0 0;border-radius:16px}
+}
 </style></body>
 </html>
