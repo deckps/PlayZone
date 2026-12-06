@@ -1339,35 +1339,47 @@ body.dk-static #home .premium-hero:before{content:none!important;display:none!im
 #gameDetails #dkMedia .dk-shots-heading{border:0!important;padding:0!important;font-size:13px!important;font-weight:550!important;color:#b8b5b8!important;margin:21px 0 10px!important}
 </style><style id="dkAnimatedFogCatalog">
 /* Purple drifting fog, with depth on dynamic catalog cards. */
-#dkShellTheme{background:radial-gradient(ellipse at 22% 18%,#1d0c31 0%,transparent 55%),radial-gradient(ellipse at 85% 79%,#240c3a 0%,transparent 54%),#090610!important}
+#dkShellTheme{background:radial-gradient(ellipse at 22% 18%,#160d22 0%,transparent 55%),radial-gradient(ellipse at 85% 79%,#1b102b 0%,transparent 54%),#08070b!important}
 #dkShellTheme .dk-fog-layer{
  position:absolute;pointer-events:none;background:url("dk-fog.svg") center/100% 100% no-repeat;
  transform-origin:center;will-change:transform;backface-visibility:hidden;
 }
 #dkShellTheme .dk-fog-a{width:148%;height:111%;left:-48%;top:-25%;opacity:.86;animation:dkFogDriftA 27s ease-in-out infinite alternate}
-#dkShellTheme .dk-fog-b{width:150%;height:112%;right:-52%;bottom:-25%;opacity:.73;animation:dkFogDriftB 35s ease-in-out infinite alternate}
+#dkShellTheme .dk-fog-b{width:150%;height:112%;right:-52%;bottom:-25%;opacity:.58;background-image:url("dk-fog-gray.svg");animation:dkFogDriftB 35s ease-in-out infinite alternate}
 #dkShellTheme .dk-fog-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#09061033 0%,transparent 65%),linear-gradient(180deg,#09061018,#09061006 42%,#09061035);pointer-events:none}
 @keyframes dkFogDriftA{from{transform:translate3d(-3%,-4%,0) rotate(-12deg) scale(1.05)}to{transform:translate3d(16%,15%,0) rotate(8deg) scale(1.2)}}
 @keyframes dkFogDriftB{from{transform:translate3d(7%,4%,0) rotate(18deg) scale(1.08)}to{transform:translate3d(-17%,-15%,0) rotate(-9deg) scale(1.22)}}
 #dkShellTheme.dk-fog-paused .dk-fog-layer{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#dkShellTheme .dk-fog-layer{animation:none!important;will-change:auto}}
-body:not(.dk-static) #catalog:not(.dk-themes) #gameGrid .game-card{
+body #catalog:not(.dk-themes) #gameGrid .game-card{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;align-self:stretch!important;
  min-width:0!important;box-sizing:border-box!important;padding:4px 4px 6px!important;
  border-radius:13px!important;border:1px solid #9455c3a0!important;
  background:linear-gradient(150deg,#442359,#20142d 39%,#130b20 78%,#2a1240)!important;
  box-shadow:inset 0 1px 1px #ddadff4a,inset 0 -2px 3px #6f359e45,0 4px 0 #10091c,0 0 9px #9f43ef59,0 6px 9px #05030888!important;
 }
-body:not(.dk-static) #catalog:not(.dk-themes) #gameGrid .game-card .cover-box{
+body #catalog:not(.dk-themes) #gameGrid .game-card .cover-box{
  width:100%!important;box-sizing:border-box!important;aspect-ratio:1!important;flex:none!important;
  border-radius:9px!important;border:1px solid #b27be94a!important;box-shadow:0 1px 3px #0009,inset 0 1px 2px #d8a5ff40!important;
 }
-body:not(.dk-static) #catalog:not(.dk-themes) #gameGrid .game-card .game-name{
+body #catalog:not(.dk-themes) #gameGrid .game-card .game-name{
  margin:5px 0 0!important;padding:0 1px!important;min-height:2.6em!important;
- font-size:clamp(10px,3vw,12px)!important;font-weight:650!important;color:#f1eaf8!important;text-shadow:0 1px 2px #0009;
+ font-size:clamp(10px,2.8vw,11.5px)!important;font-weight:450!important;color:#c4bdce!important;text-shadow:none;
 }
-body:not(.dk-static) #catalog:not(.dk-themes) #gameGrid .game-card:active{
+body #catalog:not(.dk-themes) #gameGrid .game-card:active{
  transform:translateY(2px);box-shadow:inset 0 1px 1px #ddadff55,0 2px 0 #10091c,0 0 10px #a34aef80!important;
+}
+</style><style id="dkFinalHomeSpacing">
+/* Final welcome panel spacing: expand down only, bounded by viewport height. */
+#home .dk-welcome-panel{padding-bottom:clamp(10px,4.8vh,42px)!important}
+#home .dk-welcome-panel .hero-copy{margin-top:8px!important;margin-bottom:4px!important}
+@media(max-height:740px){
+ #home .dk-welcome-panel{padding-bottom:clamp(8px,3.6vh,26px)!important}
+ #home .dk-welcome-panel .hero-copy{margin-top:5px!important;margin-bottom:2px!important}
+}
+@media(max-height:600px){
+ #home .dk-welcome-panel{padding-bottom:6px!important}
+ #home .dk-welcome-panel .hero-copy{margin-top:3px!important}
 }
 </style></body>
 </html>
