@@ -962,3 +962,96 @@ fill();
  const field=$('url');if(field){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Abrir navegador';button.onclick=open;field.after(button)}
 })();
 </script>
+<style id="dkAuthorizedImportStyle">
+#dkAuthorizedImport{border:1px solid #54406c;background:#20192b;border-radius:12px;padding:12px;margin:12px 0}
+#dkAuthorizedImport summary{font-weight:700;cursor:pointer;color:#f2eaff}
+#dkAuthorizedImport small,#dkAuthorizedImport p{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#dkAuthorizedImport .dk-import-row{border:1px solid #483657;background:#15101e;border-radius:10px;padding:10px;margin:9px 0}
+#dkAuthorizedImport .dk-import-row input,#dkAuthorizedImport .dk-import-row select{font-size:12px;padding:8px}
+#dkAuthorizedImport .dk-import-row label{margin:5px 0;font-size:11px}
+#dkAuthorizedImport .dk-import-approve{display:flex;align-items:center;gap:8px}
+#dkAuthorizedImport input[type=checkbox]{width:18px;height:18px;flex:none;margin:0!important;accent-color:#a66af0}
+#dkAuthorizedImport .dk-import-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#dkAuthorizedImport .dk-import-cols>div{min-width:0}
+</style>
+<script id="dkAuthorizedImportUI">
+(function(){
+
+function valid(raw){const v=String(raw||'').trim();return /^https:\/\/mocha\.my\/share\/[A-Za-z0-9_-]+\/?(?:\?[^\s#]*)?$/i.test(v)?v:''}
+function key(raw){const v=valid(raw);return v?v.split('?')[0].replace(/\/$/,'').replace(/^https:\/\/mocha\.my/i,'https://mocha.my'):''}
+function parseList(raw){
+ if(raw.length>500000)throw Error('Lista muito grande.');
+ const text=raw.trim();if(!text)throw Error('Cole uma lista autorizada.');
+ let input=[];const kinds=['base','updates','dlcs'];
+ if(text.startsWith('[')||text.startsWith('{')){
+  const parsed=JSON.parse(text);
+  if(Array.isArray(parsed))input=parsed;
+  else if(parsed&&Array.isArray(parsed.files))input=parsed.files;
+  else if(parsed&&kinds.some(k=>Array.isArray(parsed[k])))for(const k of kinds){for(const v of (Array.isArray(parsed[k])?parsed[k]:[]))input.push(typeof v==='string'?{url:v,kind:k}:{...v,kind:k})}
+  else throw Error('JSON deve conter uma lista de arquivos ou base, updates e dlcs.');
+ }else input=text.split(/\r?\n/).filter(v=>v.trim()).map(v=>v.trim());
+ if(input.length>250)throw Error('Importe até 250 itens por vez.');
+ let invalid=0,duplicates=0;const seen=new Set(),rows=[];
+ for(let v of input){if(typeof v==='string')v={url:v};if(!v||typeof v!=='object'||Array.isArray(v)){invalid++;continue}
+  const u=valid(v.directUrl||v.url),k=key(u);if(!u){invalid++;continue}if(seen.has(k)){duplicates++;continue}seen.add(k);
+  const rawKind=String(v.kind||v.type||'').toLowerCase();
+  const kind=({base:'base',update:'updates',updates:'updates',dlc:'dlcs',dlcs:'dlcs'})[rawKind]||'';
+  const str=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).trim().slice(0,n):'';
+  rows.push({url:u,kind,name:str(v.name,160),version:str(v.version,32),size:str(v.size,40),cusa:str(v.cusa,9).toUpperCase()});
+ }
+ return {rows,invalid,duplicates};
+}
+
+const form=$('form');if(!form)return;
+const make=(tag,props={},text='')=>{const e=document.createElement(tag);Object.assign(e,props);if(text)e.textContent=text;return e};
+const btn=(text,fn,secondary=true)=>{const b=make('button',{type:'button',className:secondary?'secondary':''},text);b.onclick=fn;return b};
+const panel=make('details',{id:'dkAuthorizedImport'}),source=make('textarea',{rows:5,placeholder:'URLs HTTPS do Mocha, uma por linha, ou JSON autorizado.'}),result=make('div'),msg=make('p'),auth=make('input',{type:'checkbox'}),authLabel=make('label',{className:'dk-import-approve'}),name=make('strong');
+const say=t=>{msg.textContent=t;status(t)};
+authLabel.append(auth,document.createTextNode('Confirmo que tenho autorização para distribuir os arquivos selecionados.'));
+let owner=null,rows=[];
+const add=btn('Adicionar pacotes selecionados',apply,false);add.disabled=true;
+const file=make('input',{type:'file',accept:'.json,.txt,text/plain,application/json'});
+panel.append(make('summary',{},'Importar links autorizados'),make('p',{},'Use uma lista de arquivos autorizados. Confira jogo, tipo e URL. Não coleta links de páginas de terceiros.'),name,source,file,btn('Ler lista e conferir',review,false),msg,result,authLabel,add);
+form.before(panel,make('h3',{},'Cadastro manual'));
+file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>500000){file.value='';return say('Arquivo de até 500 KB.')}try{source.value=await f.text();review()}catch(e){say('Não foi possível ler o arquivo.')}finally{file.value=''}};
+function clear(){owner=null;rows=[];result.replaceChildren();auth.checked=false;add.disabled=true;msg.textContent=''}
+function existing(){const out=new Set();for(const g of games)for(const k of ['base','updates','dlcs'])for(const p of (Array.isArray(g[k])?g[k]:[])){const id=key(p?.directUrl);if(id)out.add(id)}return out}
+function review(){
+ const g=current();if(!sha||!g)return say('Selecione um jogo primeiro.');
+ clear();owner=String(g.id);name.textContent='Jogo de destino: '+(g.name||g.title||'');
+ let data;try{data=parseList(source.value)}catch(e){return say('Lista inválida: '+e.message)}
+ const used=existing();
+ for(const v of data.rows){
+  const box=make('div',{className:'dk-import-row'}),approve=make('input',{type:'checkbox'}),check=make('label',{className:'dk-import-approve'});check.append(approve,document.createTextNode('Aprovar este pacote'));
+  const kind=make('select');for(const [k,t] of [['','Escolha o tipo'],['base','Game Base'],['updates','Update'],['dlcs','DLC']])kind.append(make('option',{value:k},t));kind.value=v.kind;
+  const title=make('input',{value:v.name,placeholder:'Nome do pacote'}),link=make('input',{type:'url',value:v.url}),version=make('input',{value:v.version,placeholder:'Versão'}),size=make('input',{value:v.size,placeholder:'Tamanho'}),warning=make('small');
+  const field=(t,e)=>{const d=make('div');d.append(make('label',{},t),e);return d};const cols=make('div',{className:'dk-import-cols'});cols.append(field('Versão',version),field('Tamanho',size));
+  box.append(check,field('Tipo de conteúdo',kind),field('Nome',title),field('Link do Mocha (editável)',link),cols,warning);
+  const row={approve,kind,title,link,version,size,warning};rows.push(row);result.append(box);
+  if(v.cusa)box.append(make('small',{},'CUSA informado: '+v.cusa+' — confira a edição.'));
+  const update=()=>{const k=key(link.value),duplicate=used.has(k);warning.textContent=!k?'URL inválida.':duplicate?'Link já cadastrado.':!kind.value?'Escolha o tipo de conteúdo.':'Confira o conteúdo antes de aprovar.';approve.disabled=!k||duplicate||!kind.value;if(approve.disabled)approve.checked=false;refresh()};
+  link.oninput=kind.onchange=update;approve.onchange=refresh;update();
+ }
+ say(data.rows.length+' links para revisão • '+data.invalid+' inválidos • '+data.duplicates+' repetidos. Nada foi salvo.');refresh();
+}
+function refresh(){add.disabled=!auth.checked||!rows.some(r=>r.approve.checked&&!r.approve.disabled)}
+auth.onchange=refresh;
+function apply(){
+ const g=current();if(!sha||!g||String(g.id)!==owner||busy)return say('O jogo mudou ou há outra operação em andamento. Revise novamente.');
+ if(!auth.checked)return say('Confirme a autorização.');
+ const used=existing(),pending=[];
+ for(const r of rows.filter(r=>r.approve.checked)){
+  const u=valid(r.link.value),k=key(u),kind=r.kind.value,title=r.title.value.trim();
+  if(!u||!['base','updates','dlcs'].includes(kind)||!title)return say('Confira tipo, nome e URL de cada item aprovado.');
+  if(used.has(k))return say('Há um link repetido ou já cadastrado. Revise a seleção.');
+  used.add(k);pending.push({kind,p:{name:title.slice(0,160),version:r.version.value.trim().slice(0,32),size:r.size.value.trim().slice(0,40),server:'Mocha',directUrl:u}});
+ }
+ if(!pending.length)return say('Aprove pelo menos um pacote.');
+ if(!confirm('Adicionar '+pending.length+' pacote(s) a '+(g.name||g.title)+'? Os anteriores serão preservados.'))return;
+ for(const {kind,p} of pending){if(!Array.isArray(g[kind]))g[kind]=[];g[kind].push(p)}
+ clear();source.value='';resetPackageForm();render();say(pending.length+' pacote(s) adicionados localmente. Confira e publique.');
+}
+const old=loadMeta;loadMeta=function(){old.apply(this,arguments);const g=current();if(owner!==null&&String(g?.id)!==owner){clear();source.value='';panel.open=false}name.textContent=g?'Jogo de destino: '+(g.name||g.title):'Selecione um jogo.'};
+name.textContent=current()?'Jogo de destino: '+(current().name||current().title):'Selecione um jogo.';
+})();
+</script>
