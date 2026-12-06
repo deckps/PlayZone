@@ -41,7 +41,55 @@
     "autoGameColor": false,
     "gameColors": {},
     "columns": 3,
-    "showNames": true
+    "showNames": false
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-06T15:53:36.708Z",
+      "settings": {
+        "version": "",
+        "home": {
+          "custom": false,
+          "accent": "#8a38db",
+          "opacity": 90,
+          "radius": 13,
+          "glow": true,
+          "mode": "legacy",
+          "color1": "#100919",
+          "color2": "#291442",
+          "media": "",
+          "darkness": 35
+        },
+        "catalog": {
+          "custom": false,
+          "accent": "#8a38db",
+          "opacity": 90,
+          "radius": 13,
+          "glow": true,
+          "mode": "legacy",
+          "color1": "#100919",
+          "color2": "#291442",
+          "media": "",
+          "darkness": 35
+        },
+        "nav": {
+          "custom": false,
+          "accent": "#8a38db",
+          "opacity": 90,
+          "radius": 13,
+          "glow": true,
+          "mode": "legacy",
+          "color1": "#100919",
+          "color2": "#291442",
+          "media": "",
+          "darkness": 35
+        },
+        "autoGameColor": false,
+        "gameColors": {},
+        "columns": 3,
+        "showNames": true
+      }
+    }
+  ],
+  "publishedAt": "2026-12-06T15:53:36.708Z"
 }
