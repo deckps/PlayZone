@@ -591,10 +591,32 @@ public class MainActivity extends Activity {
     }
     private void uploadFtp(android.net.Uri file,String filename,long total,String host,int port) {
         if(ftpBusy)return; ftpBusy=true;
-        android.app.ProgressDialog progress=new android.app.ProgressDialog(this);
-        progress.setTitle("Transferência FTP");progress.setMessage("Conectando...");
-        progress.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);progress.setMax(100);
-        progress.setIndeterminate(total<=0);progress.setCancelable(false);progress.show();
+        android.app.Dialog progress=new android.app.Dialog(this,R.style.DecksAlertTheme);
+        progress.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        android.widget.LinearLayout card=new android.widget.LinearLayout(this);
+        card.setOrientation(android.widget.LinearLayout.VERTICAL);
+        card.setPadding(browserDp(20),browserDp(20),browserDp(20),browserDp(18));
+        card.setBackground(browserShape("#2b1b3a","#20132e","#664285",16));
+        android.widget.TextView heading=new android.widget.TextView(this);
+        heading.setText("Transferência FTP");heading.setTextSize(19);heading.setTextColor(Color.WHITE);
+        heading.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(heading);
+        android.widget.TextView status=new android.widget.TextView(this);
+        status.setText("Conectando...");status.setTextSize(14);status.setTextColor(Color.parseColor("#d0bfdf"));
+        status.setPadding(0,browserDp(12),0,browserDp(12));card.addView(status);
+        android.widget.ProgressBar bar=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);bar.setIndeterminate(total<=0);
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#b779f3")));
+        bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#b779f3")));
+        bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#503c60")));
+        card.addView(bar,new android.widget.LinearLayout.LayoutParams(-1,browserDp(12)));
+        android.widget.TextView percent=new android.widget.TextView(this);
+        percent.setText(total>0?"0%":"Transferindo...");percent.setTextColor(Color.WHITE);percent.setTextSize(14);
+        percent.setPadding(0,browserDp(8),0,0);card.addView(percent);
+        progress.setContentView(card);progress.setCancelable(false);progress.show();
+        if(progress.getWindow()!=null){
+            progress.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            progress.getWindow().setLayout(Math.min(getResources().getDisplayMetrics().widthPixels-browserDp(32),browserDp(440)),-2);
+        }
         new Thread(()->{
             org.apache.commons.net.ftp.FTPClient ftp=new org.apache.commons.net.ftp.FTPClient();
             String temp="decks-"+java.util.UUID.randomUUID()+".part"; boolean stored=false; String error=null;
@@ -617,7 +639,7 @@ public class MainActivity extends Activity {
                         while((n=input.read(buffer))!=-1){
                             out.write(buffer,0,n);sent+=n;long now=android.os.SystemClock.elapsedRealtime();
                             if(now-last>=500){last=now;final long bytes=sent;final double speed=bytes/1048576.0/Math.max(0.001,(now-start)/1000.0);
-                                runOnUiThread(()->{if(total>0)progress.setProgress((int)Math.min(100,bytes*100.0/total));progress.setMessage(String.format(java.util.Locale.US,"%.1f MB • %.2f MB/s",bytes/1048576.0,speed));});}
+                                runOnUiThread(()->{if(total>0){int value=(int)Math.min(100,bytes*100.0/total);bar.setProgress(value);percent.setText(value+"%");}status.setText(String.format(java.util.Locale.US,"%.1f MB • %.2f MB/s",bytes/1048576.0,speed));});}
                         }
                     }
                     if(!ftp.completePendingCommand()||(total>=0&&sent!=total))throw new Exception("Transferência incompleta");
@@ -627,7 +649,8 @@ public class MainActivity extends Activity {
             }catch(Exception e){error=String.valueOf(e.getMessage());}
             finally{if(ftp.isConnected()){if(!stored)try{ftp.deleteFile(temp);}catch(Exception ignored){}try{ftp.disconnect();}catch(Exception ignored){}}}
             final String message=stored?"Arquivo enviado para /data/pkg/. Instale manualmente no PS4.":"Falha FTP: "+error;
-            runOnUiThread(()->{ftpBusy=false;progress.dismiss();new android.app.AlertDialog.Builder(this).setMessage(message).setPositiveButton("OK",null).show();});
+            final boolean success=stored;
+            runOnUiThread(()->{ftpBusy=false;progress.dismiss();new android.app.AlertDialog.Builder(this).setTitle(success?"Transferência concluída":"Falha na transferência").setMessage(message).setPositiveButton("OK",null).show();});
         }).start();
     }
 
