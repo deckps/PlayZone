@@ -1227,9 +1227,8 @@ body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{gap:5px!important
 #gameDetails #decksEditions .dk-choices small{font-size:clamp(9px,2.65vw,11px)!important;white-space:normal!important;overflow-wrap:anywhere!important;margin-top:4px!important;color:#d0cbd1!important}
 #gameDetails #packageTabs{gap:7px!important;margin-top:17px!important}
 #gameDetails #packageTabs button{min-height:43px!important;padding:8px 3px!important;font-size:clamp(10px,3.2vw,13px)!important}
-#gameDetails #gamePackages .dk-server{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px!important;padding:8px 4px!important;min-height:61px!important;font-size:12px!important;text-align:center!important}
-#gameDetails #gamePackages .dk-server::after{content:""!important;float:none!important;width:5px;height:5px;border-radius:50%;background:#777}
-#gameDetails #gamePackages .dk-server.selected::after{background:var(--accent);border:1px solid #ffffffaa}
+#gameDetails #gamePackages .dk-server{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;padding:8px 4px!important;min-height:52px!important;font-size:12px!important;text-align:center!important}
+#gameDetails #gamePackages .dk-server::after{content:none!important;display:none!important}
 #gameDetails #gamePackages .dk-server .dk-icon{width:20px!important;height:20px!important;color:white!important}
 #gameDetails #decksEditions .dk-choices button.selected,#gameDetails #packageTabs button.selected,#gameDetails #gamePackages .dk-server.selected,#gameDetails #gamePackages button.full.red:not(:disabled){
  background:linear-gradient(180deg,#ffffff25,#0005 48%,#000b),var(--accent)!important;
