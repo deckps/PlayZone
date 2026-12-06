@@ -68,7 +68,7 @@ function platformCategory(game) {
 }
 function renderCategories() {
  var root=el("categories");root.innerHTML="";
- [["🎮","PS4"],["🎮","PS2"],["⚒","Homebrews"],["▣","Emuladores"]].forEach(function(pair){
+ [["🎮","PS4"],["🎮","PS2"],["⚒","Homebrews"],["▣","Temas"]].forEach(function(pair){
  var button=document.createElement("button"),icon=document.createElement("span");icon.textContent=pair[0];button.appendChild(icon);button.appendChild(document.createTextNode(pair[1]));
  button.className=pair[1]===currentCategory?"selected":"";
  button.onclick=function(){currentCategory=pair[1];renderCategories();renderGames();};root.appendChild(button);
@@ -1837,9 +1837,9 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
  if(catalogObserver)catalogObserver.disconnect();
  const sentinel=el("catalogSentinel");if(sentinel)sentinel.style.display="none";
  grid.replaceChildren();area.replaceChildren();setText("emptyCatalog","");
- el("gameSearch").placeholder="Pesquisar homebrews e aplicativos...";
+ el("gameSearch").placeholder="Pesquisar homebrews, aplicativos e emuladores...";
  const q=normalizeText(el("gameSearch").value);
- ["Homebrews","Aplicativos"].forEach(function(type,index){
+ ["Homebrews","Aplicativos","Emuladores"].forEach(function(type,index){
  const items=games.filter(g=>platformCategory(g)===type&&normalizeText(g.name||g.title).includes(q));
  const section=document.createElement("section");section.className="hb-section";
  if(index){const h=document.createElement("h2");h.className="catalog-heading";h.textContent=type;section.append(h);}

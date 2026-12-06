@@ -617,6 +617,31 @@ public class MainActivity extends Activity {
 
     public class ConsoleBridge {
         @JavascriptInterface public void openFtp() { runOnUiThread(() -> chooseFtp()); }
+        @JavascriptInterface public void checkFtp(String host,int port,int request) {
+            new Thread(()->{
+                boolean ok=false;
+                org.apache.commons.net.ftp.FTPClient ftp=new org.apache.commons.net.ftp.FTPClient();
+                try {
+                    if(validIp(host)&&port>0&&port<=65535){
+                        ftp.setConnectTimeout(4000);ftp.setDefaultTimeout(4000);
+                        ftp.connect(host,port);ftp.setSoTimeout(4000);
+                        ok=org.apache.commons.net.ftp.FTPReply.isPositiveCompletion(ftp.getReplyCode())&&ftp.login("anonymous","anonymous@");
+                        if(ok)ftp.logout();
+                    }
+                }catch(Exception ignored){}finally{if(ftp.isConnected())try{ftp.disconnect();}catch(Exception ignored){}}
+                final boolean result=ok;
+                runOnUiThread(()->webView.evaluateJavascript("window.dkFtpResult && window.dkFtpResult("+request+","+result+")",null));
+            }).start();
+        }
+        @JavascriptInterface public void selectFtpFile(String host,int port){
+            runOnUiThread(()->{
+                if(ftpBusy||!validIp(host)||port<1||port>65535)return;
+                ftpHost=host;ftpPort=port;
+                android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
+                intent.setType("*/*");intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+                startActivityForResult(intent,FTP_PICK);
+            });
+        }
 
         @JavascriptInterface public void openYoutubeTrailer(String id) {
             if(id==null || !id.matches("[A-Za-z0-9_-]{11}")) return;
