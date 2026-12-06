@@ -446,6 +446,63 @@ public class MainActivity extends Activity {
             }
         }, "DKMusicSearch");
 
+
+        w.addJavascriptInterface(new Object(){
+            private final java.util.concurrent.ExecutorService pool=java.util.concurrent.Executors.newSingleThreadExecutor();
+            private org.json.JSONObject get(String path)throws Exception{
+                java.net.HttpURLConnection c=null;
+                try{
+                    c=(java.net.HttpURLConnection)new java.net.URL("https://store.steampowered.com/api/"+path).openConnection();
+                    c.setInstanceFollowRedirects(false);c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setRequestProperty("Accept","application/json");
+                    int code=c.getResponseCode();
+                    if(code!=200)throw new java.io.IOException("Steam HTTP "+code);
+                    try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){
+                        byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>4000000)throw new java.io.IOException("Resposta muito grande");}
+                        return new org.json.JSONObject(out.toString("UTF-8"));
+                    }
+                }finally{if(c!=null)c.disconnect();}
+            }
+            private void send(int id,String kind,org.json.JSONObject data){
+                String call="window.dkSteamMetaResult&&window.dkSteamMetaResult("+id+","+org.json.JSONObject.quote(kind)+","+org.json.JSONObject.quote(data.toString())+")";
+                runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(call,null);});
+            }
+            private void fail(int id,String kind,Exception e){
+                try{send(id,kind,new org.json.JSONObject().put("error",e.getMessage()==null?"Falha na consulta Steam":e.getMessage()));}catch(Exception ignored){}
+            }
+            private boolean https(String url){try{java.net.URI u=new java.net.URI(url);return "https".equals(u.getScheme())&&u.getHost()!=null&&u.getUserInfo()==null;}catch(Exception e){return false;}}
+            @JavascriptInterface public void search(String name,int ticket){
+                if(name==null||name.trim().isEmpty()||name.length()>200)return;
+                pool.execute(()->{
+                    try{
+                        org.json.JSONArray rows=get("storesearch/?term="+java.net.URLEncoder.encode(name.trim(),"UTF-8")+"&l=brazilian&cc=BR").optJSONArray("items"),out=new org.json.JSONArray();
+                        if(rows!=null)for(int i=0;i<Math.min(rows.length(),20);i++){org.json.JSONObject row=rows.optJSONObject(i);if(row==null||row.optLong("id")<=0)continue;out.put(new org.json.JSONObject().put("id",row.optLong("id")).put("name",row.optString("name")));}
+                        send(ticket,"search",new org.json.JSONObject().put("items",out));
+                    }catch(Exception e){fail(ticket,"search",e);}
+                });
+            }
+            @JavascriptInterface public void details(String appId,int ticket){
+                if(appId==null||!appId.matches("[0-9]{1,10}"))return;
+                pool.execute(()->{
+                    try{
+                        org.json.JSONObject wrapper=get("appdetails?appids="+appId+"&l=brazilian&cc=BR").optJSONObject(appId);
+                        if(wrapper==null||!wrapper.optBoolean("success"))throw new Exception("Jogo indisponível na Steam.");
+                        org.json.JSONObject data=wrapper.getJSONObject("data");
+                        if(!"game".equals(data.optString("type")))throw new Exception("Selecione o jogo base, não DLC ou outro conteúdo.");
+                        String desc=android.text.Html.fromHtml(data.optString("short_description"),android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();
+                        String language="PT-BR solicitado";
+                        if(desc.isEmpty()){
+                            org.json.JSONObject fallback=get("appdetails?appids="+appId+"&l=english&cc=BR").optJSONObject(appId);
+                            if(fallback!=null&&fallback.optBoolean("success")){org.json.JSONObject d=fallback.optJSONObject("data");if(d!=null)desc=android.text.Html.fromHtml(d.optString("short_description"),android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();}
+                            language="Inglês (alternativa)";
+                        }
+                        org.json.JSONArray shots=data.optJSONArray("screenshots"),out=new org.json.JSONArray();
+                        if(shots!=null)for(int i=0;i<Math.min(shots.length(),50);i++){org.json.JSONObject s=shots.optJSONObject(i);if(s==null)continue;String full=s.optString("path_full"),thumb=s.optString("path_thumbnail");if(https(full))out.put(new org.json.JSONObject().put("url",full).put("thumb",https(thumb)?thumb:full));}
+                        send(ticket,"details",new org.json.JSONObject().put("name",data.optString("name")).put("description",desc).put("language",language).put("screenshots",out));
+                    }catch(Exception e){fail(ticket,"details",e);}
+                });
+            }
+        },"DKSteamMetadata");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );

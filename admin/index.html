@@ -658,3 +658,75 @@ refresh();
  syncPreview();
 })();
 </script>
+<style id="dkSteamMetadataStyle">
+#dkSteamMetaPanel{border:1px solid #514061;border-radius:12px;background:#20192b;padding:10px;margin:10px 0}
+#dkSteamMetaPanel h3{font-size:15px;margin:0 0 8px}
+#dkSteamMetaPanel p,#dkSteamMetaPanel small{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#dkSteamMetaGames button{font-size:12px;min-height:36px;text-align:left}
+#dkSteamShotList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dk-steam-shot{border:1px solid #4e3b64;border-radius:8px;padding:5px;min-width:0;background:#15101e}
+.dk-steam-shot img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:5px;background:#0e0b14}
+.dk-steam-shot label{display:flex!important;align-items:center;gap:5px;margin:4px 0!important;font-size:11px!important}
+.dk-steam-shot input[type=checkbox]{width:18px!important;height:18px!important;accent-color:#a77af6;margin:0!important}
+#dkSteamMetaDesc{white-space:pre-wrap;color:#ede8f5;background:#120e1a;border-radius:8px;padding:9px;font-size:12px}
+#dkSteamMetaPanel button{font-size:12px!important;padding:9px 5px!important;min-height:37px;margin:5px 0!important}
+</style>
+<script id="dkSteamMetadataUI">
+(function(){
+ const desc=$('description'),shots=$('screenshots'),section=$('screensSection');if(!desc||!shots||!section)return;
+ const make=(tag,id,copy)=>{const e=document.createElement(tag);if(id)e.id=id;if(copy)e.textContent=copy;return e};
+ const btn=(copy,fn,secondary=true)=>{const b=make('button','',copy);b.type='button';b.className=secondary?'secondary':'';b.onclick=fn;return b};
+ const panel=make('div','dkSteamMetaPanel'),query=make('input','dkSteamMetaQuery'),msg=make('p','dkSteamMetaStatus'),matches=make('div','dkSteamMetaGames'),content=make('div','dkSteamMetaContent');
+ query.type='search';query.placeholder='Nome do jogo';panel.hidden=true;
+ let ticket=0,owner=null,pending='',selected=null,mode='desc';
+ const say=t=>{msg.textContent=t;status(t)};
+ const search=btn('Buscar na Steam',()=>run(),false);
+ panel.append(make('h3','','Importar da Steam'),make('small','','Confira a edição correta. A Steam pode retornar a descrição em outro idioma. Use somente textos e imagens autorizados para reutilização.'),query,search,msg,matches,content);
+ const db=btn('Buscar descrição na Steam',()=>open('desc'),false),sb=btn('Buscar capturas na Steam',()=>open('shots'),false);
+ desc.before(db);shots.before(sb);
+ function reset(){++ticket;pending='';selected=null;matches.replaceChildren();content.replaceChildren();search.disabled=false;msg.textContent=''}
+ function open(which){
+  const g=current();if(!sha||!g)return status('Conecte e selecione um jogo.');
+  const same=owner===g.id;mode=which;(which==='desc'?db:sb).after(panel);panel.hidden=false;
+  if(!same){reset();owner=g.id;query.value=$('gameName').value.trim()||g.name||g.title||'';run()}
+  else if(!pending&&!selected&&!matches.children.length)run();
+  else if(selected)render(selected);
+ }
+ function run(){
+  const g=current();if(!g||!sha)return say('Selecione um jogo.');
+  if(!window.DKSteamMetadata)return say('Atualize o APK para consultar a Steam.');
+  const name=(query.value.trim()||g.name||g.title||'').slice(0,200);if(!name)return say('Informe um nome.');
+  reset();owner=g.id;pending='search';search.disabled=true;say('Buscando '+name+'…');
+  try{DKSteamMetadata.search(name,ticket)}catch(e){pending='';search.disabled=false;say('Falha na consulta. Use o preenchimento manual.')}
+ }
+ function details(id){if(current()?.id!==owner)return;pending='details';selected=null;content.replaceChildren();search.disabled=true;say('Carregando descrição e capturas…');try{DKSteamMetadata.details(String(id),++ticket)}catch(e){pending='';search.disabled=false;say('Falha na consulta. Use o preenchimento manual.')}}
+ function render(data){
+  content.replaceChildren();content.append(make('h3','',data.name||'Jogo selecionado'));
+  if(mode==='desc'){
+   if(!data.description){content.append(make('p','','Descrição indisponível. Digite manualmente.'));return}
+   content.append(make('small','',data.language+' • confira o idioma e o texto'),make('div','dkSteamMetaDesc',data.description),btn('Usar descrição',()=>{if(current()?.id!==owner)return;if(desc.value.trim()&&desc.value.trim()!==data.description&&!confirm('Substituir a descrição atual?'))return;desc.value=data.description;desc.dispatchEvent(new Event('input',{bubbles:true}));say('Descrição selecionada. Salve a seção e publique.');},false));
+  }else{
+   const entries=Array.isArray(data.screenshots)?data.screenshots:[];if(!entries.length){content.append(make('p','','Nenhuma captura disponível. Adicione URLs manualmente.'));return}
+   const grid=make('div','dkSteamShotList'),checks=[],count=make('p','','0 selecionadas');
+   const update=()=>count.textContent=checks.filter(x=>x.checked).length+' selecionadas';
+   for(const [i,item] of entries.entries()){
+    if(!/^https:\/\//i.test(item.url||''))continue;
+    const tile=make('div');tile.className='dk-steam-shot';const img=make('img');img.alt='Captura '+(i+1);img.loading='lazy';img.src=item.thumb||item.url;
+    const label=make('label'),check=make('input');check.type='checkbox';check.value=item.url;check.onchange=update;checks.push(check);label.append(check,document.createTextNode('Selecionar'));tile.append(img,label);grid.append(tile);
+   }
+   content.append(btn('Selecionar todas',()=>{const next=checks.some(x=>!x.checked);checks.forEach(x=>x.checked=next);update()}),grid,count,btn('Adicionar selecionadas',()=>{if(current()?.id!==owner)return;const chosen=checks.filter(x=>x.checked).map(x=>x.value);if(!chosen.length)return say('Selecione pelo menos uma captura.');const existing=shots.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);shots.value=[...new Set([...existing,...chosen])].join('\n');shots.dispatchEvent(new Event('input',{bubbles:true}));say('Capturas adicionadas. As anteriores foram mantidas. Salve a seção e publique.');},false));
+  }
+ }
+ window.dkSteamMetaResult=function(id,kind,raw){
+  if(id!==ticket||kind!==pending||current()?.id!==owner)return;pending='';search.disabled=false;
+  let data;try{data=JSON.parse(raw);if(data.error)throw Error(data.error)}catch(e){return say('Falha na consulta: '+e.message+'. Use a opção manual.')}
+  if(kind==='search'){
+   const items=Array.isArray(data.items)?data.items:[];if(!items.length)return say('Nenhum jogo encontrado. Use outro nome ou preencha manualmente.');
+   for(const item of items){matches.append(btn(item.name,()=>details(item.id)))}say('Selecione a edição correta do jogo.');
+  }else{selected=data;render(data);say('Confira os dados antes de aplicar.')}
+ };
+ query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
+ const oldLoad=loadMeta;loadMeta=function(){oldLoad.apply(this,arguments);if(current()?.id!==owner){reset();owner=null;panel.hidden=true}};
+ const oldTab=showTab;showTab=function(tab){oldTab.apply(this,arguments);if(tab!=='games'){panel.hidden=true}};
+})();
+</script>
