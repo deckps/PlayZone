@@ -349,11 +349,29 @@ public class MainActivity extends Activity {
                     else if("home".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("catalog".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("detail".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
+                    else if("background".equals(kind))path="heroes/game/"+id+"?types=static&nsfw=false&humor=false";
                     else return "[]";
                     org.json.JSONArray rows=request(key,path),out=new org.json.JSONArray();
-                    for(int i=0;i<Math.min(40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u));}
+                    boolean alternative=false;
+                    if("background".equals(kind)&&rows.length()==0){
+                        rows=request(key,"grids/game/"+id+"?dimensions=920x430,460x215,600x900,660x930&types=static&nsfw=false&humor=false");
+                        alternative=true;
+                    }
+                    for(int i=0;i<Math.min(40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
                     return out.toString();
                 }catch(Exception e){return error(e);}
+            }
+
+            private final java.util.concurrent.ExecutorService backgroundPool=java.util.concurrent.Executors.newSingleThreadExecutor();
+            private void sendBackground(int ticket,String phase,String result){
+                String call="window.dkBackgroundResults&&window.dkBackgroundResults("+ticket+","+org.json.JSONObject.quote(phase)+","+org.json.JSONObject.quote(result)+")";
+                runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(call,null);});
+            }
+            @JavascriptInterface public void backgroundSearch(String key,String name,int ticket){
+                backgroundPool.execute(()->sendBackground(ticket,"games",search(key,name)));
+            }
+            @JavascriptInterface public void backgroundArt(String key,String id,int ticket){
+                backgroundPool.execute(()->sendBackground(ticket,"art",art(key,id,"background")));
             }
         }, "SteamGridArt");
 
