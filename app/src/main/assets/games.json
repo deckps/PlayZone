@@ -2408,7 +2408,7 @@
     "description": "",
     "theme": {
       "accent": "#d4ae35",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_hero.jpg"
+      "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg"
     },
     "editions": [],
     "base": [
@@ -2475,14 +2475,15 @@
       }
     ],
     "homeCover": "",
-    "catalogCover": "https://cdn2.steamgriddb.com/grid/dff7d64b31c38c403e4824e1cd91f957.jpg",
-    "detailCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/84f3de9e750715e01c666a131fa0798f.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/3bd5b9e85c558562abd6d4ad8e426895.png",
     "titleLogo": "https://cdn2.steamgriddb.com/logo/bb997292e2545f3c79efb7eecdf5dece.png",
     "logoTransform": {
       "zoom": 144,
       "x": -5,
       "y": 0
-    }
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg"
   },
   {
     "id": "little-nightmares-ii",
