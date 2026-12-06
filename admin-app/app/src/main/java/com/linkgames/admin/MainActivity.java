@@ -161,9 +161,85 @@ public class MainActivity extends Activity {
             @Override public void onReceivedSslError(WebView v,SslErrorHandler handler,android.net.http.SslError error){handler.cancel();info.setText("Certificado HTTPS inválido. A navegação foi interrompida.");}
             @Override public void onReceivedError(WebView v,WebResourceRequest request,WebResourceError error){if(request.isForMainFrame()){progress.setVisibility(android.view.View.GONE);info.setText("Não foi possível carregar a página. Confira a URL ou tente novamente.");}}
         });
+        final android.os.Handler popupHandler=new android.os.Handler(android.os.Looper.getMainLooper());
+        final WebView[] pendingPopup={null};
+        final boolean[] popupPrompt={false};
         page.setWebChromeClient(new WebChromeClient(){
             @Override public void onProgressChanged(WebView v,int p){progress.setProgress(p);progress.setVisibility(p>=100?android.view.View.GONE:android.view.View.VISIBLE);}
-            @Override public boolean onCreateWindow(WebView v,boolean isDialog,boolean gesture,android.os.Message result){info.setText("Janela extra bloqueada. Use a mesma aba.");return false;}
+            @Override public boolean onCreateWindow(WebView v,boolean isDialog,boolean gesture,android.os.Message result){
+                // Only consider an explicit user gesture. Never allow background pop-ups.
+                if(closed.get()||!gesture||pendingPopup[0]!=null||popupPrompt[0]){
+                    info.setText("Janela automática bloqueada.");return false;
+                }
+                if(result==null||!(result.obj instanceof WebView.WebViewTransport))return false;
+                final String origin=page.getUrl();
+                final WebView probe=new WebView(MainActivity.this);
+                pendingPopup[0]=probe;
+                WebSettings ps=probe.getSettings();
+                ps.setJavaScriptEnabled(false);ps.setDomStorageEnabled(false);
+                ps.setAllowFileAccess(false);ps.setAllowContentAccess(false);
+                ps.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                ps.setSupportMultipleWindows(false);ps.setJavaScriptCanOpenWindowsAutomatically(false);
+                ps.setBlockNetworkLoads(true);
+                if(android.os.Build.VERSION.SDK_INT>=26)ps.setSafeBrowsingEnabled(true);
+                final java.util.concurrent.atomic.AtomicBoolean resolved=new java.util.concurrent.atomic.AtomicBoolean(false);
+                final Runnable dispose=()->{
+                    if(pendingPopup[0]==probe){pendingPopup[0]=null;probe.stopLoading();probe.destroy();}
+                };
+                final BrowserNavigate offer=target->{
+                    if(target==null||target.isEmpty()||"about:blank".equals(target))return;
+                    if(!resolved.compareAndSet(false,true))return;
+                    popupHandler.post(()->{
+                        if(closed.get()||pendingPopup[0]!=probe)return;
+                        dispose.run();
+                        if(!java.util.Objects.equals(origin,page.getUrl()))return;
+                        if(!dkBrowserUrl(target)||(block.get()&&dkAdDomain(Uri.parse(target).getHost()))){
+                            info.setText("Nova janela bloqueada: publicidade ou endereço não permitido.");return;
+                        }
+                        popupPrompt[0]=true;
+                        android.app.AlertDialog prompt=new android.app.AlertDialog.Builder(MainActivity.this)
+                            .setTitle("Abrir nova página?")
+                            .setMessage("Confira o endereço de destino antes de continuar:\n\n"+target)
+                            .setPositiveButton("Abrir nesta aba",(d,k)->{
+                                if(!closed.get()&&java.util.Objects.equals(origin,page.getUrl()))navigate.accept(target);
+                            })
+                            .setNegativeButton("Cancelar",null).create();
+                        prompt.setOnDismissListener(d->popupPrompt[0]=false);
+                        prompt.show();
+                    });
+                };
+                probe.setWebViewClient(new WebViewClient(){
+                    @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){
+                        if(r.isForMainFrame()){
+                            if("GET".equalsIgnoreCase(r.getMethod()))offer.accept(r.getUrl().toString());
+                            else offer.accept("blocked:unsupported-method");
+                        }
+                        return true;
+                    }
+                    @Override public boolean shouldOverrideUrlLoading(WebView w,String u){offer.accept(u);return true;}
+                    @Override public void onPageStarted(WebView w,String u,android.graphics.Bitmap icon){offer.accept(u);}
+                    @Override public void onReceivedError(WebView w,WebResourceRequest r,WebResourceError e){
+                        if(r.isForMainFrame()&&"GET".equalsIgnoreCase(r.getMethod()))offer.accept(r.getUrl().toString());
+                    }
+                    @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
+                        if(r.isForMainFrame()&&"GET".equalsIgnoreCase(r.getMethod()))offer.accept(r.getUrl().toString());
+                        return new WebResourceResponse("text/plain","UTF-8",204,"No Content",java.util.Collections.emptyMap(),new java.io.ByteArrayInputStream(new byte[0]));
+                    }
+                    @Override public void onReceivedSslError(WebView w,SslErrorHandler h,android.net.http.SslError e){h.cancel();}
+                });
+                probe.setWebChromeClient(new WebChromeClient(){
+                    @Override public void onCloseWindow(WebView w){popupHandler.post(dispose);}
+                    @Override public void onPermissionRequest(PermissionRequest r){r.deny();}
+                });
+                try{
+                    ((WebView.WebViewTransport)result.obj).setWebView(probe);
+                    result.sendToTarget();
+                }catch(Exception e){dispose.run();return false;}
+                popupHandler.postDelayed(()->{
+                    if(pendingPopup[0]==probe){resolved.set(true);dispose.run();if(!closed.get())info.setText("Não foi possível identificar um endereço HTTPS para a nova janela.");}
+                },6000);
+                return true;
+            }
             @Override public void onPermissionRequest(PermissionRequest request){request.deny();}
             @Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback callback){callback.invoke(origin,false,false);}
             @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){cb.onReceiveValue(null);return true;}
@@ -195,7 +271,7 @@ public class MainActivity extends Activity {
         hideAd.setOnClickListener(v->{if(!block.get()||!dkBrowserUrl(page.getUrl()))return;page.evaluateJavascript(DK_COSMETIC_SCRIPT+";window.__dkCosmetic&&window.__dkCosmetic.pick();",null);android.widget.Toast.makeText(this,"Toque no anúncio em até 15 segundos. Recarregue para restaurar.",android.widget.Toast.LENGTH_LONG).show();});
         dialog.setContentView(root);
         dialog.setOnKeyListener((d,key,event)->{if(key==android.view.KeyEvent.KEYCODE_BACK&&event.getAction()==android.view.KeyEvent.ACTION_UP&&page.canGoBack()){page.goBack();return true;}return false;});
-        dialog.setOnDismissListener(d->{closed.set(true);page.stopLoading();root.removeView(page);page.destroy();});
+        dialog.setOnDismissListener(d->{closed.set(true);popupHandler.removeCallbacksAndMessages(null);if(pendingPopup[0]!=null){WebView p=pendingPopup[0];pendingPopup[0]=null;p.stopLoading();p.destroy();}page.stopLoading();root.removeView(page);page.destroy();});
         dialog.show();
         if(dialog.getWindow()!=null){dialog.getWindow().setLayout(-1,-1);dialog.getWindow().setStatusBarColor(0xff100d17);dialog.getWindow().setNavigationBarColor(0xff100d17);dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);}
         root.setFocusableInTouchMode(true);root.requestFocus();update.run();
