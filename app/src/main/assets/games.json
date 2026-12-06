@@ -3240,24 +3240,26 @@
         "cusa": "CUSA33388",
         "region": "América",
         "size": "26.34 GB",
-        "baseVersion": "",
-        "updateVersion": "",
-        "interfacePtBr": true,
+        "dubPtBr": true,
         "subPtBr": true,
-        "dubPtBr": true
+        "audioLanguages": [
+          "pt-br",
+          "en",
+          "es",
+          "fr"
+        ],
+        "subtitleLanguages": [
+          "pt-br",
+          "en",
+          "es",
+          "fr"
+        ],
+        "interfacePtBr": true,
+        "baseVersion": "",
+        "updateVersion": ""
       }
     ],
-    "base": [
-      {
-        "name": "Game Base",
-        "version": "",
-        "firmware": "",
-        "size": "24.36 GB",
-        "cusa": "CUSA33388",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/ZnvsL_UakQHzODAM0fzWLr-W-zInS5tf"
-      }
-    ],
+    "base": [],
     "updates": [
       {
         "name": "Update",
@@ -3312,7 +3314,19 @@
     "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
     "homeCover": "",
     "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg",
-    "size": "26.34 GB"
+    "size": "26.34 GB",
+    "audioLanguages": [
+      "pt-br",
+      "en",
+      "es",
+      "fr"
+    ],
+    "subtitleLanguages": [
+      "pt-br",
+      "en",
+      "es",
+      "fr"
+    ]
   },
   {
     "id": "ed986821-9fbd-49f4-8fa5-aa84059d0d18",
