@@ -3274,18 +3274,11 @@
       {
         "name": "Update",
         "version": "v1.11",
-        "size": "13.37 GB",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
-      },
-      {
-        "name": "Update",
-        "version": "v1.11",
         "firmware": "5.05+",
-        "size": "6.05 GB",
+        "size": "6.5 GB",
         "cusa": "CUSA33388",
         "server": "Mocha",
-        "directUrl": "https://mocha.my/share/FzfCuN80llFhJlGcqo3_gMM9R0PTxUJb"
+        "directUrl": "https://mocha.my/share/4Zejo65UY0rJnEV1cY4uBDkc9pLbqVAF"
       }
     ],
     "dlcs": [
