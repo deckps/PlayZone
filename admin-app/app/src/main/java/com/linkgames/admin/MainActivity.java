@@ -14,13 +14,16 @@ public class MainActivity extends Activity {
 
     private interface BrowserNavigate {void accept(String raw);}
     // Independent browsing session: never expose the administration JavaScript bridges.
+    private static final String DK_COSMETIC_SCRIPT="(function(){\nif(window.__dkCosmetic){window.__dkCosmetic.scan();return}\nconst sels=[\n'ins.adsbygoogle','[data-ad-slot]','[data-ad-unit]','[data-ad-format]','[data-google-query-id]',\n'[id^=\"google_ads_iframe\"]','[id^=\"div-gpt-ad\"]','[id^=\"taboola-\"]','[class~=\"taboola\"]',\n'[class~=\"ad-container\"]','[class~=\"ads-container\"]','[class~=\"ad-banner\"]','[class~=\"ad-overlay\"]','[class~=\"ad-popup\"]','[class~=\"ads-popup\"]','[class~=\"sticky-ad\"]','[class~=\"floating-ad\"]','[class~=\"push-ad\"]','[class~=\"inpage-push\"]','[class~=\"in-page-push\"]','[class~=\"advertisement\"]','[class~=\"advertising-banner\"]','[class~=\"sponsored-ad\"]','[class~=\"ad-wrapper\"]','[class~=\"ad-unit\"]',\n'iframe[title=\"Advertisement\" i]','iframe[title=\"Publicidade\" i]','iframe[title=\"Anúncio\" i]','iframe[src*=\"doubleclick.net/\"]','iframe[src*=\"googlesyndication.com/\"]','iframe[src*=\"monetag.com/\"]','iframe[src*=\"adsterra.com/\"]'\n].join(',');\nlet pending=false, picking=false, deadline=0;\nfunction protectedNode(e){if(!e||!e.matches||e===document.body||e===document.documentElement||e.matches('main,article,form,nav,header,footer'))return true;return !!e.closest('[role=\"dialog\"][aria-modal=\"true\"],form')||!!e.querySelector('iframe[src*=\"captcha\"],iframe[src*=\"challenges.cloudflare.com\"],[data-sitekey],input[type=\"password\"]')}\nfunction hide(e){if(protectedNode(e))return;e.style.setProperty('display','none','important');e.setAttribute('data-dk-ad-hidden','1')}\nfunction floating(e){const s=getComputedStyle(e),r=e.getBoundingClientRect();return (s.position==='fixed'||s.position==='sticky')&&r.width>=120&&r.height>=38&&r.height<=innerHeight*.60&&r.bottom>innerHeight*.35&&r.top<innerHeight}\nfunction scan(){pending=false; if(!document.documentElement)return;\n document.querySelectorAll(sels).forEach(e=>{if(!e.hasAttribute('data-dk-ad-hidden'))hide(e)});\n // A floating commercial card explicitly labelled as an advertisement can be hidden\n // without treating ordinary page dialogs or game content as ads.\n for(const e of document.querySelectorAll('div,aside,section,iframe')){\n  if(e.hasAttribute('data-dk-ad-hidden')||e.closest('[data-dk-ad-hidden]'))continue;\n  const s=e.style,cls=String(e.className||''),id=e.id||'';\n  if(!s.position&&!/(ad|push|float|sticky|banner|promo|sponsor)/i.test(cls+' '+id))continue;\n  if(!floating(e)||protectedNode(e))continue;\n  const label=[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('data-label')].filter(Boolean).join(' ');\n  const text=(e.innerText||'').trim().slice(0,450);\n  if(/^(advertisement|publicidade|anúncio|sponsored|patrocinado)$/i.test(label.trim())||/^(Publicidade|Anúncio|Sponsored|Patrocinado|Advertisement)(\\s|$)/i.test(text)||/(?:^|[-_\\s])(inpage[-_]?push|in[-_]page[-_]push|push[-_]ad|floating[-_]ad|ad[-_]overlay|ad[-_]popup)(?:$|[-_\\s])/i.test(cls+' '+id))hide(e);\n }\n}\nfunction schedule(){if(!pending){pending=true;setTimeout(scan,180)}}\nfunction choose(ev){if(!picking)return;if(Date.now()>deadline){picking=false;return}\n ev.preventDefault();ev.stopImmediatePropagation();picking=false;let e=ev.target;if(!(e instanceof Element))return;\n let target=e,area=null;for(let i=0;e&&i<10&&!protectedNode(e);i++,e=e.parentElement){const r=e.getBoundingClientRect();if(r.width>=80&&r.height>=25&&r.height<innerHeight*.65&&r.width<=innerWidth+4){if(floating(e)){area=e;break}if(!area)area=e}}\n hide(area||target);\n}\ndocument.addEventListener('click',choose,true);\nwindow.__dkCosmetic={scan:schedule,pick(){picking=true;deadline=Date.now()+15000}};\nnew MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','id','style','aria-label','title']});schedule();\n})();";
     private static final String[] DK_AD_DOMAINS={
         "doubleclick.net","googlesyndication.com","googleadservices.com",
         "adservice.google.com","adnxs.com","adsrvr.org","advertising.com",
         "taboola.com","outbrain.com","popads.net","popcash.net","propellerads.com",
         "adsterra.com","exoclick.com","adform.net","criteo.com","criteo.net",
         "pubmatic.com","rubiconproject.com","openx.net","smartadserver.com",
-        "revcontent.com","adroll.com","trafficjunky.net"
+        "revcontent.com","adroll.com","trafficjunky.net",
+        "monetag.com","ad-maven.com","ad-maven.net","mgid.com","hilltopads.net",
+        "pushground.com","richads.com","zeropark.com","adnium.com","bidvertiser.com"
     };
     private boolean dkAdDomain(String host){
         if(host==null)return false;
@@ -91,7 +94,9 @@ public class MainActivity extends Activity {
         root.addView(controls,new android.widget.LinearLayout.LayoutParams(-1,-2));
         android.widget.ProgressBar progress=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         progress.setMax(100);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xffa66af0));progress.setVisibility(android.view.View.GONE);root.addView(progress,new android.widget.LinearLayout.LayoutParams(-1,dkBrowserDp(3)));
-        android.widget.TextView info=new android.widget.TextView(this);info.setTextSize(11);info.setTextColor(0xffcbb8de);info.setPadding(dkBrowserDp(10),dkBrowserDp(5),dkBrowserDp(10),dkBrowserDp(5));info.setText("Bloqueio ativo. Segure um link para copiá-lo.");root.addView(info,new android.widget.LinearLayout.LayoutParams(-1,-2));
+        android.widget.TextView info=new android.widget.TextView(this);info.setTextSize(11);info.setTextColor(0xffcbb8de);info.setPadding(dkBrowserDp(10),dkBrowserDp(5),dkBrowserDp(10),dkBrowserDp(5));info.setText("Bloqueio ativo. Segure um link para copiá-lo.");
+        android.widget.LinearLayout filterRow=new android.widget.LinearLayout(this);filterRow.setGravity(android.view.Gravity.CENTER_VERTICAL);filterRow.setPadding(dkBrowserDp(6),0,dkBrowserDp(6),dkBrowserDp(4));
+        filterRow.addView(info,new android.widget.LinearLayout.LayoutParams(0,-2,1));android.widget.Button hideAd=dkBrowserButton("Ocultar anúncio");filterRow.addView(hideAd,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(112),dkBrowserDp(36)));root.addView(filterRow,new android.widget.LinearLayout.LayoutParams(-1,-2));
         final WebView page=new WebView(this);
         page.setBackgroundColor(0xff100d17);
         root.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
@@ -112,8 +117,8 @@ public class MainActivity extends Activity {
             if(closed.get())return;
             back.setEnabled(page.canGoBack());next.setEnabled(page.canGoForward());
             back.setAlpha(back.isEnabled()?1f:.45f);next.setAlpha(next.isEnabled()?1f:.45f);
-            ads.setText(block.get()?"Anúncios: OFF":"Anúncios: ON");
-            info.setText(block.get()?"Bloqueio ativo • "+count.get()+" solicitações bloqueadas.":"Bloqueio desativado nesta sessão.");
+            ads.setText(block.get()?"Bloqueio ON":"Bloqueio OFF");hideAd.setEnabled(block.get());
+            info.setText(block.get()?"Filtro visual ativo • "+count.get()+" requisições bloqueadas.":"Bloqueio desativado nesta sessão.");
         };
         BrowserNavigate navigate=raw->{
             String input=raw==null?"":raw.trim();if(input.isEmpty())return;
@@ -148,7 +153,9 @@ public class MainActivity extends Activity {
                 if(dkBrowserUrl(url)&&!address.hasFocus())address.setText(url);
                 count.set(0);progress.setVisibility(android.view.View.VISIBLE);update.run();
             }
+            @Override public void onPageCommitVisible(WebView v,String url){if(block.get()&&dkBrowserUrl(url)&&!closed.get())v.evaluateJavascript(DK_COSMETIC_SCRIPT,null);}
             @Override public void onPageFinished(WebView v,String url){
+                if(block.get()&&dkBrowserUrl(url)&&!closed.get())v.evaluateJavascript(DK_COSMETIC_SCRIPT,null);
                 if(dkBrowserUrl(url)&&!address.hasFocus())address.setText(url);progress.setVisibility(android.view.View.GONE);update.run();
             }
             @Override public void onReceivedSslError(WebView v,SslErrorHandler handler,android.net.http.SslError error){handler.cancel();info.setText("Certificado HTTPS inválido. A navegação foi interrompida.");}
@@ -185,6 +192,7 @@ public class MainActivity extends Activity {
         reload.setOnClickListener(v->{if(dkBrowserUrl(page.getUrl()))page.reload();else navigate.accept(address.getText().toString());});
         ads.setOnClickListener(v->{block.set(!block.get());count.set(0);update.run();if(dkBrowserUrl(page.getUrl()))page.reload();});
         copy.setOnClickListener(v->dkBrowserCopy(page.getUrl()));
+        hideAd.setOnClickListener(v->{if(!block.get()||!dkBrowserUrl(page.getUrl()))return;page.evaluateJavascript(DK_COSMETIC_SCRIPT+";window.__dkCosmetic&&window.__dkCosmetic.pick();",null);android.widget.Toast.makeText(this,"Toque no anúncio em até 15 segundos. Recarregue para restaurar.",android.widget.Toast.LENGTH_LONG).show();});
         dialog.setContentView(root);
         dialog.setOnKeyListener((d,key,event)->{if(key==android.view.KeyEvent.KEYCODE_BACK&&event.getAction()==android.view.KeyEvent.ACTION_UP&&page.canGoBack()){page.goBack();return true;}return false;});
         dialog.setOnDismissListener(d->{closed.set(true);page.stopLoading();root.removeView(page);page.destroy();});
