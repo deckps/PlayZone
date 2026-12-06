@@ -280,10 +280,10 @@ public class MainActivity extends Activity {
                                     } else {
                                         throw new Exception("Reconecte o PS4 primeiro.");
                                     }
-                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Comando aceito").setMessage("Confira as notificações e o progresso no PS4.").setPositiveButton("OK",null).show());
+                                    runOnUiThread(() -> decksNotice(dialog.getWindow(),"Comando aceito","Confira as notificações e o progresso no PS4.",false));
                                 } catch (Exception e) {
                                     final String failure = "Etapa: " + stage + "\nPorta: " + connectedPort + "\nErro: " + String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+", "[URL omitida]") + "\nServidor do arquivo: " + server;
-                                    runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Falha ao enviar ao PS4").setMessage(failure).setPositiveButton("OK",null).show());
+                                    runOnUiThread(() -> decksNotice(dialog.getWindow(),"Falha ao enviar ao PS4",failure,true));
                                 }
                             }).start();
                 }));
@@ -293,6 +293,39 @@ public class MainActivity extends Activity {
                 dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#09090b")));
                 dialog.getWindow().setLayout(-1,-1);
                 browser.loadUrl(uri.toString());
+    }
+
+    private void decksNotice(android.view.Window window, String title, String message, boolean error) {
+        android.widget.LinearLayout card = new android.widget.LinearLayout(this);
+        card.setOrientation(android.widget.LinearLayout.VERTICAL);
+        card.setPadding(browserDp(16),browserDp(14),browserDp(16),browserDp(12));
+        card.setBackground(browserShape("#321747","#21102f","#7545a0",16));
+        android.widget.TextView heading = new android.widget.TextView(this);
+        heading.setText((error?"✕  ":"✓  ")+title);
+        heading.setTextColor(Color.parseColor(error?"#ff7777":"#52e5a0"));
+        heading.setTextSize(17); heading.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(heading);
+        android.widget.TextView body = new android.widget.TextView(this);
+        body.setText(error?"Não foi possível enviar o arquivo.":message);
+        body.setTextColor(Color.WHITE);body.setTextSize(14);card.addView(body);
+        android.widget.PopupWindow popup = new android.widget.PopupWindow(card,-1,-2,true);
+        popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+        popup.setElevation(browserDp(10));popup.setOutsideTouchable(true);
+        if(error){
+            android.widget.TextView details = new android.widget.TextView(this);
+            details.setText(message);details.setTextColor(Color.parseColor("#d1c0df"));details.setTextSize(12);
+            android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+            scroll.addView(details);scroll.setVisibility(android.view.View.GONE);
+            android.widget.Button expand = new android.widget.Button(this);
+            styleBrowserButton(expand,"Ver detalhes",false);
+            expand.setOnClickListener(v->{boolean open=scroll.getVisibility()!=android.view.View.VISIBLE;scroll.setVisibility(open?android.view.View.VISIBLE:android.view.View.GONE);expand.setText(open?"Ocultar detalhes":"Ver detalhes");});
+            card.addView(expand);card.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,browserDp(160)));
+        }
+        android.widget.Button close = new android.widget.Button(this);
+        styleBrowserButton(close,"Fechar",true);close.setOnClickListener(v->popup.dismiss());card.addView(close);
+        android.view.View anchor=window.getDecorView();
+        if(!anchor.isAttachedToWindow())return;
+        popup.showAtLocation(anchor,android.view.Gravity.BOTTOM,0,browserDp(16));
+        if(!error)new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->{if(popup.isShowing())popup.dismiss();},4500);
     }
 
     private boolean validIp(String ip) {
