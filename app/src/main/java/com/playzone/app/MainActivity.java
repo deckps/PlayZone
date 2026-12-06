@@ -76,6 +76,8 @@ public class MainActivity extends Activity {
 
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
+        // Allow Decks' local ambient soundtrack to start without a tap.
+        webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
 
         webView.setWebChromeClient(
             new WebChromeClient()
