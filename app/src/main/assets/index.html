@@ -879,7 +879,7 @@ Conexão
 <script>
 (function(){
 const bg=document.createElement('div');bg.id='dkShellTheme';bg.setAttribute('aria-hidden','true');
-bg.innerHTML='<div class="dk-fog-layer dk-fog-a"></div><div class="dk-fog-layer dk-fog-b"></div><div class="dk-storm-light"></div><svg class="dk-storm-bolt" viewBox="0 0 240 440" aria-hidden="true"><path d="M157 -12 L119 58 136 76 90 144 111 155 61 232 79 245 35 324 45 351 13 426 M90 144 L48 158 19 198 M61 232 L114 263 132 299" fill="none" stroke="#b8a5d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dk-fog-vignette"></div>';
+bg.innerHTML='<canvas id="dkPS2LegacyCanvas" aria-hidden="true"></canvas><div class="dk-legacy-shade"></div>';
 if(localStorage.getItem('dkMotion')===null)localStorage.setItem('dkMotion','on');
 const pauseFog=()=>bg.classList.toggle('dk-fog-paused',document.hidden||document.getElementById('gameDetails').classList.contains('visible'));
 document.addEventListener('visibilitychange',pauseFog);
@@ -1406,29 +1406,23 @@ body:not(.dk-static).dk-storm-reflect #home .dk-welcome-panel::before{animation:
 #home .recent-games .game-card .cover-box{width:100%!important;box-sizing:border-box!important;aspect-ratio:2/3!important;border-radius:8px!important;overflow:hidden!important;box-shadow:none!important}
 #home .recent-games .game-card .game-name,#home .recent-games .game-card::after{display:none!important;content:none!important}
 #home .recent-games .game-card:active,#home .home-categories button:active{transform:translateY(2px)}
-</style><script>
+</style><script id="dkPS2LegacyClean">
 (function(){
- const bg=document.getElementById('dkShellTheme'),detail=document.getElementById('gameDetails');
- if(!bg||!detail)return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let timer=null,finish=null;
- const enabled=()=>!document.hidden&&!reduced.matches&&!document.body.classList.contains('dk-static')&&localStorage.getItem('dkMotion')!=='off'&&!detail.classList.contains('visible');
- function stop(){clearTimeout(timer);clearTimeout(finish);timer=finish=null;bg.classList.remove('dk-storm-active');document.body.classList.remove('dk-storm-reflect')}
- function schedule(){
-   if(!enabled()||timer!==null||finish!==null)return;
-   timer=setTimeout(()=>{
-     timer=null;if(!enabled())return;
-     bg.classList.toggle('dk-storm-right',Math.random()>.5);
-     bg.classList.add('dk-storm-active');document.body.classList.add('dk-storm-reflect');
-     finish=setTimeout(()=>{finish=null;bg.classList.remove('dk-storm-active');document.body.classList.remove('dk-storm-reflect');schedule()},2200);
-   },15000+Math.random()*15000);
- }
- function sync(){if(enabled())schedule();else stop()}
- document.addEventListener('visibilitychange',sync);
- window.addEventListener('dkAudioSettings',sync);
- new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:['class']});
- if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);
- sync();
+const c=document.getElementById('dkPS2LegacyCanvas'),device=document.getElementById('dkShellTheme'),detail=document.getElementById('gameDetails');if(!c||!device||!detail)return;
+const g=c.getContext('2d');if(!g)return;let W,H,S,D=1;
+function resize(){let r=device.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;S=Math.min(W,H);D=Math.min(devicePixelRatio||1,1.75);c.width=Math.round(W*D);c.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);draw(elapsed/1000)}
+function glow(x,y,r,stops){let a=g.createRadialGradient(x,y,0,x,y,r);for(let [p,color] of stops)a.addColorStop(p,color);g.fillStyle=a;g.fillRect(x-r,y-r,2*r,2*r)}
+function poly(pts,fill,stroke){g.beginPath();g.moveTo(...pts[0]);for(let p of pts.slice(1))g.lineTo(...p);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.7;g.stroke()}}
+function rng(n){return (Math.sin(n*127.1+311.7)*43758.5453%1+1)%1}
+function draw(t){if(!W||!H)return;g.fillStyle='#07050d';g.fillRect(0,0,W,H);let x=W*.5,y=H*.47;glow(x,y,H*.65,[[0,'#200b36'],[.65,'#10071f'],[1,'#07050d00']]);
+for(let i=0;i<16;i++){let px=W*(rng(i+11)*1.2-.1),py=H*(.22+rng(i+100)*.67),h=H*(.12+rng(i+90)*.22),w=S*(.04+rng(i+55)*.095),d=w*.36,dy=Math.sin(t*.35+i)*14;py+=dy;let a=.22+rng(i+9)*.40;poly([[px,py],[px+w,py],[px+w,py-h],[px,py-h]],`rgba(46,21,81,${a})`,'#9d70d65c');poly([[px+w,py],[px+w+d,py-d],[px+w+d,py-h-d],[px+w,py-h]],'#1e113a99','#7751ac56');poly([[px,py-h],[px+w,py-h],[px+w+d,py-h-d],[px+d,py-h-d]],'#7e49be7a','#bc8bff66')}for(let i=0;i<3;i++){let px=W*(.23+.27*i+.05*Math.sin(t*.4+i)),py=H*(.22+.55*((t*.08+i/3)%1));glow(px,py,S*.07,[[0,'#e0c6ff'],[.18,'#b462ffbb'],[1,'#a455ff00']])}
+let v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'#05030a38');v.addColorStop(.5,'#05030a00');v.addColorStop(1,'#05030a64');g.fillStyle=v;g.fillRect(0,0,W,H)}
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let frame=null,last=null,elapsed=0;
+const enabled=()=>!document.hidden&&!reduced.matches&&localStorage.getItem('dkMotion')!=='off'&&!detail.classList.contains('visible');
+function loop(t){frame=null;if(!enabled()){last=null;return}if(last!==null)elapsed+=t-last;last=t;draw(elapsed/1000);frame=requestAnimationFrame(loop)}
+function sync(){if(enabled()){if(frame===null){last=null;frame=requestAnimationFrame(loop)}}else{if(frame!==null)cancelAnimationFrame(frame);frame=null;last=null}}
+resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(device);
+document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',()=>{resize();sync()});new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:['class']});if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);sync();
 })();
 </script><style id="dkFinalDarkGlass">
 /* Approved dark glass finish: tint the background, never the text or cover art. */
@@ -1513,3 +1507,4 @@ body:has(#home.visible){overflow:hidden!important;overscroll-behavior:none}
 })();
 </script></body>
 </html>
+<style id="dkPS2LegacyCleanStyle">#dkShellTheme{background:#07050d!important}#dkPS2LegacyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#dkShellTheme .dk-legacy-shade{position:absolute;inset:0;background:#08050c12;pointer-events:none}</style>
