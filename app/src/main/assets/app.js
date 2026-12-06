@@ -123,6 +123,7 @@ function appendCatalogBatch(){
         if(currentCategory==="Homebrews"){const group=platformCategory(game),prev=catalogItems[catalogLoaded+index-1];if(!prev||platformCategory(prev)!==group){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";grid.appendChild(h);}}
         var card = document.createElement("button");
         card.className = "game-card";
+        card.dataset.dkGameId=String(game.id);
 
         var box = document.createElement("div");
         box.className = "cover-box";

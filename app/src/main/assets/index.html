@@ -1507,3 +1507,83 @@ body:has(#home.visible){overflow:hidden!important;overscroll-behavior:none}
 </script></body>
 </html>
 <style id="dkPS2LegacyCleanStyle">#dkShellTheme{background:#07050d!important}#dkPS2LegacyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#dkShellTheme .dk-legacy-shade{position:absolute;inset:0;background:#08050c12;pointer-events:none}</style><style id="dkExploreWithoutChevron">#home .decks-explore{position:relative!important;justify-content:center!important}#home .decks-explore>svg:first-child{position:absolute;left:12px}#home .decks-explore .action-copy{flex:0 1 auto!important;text-align:center!important;margin:0 36px!important}</style>
+<style id="dkRemoteAppearance">
+#dkRemoteLayer{position:absolute;inset:0;pointer-events:none;background:#100919 center/cover no-repeat}
+#dkRemoteLayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#dkRemoteLayer:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--remote-dark,.35));pointer-events:none}
+#dkShellTheme.dk-remote-background #dkPS2LegacyCanvas,#dkShellTheme.dk-remote-background .dk-legacy-shade{visibility:hidden}
+body.dk-static #dkShellTheme.dk-remote-background{display:block!important}
+body.dk-static #dkRemoteLayer video{display:none!important}
+body.dk-remote-home #home .home-categories button,body.dk-remote-home #home .recent-games .game-card,body.dk-remote-home #home .dk-catalog-head button,body.dk-remote-home #home .dk-catalog-head small{background:var(--rh-glass)!important;border-color:var(--rh-edge)!important;border-radius:var(--rh-radius)!important;box-shadow:var(--rh-shadow)!important}
+body.dk-remote-home #home .dk-welcome-panel::before{background:var(--rh-glass)!important;border-color:var(--rh-edge)!important;border-radius:var(--rh-radius)!important}
+body.dk-remote-home #home .decks-explore{background:var(--rh-active)!important;border-color:var(--rh-edge)!important;box-shadow:var(--rh-shadow)!important;border-radius:var(--rh-radius)!important}
+body.dk-remote-catalog #catalog:not(.dk-themes) #gameGrid .game-card,body.dk-remote-catalog #catalog #categories button:not(.selected),body.dk-remote-catalog #catalog .dk-catalog-head button,body.dk-remote-catalog #catalog #catalogOrder{background:var(--rc-glass)!important;border-color:var(--rc-edge)!important;box-shadow:var(--rc-shadow)!important;border-radius:var(--rc-radius)!important}
+body.dk-remote-catalog #catalog #categories button.selected{background:var(--rc-active)!important;border-color:var(--rc-edge)!important;box-shadow:var(--rc-shadow)!important;border-radius:var(--rc-radius)!important}
+body.dk-remote-catalog #catalog #gameSearch{background-color:var(--rc-base)!important;background-image:none!important;padding-left:15px!important;border-color:var(--rc-edge)!important;box-shadow:var(--rc-shadow)!important;border-radius:var(--rc-radius)!important}
+body #catalog:not(.dk-themes) #gameGrid .game-card.dk-remote-game-color{background:var(--rg-glass)!important;border:1px solid var(--rg-edge)!important;box-shadow:var(--rg-shadow)!important}
+body.dk-remote-columns #catalog:not(.dk-themes) #gameGrid{grid-template-columns:repeat(var(--remote-columns),minmax(0,1fr))!important}
+body.dk-remote-no-names #catalog:not(.dk-themes) #gameGrid .game-card .game-name{display:none!important}
+body.dk-remote-nav nav button:not(.active){background:var(--rn-glass)!important;border-color:var(--rn-edge)!important;border-radius:var(--rn-radius)!important;box-shadow:var(--rn-shadow)!important}
+body.dk-remote-nav nav button.active{background:var(--rn-active)!important;border-color:var(--rn-edge)!important;border-radius:var(--rn-radius)!important;box-shadow:var(--rn-shadow)!important}
+</style>
+<script id="dkRemoteAppearanceRuntime">
+(function(){
+
+const color=(v,f)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():f;
+const number=(v,f,min,max)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(min,v)):f;
+const url=v=>{if(typeof v!=='string'||v.length>2048)return '';try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}};
+const version=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._ -]{0,19}$/.test(v.trim())?v.trim():'';
+function surface(v){v=v&&typeof v==='object'?v:{};const mode=['legacy','solid','gradient','image','video'].includes(v.mode)?v.mode:'legacy';return {custom:v.custom===true,accent:color(v.accent,'#8a38db'),opacity:number(v.opacity,90,35,100),radius:number(v.radius,13,4,24),glow:v.glow!==false,mode,color1:color(v.color1,'#100919'),color2:color(v.color2,'#291442'),media:url(v.media),darkness:number(v.darkness,35,15,85)}}
+function clean(v){v=v&&typeof v==='object'?v:{};const gameColors=Object.create(null);if(v.gameColors&&typeof v.gameColors==='object'&&!Array.isArray(v.gameColors))for(const [id,c] of Object.entries(v.gameColors).slice(0,5000)){if(id.length<=128&&id!=='__proto__'&&id!=='constructor'&&id!=='prototype'&&color(c,''))gameColors[id]=color(c,'')};return {version:version(v.version),home:surface(v.home),catalog:surface(v.catalog),nav:surface(v.nav),autoGameColor:v.autoGameColor===true,gameColors,columns:number(v.columns,3,2,4)|0,showNames:v.showNames!==false}}
+const file='decks-interface.json';
+const raw='https://raw.githubusercontent.com/deckps/PlayZone/main/'+file;
+const api='https://api.github.com/repos/deckps/PlayZone/contents/'+file;
+function rgba(c,a){return 'rgba('+parseInt(c.slice(1,3),16)+','+parseInt(c.slice(3,5),16)+','+parseInt(c.slice(5,7),16)+','+a+')'}
+function palette(s){const a=s.opacity/100;return {glass:'linear-gradient(155deg,'+rgba(s.accent,a*.46)+','+rgba('#100c18',a*.94)+' 57%,'+rgba(s.accent,a*.29)+')',edge:rgba(s.accent,.75),active:'linear-gradient('+rgba(s.accent,Math.max(.75,a))+','+rgba('#170c25',Math.max(.75,a))+')',shadow:s.glow?'inset 0 1px 1px #ffffff30,0 3px 0 #08060b,0 0 10px '+rgba(s.accent,.4):'0 3px 0 #08060b'}};
+
+const cache='dkRemoteAppearanceV1',body=document.body,shell=document.getElementById('dkShellTheme');if(!shell)return;
+const layer=document.createElement('div');layer.id='dkRemoteLayer';layer.hidden=true;shell.append(layer);
+const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='none';layer.append(video);
+let cfg=clean({}),loaded='',backgroundKey='',lastRequest=0,loading=false,failed=false;
+const stored=()=>{try{return JSON.parse(localStorage.getItem(cache)||'null')}catch(e){return null}};
+const allowed=v=>v&&v.schema===1&&v.current&&typeof v.current==='object'&&!Array.isArray(v.current);
+const variables=(prefix,s)=>{const p=palette(s);for(const [k,v] of Object.entries(p))body.style.setProperty('--'+prefix+'-'+k,v);body.style.setProperty('--'+prefix+'-radius',s.radius+'px');body.style.setProperty('--'+prefix+'-base',s.color1)};
+function cards(){
+ const map=new Map(games.map(g=>[String(g.id),g]));
+ for(const card of document.querySelectorAll('#gameGrid .game-card[data-dk-game-id]')){
+  const id=card.dataset.dkGameId,g=map.get(id),c=cfg.gameColors[id]||(cfg.autoGameColor?color(g?.theme?.accent,''):'');
+  card.classList.toggle('dk-remote-game-color',!!c);
+  if(c){const p=palette({...cfg.catalog,accent:c});for(const [k,v] of Object.entries(p))card.style.setProperty('--rg-'+k,v)}
+ }
+}
+function syncBackground(){
+ const page=document.querySelector('#gameDetails.visible')?'':document.querySelector('#home.visible')?'home':document.querySelector('#catalog.visible')?'catalog':'';
+ const s=page?cfg[page]:null,mode=s?.mode||'legacy',key=JSON.stringify([page,mode,s?.media,s?.color1,s?.color2,s?.darkness]);
+ if(key!==backgroundKey){backgroundKey=key;failed=false;video.pause();video.removeAttribute('src');video.load();layer.style.backgroundImage='none';layer.style.backgroundColor=s?.color1||'#100919';layer.style.setProperty('--remote-dark',String((s?.darkness??35)/100));
+  const active=!!s&&mode!=='legacy';shell.classList.toggle('dk-remote-background',active);layer.hidden=!active;
+  if(mode==='gradient')layer.style.backgroundImage='linear-gradient(155deg,'+s.color1+','+s.color2+')';
+  if(mode==='image'&&s.media){const img=new Image();img.onload=()=>{if(backgroundKey===key)layer.style.backgroundImage='url('+JSON.stringify(s.media)+')'};img.onerror=()=>{};img.src=s.media}
+  if(mode==='video'&&s.media)video.src=s.media;
+ }
+ const motion=!document.hidden&&localStorage.getItem('dkMotion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(mode==='video'&&s?.media&&motion&&!failed){video.hidden=false;if(video.paused)video.play().catch(()=>{})}else{video.pause();video.hidden=true}
+}
+video.onerror=()=>{failed=true;video.pause();video.hidden=true};
+function apply(doc){if(!allowed(doc))return;const c=clean(doc.current),stamp=JSON.stringify(c);if(stamp===loaded)return;loaded=stamp;cfg=c;
+ for(const [k,p] of [['home','rh'],['catalog','rc'],['nav','rn']]){body.classList.toggle('dk-remote-'+k,c[k].custom);variables(p,c[k])}
+ body.classList.toggle('dk-remote-columns',c.columns!==3);body.style.setProperty('--remote-columns',String(c.columns));body.classList.toggle('dk-remote-no-names',!c.showNames);
+ let base='0.1';try{base=PlayZone.getAppVersion()}catch(e){}
+ for(const el of document.querySelectorAll('#home .dk-catalog-head small,#catalog .dk-catalog-head small'))el.textContent=c.version?(/^v/i.test(c.version)?c.version:'v'+c.version):'v'+base;
+ cards();syncBackground();
+}
+async function refresh(force=false){if(loading||(!force&&Date.now()-lastRequest<30000))return;loading=true;lastRequest=Date.now();try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);let res;try{res=await fetch(raw+'?t='+Date.now(),{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}if(!res.ok)throw Error();const txt=await res.text();if(txt.length>1000000)throw Error();const doc=JSON.parse(txt);if(!allowed(doc))throw Error();apply(doc);try{localStorage.setItem(cache,JSON.stringify({schema:1,current:clean(doc.current)}))}catch(e){}}catch(e){}finally{loading=false}}
+const last=stored();if(allowed(last))apply(last);
+new MutationObserver(cards).observe(document.getElementById('gameGrid'),{childList:true});
+for(const id of ['home','catalog','gameDetails'])new MutationObserver(syncBackground).observe(document.getElementById(id),{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',()=>{syncBackground();if(!document.hidden)refresh(true)});
+window.addEventListener('dkAudioSettings',syncBackground);window.addEventListener('online',()=>refresh(true));window.addEventListener('focus',()=>refresh());
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');if(reduced.addEventListener)reduced.addEventListener('change',syncBackground);
+const original=showPage;showPage=function(){original.apply(this,arguments);syncBackground();refresh()};
+refresh(true);
+})();
+</script>
