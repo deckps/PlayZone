@@ -58,6 +58,18 @@ public class MainActivity extends Activity {
         android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
         if(clipboard!=null){clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link",url));android.widget.Toast.makeText(this,"Link copiado.",android.widget.Toast.LENGTH_SHORT).show();}
     }
+    private void dkDesktopSettings(WebView view,boolean desktop,String mobileAgent){
+        WebSettings settings=view.getSettings();
+        settings.setUserAgentString(desktop
+            ? "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            : mobileAgent);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        settings.setSupportZoom(true);
+        view.setInitialScale(0);
+    }
     private void dkOpenBrowser(){
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         android.widget.LinearLayout root=new android.widget.LinearLayout(this);
@@ -66,6 +78,8 @@ public class MainActivity extends Activity {
         top.setPadding(dkBrowserDp(9),dkBrowserDp(8),dkBrowserDp(9),dkBrowserDp(5));
         android.widget.TextView title=new android.widget.TextView(this);title.setText("Navegador AdminDK");title.setTextColor(0xfff5efff);title.setTextSize(17);title.setTypeface(null,android.graphics.Typeface.BOLD);
         top.addView(title,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+        android.widget.Button desktopMode=dkBrowserButton("PC");desktopMode.setContentDescription("Alternar modo computador ou celular");
+        android.widget.LinearLayout.LayoutParams modeLp=new android.widget.LinearLayout.LayoutParams(dkBrowserDp(46),dkBrowserDp(40));modeLp.rightMargin=dkBrowserDp(6);top.addView(desktopMode,modeLp);
         android.widget.Button close=dkBrowserButton("Fechar");top.addView(close,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(66),dkBrowserDp(40)));close.setOnClickListener(v->dialog.dismiss());
         root.addView(top,new android.widget.LinearLayout.LayoutParams(-1,-2));
 
@@ -108,6 +122,10 @@ public class MainActivity extends Activity {
         s.setGeolocationEnabled(false);s.setMediaPlaybackRequiresUserGesture(true);
         s.setBuiltInZoomControls(true);s.setDisplayZoomControls(false);s.setSupportZoom(true);
         s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setSaveFormData(false);
+        final String mobileAgent=s.getUserAgentString();
+        final boolean[] desktop={true};
+        dkDesktopSettings(page,true,mobileAgent);
+        desktopMode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);desktopMode.setText(desktop[0]?"PC":"CEL");if(dkBrowserUrl(page.getUrl()))page.reload();});
         if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(page,false);
         final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(true);
@@ -558,6 +576,9 @@ public class MainActivity extends Activity {
                     page.getSettings().setDomStorageEnabled(true);
                     page.getSettings().setAllowFileAccess(false);
                     page.getSettings().setAllowContentAccess(false);
+                    page.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                    final String mobileAgent=page.getSettings().getUserAgentString();
+                    final boolean[] desktop={true};dkDesktopSettings(page,true,mobileAgent);
                     page.setWebViewClient(new WebViewClient(){
                         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req){
                             return !"https".equals(req.getUrl().getScheme()) || !u.getHost().equals(req.getUrl().getHost());
@@ -566,8 +587,15 @@ public class MainActivity extends Activity {
                     android.widget.LinearLayout layout=new android.widget.LinearLayout(MainActivity.this);
                     layout.setOrientation(1);
                     android.widget.Button read=new android.widget.Button(MainActivity.this);
-                    read.setText("Ler informações da página");
-                    layout.addView(read);
+                    read.setText("Ler edição visível");
+                    android.widget.LinearLayout bar=new android.widget.LinearLayout(MainActivity.this);
+                    android.widget.Button mode=dkBrowserButton("PC"),close=dkBrowserButton("Fechar");
+                    mode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);mode.setText(desktop[0]?"PC":"CEL");page.reload();});
+                    close.setOnClickListener(v->d.dismiss());
+                    bar.addView(read,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+                    bar.addView(mode,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(48),-2));
+                    bar.addView(close,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(70),-2));
+                    layout.addView(bar);
                     layout.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
                     read.setOnClickListener(v->page.evaluateJavascript("document.body ? document.body.innerText.slice(0,50000) : ''", result->{
                         try {

@@ -111,8 +111,43 @@ btn.onclick=()=>{const name=$('gameName').value.trim();if(!name)return status('I
 <script>
 (function(){
 const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Importar informações por link';$('lookupCusa').after(b);
-let selectedId=null,creating=false,draft=null;const newButton=document.createElement('button');newButton.type='button';newButton.className='secondary';newButton.textContent='Importar informações por link';$('newName').before(newButton);const preview=document.createElement('div');$('addGame').before(preview);newButton.onclick=()=>{if(!sha)return status('Carregue o catálogo primeiro.');const raw=prompt('Cole a URL HTTPS da página de informações do jogo.');if(!raw)return;try{const u=new URL(raw);if(u.protocol!=='https:'||!window.MetadataBrowser)throw Error();creating=true;MetadataBrowser.open(u.href);}catch(e){status('URL inválida ou APK desatualizado.');}};b.onclick=()=>{if(!current()||!sha)return status('Carregue o catálogo e selecione um jogo.');const raw=prompt('Cole a URL HTTPS da página de informações do jogo.');if(!raw)return;let u;try{u=new URL(raw);if(u.protocol!=='https:')throw Error()}catch(e){return status('URL HTTPS inválida.')}if(!window.MetadataBrowser)return status('Atualize o APK do Admin.');creating=false;selectedId=current().id;MetadataBrowser.open(u.href);};window.receiveMetadata=(source)=>{if(!creating&&(!current()||current().id!==selectedId))return status('O jogo selecionado mudou.');if(!source)return status('Página sem informações legíveis.');const matches=[...source.matchAll(/CUSA\s*([0-9]{5})\s*[-–]?\s*(USA|EUR|JPN|ASIA)?/gi)];const editions=[];for(let i=0;i<matches.length;i++){const m=matches[i],cusa='CUSA'+m[1],chunk=source.slice(m.index,matches[i+1]?.index??source.length);const existing=editions.find(e=>e.cusa===cusa);if(existing&&!/update|languages|subtitles/i.test(chunk))continue;const update=chunk.match(/update\s*[-:]?\s*v?\s*(\d+\.\d+)/i);const menu=chunk.match(/menu\s*&\s*subtitles[^\n]*(?:\n[^\n]*)?/i);const pt=menu&&/Portuguese\s*\(Brazil\)|PT-BR/i.test(menu[0]);const e={cusa,region:m[2]||'',updateVersion:update?update[1]:'',interfacePtBr:pt?true:null,subPtBr:pt?true:null,dubPtBr:null};if(existing){for(const [k,v] of Object.entries(e))if(v!==null&&v!=='')existing[k]=v;}else editions.push(e);}if(!editions.length)return status('Nenhum CUSA encontrado.');if(!confirm('Importar metadados de '+editions.map(e=>e.cusa+' '+e.region+' '+e.updateVersion).join(', ')+'?'))return;if(creating){const title=source.match(/(?:^|\n)\s*(?:Game\s*(?:Name|Title)|Title)\s*[:：]\s*([^\n]+)/i);const category=source.match(/(?:^|\n)\s*(?:Genre|Category)\s*[:：]\s*([^\n]+)/i);const size=source.match(/(?:^|\n)\s*(?:Game Size|Size)\s*[:：]\s*([^\n]+)/i);if(title)$('newName').value=title[1].trim();if(category)$('newCategory').value=category[1].trim();draft={editions,size:size?size[1].trim():'',cover:''};preview.textContent=editions.map(e=>e.cusa+' '+e.region+' '+e.updateVersion).join(' • ');status('Edições importadas. Confira o nome e cadastre o jogo.');return;}const g=current();g.editions=Array.isArray(g.editions)?g.editions:[];for(const e of editions){const old=g.editions.find(x=>x.cusa===e.cusa);if(!old)g.editions.push(e);else for(const [k,v] of Object.entries(e))if(v!==null&&v!=='')old[k]=v;}loadMeta();status('Metadados importados do texto. Confira as edições e publique.');};
-const original=$('addGame').onclick;$('addGame').onclick=()=>{if(!draft)return original();const name=$('newName').value.trim();if(!sha||!name)return status('Informe o nome do jogo.');if(games.some(g=>String(g.name||g.title).trim().toLowerCase()===name.toLowerCase()))return status('Jogo já cadastrado. Use a aba Jogos.');const before=games.length;original();if(games.length===before+1){const g=games[games.length-1];Object.assign(g,draft);draft=null;preview.textContent='';loadMeta();const quick=[...$('editorCover').parentElement.querySelectorAll('button')].find(x=>x.textContent==='Buscar capa na Steam');if(quick)quick.click();}};
+let selectedId=null,creating=false,draft=null;const newButton=document.createElement('button');newButton.type='button';newButton.className='secondary';newButton.textContent='Importar informações por link';$('newName').before(newButton);const preview=document.createElement('div');$('addGame').before(preview);newButton.onclick=()=>{if(!sha)return status('Carregue o catálogo primeiro.');const raw=prompt('Cole a URL HTTPS da página de informações do jogo.');if(!raw)return;try{const u=new URL(raw);if(u.protocol!=='https:'||!window.MetadataBrowser)throw Error();creating=true;MetadataBrowser.open(u.href);}catch(e){status('URL inválida ou APK desatualizado.');}};b.onclick=()=>{if(!current()||!sha)return status('Carregue o catálogo e selecione um jogo.');const raw=prompt('Cole a URL HTTPS da página de informações do jogo.');if(!raw)return;let u;try{u=new URL(raw);if(u.protocol!=='https:')throw Error()}catch(e){return status('URL HTTPS inválida.')}if(!window.MetadataBrowser)return status('Atualize o APK do Admin.');creating=false;selectedId=current().id;MetadataBrowser.open(u.href);};window.receiveMetadata=(source)=>{
+ if(!creating&&(!current()||current().id!==selectedId))return status('O jogo selecionado mudou.');
+ if(!source||!source.trim())return status('Página sem informações legíveis.');
+ const codes=[...new Set([...source.matchAll(/\bCUSA\s*([0-9]{5})\b/gi)].map(m=>'CUSA'+m[1]))];
+ const g=current(),target=creating?preview:$('editionPanel');
+ if(!target)return status('Painel de edição indisponível.');
+ document.getElementById('dkMetadataReview')?.remove();
+ if(!creating)target.hidden=false;
+ const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+ const box=make('div');box.id='dkMetadataReview';box.style.cssText='border:1px solid #6a4a8a;border-radius:12px;padding:12px;margin:12px 0;background:#20182e';
+ const heading=make('h3','Conferir edição visível');const explain=make('p','Escolha a edição que estava aberta no navegador. Se a página exibir vários CUSAs, não presuma que os dados abaixo pertencem a todos. Nenhum link de download será coletado.');
+ const select=make('select');const blank=make('option','Selecione o CUSA');blank.value='';select.append(blank);for(const c of codes){const o=make('option',c);o.value=c;select.append(o)}
+ if(codes.length===1)select.value=codes[0];
+ const cusa=make('input');cusa.placeholder='CUSA12345';cusa.value=select.value;select.onchange=()=>cusa.value=select.value;
+ const variant=make('input');variant.placeholder='Ex.: Deluxe Edition (opcional)';
+ const region=make('input');region.placeholder='EUR, USA, etc.';
+ const version=make('input');version.placeholder='Versão da atualização (opcional)';
+ const dub=make('select'),sub=make('select');for(const s of [dub,sub])for(const [v,t] of [['','Não informado'],['yes','Sim'],['no','Não']]){const o=make('option',t);o.value=v;s.append(o)}
+ const details=make('details'),summary=make('summary','Texto visível da página para conferência'),text=make('pre',source.slice(0,15000));text.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font-size:11px';details.append(summary,text);
+ const save=make('button','Confirmar metadados');save.type='button';
+ const field=(label,input)=>{box.append(make('label',label),input)};
+ box.append(heading,explain);field('CUSAs encontrados',select);field('CUSA da edição selecionada',cusa);field('Nome da edição',variant);field('Região',region);field('Update',version);field('Dublagem PT-BR',dub);field('Legendas PT-BR',sub);box.append(details,save);
+ target.prepend(box);
+ save.onclick=()=>{
+  if(!sha||(!creating&&current()?.id!==selectedId))return status('O jogo mudou. Faça outra leitura.');
+  const c=cusa.value.trim().toUpperCase();if(!/^CUSA[0-9]{5}$/.test(c))return status('Informe um CUSA válido.');
+  const name=variant.value.trim().slice(0,100),val=s=>s.value==='yes'?true:s.value==='no'?false:null;
+  const e={cusa:c,region:region.value.trim(),updateVersion:version.value.trim(),dubPtBr:val(dub),subPtBr:val(sub)};
+  const dest=creating?(draft||(draft={editions:[],editionVariants:[]})):current();
+  const key=name?'editionVariants':'editions';if(!Array.isArray(dest[key]))dest[key]=[];
+  if(name)e.name=name;
+  const index=dest[key].findIndex(x=>x.cusa===c&&(!name||String(x.name||'').toLowerCase()===name.toLowerCase()));
+  if(index<0)dest[key].push(e);else dest[key][index]={...dest[key][index],...e};
+  box.remove();if(!creating)loadMeta();else preview.textContent='Metadados revisados. Confira o nome do jogo e cadastre.';
+  status(name?'Variante registrada no AdminDK. O Decks ainda agrupa por CUSA.':'Metadados salvos localmente. Confira e publique.');
+ };
+};const original=$('addGame').onclick;$('addGame').onclick=()=>{if(!draft)return original();const name=$('newName').value.trim();if(!sha||!name)return status('Informe o nome do jogo.');if(games.some(g=>String(g.name||g.title).trim().toLowerCase()===name.toLowerCase()))return status('Jogo já cadastrado. Use a aba Jogos.');const before=games.length;original();if(games.length===before+1){const g=games[games.length-1];Object.assign(g,draft);draft=null;preview.textContent='';loadMeta();const quick=[...$('editorCover').parentElement.querySelectorAll('button')].find(x=>x.textContent==='Buscar capa na Steam');if(quick)quick.click();}};
 })();
 </script>
 </html><script>
@@ -1053,5 +1088,15 @@ function apply(){
 }
 const old=loadMeta;loadMeta=function(){old.apply(this,arguments);const g=current();if(owner!==null&&String(g?.id)!==owner){clear();source.value='';panel.open=false}name.textContent=g?'Jogo de destino: '+(g.name||g.title):'Selecione um jogo.'};
 name.textContent=current()?'Jogo de destino: '+(current().name||current().title):'Selecione um jogo.';
+})();
+</script>
+<script id="dkMetadataVariants">
+(function(){
+ const panel=$('editionPanel');if(!panel)return;
+ const list=document.createElement('div');list.style.cssText='margin:10px 0;padding:10px;border-radius:10px;background:#181220';panel.append(list);
+ function draw(){list.replaceChildren();const title=document.createElement('strong');title.textContent='Variantes com o mesmo CUSA (metadados)';list.append(title);const g=current(),rows=Array.isArray(g?.editionVariants)?g.editionVariants:[];
+ const note=document.createElement('small');note.textContent='O Decks atual ainda agrupa os arquivos por CUSA. Estas variantes são registros separados no AdminDK.';note.style.display='block';list.append(note);
+ for(const e of rows){const row=document.createElement('article');const text=document.createElement('p');text.textContent=[e.cusa,e.region,e.name,e.updateVersion?'Update '+e.updateVersion:''].filter(Boolean).join(' • ');const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Remover variante';del.onclick=()=>{if(current()!==g||!confirm('Remover somente estes metadados?'))return;g.editionVariants=g.editionVariants.filter(x=>x!==e);draw();status('Variante removida localmente. Publique.');};row.append(text,del);list.append(row)}}
+ const old=loadMeta;loadMeta=function(){old.apply(this,arguments);draw()};draw();
 })();
 </script>
