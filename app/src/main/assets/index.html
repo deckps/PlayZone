@@ -721,7 +721,7 @@ body:has(#gameDetails.visible) #dkShellAudio{display:none}
 
 </div>
 
-<div class="hero premium-hero"><div class="dk-welcome-panel"><img class="preview-banner" alt="Mascote Decks" src="mascot.svg"><h1 class="decks-welcome">Bem-vindo ao <span>Decks</span></h1><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span><svg><use href="#arrowIcon"/></svg></button></div>
+<div class="hero premium-hero"><div class="dk-welcome-panel"><img class="preview-banner dk-welcome-art" alt="Bem-vindo ao Decks" src="decks-welcome.webp"><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span><svg><use href="#arrowIcon"/></svg></button></div>
 <div class="recent-heading"><h3 id="recentTitle">Novidades</h3><button aria-label="Ver novidades" onclick="dkOpenRecent()"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='PS4';renderCategories();renderGames()"><span>🎮</span>PS4</button><button onclick="showPage('catalog');currentCategory='PS2';renderCategories();renderGames()"><span>🎮</span>PS2</button><button onclick="showPage('catalog');currentCategory='Homebrews';renderCategories();renderGames()"><span>⚒</span>Homebrews</button><button onclick="showPage('catalog');currentCategory='Aplicativos';renderCategories();renderGames()"><span>▦</span>Aplicativos</button><button onclick="showPage('catalog');currentCategory='Temas';renderCategories();renderGames()"><span>▣</span>Temas</button></div>
 </div><!-- CATALOGO -->
 
@@ -879,7 +879,7 @@ Conexão
 <script>
 (function(){
 const bg=document.createElement('div');bg.id='dkShellTheme';bg.setAttribute('aria-hidden','true');
-bg.innerHTML='<div class="dk-fog-layer dk-fog-a"></div><div class="dk-fog-layer dk-fog-b"></div><div class="dk-storm-light"></div><svg class="dk-storm-bolt" viewBox="0 0 240 440" aria-hidden="true"><path d="M157 -12 L119 58 136 76 90 144 111 155 61 232 79 245 35 324 45 351 13 426 M90 144 L48 158 19 198 M61 232 L114 263 132 299" fill="none" stroke="#b8a5d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dk-fog-vignette"></div>';
+bg.innerHTML='<div class="dk-fog-layer dk-fog-a"></div><div class="dk-fog-layer dk-fog-b"></div><div class="dk-storm-light"></div><svg class="dk-storm-bolt" viewBox="0 0 240 440" aria-hidden="true"><path d="M157 -12 L119 58 136 76 90 144 111 155 61 232 79 245 35 324 45 351 13 426 M90 144 L48 158 19 198 M61 232 L114 263 132 299" fill="none" stroke="#b8a5d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="dk-orbit-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="dkOrbHalo"><stop stop-color="#e9d4ff" stop-opacity=".64"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient><linearGradient id="dkOrbitStroke"><stop stop-color="#b987ed" stop-opacity=".04"/><stop offset=".45" stop-color="#bc8aff" stop-opacity=".58"/><stop offset="1" stop-color="#8452c3" stop-opacity=".07"/></linearGradient></defs><g fill="none" stroke="url(#dkOrbitStroke)" stroke-width=".85"><path id="dkOrbitA" d="M-52 283 C36 92 229 -36 363 54 S494 327 308 414 S-78 492 -52 283Z"/><path id="dkOrbitB" d="M-84 574 C-6 344 249 306 407 456 S473 819 245 834 S-139 743 -84 574Z"/><path id="dkOrbitC" d="M-60 395 C58 493 377 650 459 500 S295 212 92 261 S-123 342 -60 395Z"/></g><g><circle r="8" fill="url(#dkOrbHalo)"/><circle r="2.4" fill="#e3cdff"/><animateMotion dur="24s" repeatCount="indefinite" rotate="0"><mpath href="#dkOrbitA"/></animateMotion></g><g><circle r="7" fill="url(#dkOrbHalo)"/><circle r="2.1" fill="#d8b5ff"/><animateMotion dur="31s" begin="-12s" repeatCount="indefinite" rotate="0"><mpath href="#dkOrbitB"/></animateMotion></g><g><circle r="6" fill="url(#dkOrbHalo)"/><circle r="1.9" fill="#e8dcf8"/><animateMotion dur="37s" begin="-18s" repeatCount="indefinite" rotate="0"><mpath href="#dkOrbitC"/></animateMotion></g></svg><div class="dk-fog-vignette"></div>';
 if(localStorage.getItem('dkMotion')===null)localStorage.setItem('dkMotion','on');
 const pauseFog=()=>bg.classList.toggle('dk-fog-paused',document.hidden||document.getElementById('gameDetails').classList.contains('visible'));
 document.addEventListener('visibilitychange',pauseFog);
@@ -1029,7 +1029,7 @@ const svg=(id)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const defs=document.querySelector('svg defs')||document.querySelector('svg:has(symbol)');
 const palette=document.createElementNS('http://www.w3.org/2000/svg','symbol');palette.id='dkPalette';palette.setAttribute('viewBox','0 0 24 24');palette.innerHTML='<path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8Z"/><circle cx="7" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/>';document.querySelector('symbol#gamepad').parentNode.append(palette);
 const home=el('home'),cat=el('catalog'),head=cat.querySelector('.dk-catalog-head'),homeHead=head.cloneNode(true);homeHead.querySelector('small').removeAttribute('id');home.prepend(homeHead);
-const menu=document.createElement('div');menu.id='dkGearMenu';menu.hidden=true;menu.innerHTML='<button type="button">Configurações</button><button type="button">Mais</button>';document.body.append(menu);
+const menu=document.createElement('div');menu.id='dkGearMenu';menu.hidden=true;menu.innerHTML='<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/></svg><span>Configurações</span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span></button>';document.body.append(menu);
 [head,homeHead].forEach(h=>{const b=h.querySelector('button');b.removeAttribute('onclick');b.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden))}});
 menu.children[0].onclick=()=>{menu.hidden=true;showPage('settings')};menu.children[1].onclick=()=>{menu.hidden=true;showPage('more')};document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.dk-catalog-head button'))menu.hidden=true});
 const themeTrack=el('dkHomeThemes');if(themeTrack&&themeTrack.previousElementSibling)themeTrack.previousElementSibling.classList.add('dk-extra-themes');
@@ -1430,5 +1430,34 @@ body:not(.dk-static).dk-storm-reflect #home .dk-welcome-panel::before{animation:
  if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);
  sync();
 })();
+</script><style id="dkFinalDarkGlass">
+/* Approved dark glass finish: tint the background, never the text or cover art. */
+:root{--dk-glass:linear-gradient(155deg,rgba(61,35,82,.91),rgba(28,17,41,.91) 54%,rgba(39,19,60,.90));--dk-glass-edge:#8958b6a8;--dk-glass-depth:inset 0 1px 1px #d8b0ff44,inset 0 -2px 4px #7a3cba35,0 4px 0 #0c0616,0 5px 8px #08040d99}
+#dkShellTheme .dk-fog-b{opacity:.64}
+#dkShellTheme .dk-orbit-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.70;pointer-events:none;z-index:0}
+@media(prefers-reduced-motion:reduce){#dkShellTheme .dk-orbit-svg{display:none!important}}
+#home .dk-catalog-head strong{display:none!important}
+#home .dk-catalog-head small{font-weight:650;background:var(--dk-glass)!important;border:1px solid var(--dk-glass-edge)!important;border-radius:10px!important;box-shadow:var(--dk-glass-depth)!important;padding:6px 11px!important}
+#home .premium-hero .dk-welcome-panel .dk-welcome-art{display:block!important;width:auto!important;height:clamp(128px,22vh,186px)!important;max-height:none!important;max-width:94%!important;object-fit:contain!important;margin:0 auto!important}
+#home .dk-welcome-panel{padding-bottom:clamp(9px,2.3vh,20px)!important}
+#home .dk-welcome-panel::before{background:linear-gradient(155deg,#32184ddc,#21122fdf 65%,#35184de1)!important}
+#home .dk-welcome-panel .hero-copy p{font-family:system-ui,sans-serif!important;font-size:clamp(10px,3.1vw,13px)!important;font-weight:450!important;letter-spacing:.35px;color:#ddd1e9!important}
+#home .home-categories button,#home .recent-games .game-card,body #catalog:not(.dk-themes) #gameGrid .game-card,.dk-catalog-head button,#catalog #categories button:not(.selected),body nav button:not(.active){
+ background:var(--dk-glass)!important;border:1px solid var(--dk-glass-edge)!important;box-shadow:var(--dk-glass-depth)!important;
+}
+#home .decks-explore{background:linear-gradient(135deg,#58209be8,#21122ee8 60%,#401777e6)!important;box-shadow:inset 0 1px 2px #cfa3ff60,inset 0 0 10px #9d4ee975,0 4px 0 #10091c!important}
+body nav button.active{background:linear-gradient(#7830adeb,#4f197deb)!important}
+#settings .panel,#more .panel,#ftp .panel,#console .panel,#console .console-help,#themeDetail .panel{
+ background:var(--dk-glass)!important;border-color:#63447f!important;box-shadow:inset 0 1px 0 #ffffff14,0 4px 8px #09050f88!important;
+}
+#dkGearMenu{box-sizing:border-box;width:min(210px,72vw);padding:6px!important;background:var(--dk-glass)!important;border:1px solid #9f65d2!important;border-radius:14px!important;box-shadow:0 0 12px #9b54ec40,var(--dk-glass-depth)!important}
+#dkGearMenu button{display:flex!important;align-items:center;gap:11px;position:relative;padding:12px 10px!important;min-height:44px;text-align:left}
+#dkGearMenu button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#dkGearMenu button+button{margin-top:7px}
+#dkGearMenu button+button::before{content:"";position:absolute;top:-4px;left:8px;right:8px;height:1px;background:#ad80d33d}
+#dkGearMenu button+button::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:27px;height:6px;border-radius:9px;background:#75449c;border:1px solid #a66cc74d}
+@media(max-height:740px){#home .premium-hero .dk-welcome-panel .dk-welcome-art{height:clamp(100px,21vh,155px)!important}#home .dk-welcome-panel{padding-bottom:8px!important}}
+</style><script>
+(function(){const bg=document.getElementById('dkShellTheme'),detail=document.getElementById('gameDetails'),orbit=bg&&bg.querySelector('.dk-orbit-svg');if(!orbit||!detail)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');function sync(){const off=document.hidden||reduced.matches||localStorage.getItem('dkMotion')==='off'||detail.classList.contains('visible');if(off){if(orbit.pauseAnimations)orbit.pauseAnimations()}else if(orbit.unpauseAnimations)orbit.unpauseAnimations()}document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',sync);new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:['class']});if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);sync()})();
 </script></body>
 </html>
