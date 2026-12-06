@@ -1742,13 +1742,6 @@ function onCatalogSynced(data){
  if(catalogManualQueued){catalogManualQueued=false;refreshOnlineCatalog(true);}
 }
 function dkInstallCatalogSync(){
- var search=el("gameSearch");if(search&&!el("dkCatalogSyncButton")){
-  var row=document.createElement("div"),label=document.createElement("small"),button=document.createElement("button");
-  row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 9px";
-  label.id="dkCatalogSyncStatus";label.style.cssText="font-size:11px;opacity:.72;flex:1";
-  button.id="dkCatalogSyncButton";button.type="button";button.style.cssText="width:auto;flex-shrink:0;padding:7px 10px;font-size:11px;border-radius:9px;background:#152a3d;color:#e1e9f0;border:1px solid #354b60";
-  button.onclick=function(){refreshOnlineCatalog(true)};row.append(label,button);search.after(row);catalogSyncStatus(catalogLastMessage);
- }
  refreshOnlineCatalog(false);
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){catalogLastChecked=0;refreshOnlineCatalog(false);}});
