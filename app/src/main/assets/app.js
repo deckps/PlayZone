@@ -1865,12 +1865,12 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
  if(catalogObserver)catalogObserver.disconnect();
  const sentinel=el("catalogSentinel");if(sentinel)sentinel.style.display="none";
  grid.replaceChildren();area.replaceChildren();setText("emptyCatalog","");
- el("gameSearch").placeholder="Pesquisar homebrews, aplicativos e emuladores...";
+ el("gameSearch").placeholder="Pesquisar homebrews...";
  const q=normalizeText(el("gameSearch").value);
  ["Homebrews","Aplicativos","Emuladores"].forEach(function(type,index){
  const items=games.filter(g=>platformCategory(g)===type&&normalizeText(g.name||g.title).includes(q));
  const section=document.createElement("section");section.className="hb-section";
- if(index){const h=document.createElement("h2");h.className="catalog-heading";h.textContent=type;section.append(h);}
+ {const h=document.createElement("h2");h.className="catalog-heading hb-heading";h.textContent=type;section.append(h);}
  const track=document.createElement("div");track.className="hb-track";section.append(track);
  const dots=document.createElement("div");dots.className="hb-dots";section.append(dots);
  if(!items.length){const p=document.createElement("p");p.textContent="Nenhum item encontrado.";p.className="hb-empty";track.append(p);}
@@ -2071,3 +2071,5 @@ openGame=function(g){old.apply(this,arguments);const cat=el("detailCategory"),in
 #gameDetails #gamePackages .package-card{padding:10px 12px!important}
 #gameDetails #gamePackages .dk-package-meta .dk-package-line{border:0!important;border-top:0!important;padding:6px 0!important}
 `;document.head.append(style)})();
+
+(function(){const style=document.createElement("style");style.id="dkHomebrewUniform";style.textContent=`#catalog:has(#homebrewSections:not([hidden])) .catalog-tools{display:none!important}#catalog #homebrewSections .hb-heading{font-size:18px!important;font-weight:700!important;line-height:1.25!important;color:#f5f5f5!important;border-left:3px solid #c7a64d!important;padding-left:9px!important;margin:0 0 10px!important}#catalog #homebrewSections .hb-section{padding:8px 0 12px!important;margin:0!important;min-width:0!important;width:100%!important}#catalog #homebrewSections .hb-track{display:flex!important;width:100%!important;min-width:0!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important}#catalog #homebrewSections .hb-page{flex:0 0 100%!important;min-width:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;scroll-snap-align:start}#catalog #homebrewSections .hb-card{min-width:0!important;width:100%!important}#catalog #homebrewSections .hb-empty{font-size:13px!important;padding:12px 0!important}#catalog #homebrewSections .hb-dots[hidden]{display:none!important}`;document.head.append(style);})();
