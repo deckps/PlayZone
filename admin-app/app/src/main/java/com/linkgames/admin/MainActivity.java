@@ -11,6 +11,11 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
 
     private ValueCallback<Uri[]> picker;
+    private WebView adminWeb;
+    @Override public void onBackPressed() {
+        if (adminWeb == null) { super.onBackPressed(); return; }
+        adminWeb.evaluateJavascript("typeof window.dkAdminBack === 'function' && window.dkAdminBack()", value -> { if (!"true".equals(value)) MainActivity.super.onBackPressed(); });
+    }
 
     private interface BrowserNavigate {void accept(String raw);}
     // Independent browsing session: never expose the administration JavaScript bridges.
@@ -319,6 +324,7 @@ public class MainActivity extends Activity {
         getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
 
         WebView w = new WebView(this);
+        adminWeb = w;
         setContentView(w);
 
         WebSettings s = w.getSettings();
