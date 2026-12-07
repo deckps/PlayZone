@@ -86,20 +86,24 @@
     "size": "19 GB",
     "version": "",
     "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
+    "dubPtBr": false,
+    "subPtBr": false,
     "editions": [
       {
         "cusa": "CUSA00363",
         "region": "USA",
         "size": "19 GB",
-        "dubPtBr": null,
-        "subPtBr": null,
-        "updateVersion": "1.04",
-        "baseVersion": "",
+        "dubPtBr": false,
+        "subPtBr": false,
+        "audioLanguages": [
+          "en"
+        ],
+        "subtitleLanguages": [
+          "en"
+        ],
         "firmware": "",
-        "audioLanguages": [],
-        "subtitleLanguages": []
+        "baseVersion": "",
+        "updateVersion": "1.04"
       }
     ],
     "base": [
@@ -135,8 +139,12 @@
         "directUrl": "https://mocha.my/share/ogmQHmabq0j4V8R_CR16tg5byOqjSxgA"
       }
     ],
-    "audioLanguages": [],
-    "subtitleLanguages": [],
+    "audioLanguages": [
+      "en"
+    ],
+    "subtitleLanguages": [
+      "en"
+    ],
     "screenshots": [],
     "sourcePage": "https://www.superpsx.com/alien-isolation-ps4-iso/",
     "homeCover": "",
