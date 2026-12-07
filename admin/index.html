@@ -264,10 +264,18 @@ let selected=null,owner=null,serial=0;
 const say=t=>{$('sgdkStatus').textContent=t;status(t)};
 function parseResult(raw){const data=JSON.parse(raw);if(!Array.isArray(data))throw Error(data.error||'Resposta inválida');return data}
 function run(button,job){if(!window.SteamGridArt)return say('Atualize o AdminDK para usar a busca.');const key=$('sgdkKey').value.trim();if(!key)return say('Informe sua chave da API SteamGridDB.');const seq=++serial;button.disabled=true;setTimeout(()=>{try{if(seq===serial)job(key)}catch(e){say(e.message||'Falha na busca')}finally{button.disabled=false}},50)}
-$('sgdkSearch').onclick=()=>{const g=current();if(!g)return say('Selecione um jogo.');const query=$('sgdkName').value.trim()||g.name||g.title;if(!query)return say('Informe o nome.');selected=null;owner=g.id;$('sgdkGames').replaceChildren();$('sgdkResults').replaceChildren();run($('sgdkSearch'),key=>{const data=parseResult(SteamGridArt.search(key,query));if(current()?.id!==owner)return;for(const item of data){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=item.name;b.onclick=()=>{selected=item.id;[...$('sgdkGames').children].forEach(e=>e.classList.toggle('active',e===b));say('Jogo selecionado: '+item.name+' — escolha a arte.')};$('sgdkGames').append(b)}say(data.length?'Escolha o jogo correto.':'Nenhum jogo encontrado.')})};
-$('sgdkArt').onclick=()=>{if(!selected||current()?.id!==owner)return say('Busque e selecione o jogo primeiro.');const kind=$('sgdkKind').value,id=selected,target={home:'dkHomeArt',catalog:'dkSquareArt',detail:'dkArtUrl',logo:'dkLogoUrl',background:'themeBackground'}[kind];$('sgdkResults').replaceChildren();run($('sgdkArt'),key=>{const data=parseResult(SteamGridArt.art(key,String(id),kind));if(current()?.id!==owner||id!==selected)return;for(const item of data){if(!safe(item.url))continue;const tile=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button');im.alt='Arte SteamGridDB';im.loading='lazy';im.style.cssText='width:100%;max-height:'+(kind==='background'?'none':'180px')+';aspect-ratio:'+(['home','catalog'].includes(kind)?'1':kind==='logo'?'2/1':'2/3')+';object-fit:contain;background:#101216;border-radius:8px';b.type='button';b.textContent=kind==='background'?'Usar como fundo':'Usar arte';b.disabled=true;im.onload=()=>b.disabled=false;im.onerror=()=>b.disabled=true;im.src=item.thumb||item.url;b.onclick=()=>{if(current()?.id!==owner)return say('O jogo mudou.');$(target).value=item.url;if(kind==='background'){$(target).dispatchEvent(new Event('input',{bubbles:true}));showTab('visual');say('Fundo selecionado. Salve a personalização e publique.')}else{paint();say('Arte selecionada. Salve capas e logo e publique.')}};tile.append(im,b);$('sgdkResults').append(tile)}say(data.length?(kind==='background'?'Escolha uma arte vertical sem título para o fundo.':'Escolha a imagem e confira se contém título.'):'Nenhuma arte encontrada nesse formato. Use uma URL ou imagem manual.')})};
+$('sgdkSearch').onclick=()=>{const g=current();if(!g)return say('Selecione um jogo.');const query=$('sgdkName').value.trim()||g.name||g.title;if(!query)return say('Informe o nome.');selected=null;owner=g.id;$('sgdkGames').replaceChildren();$('sgdkResults').replaceChildren();run($('sgdkSearch'),key=>{const data=parseResult(SteamGridArt.search(key,query));if(current()?.id!==owner)return;for(const item of data){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=item.name;b.onclick=()=>{selected=item.id;[...$('sgdkGames').children].forEach(e=>e.classList.toggle('active',e===b));say('Jogo selecionado: '+item.name);$('sgdkArt').click()};$('sgdkGames').append(b)}say(data.length?'Escolha o jogo correto.':'Nenhum jogo encontrado.')})};
+$('sgdkArt').onclick=()=>{if(!selected||current()?.id!==owner)return say('Busque e selecione o jogo primeiro.');const kind=$('sgdkKind').value,id=selected,target={home:'dkHomeArt',catalog:'dkSquareArt',detail:'dkArtUrl',logo:'dkLogoUrl',background:'themeBackground'}[kind];$('sgdkResults').replaceChildren();run($('sgdkArt'),key=>{const data=parseResult(SteamGridArt.art(key,String(id),kind));if(current()?.id!==owner||id!==selected)return;for(const item of data){if(!safe(item.url))continue;const tile=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button');im.alt='Arte SteamGridDB';im.loading='lazy';im.style.cssText='width:100%;max-height:'+(kind==='background'?'none':'180px')+';aspect-ratio:'+(['home','catalog'].includes(kind)?'1':kind==='logo'?'2/1':'2/3')+';object-fit:contain;background:#101216;border-radius:8px';b.type='button';b.textContent=kind==='background'?'Usar como fundo':'Usar arte';b.disabled=true;im.onload=()=>b.disabled=false;im.onerror=()=>b.disabled=true;im.src=item.thumb||item.url;b.onclick=()=>{if(current()?.id!==owner||id!==selected||$('sgdkKind').value!==kind)return say('A seleção mudou. Busque novamente.');$(target).value=item.url;if(kind==='background'){$(target).dispatchEvent(new Event('input',{bubbles:true}));showTab('visual');say('Fundo selecionado. Salve a personalização e publique.')}else{paint();say('Arte selecionada. Salve capas e logo e publique.')}};tile.append(im,b);$('sgdkResults').append(tile)}say(data.length?(kind==='background'?'Escolha uma arte vertical sem título para o fundo.':'Escolha a imagem e confira se contém título.'):'Nenhuma arte encontrada nesse formato. Use uma URL ou imagem manual.')})};
 const previousArtworkLoad=loadMeta;loadMeta=function(){previousArtworkLoad.apply(this,arguments);const g=current();if(g?.id!==owner){serial++;selected=null;owner=null;$('sgdkGames').replaceChildren();$('sgdkResults').replaceChildren();$('sgdkName').value=g?.name||g?.title||''}};
 $('sgdkName').value=current()?.name||'';
+window.dkStartSteamArtwork=function(kind){
+ const g=current();if(!g||!['home','catalog','detail','logo'].includes(kind))return say('Selecione um jogo e o tipo de arte.');
+ serial++;selected=null;owner=null;
+ $('sgdkKind').value=kind;$('sgdkName').value=g.name||g.title||'';
+ $('sgdkGames').replaceChildren();$('sgdkResults').replaceChildren();$('sgdkStatus').textContent='';
+ if($('sgdkKey').value.trim())$('sgdkSearch').click();else say('Configure a chave SteamGridDB para buscar artes.');
+};
+window.dkCloseSteamArtwork=function(){serial++;selected=null;owner=null;$('sgdkGames').replaceChildren();$('sgdkResults').replaceChildren();$('sgdkStatus').textContent='';};
 
 const tile=[...document.querySelectorAll('#adminTiles button')].find(b=>b.textContent.includes('Personalização'));if(tile){const shortcut=document.createElement('button');shortcut.type='button';shortcut.innerHTML='<b>◈</b>Logo do jogo';shortcut.onclick=()=>{showTab('personal');panel.scrollIntoView({block:'start'})};tile.after(shortcut)}
 })();
@@ -515,13 +523,27 @@ if(logo&&sg){
  const logos=[labelFor('dkLogoUrl'),$('dkLogoUrl'),$('dkArtPreview').parentElement,labelFor('dkZoom'),$('dkZoom'),labelFor('dkX'),$('dkX'),labelFor('dkY'),$('dkY'),$('dkReset'),$('dkUploadLogo')];
  const file=$('dkLogoFile'),fileLabel=file.previousElementSibling;fileLabel.textContent='Imagem local (para capas ou logo)';
  const fileBox=make('div');fileBox.append(fileLabel,file);
- const official=btn('Pesquisar na PlayStation Store',()=>{const g=current();window.dkSearchPlayStation(g?.name||g?.title||'')});official.type='button';
-const officialTip=make('small',{},'Abre a loja dentro do AdminDK. Segure uma imagem autorizada e escolha onde usar. Você também pode copiar o endereço ou enviar pela galeria.');
-official.style.gridColumn='1/-1';officialTip.style.gridColumn='1/-1';home[1].append(official,officialTip);
-const logoOfficial=btn('Pesquisar na PlayStation Store',()=>{const g=current();window.dkSearchPlayStation(g?.name||g?.title||'')});logoOfficial.type='button';logos.push(logoOfficial);
-const alphaTip=make('small',{},'Logos novos: confira a transparência ao salvar. PNG é recomendado.');logos.push(alphaTip);
-const select=subTabs(logo,[['covers','Capas',home],['logos','Logo',logos],['search','SteamGridDB',[sg]]]);
- const bar=logo.querySelector('.dk-admin-tabs');bar.after(fileBox);fileBox.className='dk-art-file';[...bar.children].forEach((b,i)=>{const prev=b.onclick;b.onclick=()=>{prev();fileBox.hidden=i===2}});select('covers');
+ const kinds=['home','catalog','detail'],names={home:'Em destaque · quadrada',catalog:'Catálogo · quadrada',detail:'Detalhes · vertical sem título',logo:'Logo transparente'};
+ const sgKind=$('sgdkKind');sgKind.previousElementSibling.hidden=true;sgKind.hidden=true;
+ const sgHeading=sg.querySelector('h3'),closeSteam=btn('Fechar busca',()=>{window.dkCloseSteamArtwork();sg.hidden=true});
+ const context=make('p',{id:'dkSteamArtContext'});sgHeading.after(context);sg.append(closeSteam);sg.hidden=true;
+ function openSteam(kind,host){
+  if(!current())return status('Selecione um jogo.');
+  host.append(sg);sg.hidden=false;context.textContent=names[kind];
+  window.dkStartSteamArtwork(kind);sg.scrollIntoView({block:'nearest'});
+ }
+ function sourceButtons(kind,host,withPlayStation=true){
+  const sources=make('div',{className:'dk-art-sources'});
+  sources.append(btn('Buscar no SteamGridDB',()=>openSteam(kind,host)));
+  if(withPlayStation)sources.append(btn('Buscar na PlayStation Store',()=>{const g=current();window.dkSearchPlayStation(g?.name||g?.title||'')}));
+  return sources;
+ }
+ home.forEach((card,i)=>{const host=make('div',{className:'dk-art-search-host'});card.append(sourceButtons(kinds[i],host,i!==2),host);if(i===2){const note=make('small',{},'Para detalhes sem título, use o SteamGridDB ou envie a imagem pela galeria.');note.style.gridColumn='1/-1';card.append(note)}});
+ const logoHost=make('div',{className:'dk-art-search-host'});logos.push(sourceButtons('logo',logoHost),logoHost,make('small',{},'Logos novos: confira a transparência ao salvar. PNG é recomendado.'));
+ const select=subTabs(logo,[['covers','Capas',home],['logos','Logo',logos]]);
+ const bar=logo.querySelector('.dk-admin-tabs');bar.after(fileBox);fileBox.className='dk-art-file';
+ [...bar.children].forEach(b=>{const prev=b.onclick;b.onclick=()=>{window.dkCloseSteamArtwork();sg.hidden=true;prev()}});
+ select('covers');
 }
 const dyn=$('dynamicThemeEditor');
 if(dyn){
@@ -574,6 +596,13 @@ refresh();
 .dk-art-desc button{font-size:12px!important;min-height:36px;margin:0!important}
 .dk-art-file{border:1px dashed #624780;border-radius:10px;padding:8px 10px;margin:10px 0}
 .dk-art-file label{margin-top:0}
+.dk-art-sources,.dk-art-search-host{grid-column:1/-1;min-width:0;width:100%}
+.dk-art-sources{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}
+.dk-art-sources button{margin:0!important;font-size:12px!important;min-width:0;white-space:normal;min-height:42px}
+.dk-art-sources button:only-child{grid-column:1/-1}
+.dk-art-search-host:empty{display:none}
+.dk-art-search-host>section{margin:5px 0!important;min-width:0}
+#dkSteamArtContext{font-size:12px;color:#c4b3da}
 #dkMusicFileInfo{font-size:12px;color:#c4b3da;overflow-wrap:anywhere;margin:6px 0 10px}
 #dynamicThemeEditor [data-admin-group="music"]>small{display:block;line-height:1.55;color:#baadca;margin:7px 0 12px}
 #dkAdminDock small{letter-spacing:.05px}
