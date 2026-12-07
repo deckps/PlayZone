@@ -728,6 +728,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void testBrowser() { runOnUiThread(() -> new android.app.AlertDialog.Builder(MainActivity.this).setTitle("Teste de download").setItems(new String[]{"Abrir navegador","Baixar Apollo no PS4"},(d,i)->{if(i==0) browserTest(); else new Thread(()->{try{queueTest(consoleIp,"https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg");}catch(Exception e){runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setMessage(e.getMessage()).setPositiveButton("OK",null).show());}}).start();}).show()); }
         @JavascriptInterface public void setPairingToken(String token) { pairingToken = token == null ? "" : token.trim(); }
 
+        // Persist the last valid online catalog independently of the bundled APK.
+        private final android.util.AtomicFile catalogCache = new android.util.AtomicFile(
+            new java.io.File(MainActivity.this.getFilesDir(), "decks-catalog.json"));
+        private long lastCatalogApiAttempt = -75000L;
+        private boolean catalogApiSucceeded = false;
+
         @JavascriptInterface
         public void syncCatalog() { syncCatalogInternal(false); }
 
@@ -746,45 +752,83 @@ public class MainActivity extends Activity {
                 if (api) conn.setRequestProperty("Accept", "application/vnd.github.raw+json");
                 if (conn.getResponseCode() != 200) throw new java.io.IOException("Catalog HTTP " + conn.getResponseCode());
                 try (java.io.InputStream in = conn.getInputStream()) {
-                    return new JSONArray(readStream(in));
+                    String body = readStream(in);
+                    JSONArray result;
+                    if (api && body.trim().startsWith("{")) {
+                        JSONObject envelope = new JSONObject(body);
+                        if (!"base64".equals(envelope.optString("encoding"))) throw new java.io.IOException("Invalid catalog encoding");
+                        result = new JSONArray(new String(android.util.Base64.decode(envelope.getString("content"), android.util.Base64.DEFAULT), java.nio.charset.StandardCharsets.UTF_8));
+                    } else {
+                        result = new JSONArray(body);
+                    }
+                    for (int i = 0; i < result.length(); i++) {
+                        JSONObject game = result.getJSONObject(i);
+                        if (game.optString("name", game.optString("title", "")).trim().isEmpty())
+                            throw new java.io.IOException("Invalid catalog entry");
+                    }
+                    return result;
                 }
             } finally { conn.disconnect(); }
+        }
+
+        private void cacheCatalog(JSONArray catalog) {
+            java.io.FileOutputStream out = null;
+            try {
+                out = catalogCache.startWrite();
+                out.write(catalog.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                catalogCache.finishWrite(out);
+            } catch (Exception e) {
+                if (out != null) catalogCache.failWrite(out);
+                android.util.Log.w("PlayZone", "Catalog cache write", e);
+            }
         }
 
         private void syncCatalogInternal(boolean fresh) {
             new Thread(() -> {
                 JSONObject event = new JSONObject();
-                try {
-                    JSONArray catalog = null;
-                    if (fresh) {
-                        try {
-                            catalog = fetchCatalog("https://api.github.com/repos/deckps/PlayZone/contents/app/src/main/assets/games.json?ref=main&t=" + System.currentTimeMillis(), true);
-                        } catch (Exception e) {
-                            android.util.Log.w("PlayZone", "Direct catalog unavailable; using raw", e);
+                synchronized (catalogCache) {
+                    try {
+                        long now = android.os.SystemClock.elapsedRealtime();
+                        JSONArray catalog = null;
+                        // Space anonymous API requests to avoid the 60/hour limit.
+                        if (now - lastCatalogApiAttempt >= 75000L) {
+                            lastCatalogApiAttempt = now;
+                            try {
+                                catalog = fetchCatalog("https://api.github.com/repos/deckps/PlayZone/contents/app/src/main/assets/games.json?ref=main&t=" + System.currentTimeMillis(), true);
+                                catalogApiSucceeded = true;
+                            } catch (Exception e) {
+                                catalogApiSucceeded = false;
+                                android.util.Log.w("PlayZone", "Direct catalog unavailable; using raw", e);
+                            }
+                        } else if (catalogApiSucceeded) {
+                            // Do not replace an API-verified catalog with a possibly older CDN response.
+                            event.put("unchanged", true);
                         }
+                        if (!event.optBoolean("unchanged")) {
+                            if (catalog == null) catalog = fetchCatalog("https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t=" + System.currentTimeMillis(), false);
+                            cacheCatalog(catalog);
+                            event.put("games", catalog);
+                        }
+                    } catch (Exception e) {
+                        android.util.Log.e("PlayZone", "Catalog sync", e);
                     }
-                    if (catalog == null) catalog = fetchCatalog("https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t=" + System.currentTimeMillis(), false);
-                    event.put("games", catalog);
-                } catch (Exception e) {
-                    android.util.Log.e("PlayZone", "Catalog sync", e);
-                } finally {
-                    emit("onCatalogSynced", event);
                 }
+                emit("onCatalogSynced", event);
             }).start();
         }
 
-
         @JavascriptInterface
         public String getGames() {
-
-            try {
-
-                return readStream(
-                    getAssets().open("games.json")
-                );
-
-            } catch (Exception e) {
-                return "[]";
+            synchronized (catalogCache) {
+                try {
+                    return new JSONArray(readStream(catalogCache.openRead())).toString();
+                } catch (Exception ignored) {
+                    try {
+                        return readStream(getAssets().open("games.json"));
+                    } catch (Exception e) {
+                        return "[]";
+                    }
+                }
             }
         }
 

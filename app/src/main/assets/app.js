@@ -1723,6 +1723,7 @@ function refreshOnlineCatalog(manual){
 }
 function onCatalogSynced(data){
  catalogSyncPending=false;
+ if(data&&data.unchanged===true){catalogSyncStatus(catalogLastMessage==="Consultando catálogo…"?"Catálogo sincronizado":catalogLastMessage);if(catalogManualQueued){catalogManualQueued=false;refreshOnlineCatalog(true);}return;}
  if(!data||!Array.isArray(data.games)){catalogSyncStatus("Falha na atualização. Catálogo anterior mantido.");}
  else{
   var next=data.games.sort(function(a,b){return (a.name||"").localeCompare(b.name||"","pt-BR",{sensitivity:"base",numeric:true});});
@@ -1745,7 +1746,7 @@ function dkInstallCatalogSync(){
  refreshOnlineCatalog(false);
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){catalogLastChecked=0;refreshOnlineCatalog(false);}});
-setInterval(function(){if(!document.hidden)refreshOnlineCatalog(false);},30000);
+setInterval(function(){if(!document.hidden)refreshOnlineCatalog(false);},15000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",dkInstallCatalogSync);
 else dkInstallCatalogSync();
 
