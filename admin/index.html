@@ -41,7 +41,7 @@ const box=document.createElement('section');
 box.className='page';box.dataset.page='new';box.hidden=true;
 box.innerHTML='<h2>Cadastro em massa</h2><p>Importe até 100 jogos por vez, revise os registros e publique.</p><label>Arquivo JSON ou CSV</label><input type="file" id="bulkFile" accept=".json,.csv,application/json,text/csv"><label>Ou cole o JSON ou CSV</label><textarea id="bulkJson" rows="7" style="width:100%;background:#080f1c;color:white"></textarea><button class="secondary" id="bulkExample">Preencher modelo</button><label><input type="checkbox" id="bulkAuthorized" style="width:auto"> Confirmo que tenho autorização para distribuir os arquivos importados.</label><button id="bulkPreview">Verificar jogos</button><div id="bulkResults"></div><button id="bulkAdd" disabled>Adicionar jogos ao catálogo</button>';
 document.querySelector('[data-page="new"]').after(box);
-let pending=[],snapshot='';
+let pending=[],snapshot='',manualRaw='',manualEdits=new Map();
 const keys=['base','updates','dlcs'],norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '),code=s=>String(s||'').trim().toUpperCase(),valid=c=>/^CUSA\d{5}$/.test(c);
 const list=x=>Array.isArray(x)?x:[];
 // Compare commercial edition suffixes only. Never remove Remake, Remastered, numbers, or subtitles.
@@ -50,8 +50,8 @@ do{prev=n;n=n.replace(/\s*(?:[-–—:]\s*)?(?:\(\s*)?\b(?:gold|deluxe|standard|
 function sameFamily(a,b){return familyKey(a)===familyKey(b)}
 const allCodes=g=>new Set([g.cusa,...list(g.editions).map(e=>e.cusa),...list(g.editionVariants).map(e=>e.cusa),...keys.flatMap(k=>list(g[k]).map(p=>p.cusa))].map(code).filter(valid));
 const node=(tag,t)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;return e};
-function clear(){pending=[];snapshot='';$('bulkAdd').disabled=true;$('bulkResults').replaceChildren()}
-$('bulkJson').oninput=clear;
+function clear(keepEdits=false){pending=[];snapshot='';if(keepEdits!==true){manualRaw='';manualEdits.clear()}$('bulkAdd').disabled=true;$('bulkResults').replaceChildren()}
+$('bulkJson').oninput=()=>clear();
 $('bulkFile').onchange=async()=>{clear();try{const f=$('bulkFile').files[0];if(!f)return;if(f.size>10485760)throw Error('Arquivo muito grande.');$('bulkJson').value=await f.text()}catch(e){status(e.message)}};
 $('bulkExample').onclick=()=>{clear();$('bulkJson').value=JSON.stringify([{name:'Nome do jogo',category:'Aventura',cusa:'CUSA12345',region:'América',cover:'',description:'',dubPtBr:null,subPtBr:null,base:[],updates:[],dlcs:[]}],null,2)};
 function parseEditions(g){const m=new Map();function add(c,r){c=code(c);if(!c)return;if(!valid(c))throw Error(g.name+': CUSA inválido.');const region=String(r||'').trim();if(!m.has(c))m.set(c,{cusa:c,region});else if(region&&m.get(c).region!==region)m.get(c).region=''}add(g.cusa,g.region);if(g.editions!=null&&!Array.isArray(g.editions))throw Error('Edições inválidas.');for(const e of list(g.editions))add(e.cusa,e.region);return [...m.values()]}
@@ -71,18 +71,40 @@ return rows.map(g=>{let state=conflicts.has(norm(g.name))||[...allCodes(g)].some
 if(state.kind==='new'&&families.get(familyKey(g.name)).length>1)state={kind:'blocked',reason:'Mais de uma edição deste título no lote. Confira e cadastre uma única ficha.'};
 if(g.editions.length>1&&keys.some(k=>g[k].length))state={kind:'blocked',reason:'Importe arquivos separadamente para associá-los aos CUSAs corretos.'};return {game:g,...state,selected:state.kind==='new'}})}
 let reviewConflicts=new Set();
+function manualCode(value){const m=String(value||'').trim().match(/^(?:CUSA[\s-]*)?(\d{5})$/i);return m?'CUSA'+m[1]:''}
+function validateManual(rows){const entries=[];for(const row of rows){const raw=String(row.code||'').trim(),region=String(row.region||'').trim();if(!raw&&!region)continue;const cusa=manualCode(raw);if(!cusa)throw Error('Informe os cinco números do CUSA.');if(entries.some(e=>e.cusa===cusa))throw Error(cusa+' está repetido.');if(region.length>60)throw Error('Região muito longa.');entries.push({cusa,region})}return entries}
+const regionOptions=[['','Não informado'],['EUR','Europa (EUR)'],['USA','América (USA)'],['JPN','Japão (JPN)'],['ASIA','Ásia (ASIA)'],['BRA','Brasil (BRA)']];
+function openCusaEditor(g,row,edit){
+ const existing=$('dkBulkCusaEditor');if(existing){if(!confirm('Fechar a edição atual sem salvar?'))return;existing.remove()}
+ const panel=node('div');panel.id='dkBulkCusaEditor';panel.style.cssText='grid-column:1/-1;padding:12px;border:1px solid #7857ad;border-radius:10px;background:#201b2a;min-width:0';
+ const title=node('h3','CUSAs — '+g.name),hint=node('small','Digite os cinco números ou cole o CUSA completo. A região é opcional. Cada edição fica na mesma ficha do jogo.');
+ const rows=node('div'),error=node('p');error.setAttribute('role','alert');error.style.color='#ffb1b1';
+ const makeButton=t=>{const b=node('button',t);b.type='button';b.className='secondary';return b};
+ const add=makeButton('+ Adicionar outro CUSA'),save=makeButton('Salvar CUSAs'),cancel=makeButton('Cancelar');save.classList.add('active');
+ function append(e={}){
+  const block=node('div');block.style.cssText='padding:10px 0;border-bottom:1px solid #48404f';
+  const header=node('strong'),codeLabel=node('label','CUSA'),input=node('input'),regionLabel=node('label','Região'),select=node('select'),other=node('input'),remove=makeButton('Remover edição');
+  input.type='text';input.inputMode='numeric';input.autocomplete='off';input.maxLength=14;input.placeholder='Ex.: 12345';input.value=String(e.cusa||'').replace(/^CUSA/i,'');input.setAttribute('aria-label','Código CUSA');
+  for(const [value,text] of regionOptions){const o=node('option',text);o.value=value;select.append(o)}const custom=node('option','Outra região');custom.value='__other';select.append(custom);
+  const region=String(e.region||'');select.value=regionOptions.some(x=>x[0]===region)?region:'__other';other.value=select.value==='__other'?region:'';other.placeholder='Informe a região';other.maxLength=60;other.hidden=select.value!=='__other';select.onchange=()=>{other.hidden=select.value!=='__other'};
+  codeLabel.append(input);regionLabel.append(select);block.append(header,codeLabel,regionLabel,other,remove);block._read=()=>({code:input.value,region:select.value==='__other'?other.value:select.value});
+  remove.onclick=()=>{block.remove();if(!rows.children.length)append();renumber()};rows.append(block);renumber();return input;
+ }
+ function renumber(){[...rows.children].forEach((x,i)=>x.firstElementChild.textContent='CUSA '+(i+1))}
+ add.onclick=()=>append().focus();cancel.onclick=()=>{panel.remove();edit.focus()};
+ save.onclick=()=>{try{const entries=validateManual([...rows.children].map(x=>x._read()));g.editions=entries;g.cusa=entries[0]?.cusa||'';g.region=entries[0]?.region||'';manualEdits.set(norm(g.name),entries.map(e=>({...e})));
+ const all=pending.map(y=>y.game),previous=new Map(pending.map(y=>[y.game.id,y.selected]));pending=reviewStates(all,reviewConflicts);for(const y of pending)if(['new','merge'].includes(y.kind))y.selected=!!previous.get(y.game.id);
+ const id=g.id;renderReview();const updated=[...$('bulkResults').querySelectorAll('article')].find(e=>e.dataset.gameId===id);updated?.scrollIntoView({block:'nearest'});status(entries.length?entries.length+' CUSA(s) salvos na revisão.':'CUSAs removidos da revisão.');}catch(e){error.textContent=e.message}};
+ panel.append(title,hint,rows,add,error,save,cancel);row.append(panel);for(const e of g.editions.length?g.editions:[{}])append(e);panel.scrollIntoView({block:'nearest'});
+}
 function renderReview(){const root=$('bulkResults');root.replaceChildren();root.append(node('h3','Revisar jogos'),node('p','Marque os jogos desejados. Dados e arquivos já cadastrados não serão substituídos.'));
 const bar=node('div'),all=node('button','Selecionar todos'),none=node('button','Desmarcar todos'),summary=node('p');bar.style.cssText='display:flex;gap:8px';for(const b of [all,none]){b.type='button';b.className='secondary';bar.append(b)}root.append(bar,summary);
 function update(){const count=pending.filter(x=>x.selected).length;summary.textContent=count+' selecionados • '+pending.filter(x=>x.kind==='new').length+' novos • '+pending.filter(x=>x.kind==='merge').length+' com edições novas • '+pending.filter(x=>x.kind==='duplicate').length+' já cadastrados • '+pending.filter(x=>x.kind==='blocked').length+' para revisão';$('bulkAdd').disabled=!count}
-for(const x of pending){const g=x.game,row=node('article'),pic=node('div'),body=node('div'),label=node('label'),check=node('input');row.style.cssText='display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:10px;margin:8px 0;border:1px solid #414149;border-radius:12px';pic.style.cssText='width:66px;aspect-ratio:2/3;background:#29292f;border-radius:7px;overflow:hidden';if(g.cover){const img=node('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover';img.onerror=()=>img.remove();img.src=g.cover;pic.append(img)}
-label.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;margin:0';check.type='checkbox';check.style.cssText='width:18px;flex:none';check.checked=x.selected;check.disabled=!['new','merge'].includes(x.kind);check.onchange=()=>{x.selected=check.checked;update()};x.check=check;label.append(check,node('strong',g.name));body.append(label,node('p',({new:'Novo jogo',merge:'Novas edições',duplicate:'Já cadastrado',blocked:'Revisão manual'})[x.kind]));for(const e of g.editions)body.append(node('small',e.cusa+' — '+(e.region||'Região não informada')),node('br'));if(!g.editions.length)body.append(node('small','CUSA não identificado'),node('br'));
-if(!keys.some(k=>g[k].length)){const edit=node('button','Editar CUSAs');edit.type='button';edit.className='secondary';edit.style.cssText='min-height:34px;font-size:12px;padding:5px;margin:6px 0';edit.onclick=()=>{
-const raw=prompt('Um CUSA por linha. Região opcional após |. Ex.: CUSA12345 | EUR',g.editions.map(e=>e.cusa+(e.region?' | '+e.region:'')).join('\n'));if(raw===null)return;
-const entries=[];for(const line of raw.split(/\r?\n/).filter(v=>v.trim())){const parts=line.split('|'),c=code(parts[0]),region=String(parts[1]||'').trim();if(parts.length>2||!valid(c)||region.length>60||entries.some(e=>e.cusa===c))return status('Use CUSAs válidos, únicos, um por linha.');entries.push({cusa:c,region})}
-g.editions=entries;g.cusa=entries[0]?.cusa||'';g.region=entries[0]?.region||'';
-const rows=pending.map(y=>y.game),previous=new Map(pending.map(y=>[y.game.id,y.selected]));pending=reviewStates(rows,reviewConflicts);for(const y of pending)if(['new','merge'].includes(y.kind))y.selected=y.game===g?false:!!previous.get(y.game.id);renderReview();status('CUSAs revisados. Selecione novamente o jogo se estiver correto.');};body.append(edit)}if(g.size||g.category)body.append(node('small',[g.category,g.size].filter(Boolean).join(' • ')),node('br'));if(x.reason)body.append(node('small',x.reason));if(keys.some(k=>g[k].length))body.append(node('p','Base: '+g.base.length+' | Updates: '+g.updates.length+' | DLCs: '+g.dlcs.length));row.append(pic,body);root.append(row)}
+for(const x of pending){const g=x.game,row=node('article'),pic=node('div'),body=node('div'),label=node('label'),check=node('input');row.dataset.gameId=g.id;row.style.cssText='display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:10px;margin:8px 0;border:1px solid #414149;border-radius:12px';pic.style.cssText='width:66px;aspect-ratio:2/3;background:#29292f;border-radius:7px;overflow:hidden';if(g.cover){const img=node('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover';img.onerror=()=>img.remove();img.src=g.cover;pic.append(img)}
+label.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;margin:0';check.type='checkbox';check.style.cssText='width:18px;flex:none';check.checked=x.selected;check.disabled=!['new','merge'].includes(x.kind);check.onchange=()=>{x.selected=check.checked;update()};x.check=check;label.append(check,node('strong',g.name));body.append(label,node('p',({new:'Novo jogo',merge:'Novas edições',duplicate:'Já cadastrado',blocked:'Revisão manual'})[x.kind]));for(const e of g.editions)body.append(node('small',e.cusa+' — '+(e.region||'Região não informada')),node('br'));if(!g.editions.length)body.append(node('small','CUSA ainda não cadastrado'),node('br'));
+if(!keys.some(k=>g[k].length)){const edit=node('button',g.editions.length?'Editar CUSAs ('+g.editions.length+')':'+ Adicionar CUSAs');edit.type='button';edit.className='secondary';edit.style.cssText='min-height:38px;font-size:13px;padding:6px;margin:6px 0';edit.onclick=()=>openCusaEditor(g,row,edit);body.append(edit)}if(g.size||g.category)body.append(node('small',[g.category,g.size].filter(Boolean).join(' • ')),node('br'));if(x.reason)body.append(node('small',x.reason));if(keys.some(k=>g[k].length))body.append(node('p','Base: '+g.base.length+' | Updates: '+g.updates.length+' | DLCs: '+g.dlcs.length));row.append(pic,body);root.append(row)}
 all.onclick=()=>{for(const x of pending)if(!x.check.disabled){x.selected=true;x.check.checked=true}update()};none.onclick=()=>{for(const x of pending){x.selected=false;x.check.checked=false}update()};update()}
-$('bulkPreview').onclick=()=>{clear();try{if(!sha)throw Error('Carregue o catálogo primeiro.');const raw=$('bulkJson').value.trim();
+$('bulkPreview').onclick=()=>{if($('dkBulkCusaEditor')&&!confirm('Descartar a edição de CUSA ainda aberta?'))return;clear(true);try{if(!sha)throw Error('Carregue o catálogo primeiro.');const raw=$('bulkJson').value.trim();if(raw!==manualRaw){manualEdits.clear();manualRaw=raw}
 function csv(raw){let rows=[],row=[],field='',quoted=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){if(quoted&&raw[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===','||c==='\n')){row.push(field.trim());field='';if(c==='\n'){rows.push(row);row=[];}}else if(c!=='\r'||quoted)field+=c;}if(quoted)throw Error('CSV com aspas abertas.');row.push(field.trim());rows.push(row);const keys=rows.shift();return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]||''])));}
 const parsed=/^[\[{]/.test(raw)?JSON.parse(raw):csv(raw),data=Array.isArray(parsed)?parsed:parsed.games;if(!Array.isArray(data)||!data.length||data.length>100)throw Error('Use JSON ou CSV com 1 a 100 jogos.');
 function packages(g,key){let v=g[key];if(typeof v==='string'&&v.trim()){v=v.trim();v=v.startsWith('[')?JSON.parse(v):[v];}if(v==null||v==='')return [];if(!Array.isArray(v))throw Error(g.name+': '+key+' deve ser uma lista.');const seen=new Set();return v.map(p=>{if(typeof p==='string')p={directUrl:p};if(!p||typeof p!=='object')throw Error(g.name+': pacote inválido.');const u=new URL(p.directUrl||p.url||'');if(u.protocol!=='https:'||u.hostname!=='mocha.my'||u.username||u.password||!/^\/share\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))throw Error(g.name+': use um link autorizado do Mocha em '+key);return {name:String(p.name||g.name),version:String(p.version||''),size:String(p.size||''),server:'Mocha',directUrl:u.href};}).filter(p=>{if(seen.has(p.directUrl))return false;seen.add(p.directUrl);return true;});}
@@ -91,10 +113,10 @@ for(const [i,g] of data.entries()){if(!g||typeof g.name!=='string'||!g.name.trim
 const item={id:crypto.randomUUID(),name,cusa:ed[0]?.cusa||'',cover,category:String(g.category||''),region:ed[0]?.region||'',description:String(g.description||''),size:String(g.size||''),version:String(g.version||''),platform:'PS4',dubPtBr:typeof g.dubPtBr==='boolean'?g.dubPtBr:null,subPtBr:typeof g.subPtBr==='boolean'?g.subPtBr:null,editions:ed,base:packages(g,'base'),updates:packages(g,'updates'),dlcs:packages(g,'dlcs')};
 // Primary region and language remain in the original game fields.
 const key=norm(name),prev=grouped.get(key);if(prev){if(keys.some(k=>prev[k].length||item[k].length)){conflicts.add(key);continue}for(const e of ed){const old=prev.editions.find(x=>x.cusa===e.cusa);if(!old)prev.editions.push(e);else if(old.region!==e.region)old.region=''}if(!prev.cusa&&prev.editions.length){prev.cusa=prev.editions[0].cusa;prev.region=prev.editions[0].region}continue}grouped.set(key,item)}
-const rows=[...grouped.values()];reviewConflicts=conflicts;pending=reviewStates(rows,conflicts);
+const rows=[...grouped.values()];for(const g of rows){const saved=manualEdits.get(norm(g.name));if(saved&&!keys.some(k=>g[k].length)){g.editions=saved.map(e=>({...e}));g.cusa=g.editions[0]?.cusa||'';g.region=g.editions[0]?.region||''}}reviewConflicts=conflicts;pending=reviewStates(rows,conflicts);
 snapshot=sha+'\n'+JSON.stringify(games);renderReview();status('Revise '+pending.length+' registros antes de adicionar.');
 }catch(e){clear();status(e.message)}};
-$('bulkAdd').onclick=()=>{if(!sha||busy)return;const chosen=pending.filter(x=>x.selected);if(!chosen.length)return;if(snapshot!==sha+'\n'+JSON.stringify(games)){clear();return status('O catálogo mudou. Verifique novamente.')}if(chosen.some(x=>keys.some(k=>x.game[k].length))&&!$('bulkAuthorized').checked)return status('Confirme a autorização dos arquivos.');if(!confirm('Aplicar '+chosen.length+' registros localmente, sem publicar?'))return;let added=0,merged=0;for(const x of chosen){if(x.kind==='new'){games.push(x.game);added++}else if(x.kind==='merge'){x.target.editions=[...list(x.target.editions),...x.add.map(e=>({...e}))];merged++}}clear();$('bulkJson').value='';$('bulkFile').value='';$('search').value='';filter();status(added+' jogos novos; '+merged+' jogos com novas edições. Salvos localmente. Confira antes de publicar.');};
+$('bulkAdd').onclick=()=>{if($('dkBulkCusaEditor'))return status('Salve ou cancele a edição de CUSAs antes de adicionar os jogos.');if(!sha||busy)return;const chosen=pending.filter(x=>x.selected);if(!chosen.length)return;if(snapshot!==sha+'\n'+JSON.stringify(games)){clear();return status('O catálogo mudou. Verifique novamente.')}if(chosen.some(x=>keys.some(k=>x.game[k].length))&&!$('bulkAuthorized').checked)return status('Confirme a autorização dos arquivos.');if(!confirm('Aplicar '+chosen.length+' registros localmente, sem publicar?'))return;let added=0,merged=0;for(const x of chosen){if(x.kind==='new'){games.push(x.game);added++}else if(x.kind==='merge'){x.target.editions=[...list(x.target.editions),...x.add.map(e=>({...e}))];merged++}}clear();$('bulkJson').value='';$('bulkFile').value='';$('search').value='';filter();status(added+' jogos novos; '+merged+' jogos com novas edições. Salvos localmente. Confira antes de publicar.');};
 })();
 </script>
 <style>
@@ -1109,7 +1131,7 @@ if(oldPanel){const toggle=oldPanel.previousElementSibling;if(toggle?.tagName==='
 const box=make('div','','dkUnifiedCusa'),choose=make('select','','dkUnifiedEdition'),grid=make('div');grid.className='dk-ed-grid';
 const cusa=$('cusa'),region=$('region'),dub=$('dub'),sub=$('sub'),size=$('dkManualGameSize');
 const aud=make('input','','dkOtherAudio'),subs=make('input','','dkOtherSubs'),ver=make('input','','dkUnifiedBaseVersion');
-aud.placeholder=subs.placeholder='Ex.: EN, ES, FR';ver.placeholder='Opcional';region.placeholder='Ex.: EUR, USA, JPN';cusa.maxLength=9;
+aud.placeholder=subs.placeholder='Ex.: EN, ES, FR';ver.placeholder='Opcional';region.placeholder='Ex.: EUR, USA, JPN';cusa.maxLength=14;cusa.inputMode='numeric';cusa.placeholder='Ex.: 12345 ou CUSA12345';
 function field(label,input,wide=false){const old=input.closest('.field');const wrap=make('div');if(wide)wrap.className='dk-ed-wide';const l=make('label',label);l.htmlFor=input.id;wrap.append(l,input);if(old&&old!==wrap){old.querySelectorAll('label').forEach(n=>n.remove());if(!old.children.length)old.remove()}grid.append(wrap)}
 field('CUSA',cusa);field('Região',region);field('Dublagem PT-BR',dub);field('Legendas PT-BR',sub);field('Tamanho',size);field('Versão base',ver);field('Outros idiomas de dublagem',aud,true);field('Outros idiomas de legendas',subs,true);
 let owner=null,selected='',snapshot=null;
@@ -1134,7 +1156,7 @@ $('saveMeta').onclick=()=>{
  const g=current();if(!g||!sha)return status('Selecione um jogo.');
  const name=$('gameName').value.trim(),cover=$('cover').value.trim(),c=dkCusa(cusa.value);
  if(!name)return status('Informe o nome.');
- if(cusa.value.trim()&&!c)return status('Use CUSA12345.');
+ if(cusa.value.trim()&&!c)return status('Digite os cinco números do CUSA ou cole o código completo.');
  if(!c&&[region.value,dub.value,sub.value,size.value,ver.value,aud.value,subs.value].some(v=>v.trim()))return status('Informe o CUSA desta edição antes de salvar.');
  const shots=$('screenshots').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if((cover&&!/^https:\/\//i.test(cover))||shots.some(x=>!/^https:\/\//i.test(x)))return status('Use URLs HTTPS nas imagens.');
@@ -1307,7 +1329,7 @@ if(bulk&&external&&external.contains($('dkConvertMetadata'))){
   const a=button('Cadastro em massa',()=>pick(false)),b=button('Metadados externos',()=>pick(true));nav.append(a,b);
   function pick(ext){normal.hidden=ext;meta.hidden=!ext;a.classList.toggle('active',!ext);b.classList.toggle('active',ext)}
   const auto=document.createElement('div');
-auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Nomes, capas e metadados disponíveis de fonte autorizada. Revise antes de publicar.</p><label>Nome do jogo (opcional)</label><input id="dkWpQuery" type="search" maxlength="100" placeholder="Ex.: Resident Evil 4"><label>Lote / página (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
+auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Nomes, capas e metadados de fonte autorizada. Cadastre os CUSAs manualmente na revisão ou depois no Catálogo.</p><label>Nome do jogo (opcional)</label><input id="dkWpQuery" type="search" maxlength="100" placeholder="Ex.: Resident Evil 4"><label>Lote / página (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
 external.prepend(auto);
 $('dkWpFetch').onclick=async()=>{
  const btn=$('dkWpFetch'),msg=$('dkWpStatus'),page=Number($('dkWpPage').value),query=$('dkWpQuery').value.trim();
@@ -1329,20 +1351,8 @@ $('dkWpFetch').onclick=async()=>{
  const name=title.replace(/\s+PS4$/i,'').trim();
  if(!name)continue;
  let cover=p.yoast_head_json?.og_image?.[0]?.url||doc.querySelector('img.wp-post-image')?.getAttribute('src')||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch{cover=''}
-const editionMap=new Map(),conflict=new Set();
-const regionOf=s=>{const rs=[...new Set((s.match(/\b(?:ASIA|USA|EUR|EUROPE|JAPAN|JPN|ASIAN|EU|US|JP)\b/gi)||[]).map(x=>({EUROPE:'EUR',EU:'EUR',US:'USA',JAPAN:'JPN',JP:'JPN',ASIAN:'ASIA'})[x.toUpperCase()]||x.toUpperCase()))];return rs.length===1?rs[0]:''};
-const codesIn=t=>[...new Set([...String(t||'').matchAll(/\bCUSA[\s\u00a0:_-]*(\d{5})\b/gi)].map(m=>'CUSA'+m[1]))];
-function addCode(cusa,region=''){const prev=editionMap.get(cusa);if(prev?.region&&region&&prev.region!==region)conflict.add(cusa);editionMap.set(cusa,{cusa,region:conflict.has(cusa)?'':prev?.region||region})}
-// Read visible metadata only, never hrefs, scripts, or hidden download destinations.
-for(const e of doc.querySelectorAll('script,style,noscript,nav,footer,aside,form,[hidden],.related,.related-posts,.wp-block-latest-posts,.comments,.sharedaddy'))e.remove();
-function readable(e){const c=e.cloneNode(true);for(const n of c.querySelectorAll('br'))n.replaceWith('\n');return c.textContent}
-for(const tr of doc.querySelectorAll('tr')){const cells=tr.querySelectorAll('td,th');if(cells.length<2)continue;const label=cells[0].textContent.trim();const value=readable(cells[1]);if(!/version|title\s*id|game\s*id|serial|cusa|region|^id$/i.test(label)&&!codesIn(value).length)continue;
-for(const part of value.split(/[\n;|]+/)){const cs=codesIn(part),region=cs.length===1?regionOf(part):'';for(const c of cs)addCode(c,region)}}
-// Some publications store IDs in paragraphs, lists, or plain text instead of a metadata table.
-// Only infer a region from a short, single-ID text line. Otherwise leave the region unknown.
-for(const e of doc.querySelectorAll('p,li,dt,dd,h2,h3,h4,pre,div')){if(e.closest('table')||e.querySelector('p,li,dt,dd,h2,h3,h4,pre,div,table'))continue;for(const part of readable(e).split(/[\n;|]+/)){const cs=codesIn(part);if(!cs.length)continue;const metadata=/\b(?:cusa|title\s*id|game\s*id|serial|region|version)\b/i.test(part);const region=cs.length===1&&metadata&&part.length<=100?regionOf(part):'';for(const c of cs)addCode(c,region)}}
-for(const c of codesIn(title))addCode(c);
-const editions=[...editionMap.values()],cusa=editions[0]?.cusa||'',region=editions[0]?.region||'';
+// External searches import game metadata only; CUSAs and regions are supplied by the administrator.
+const editions=[],cusa='',region='';
  const overview=[...doc.querySelectorAll('p')].map(x=>x.textContent.trim()).filter(x=>x.length>100&&!/fake pkg|download and installation|follow us|facebook|summary:/i.test(x));
  const description=overview[0]||'';
  rows.push({name,cover,category:fields.get('genre')||'',size:fields.get('size')||fields.get('total size')||'',description,cusa,region,editions});
