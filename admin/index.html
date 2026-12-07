@@ -54,7 +54,8 @@ function clear(keepEdits=false){pending=[];snapshot='';if(keepEdits!==true){manu
 $('bulkJson').oninput=()=>clear();
 $('bulkFile').onchange=async()=>{clear();try{const f=$('bulkFile').files[0];if(!f)return;if(f.size>10485760)throw Error('Arquivo muito grande.');$('bulkJson').value=await f.text()}catch(e){status(e.message)}};
 $('bulkExample').onclick=()=>{clear();$('bulkJson').value=JSON.stringify([{name:'Nome do jogo',category:'Aventura',cusa:'CUSA12345',region:'América',cover:'',description:'',dubPtBr:null,subPtBr:null,base:[],updates:[],dlcs:[]}],null,2)};
-function parseEditions(g){const m=new Map();function add(c,r){c=code(c);if(!c)return;if(!valid(c))throw Error(g.name+': CUSA inválido.');const region=String(r||'').trim();if(!m.has(c))m.set(c,{cusa:c,region});else if(region&&m.get(c).region!==region)m.get(c).region=''}add(g.cusa,g.region);if(g.editions!=null&&!Array.isArray(g.editions))throw Error('Edições inválidas.');for(const e of list(g.editions))add(e.cusa,e.region);return [...m.values()]}
+const editionFields=['region','size','updateVersion','firmware'];
+function parseEditions(g){const m=new Map(),conflicts=new Map();function add(e){const c=code(e.cusa);if(!c)return;if(!valid(c))throw Error(g.name+': CUSA inválido.');if(!m.has(c)){m.set(c,{cusa:c});conflicts.set(c,new Set())}const old=m.get(c),blocked=conflicts.get(c);for(const key of editionFields){const v=String(e[key]||'').trim().slice(0,100);if(!v||blocked.has(key))continue;if(old[key]&&old[key]!==v){old[key]='';blocked.add(key)}else old[key]=v}}if(g.editions!=null&&!Array.isArray(g.editions))throw Error('Edições inválidas.');add({cusa:g.cusa,region:g.region});for(const e of list(g.editions))if(e)add(e);return [...m.values()]}
 function assess(g,catalog){const c=allCodes(g),same=catalog.filter(x=>(!x.platform||norm(x.platform)==='ps4')&&sameFamily(x.name||x.title,g.name)),byCode=catalog.filter(x=>[...allCodes(x)].some(id=>c.has(id))),targets=[...new Set([...same,...byCode])];
 if(targets.length>1||targets.length===1&&!same.includes(targets[0]))return {kind:'blocked',reason:'Conflito de título ou CUSA. Confira manualmente.'};
 if(!targets.length)return {kind:'new'};
@@ -72,7 +73,7 @@ if(state.kind==='new'&&families.get(familyKey(g.name)).length>1)state={kind:'blo
 if(g.editions.length>1&&keys.some(k=>g[k].length))state={kind:'blocked',reason:'Importe arquivos separadamente para associá-los aos CUSAs corretos.'};return {game:g,...state,selected:state.kind==='new'}})}
 let reviewConflicts=new Set();
 function manualCode(value){const m=String(value||'').trim().match(/^(?:CUSA[\s-]*)?(\d{5})$/i);return m?'CUSA'+m[1]:''}
-function validateManual(rows){const entries=[];for(const row of rows){const raw=String(row.code||'').trim(),region=String(row.region||'').trim();if(!raw&&!region)continue;const cusa=manualCode(raw);if(!cusa)throw Error('Informe os cinco números do CUSA.');if(entries.some(e=>e.cusa===cusa))throw Error(cusa+' está repetido.');if(region.length>60)throw Error('Região muito longa.');entries.push({cusa,region})}return entries}
+function validateManual(rows){const entries=[];for(const row of rows){const raw=String(row.code||'').trim(),region=String(row.region||'').trim();if(!raw&&!region&&!row.size&&!row.updateVersion&&!row.firmware)continue;const cusa=manualCode(raw);if(!cusa)throw Error('Informe os cinco números do CUSA.');if(entries.some(e=>e.cusa===cusa))throw Error(cusa+' está repetido.');if(region.length>60)throw Error('Região muito longa.');entries.push({cusa,region,size:String(row.size||'').trim().slice(0,100),updateVersion:String(row.updateVersion||'').trim().slice(0,100),firmware:String(row.firmware||'').trim().slice(0,100)})}return entries}
 const regionOptions=[['','Não informado'],['EUR','Europa (EUR)'],['USA','América (USA)'],['JPN','Japão (JPN)'],['ASIA','Ásia (ASIA)'],['BRA','Brasil (BRA)']];
 function openCusaEditor(g,row,edit){
  const existing=$('dkBulkCusaEditor');if(existing){if(!confirm('Fechar a edição atual sem salvar?'))return;existing.remove()}
@@ -87,7 +88,8 @@ function openCusaEditor(g,row,edit){
   input.type='text';input.inputMode='numeric';input.autocomplete='off';input.maxLength=14;input.placeholder='Ex.: 12345';input.value=String(e.cusa||'').replace(/^CUSA/i,'');input.setAttribute('aria-label','Código CUSA');
   for(const [value,text] of regionOptions){const o=node('option',text);o.value=value;select.append(o)}const custom=node('option','Outra região');custom.value='__other';select.append(custom);
   const region=String(e.region||'');select.value=regionOptions.some(x=>x[0]===region)?region:'__other';other.value=select.value==='__other'?region:'';other.placeholder='Informe a região';other.maxLength=60;other.hidden=select.value!=='__other';select.onchange=()=>{other.hidden=select.value!=='__other'};
-  codeLabel.append(input);regionLabel.append(select);block.append(header,codeLabel,regionLabel,other,remove);block._read=()=>({code:input.value,region:select.value==='__other'?other.value:select.value});
+  const metaInputs={};for(const [key,title,placeholder] of [['size','Tamanho','Ex.: 10 GB'],['updateVersion','Update','Ex.: 1.02'],['firmware','Firmware informado','Ex.: 9.00+']]){const lab=node('label',title),v=node('input');v.value=e[key]||'';v.placeholder=placeholder;v.maxLength=100;lab.append(v);metaInputs[key]=lab;lab._input=v}
+  codeLabel.append(input);regionLabel.append(select);block.append(header,codeLabel,regionLabel,other,...Object.values(metaInputs),remove);block._read=()=>({code:input.value,region:select.value==='__other'?other.value:select.value,...Object.fromEntries(Object.entries(metaInputs).map(([k,v])=>[k,v._input.value]))});
   remove.onclick=()=>{block.remove();if(!rows.children.length)append();renumber()};rows.append(block);renumber();return input;
  }
  function renumber(){[...rows.children].forEach((x,i)=>x.firstElementChild.textContent='CUSA '+(i+1))}
@@ -101,7 +103,7 @@ function renderReview(){const root=$('bulkResults');root.replaceChildren();root.
 const bar=node('div'),all=node('button','Selecionar todos'),none=node('button','Desmarcar todos'),summary=node('p');bar.style.cssText='display:flex;gap:8px';for(const b of [all,none]){b.type='button';b.className='secondary';bar.append(b)}root.append(bar,summary);
 function update(){const count=pending.filter(x=>x.selected).length;summary.textContent=count+' selecionados • '+pending.filter(x=>x.kind==='new').length+' novos • '+pending.filter(x=>x.kind==='merge').length+' com edições novas • '+pending.filter(x=>x.kind==='duplicate').length+' já cadastrados • '+pending.filter(x=>x.kind==='blocked').length+' para revisão';$('bulkAdd').disabled=!count}
 for(const x of pending){const g=x.game,row=node('article'),pic=node('div'),body=node('div'),label=node('label'),check=node('input');row.dataset.gameId=g.id;row.style.cssText='display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:10px;margin:8px 0;border:1px solid #414149;border-radius:12px';pic.style.cssText='width:66px;aspect-ratio:2/3;background:#29292f;border-radius:7px;overflow:hidden';if(g.cover){const img=node('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover';img.onerror=()=>img.remove();img.src=g.cover;pic.append(img)}
-label.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;margin:0';check.type='checkbox';check.style.cssText='width:18px;flex:none';check.checked=x.selected;check.disabled=!['new','merge'].includes(x.kind);check.onchange=()=>{x.selected=check.checked;update()};x.check=check;label.append(check,node('strong',g.name));body.append(label,node('p',({new:'Novo jogo',merge:'Novas edições',duplicate:'Já cadastrado',blocked:'Revisão manual'})[x.kind]));for(const e of g.editions)body.append(node('small',e.cusa+' — '+(e.region||'Região não informada')),node('br'));if(!g.editions.length)body.append(node('small','CUSA ainda não cadastrado'),node('br'));
+label.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;margin:0';check.type='checkbox';check.style.cssText='width:18px;flex:none';check.checked=x.selected;check.disabled=!['new','merge'].includes(x.kind);check.onchange=()=>{x.selected=check.checked;update()};x.check=check;label.append(check,node('strong',g.name));body.append(label,node('p',({new:'Novo jogo',merge:'Novas edições',duplicate:'Já cadastrado',blocked:'Revisão manual'})[x.kind]));for(const e of g.editions)body.append(node('small',[e.cusa,e.region||'Região não informada',e.size,e.updateVersion?'Update '+e.updateVersion:'',e.firmware?'Firmware '+e.firmware:''].filter(Boolean).join(' • ')),node('br'));if(!g.editions.length)body.append(node('small','CUSA ainda não cadastrado'),node('br'));
 if(!keys.some(k=>g[k].length)){const edit=node('button',g.editions.length?'Editar CUSAs ('+g.editions.length+')':'+ Adicionar CUSAs');edit.type='button';edit.className='secondary';edit.style.cssText='min-height:38px;font-size:13px;padding:6px;margin:6px 0';edit.onclick=()=>openCusaEditor(g,row,edit);body.append(edit)}if(g.size||g.category)body.append(node('small',[g.category,g.size].filter(Boolean).join(' • ')),node('br'));if(x.reason)body.append(node('small',x.reason));if(keys.some(k=>g[k].length))body.append(node('p','Base: '+g.base.length+' | Updates: '+g.updates.length+' | DLCs: '+g.dlcs.length));row.append(pic,body);root.append(row)}
 all.onclick=()=>{for(const x of pending)if(!x.check.disabled){x.selected=true;x.check.checked=true}update()};none.onclick=()=>{for(const x of pending){x.selected=false;x.check.checked=false}update()};update()}
 $('bulkPreview').onclick=()=>{if($('dkBulkCusaEditor')&&!confirm('Descartar a edição de CUSA ainda aberta?'))return;clear(true);try{if(!sha)throw Error('Carregue o catálogo primeiro.');const raw=$('bulkJson').value.trim();if(raw!==manualRaw){manualEdits.clear();manualRaw=raw}
@@ -1152,7 +1154,7 @@ name.textContent=current()?'Jogo de destino: '+(current().name||current().title)
 function dkCusa(v){const m=String(v||'').trim().match(/^(?:CUSA\s*)?(\d{5})$/i);return m?'CUSA'+m[1]:''}
 function dkEditionRecords(g){
  const map=new Map(),primary=dkCusa(g?.cusa);
- const keys=['region','size','dubPtBr','subPtBr','interfacePtBr','baseVersion','updateVersion','audioLanguages','subtitleLanguages'];
+ const keys=['region','size','dubPtBr','subPtBr','interfacePtBr','baseVersion','updateVersion','firmware','audioLanguages','subtitleLanguages'];
  function add(c,src,overwrite){c=dkCusa(c);if(!c)return;const e=map.get(c)||{cusa:c};for(const k of keys)if(Object.prototype.hasOwnProperty.call(src,k)&&src[k]!==undefined&&(overwrite||e[k]===undefined))e[k]=src[k];map.set(c,e)}
  if(primary)add(primary,g,false);
  for(const p of (g?.base||[]))if(p)add(p.cusa,p,false);
@@ -1182,9 +1184,9 @@ if(oldPanel){const toggle=oldPanel.previousElementSibling;if(toggle?.tagName==='
 const box=make('div','','dkUnifiedCusa'),choose=make('select','','dkUnifiedEdition'),grid=make('div');grid.className='dk-ed-grid';
 const cusa=$('cusa'),region=$('region'),dub=$('dub'),sub=$('sub'),size=$('dkManualGameSize');
 const aud=make('input','','dkOtherAudio'),subs=make('input','','dkOtherSubs'),ver=make('input','','dkUnifiedBaseVersion');
-aud.placeholder=subs.placeholder='Ex.: EN, ES, FR';ver.placeholder='Opcional';region.placeholder='Ex.: EUR, USA, JPN';cusa.maxLength=14;cusa.inputMode='numeric';cusa.placeholder='Ex.: 12345 ou CUSA12345';
+const updateVer=make('input','','dkUnifiedUpdateVersion'),firmwareInfo=make('input','','dkUnifiedFirmwareInfo');updateVer.placeholder='Ex.: 1.02';firmwareInfo.placeholder='Ex.: 9.00+';aud.placeholder=subs.placeholder='Ex.: EN, ES, FR';ver.placeholder='Opcional';region.placeholder='Ex.: EUR, USA, JPN';cusa.maxLength=14;cusa.inputMode='numeric';cusa.placeholder='Ex.: 12345 ou CUSA12345';
 function field(label,input,wide=false){const old=input.closest('.field');const wrap=make('div');if(wide)wrap.className='dk-ed-wide';const l=make('label',label);l.htmlFor=input.id;wrap.append(l,input);if(old&&old!==wrap){old.querySelectorAll('label').forEach(n=>n.remove());if(!old.children.length)old.remove()}grid.append(wrap)}
-field('CUSA',cusa);field('Região',region);field('Dublagem PT-BR',dub);field('Legendas PT-BR',sub);field('Tamanho',size);field('Versão base',ver);field('Outros idiomas de dublagem',aud,true);field('Outros idiomas de legendas',subs,true);
+field('CUSA',cusa);field('Região',region);field('Dublagem PT-BR',dub);field('Legendas PT-BR',sub);field('Tamanho',size);field('Versão base',ver);field('Versão do update',updateVer);field('Firmware informado',firmwareInfo);field('Outros idiomas de dublagem',aud,true);field('Outros idiomas de legendas',subs,true);
 let owner=null,selected='',snapshot=null;
 const note=make('small','Escolha uma edição existente ou adicione outro CUSA. Salve a seção antes de trocar de edição.');
 box.append(make('h3','Informações por CUSA'),choose,button('Adicionar outro CUSA',()=>switchTo('')),note,grid);
@@ -1195,8 +1197,8 @@ const pkg=$('dkManualPackageCusa');const pkgSelect=make('select','','dkManualPac
 if(pkg){pkg.replaceWith(pkgSelect);pkgSelect.before(make('small','As edições são cadastradas em Catálogo → Informações.'));pkgSelect.after(button('Editar informações do CUSA',()=>{const c=pkgSelect.value;showTab('games');document.querySelector('[data-meta=info]')?.click();switchTo(c);box.scrollIntoView({block:'start'})}))}
 function option(s,v,t){const o=make('option',t);o.value=v;s.append(o)}
 function options(s,g,newOption){s.replaceChildren();option(s,'',newOption?'Novo CUSA':'Selecione o CUSA (se aplicável)');for(const e of dkEditionRecords(g))option(s,e.cusa,e.cusa+(e.region?' — '+e.region:''))}
-function values(){return [cusa.value,region.value,dub.value,sub.value,size.value,ver.value,aud.value,subs.value]}
-function fill(c){const g=current(),e=dkEditionRecords(g).find(x=>x.cusa===c)||{};selected=c;choose.value=c;cusa.value=c;cusa.readOnly=!!c;region.value=e.region||'';dub.value=e.dubPtBr===true?'yes':e.dubPtBr===false?'no':'';sub.value=e.subPtBr===true?'yes':e.subPtBr===false?'no':'';size.value=e.size||'';ver.value=e.baseVersion||'';aud.value=(Array.isArray(e.audioLanguages)?e.audioLanguages:[]).filter(x=>String(x).toLowerCase()!=='pt-br').join(', ').toUpperCase();subs.value=(Array.isArray(e.subtitleLanguages)?e.subtitleLanguages:[]).filter(x=>String(x).toLowerCase()!=='pt-br').join(', ').toUpperCase();snapshot=JSON.stringify(values())}
+function values(){return [cusa.value,region.value,dub.value,sub.value,size.value,ver.value,updateVer.value,firmwareInfo.value,aud.value,subs.value]}
+function fill(c){const g=current(),e=dkEditionRecords(g).find(x=>x.cusa===c)||{};selected=c;choose.value=c;cusa.value=c;cusa.readOnly=!!c;region.value=e.region||'';dub.value=e.dubPtBr===true?'yes':e.dubPtBr===false?'no':'';sub.value=e.subPtBr===true?'yes':e.subPtBr===false?'no':'';size.value=e.size||'';ver.value=e.baseVersion||'';updateVer.value=e.updateVersion||'';firmwareInfo.value=e.firmware||'';aud.value=(Array.isArray(e.audioLanguages)?e.audioLanguages:[]).filter(x=>String(x).toLowerCase()!=='pt-br').join(', ').toUpperCase();subs.value=(Array.isArray(e.subtitleLanguages)?e.subtitleLanguages:[]).filter(x=>String(x).toLowerCase()!=='pt-br').join(', ').toUpperCase();snapshot=JSON.stringify(values())}
 function switchTo(c){if(snapshot!==null&&JSON.stringify(values())!==snapshot&&!confirm('Trocar CUSA sem salvar os campos desta edição?')){choose.value=selected;return}fill(c)}
 choose.onchange=()=>switchTo(choose.value);
 function refreshPackageOptions(){const prior=pkgSelect.value;options(pkgSelect,current(),false);if([...pkgSelect.options].some(o=>o.value===prior)&&prior)pkgSelect.value=prior;else pkgSelect.value=dkCusa(current()?.cusa)||''}
@@ -1208,12 +1210,12 @@ $('saveMeta').onclick=()=>{
  const name=$('gameName').value.trim(),cover=$('cover').value.trim(),c=dkCusa(cusa.value);
  if(!name)return status('Informe o nome.');
  if(cusa.value.trim()&&!c)return status('Digite os cinco números do CUSA ou cole o código completo.');
- if(!c&&[region.value,dub.value,sub.value,size.value,ver.value,aud.value,subs.value].some(v=>v.trim()))return status('Informe o CUSA desta edição antes de salvar.');
+ if(!c&&[region.value,dub.value,sub.value,size.value,ver.value,updateVer.value,firmwareInfo.value,aud.value,subs.value].some(v=>v.trim()))return status('Informe o CUSA desta edição antes de salvar.');
  const shots=$('screenshots').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if((cover&&!/^https:\/\//i.test(cover))||shots.some(x=>!/^https:\/\//i.test(x)))return status('Use URLs HTTPS nas imagens.');
  let audio,subtitle;try{audio=dkCodes(aud.value);subtitle=dkCodes(subs.value)}catch(e){return status(e.message)}
  const val=v=>v==='yes'?true:v==='no'?false:null;
- const data={region:region.value.trim(),size:size.value.trim(),baseVersion:ver.value.trim(),dubPtBr:val(dub.value),subPtBr:val(sub.value),audioLanguages:audio,subtitleLanguages:subtitle};
+ const data={region:region.value.trim(),size:size.value.trim(),baseVersion:ver.value.trim(),updateVersion:updateVer.value.trim(),firmware:firmwareInfo.value.trim(),dubPtBr:val(dub.value),subPtBr:val(sub.value),audioLanguages:audio,subtitleLanguages:subtitle};
  if(c){if(dub.value==='yes')data.audioLanguages.unshift('pt-br');if(sub.value==='yes')data.subtitleLanguages.unshift('pt-br');dkSaveEditionRecord(g,c,data);selected=c}
  Object.assign(g,{name,category:$('category').value.trim(),cover,description:$('description').value.trim(),screenshots:shots});
  filter();options(choose,g,true);fill(c);refreshPackageOptions();status('Informações salvas localmente. Clique em Publicar para enviar ao Decks.');
@@ -1379,8 +1381,40 @@ if(bulk&&external&&external.contains($('dkConvertMetadata'))){
   meta.append(external);page.append(nav,normal,meta);
   const a=button('Cadastro em massa',()=>pick(false)),b=button('Metadados externos',()=>pick(true));nav.append(a,b);
   function pick(ext){normal.hidden=ext;meta.hidden=!ext;a.classList.toggle('active',!ext);b.classList.toggle('active',ext)}
-  const auto=document.createElement('div');
-auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Nomes, capas e metadados de fonte autorizada. Cadastre os CUSAs manualmente na revisão ou depois no Catálogo.</p><label>Nome do jogo (opcional)</label><input id="dkWpQuery" type="search" maxlength="100" placeholder="Ex.: Resident Evil 4"><label>Lote / página (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
+  
+function dkReadGameFacts(pairs){
+ const vals=new Map(),codes=new Map(),ambiguous=new Set();
+ function add(k,v){if(!vals.has(k))vals.set(k,new Set());vals.get(k).add(v)}
+ function one(k){const a=vals.get(k);return a?.size===1?[...a][0]:''}
+ for(const [rawKey,rawValue] of pairs){
+  const key=String(rawKey||'').trim().toLowerCase().replace(/[:：]$/,'').trim(),value=String(rawValue||'').trim();
+  if(value.length>250||!value)continue;
+  if(/^(?:size|total size|game size|base size|tamanho)$/.test(key)){const m=value.match(/^(\d+(?:[.,]\d+)?)\s*(GB|MB|TB|GiB|MiB)$/i);if(m)add('size',m[1]+' '+m[2].toUpperCase())}
+  if(/^(?:update|update version|version update|atualização)$/.test(key)){const m=value.match(/^v?\s*(\d{1,2}\.\d{1,3}(?:\.\d{1,3})?)$/i);if(m)add('updateVersion',m[1])}
+  if(/^(?:firmware|required firmware|min firmware|minimum firmware|fw)$/.test(key)&&/^\d{1,2}\.\d{2}\+?$/.test(value))add('firmware',value);
+  if(/^(?:genre|genres|category|categoria)$/.test(key))add('category',value);
+  if(/^(?:version|cusa|cusa id|title id|region|version \d+|edition)$/.test(key)){
+   for(const m of value.matchAll(/\b(CUSA\d{5})\b(?:\s*[-–—]\s*(EUR|USA|JPN|ASIA|BRA)\b)?/gi)){const c=m[1].toUpperCase(),r=(m[2]||'').toUpperCase();if(!codes.has(c))codes.set(c,r);else if(r&&codes.get(c)&&codes.get(c)!==r){codes.set(c,'');ambiguous.add(c)}else if(r&&!ambiguous.has(c))codes.set(c,r)}
+  }
+ }
+ const editions=[...codes].map(([cusa,region])=>({cusa,region}));
+ if(editions.length===1){for(const k of ['size','updateVersion','firmware']){const v=one(k);if(v)editions[0][k]=v}}
+ return {size:one('size'),category:one('category'),cusa:editions[0]?.cusa||'',region:editions[0]?.region||'',editions};
+}
+function dkReadMetadataDocument(doc){
+ const pairs=[],keys=/^(?:size|total size|game size|base size|tamanho|update|update version|version update|atualização|firmware|required firmware|min firmware|minimum firmware|fw|genre|genres|category|categoria|version|cusa|cusa id|title id|region|version \d+|edition)$/i;
+ function pair(k,v){k=String(k||'').trim().replace(/[:：]$/,'');v=String(v||'').trim();if(keys.test(k)&&v&&v.length<=250)pairs.push([k,v])}
+ for(const tr of doc.querySelectorAll('tr')){const cells=tr.querySelectorAll('td,th');if(cells.length>=2)pair(cells[0].textContent,cells[1].textContent)}
+ for(const dt of doc.querySelectorAll('dt'))if(dt.nextElementSibling?.tagName==='DD')pair(dt.textContent,dt.nextElementSibling.textContent);
+ for(const e of doc.querySelectorAll('div,span,small,strong,b,label,p,li,dt,th,td')){
+  if(e.children.length===0){const t=e.textContent.trim();if(keys.test(t.replace(/[:：]$/,''))&&e.nextElementSibling)pair(t,e.nextElementSibling.textContent)}
+  if(['P','LI','DIV','TD'].includes(e.tagName)&&e.textContent.length<=300){const m=e.textContent.trim().match(/^([^:\n]{1,35})\s*[:：]\s*(.+)$/s);if(m)pair(m[1],m[2])}
+ }
+ return dkReadGameFacts(pairs);
+}
+
+const auto=document.createElement('div');
+auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Nomes, capas e metadados de fonte autorizada. Confira sugestões de CUSA, região, tamanho, update e firmware. Idiomas e links continuam manuais.</p><label>Nome do jogo (opcional)</label><input id="dkWpQuery" type="search" maxlength="100" placeholder="Ex.: Resident Evil 4"><label>Lote / página (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
 external.prepend(auto);
 $('dkWpFetch').onclick=async()=>{
  const btn=$('dkWpFetch'),msg=$('dkWpStatus'),page=Number($('dkWpPage').value),query=$('dkWpQuery').value.trim();
@@ -1402,11 +1436,10 @@ $('dkWpFetch').onclick=async()=>{
  const name=title.replace(/\s+PS4$/i,'').trim();
  if(!name)continue;
  let cover=p.yoast_head_json?.og_image?.[0]?.url||doc.querySelector('img.wp-post-image')?.getAttribute('src')||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch{cover=''}
-// External searches import game metadata only; CUSAs and regions are supplied by the administrator.
-const editions=[],cusa='',region='';
+const facts=dkReadMetadataDocument(doc);
  const overview=[...doc.querySelectorAll('p')].map(x=>x.textContent.trim()).filter(x=>x.length>100&&!/fake pkg|download and installation|follow us|facebook|summary:/i.test(x));
  const description=overview[0]||'';
- rows.push({name,cover,category:fields.get('genre')||'',size:fields.get('size')||fields.get('total size')||'',description,cusa,region,editions});
+ rows.push({name,cover,description,...facts,dubPtBr:null,subPtBr:null});
  }
  if(!rows.length){msg.textContent='Nenhum resultado neste lote. Ajuste o nome ou lote.';return}
  bulk.value=JSON.stringify(rows,null,2);bulk.dispatchEvent(new Event('input'));$('bulkPreview').click();pick(false);
