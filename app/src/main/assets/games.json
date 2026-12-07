@@ -267,6 +267,15 @@
     "dlcs": [],
     "audioLanguages": [],
     "subtitleLanguages": [],
-    "screenshots": []
+    "screenshots": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/1e7be69147c4da59271c9b8a7e58a64a.png",
+    "detailCover": "",
+    "titleLogo": "",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    }
   }
 ]
