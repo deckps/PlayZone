@@ -295,9 +295,39 @@
         "firmware": ""
       }
     ],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "",
+        "size": "",
+        "cusa": "CUSA02389",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/4eI67UMiQtI7-wKxwHAiQAU4Hq981-Q1"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Game Base",
+        "version": "v1.54",
+        "firmware": "5.05+",
+        "size": "701.44 MB",
+        "cusa": "CUSA02389",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/pFNIeAAsGwVjKfwdKvNaEfUYqpTKAxDm"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "",
+        "size": "24.16 GB",
+        "cusa": "CUSA02389",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/vEsksOEXOPwmy5C-UTlrU5yci0Li-xXw"
+      }
+    ],
     "sourcePage": "https://www.superpsx.com/assassins-creed-syndicate-ps4-iso/",
     "audioLanguages": [],
     "subtitleLanguages": [],
