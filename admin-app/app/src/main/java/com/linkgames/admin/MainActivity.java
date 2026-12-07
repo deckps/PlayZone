@@ -77,7 +77,16 @@ public class MainActivity extends Activity {
     }
     private void dkOpenBrowser(){ dkOpenBrowser(null); }
     private void dkOpenBrowser(String initialUrl){ dkOpenBrowser(initialUrl,0); }
-    private void dkOpenBrowser(String initialUrl,int artTicket){
+    private void dkOpenBrowser(String initialUrl,int artTicket){ dkOpenBrowser(initialUrl,artTicket,0); }
+    private boolean dkHostedShare(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);
+            return "https".equalsIgnoreCase(u.getScheme())&&"mocha.my".equalsIgnoreCase(u.getHost())
+                &&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)
+                &&u.getRawPath()!=null&&u.getRawPath().matches("/share/[A-Za-z0-9_-]+/?");
+        }catch(Exception e){return false;}
+    }
+    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket){
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         android.widget.LinearLayout root=new android.widget.LinearLayout(this);
         root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
@@ -121,6 +130,20 @@ public class MainActivity extends Activity {
         final WebView page=new WebView(this);
         page.setBackgroundColor(0xff100d17);
         root.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+        if(packageTicket>0){
+            title.setText("Selecionar link");
+            android.widget.Button use=dkBrowserButton("Usar este link");
+            android.widget.LinearLayout.LayoutParams useLp=new android.widget.LinearLayout.LayoutParams(-1,dkBrowserDp(48));
+            useLp.setMargins(dkBrowserDp(9),dkBrowserDp(5),dkBrowserDp(9),dkBrowserDp(8));
+            root.addView(use,useLp);
+            use.setOnClickListener(v->{
+                String selected=page.getUrl();
+                if(!dkHostedShare(selected)){android.widget.Toast.makeText(this,"Abra a página de compartilhamento do Mocha primeiro.",android.widget.Toast.LENGTH_SHORT).show();return;}
+                if(adminWeb==null||isFinishing()||isDestroyed())return;
+                String call="window.dkApplyHostedLink&&window.dkApplyHostedLink("+packageTicket+","+org.json.JSONObject.quote(selected)+")";
+                dialog.dismiss();adminWeb.evaluateJavascript(call,null);
+            });
+        }
         WebSettings s=page.getSettings();
         s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);
         s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);
@@ -135,7 +158,8 @@ public class MainActivity extends Activity {
         desktopMode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);desktopMode.setText(desktop[0]?"PC":"CEL");if(dkBrowserUrl(page.getUrl()))page.reload();});
         if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(page,false);
-        final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(true);
+        final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(packageTicket<=0);
+        if(packageTicket>0){ads.setVisibility(android.view.View.GONE);hideAd.setVisibility(android.view.View.GONE);}
         final java.util.concurrent.atomic.AtomicInteger count=new java.util.concurrent.atomic.AtomicInteger(0);
         final java.util.concurrent.atomic.AtomicBoolean closed=new java.util.concurrent.atomic.AtomicBoolean(false);
         Runnable update=()->{
@@ -791,6 +815,11 @@ public class MainActivity extends Activity {
 
         w.addJavascriptInterface(new Object(){
             @JavascriptInterface public void open(){runOnUiThread(()->dkOpenBrowser());}
+            @JavascriptInterface public void openPackage(String title,int ticket){
+                if(ticket<=0||title==null||title.length()>200)return;
+                String start=title.trim().isEmpty()?null:"https://duckduckgo.com/?q="+Uri.encode(title.trim());
+                runOnUiThread(()->dkOpenBrowser(start,0,ticket));
+            }
         },"DKIntegratedBrowser");
 
         w.loadUrl(

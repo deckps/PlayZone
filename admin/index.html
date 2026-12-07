@@ -983,7 +983,26 @@ refresh();
  const tiles=$('adminTiles');if(!tiles)return;
  const open=()=>{if(!window.DKIntegratedBrowser){status('Atualize o AdminDK para usar o navegador.');return}DKIntegratedBrowser.open()};
  const tile=document.createElement('button');tile.type='button';tile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><strong>Navegador</strong><small>Pesquisar e copiar links autorizados</small>';tile.onclick=open;tiles.append(tile);
- const field=$('url');if(field){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Abrir navegador';button.onclick=open;field.after(button)}
+ const field=$('url');if(field){
+  const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Buscar link hospedado';field.after(button);
+  let serial=0,pending=null;
+  button.onclick=()=>{
+   const game=current(),cusa=$('dkManualPackageCusa'),kind=$('kind').value;
+   if(!game||!sha||busy)return status('Carregue o catálogo e selecione um jogo.');
+   if(!cusa||(!dkFileCusa(cusa.value)&&[...cusa.options].some(o=>dkFileCusa(o.value))))return status('Selecione o CUSA do arquivo.');
+   if(!window.DKIntegratedBrowser||typeof DKIntegratedBrowser.openPackage!=='function')return status('Atualize o AdminDK para usar esta função.');
+   pending={ticket:++serial,game,cusa:cusa.value,kind,editing,previous:field.value};
+   try{DKIntegratedBrowser.openPackage(String(game.name||game.title||'').slice(0,200),pending.ticket)}catch(e){pending=null;status('Não foi possível abrir o navegador.')}
+  };
+  window.dkApplyHostedLink=function(ticket,raw){
+   const p=pending;if(!p||p.ticket!==ticket)return;pending=null;
+   if(busy||current()!==p.game||$('kind').value!==p.kind||$('dkManualPackageCusa')?.value!==p.cusa||editing!==p.editing||field.value!==p.previous||field.closest('[data-page]')?.hidden)return status('O formulário mudou. Abra o navegador novamente.');
+   let u;try{u=new URL(raw)}catch(e){return status('Link inválido.')}
+   if(u.protocol!=='https:'||u.hostname!=='mocha.my'||u.username||u.password||u.port||!new RegExp('^/share/[A-Za-z0-9_-]+/?$').test(u.pathname))return status('Selecione um link de compartilhamento do Mocha.');
+   if(field.value&&field.value!==u.href&&!confirm('Substituir o link atual deste arquivo?'))return;
+   field.value=u.href;$('authorized').checked=false;field.dispatchEvent(new Event('input',{bubbles:true}));field.scrollIntoView({block:'center'});status('Link preenchido. Confira o arquivo e confirme a autorização antes de salvar.');
+  };
+ }
 })();
 </script>
 <style id="dkAuthorizedImportStyle">
