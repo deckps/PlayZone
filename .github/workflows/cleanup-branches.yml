@@ -1,0 +1,42 @@
+name: Limpeza temporaria Branches
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacao:
+        description: 'Digite APAGAR para executar; vazio apenas lista'
+        required: false
+        default: ''
+        type: string
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CONFIRM: ${{ inputs.confirmacao }}
+    steps:
+      - name: Verificar e remover branches experimentais
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=deckps/PlayZone
+          cat > targets.tsv <<'EOF'
+          hosting-diagnostics 6ee11588d96ae17cc5396aa6b1d717d5f1d33655
+          psx-store-ui cd3f1fe23c78661273a336897af9bb74f27352d9
+          EOF
+          while read -r branch expected; do
+            actual=$(gh api "repos/$repo/git/ref/heads/$branch" --jq '.object.sha')
+            [[ "$actual" == "$expected" ]]
+            echo "$branch $actual"
+          done < targets.tsv
+          if [[ "$CONFIRM" != APAGAR ]]; then
+            echo "Simulacao: nada excluido."
+            exit 0
+          fi
+          while read -r branch expected; do
+            actual=$(gh api "repos/$repo/git/ref/heads/$branch" --jq '.object.sha')
+            [[ "$actual" == "$expected" ]]
+            gh api --method DELETE "repos/$repo/git/refs/heads/$branch"
+            echo "Excluida $branch"
+          done < targets.tsv
