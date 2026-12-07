@@ -106,7 +106,17 @@ public class MainActivity extends Activity {
                 &&u.getRawPath()!=null&&u.getRawPath().matches("/share/[A-Za-z0-9_-]+/?");
         }catch(Exception e){return false;}
     }
-    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket){
+
+    private boolean dkPsDescriptionPage(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);String p=u.getPath();
+            return "https".equalsIgnoreCase(u.getScheme())&&"store.playstation.com".equalsIgnoreCase(u.getHost())
+                &&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)&&p!=null&&p.matches("/pt-br/(?:product|concept)/[^/]+/?");
+        }catch(Exception e){return false;}
+    }
+    private static final String DK_PS_DESCRIPTION_SCRIPT="(function(){\n const clean=s=>String(s||'').replace(/\\r/g,'').replace(/[ \\t]+/g,' ').replace(/\\n{3,}/g,'\\n\\n').trim();\n const valid=s=>s.length>=30&&s.length<=12000;\n const selected=clean(window.getSelection&&window.getSelection().toString());if(valid(selected))return selected;\n const sels=['[data-qa=\"gameInfo#description\"]','[data-qa$=\"#description\"]','[data-qa*=\"gameInfo#description\"]','[data-testid=\"game-description\"]','[itemprop=\"description\"]'];\n for(const selector of sels){for(const e of document.querySelectorAll(selector)){const text=clean(e.innerText);if(valid(text))return text}}\n for(const h of document.querySelectorAll('h2,h3,h4')){\n  if(!/^informações do jogo e jurídicas$/i.test(clean(h.innerText)))continue;\n  let n=h.nextElementSibling;\n  for(let i=0;n&&i<4;i++,n=n.nextElementSibling){\n   if(n.matches('dl,table,h2,h3,h4')||/^(Plataforma|Lançamento|Distribuidora|Gêneros):/i.test(clean(n.innerText)))break;\n   const candidate=clean(n.innerText);if(valid(candidate)&&!/(?:^|\\n)\\s*(?:Plataforma|Lançamento|Distribuidora|Gêneros):/i.test(candidate))return candidate;\n  }\n }\n return '';\n})()";
+    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket){dkOpenBrowser(initialUrl,artTicket,packageTicket,0);}
+    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket,int descriptionTicket){
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         android.widget.LinearLayout root=new android.widget.LinearLayout(this);
         root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
@@ -162,6 +172,36 @@ public class MainActivity extends Activity {
                 if(adminWeb==null||isFinishing()||isDestroyed())return;
                 String call="window.dkApplyHostedLink&&window.dkApplyHostedLink("+packageTicket+","+org.json.JSONObject.quote(selected)+")";
                 dialog.dismiss();adminWeb.evaluateJavascript(call,null);
+            });
+        }
+        if(descriptionTicket>0){
+            title.setText("Descrição · PlayStation Store BR");
+            android.widget.Button useDescription=dkBrowserButton("Selecionar descrição");
+            android.widget.LinearLayout.LayoutParams lp=new android.widget.LinearLayout.LayoutParams(-1,dkBrowserDp(48));
+            lp.setMargins(dkBrowserDp(9),dkBrowserDp(5),dkBrowserDp(9),dkBrowserDp(8));root.addView(useDescription,lp);
+            useDescription.setOnClickListener(v->{
+                final String source=page.getUrl();
+                if(!dkPsDescriptionPage(source)){info.setText("Abra a página do jogo correto na loja brasileira.");return;}
+                page.evaluateJavascript(DK_PS_DESCRIPTION_SCRIPT,result->{
+                    if(!dialog.isShowing()||!java.util.Objects.equals(source,page.getUrl()))return;
+                    String description="";
+                    try{Object value=new org.json.JSONTokener(result==null?"null":result).nextValue();if(value instanceof String)description=((String)value).trim();}catch(Exception ignored){}
+                    final android.widget.EditText review=new android.widget.EditText(MainActivity.this);
+                    review.setText(description);review.setHint("Cole aqui o texto da descrição em português.");review.setMinLines(4);review.setMaxLines(10);review.setGravity(android.view.Gravity.TOP);
+                    android.widget.LinearLayout reviewBox=new android.widget.LinearLayout(MainActivity.this);reviewBox.setOrientation(android.widget.LinearLayout.VERTICAL);reviewBox.setPadding(dkBrowserDp(16),0,dkBrowserDp(16),0);
+                    android.widget.TextView hint=new android.widget.TextView(MainActivity.this);
+                    hint.setText("Confira o jogo, o idioma e o texto. A loja brasileira pode exibir alguns jogos em inglês. Utilize somente descrições que você tem autorização para reutilizar.");
+                    reviewBox.addView(hint);reviewBox.addView(review,new android.widget.LinearLayout.LayoutParams(-1,-2));
+                    android.app.AlertDialog confirm=new android.app.AlertDialog.Builder(MainActivity.this).setTitle("Revisar descrição").setView(reviewBox).setNegativeButton("Cancelar",null).setPositiveButton("Usar descrição",null).create();
+                    confirm.setOnShowListener(d->confirm.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(b->{
+                        String text=review.getText().toString().trim();
+                        if(text.length()<30||text.length()>12000){review.setError("Informe uma descrição entre 30 e 12000 caracteres.");return;}
+                        if(adminWeb==null||isFinishing()||isDestroyed())return;
+                        String call="window.dkApplyPlayStationDescription&&window.dkApplyPlayStationDescription("+descriptionTicket+","+org.json.JSONObject.quote(text)+")";
+                        confirm.dismiss();dialog.dismiss();adminWeb.evaluateJavascript(call,null);
+                    }));
+                    confirm.show();
+                });
             });
         }
         WebSettings s=page.getSettings();
@@ -594,6 +634,11 @@ public class MainActivity extends Activity {
                 if (query == null || query.trim().isEmpty() || query.length() > 200 || ticket<=0) return;
                 String url = "https://store.playstation.com/pt-br/search/" + Uri.encode(query.trim());
                 runOnUiThread(() -> dkOpenBrowser(url,ticket));
+            }
+            @JavascriptInterface public void description(String query,int ticket){
+                if(query==null||query.trim().isEmpty()||query.length()>200||ticket<=0)return;
+                String url="https://store.playstation.com/pt-br/search/"+Uri.encode(query.trim());
+                runOnUiThread(()->dkOpenBrowser(url,0,0,ticket));
             }
         }, "DKPlayStationStore");
 

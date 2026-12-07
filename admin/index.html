@@ -1551,3 +1551,27 @@ $('items').addEventListener('click',e=>{if(e.target.closest('button')?.textConte
 refresh();
 })();
 </script>
+
+<script id="dkPlayStationDescriptionUI">
+(function(){
+ const desc=$('description');if(!desc)return;
+ const steam=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Buscar descrição na Steam');
+ const button=document.createElement('button');button.id='dkPsDescriptionButton';button.type='button';button.className='secondary';button.textContent='Buscar descrição na PlayStation Store (PT-BR)';
+ (steam||desc).before(button);
+ let serial=0,pending=null;
+ button.onclick=()=>{
+  const g=current();if(!g||!sha||busy)return status('Carregue o catálogo e selecione um jogo.');
+  if(!window.DKPlayStationStore||typeof DKPlayStationStore.description!=='function')return status('Atualize o AdminDK para consultar a descrição da PlayStation.');
+  const name=String($('gameName').value.trim()||g.name||g.title||'').slice(0,200);if(!name)return status('Informe o nome do jogo.');
+  pending={ticket:++serial,id:g.id,before:desc.value};
+  try{const panel=$('dkSteamMetaPanel');if(panel)panel.hidden=true;DKPlayStationStore.description(name,pending.ticket)}catch(e){pending=null;status('Não foi possível abrir a PlayStation Store.')}
+ };
+ window.dkApplyPlayStationDescription=function(ticket,raw){
+  const request=pending;if(!request||request.ticket!==ticket)return;pending=null;
+  if(busy||current()?.id!==request.id||desc.value!==request.before)return status('O jogo ou a descrição mudou. Abra a busca novamente.');
+  const value=String(raw||'').trim();if(value.length<30||value.length>12000)return status('Descrição inválida. Selecione o texto correto.');
+  if(desc.value.trim()&&desc.value.trim()!==value&&!confirm('Substituir a descrição atual?'))return;
+  desc.value=value;desc.dispatchEvent(new Event('input',{bubbles:true}));desc.scrollIntoView({block:'center'});status('Descrição selecionada na loja brasileira. Confira o idioma, salve a seção e publique.');
+ };
+})();
+</script>
