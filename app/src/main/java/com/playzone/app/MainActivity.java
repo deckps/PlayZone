@@ -732,7 +732,27 @@ public class MainActivity extends Activity {
         private final android.util.AtomicFile catalogCache = new android.util.AtomicFile(
             new java.io.File(MainActivity.this.getFilesDir(), "decks-catalog.json"));
         private long lastCatalogApiAttempt = -75000L;
-        private boolean catalogApiSucceeded = false;
+        private String currentCatalogFingerprint = "";
+        private final java.util.LinkedHashSet<String> oldCatalogFingerprints = new java.util.LinkedHashSet<>();
+
+        private String catalogFingerprint(JSONArray catalog) throws Exception {
+            byte[] hash = java.security.MessageDigest.getInstance("SHA-256").digest(
+                catalog.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return android.util.Base64.encodeToString(hash, android.util.Base64.NO_WRAP);
+        }
+
+        private void rememberCatalog(JSONArray catalog, String fingerprint) {
+            if (!currentCatalogFingerprint.isEmpty() && !currentCatalogFingerprint.equals(fingerprint)) {
+                oldCatalogFingerprints.add(currentCatalogFingerprint);
+                while (oldCatalogFingerprints.size() > 24) {
+                    java.util.Iterator<String> it = oldCatalogFingerprints.iterator();
+                    it.next(); it.remove();
+                }
+            }
+            oldCatalogFingerprints.remove(fingerprint);
+            currentCatalogFingerprint = fingerprint;
+            cacheCatalog(catalog);
+        }
 
         @JavascriptInterface
         public void syncCatalog() { syncCatalogInternal(false); }
@@ -790,23 +810,34 @@ public class MainActivity extends Activity {
                     try {
                         long now = android.os.SystemClock.elapsedRealtime();
                         JSONArray catalog = null;
-                        // Space anonymous API requests to avoid the 60/hour limit.
+                        boolean authoritative = false;
+                        if (currentCatalogFingerprint.isEmpty()) {
+                            try {
+                                currentCatalogFingerprint = catalogFingerprint(
+                                    new JSONArray(readStream(catalogCache.openRead())));
+                            } catch (Exception ignored) {}
+                        }
+                        // Keep API requests within the anonymous rate limit. Between them,
+                        // check the public raw catalog instead of reporting a skipped poll.
                         if (now - lastCatalogApiAttempt >= 75000L) {
                             lastCatalogApiAttempt = now;
                             try {
                                 catalog = fetchCatalog("https://api.github.com/repos/deckps/PlayZone/contents/app/src/main/assets/games.json?ref=main&t=" + System.currentTimeMillis(), true);
-                                catalogApiSucceeded = true;
+                                authoritative = true;
                             } catch (Exception e) {
-                                catalogApiSucceeded = false;
                                 android.util.Log.w("PlayZone", "Direct catalog unavailable; using raw", e);
                             }
-                        } else if (catalogApiSucceeded) {
-                            // Do not replace an API-verified catalog with a possibly older CDN response.
-                            event.put("unchanged", true);
                         }
-                        if (!event.optBoolean("unchanged")) {
-                            if (catalog == null) catalog = fetchCatalog("https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t=" + System.currentTimeMillis(), false);
-                            cacheCatalog(catalog);
+                        if (catalog == null) catalog = fetchCatalog("https://raw.githubusercontent.com/deckps/PlayZone/main/app/src/main/assets/games.json?t=" + System.currentTimeMillis(), false);
+                        String fingerprint = catalogFingerprint(catalog);
+                        if (fingerprint.equals(currentCatalogFingerprint)) {
+                            event.put("unchanged", true);
+                        } else if (!authoritative && oldCatalogFingerprints.contains(fingerprint)) {
+                            // Ignore a previously seen stale CDN snapshot. An authoritative
+                            // API response can still accept an intentional catalog rollback.
+                            event.put("unchanged", true);
+                        } else {
+                            rememberCatalog(catalog, fingerprint);
                             event.put("games", catalog);
                         }
                     } catch (Exception e) {

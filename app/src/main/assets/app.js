@@ -1736,7 +1736,7 @@ function onCatalogSynced(data){
     while(catalogLoaded<oldCount&&catalogLoaded<catalogItems.length){var before=catalogLoaded;appendCatalogBatch();if(catalogLoaded<=before)break;}
     window.scrollTo(0,oldY);
    }
-   if(window.dkRefreshOpenEdition)window.dkRefreshOpenEdition();
+   if(window.dkRefreshOpenEdition){try{window.dkRefreshOpenEdition()}catch(e){console.error("Atualização da ficha",e)}}
   }
   catalogSyncStatus((changed?"Catálogo atualizado":"Catálogo conferido")+" às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
  }
@@ -1746,6 +1746,7 @@ function dkInstallCatalogSync(){
  refreshOnlineCatalog(false);
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){catalogLastChecked=0;refreshOnlineCatalog(false);}});
+window.addEventListener("focus",function(){refreshOnlineCatalog(false)});
 setInterval(function(){if(!document.hidden)refreshOnlineCatalog(false);},15000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",dkInstallCatalogSync);
 else dkInstallCatalogSync();
@@ -2000,7 +2001,27 @@ function media(){
 }
 function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(editions.length){root.append(node("h3","",editions.length>1?"Selecione o CUSA":"CUSA"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>x.classList.toggle("selected",x===b));draw(0)};grid.append(b)});root.append(grid)}}
 openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
-window.dkRefreshOpenEdition=function(){if(!game||!el("gameDetails").classList.contains("visible"))return;const fresh=games.find(g=>String(g.id)===String(game.id));if(!fresh)return;if(JSON.stringify(game)===JSON.stringify(fresh))return;const code=edition?.cusa,oldMedia=JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]);game=fresh;editions=dkEditionRecords(fresh);edition=editions.find(e=>e.cusa===code)||editions[0]||null;dkRenderEditionChoices();draw(dkActivePackageTab);if(oldMedia!==JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]))media()};
+function dkDetailVisualSignature(g){return JSON.stringify([g.name,g.title,g.platform,g.category,g.categories,g.cover,g.homeCover,g.catalogCover,g.detailCover,g.titleLogo,g.logoTransform,g.background,g.theme,g.musicUrl])}
+window.dkRefreshOpenEdition=function(){
+ const detail=el("gameDetails");
+ if(!game||!detail.classList.contains("visible"))return;
+ const fresh=games.find(g=>String(g.id)===String(game.id));
+ if(!fresh){closeGame();return}
+ if(JSON.stringify(game)===JSON.stringify(fresh))return;
+ const code=edition?.cusa,tab=dkActivePackageTab,scroll=detail.scrollTop,pageY=window.scrollY,aboutOpen=!!detail.querySelector(".dk-about[open]");
+ const visualChanged=dkDetailVisualSignature(game)!==dkDetailVisualSignature(fresh);
+ const oldMedia=JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]);
+ if(visualChanged){
+  openGame(fresh);
+ }else{
+  game=fresh;editions=dkEditionRecords(fresh);
+ }
+ edition=editions.find(e=>e.cusa===code)||editions[0]||null;
+ dkRenderEditionChoices();draw(tab);
+ if(!visualChanged&&oldMedia!==JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]))media();
+ if(aboutOpen){const about=detail.querySelector(".dk-about");if(about)about.open=true}
+ detail.scrollTop=scroll;window.scrollTo(0,pageY);
+};
 closeGame=function(){stop();document.querySelectorAll(".dk-overlay").forEach(n=>n.remove());close()};
 window.addEventListener("dkAudioSettings",()=>{if(localStorage.getItem("dkThemeAudio")==="off"){if(audio)audio.pause();return}if(document.getElementById("gameDetails").classList.contains("visible")&&game&&url(game.musicUrl)&&(!audio||audio.paused))document.getElementById("dkSound").click()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&audio){audio.pause();el("dkSound").replaceChildren(svg(paths.mute))}});
