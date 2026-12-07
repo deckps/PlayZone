@@ -721,7 +721,7 @@ body:has(#gameDetails.visible) #dkShellAudio{display:none}
 
 </div>
 
-<div class="hero premium-hero"><div class="dk-welcome-panel"><img class="preview-banner dk-welcome-art" alt="Bem-vindo ao Decks" src="decks-welcome.webp"><div class="hero-copy"><p>Seu universo PlayStation em um só lugar.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span></button></div>
+<div class="hero premium-hero"><div class="dk-welcome-panel"><div class="hero-copy"><h1>Bem-vindo ao <span>Deck’s.</span></h1><p>Seu universo PlayStation em um só lugar.</p><div class="dk-welcome-rule"></div><p>Explore, escolha e envie seus jogos diretamente para o PS4, sem complicações.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span></button></div>
 <div class="recent-heading"><h3 id="recentTitle">Novidades</h3><button aria-label="Ver novidades" onclick="dkOpenRecent()"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='PS4';renderCategories();renderGames()"><span>🎮</span>PS4</button><button onclick="showPage('catalog');currentCategory='PS2';renderCategories();renderGames()"><span>🎮</span>PS2</button><button onclick="showPage('catalog');currentCategory='Homebrews';renderCategories();renderGames()"><span>⚒</span>Homebrews</button><button onclick="showPage('catalog');currentCategory='Aplicativos';renderCategories();renderGames()"><span>▦</span>Aplicativos</button><button onclick="showPage('catalog');currentCategory='Temas';renderCategories();renderGames()"><span>▣</span>Temas</button></div>
 </div><!-- CATALOGO -->
 
@@ -1028,7 +1028,7 @@ nav button.active{background:linear-gradient(#6e6e6e,#4a4a4a)!important;border-c
 const svg=(id)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#'+id+'"/></svg>';
 const defs=document.querySelector('svg defs')||document.querySelector('svg:has(symbol)');
 const palette=document.createElementNS('http://www.w3.org/2000/svg','symbol');palette.id='dkPalette';palette.setAttribute('viewBox','0 0 24 24');palette.innerHTML='<path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8Z"/><circle cx="7" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/>';document.querySelector('symbol#gamepad').parentNode.append(palette);
-const home=el('home'),cat=el('catalog'),head=cat.querySelector('.dk-catalog-head'),homeHead=head.cloneNode(true);homeHead.querySelector('small').removeAttribute('id');home.prepend(homeHead);
+const home=el('home'),cat=el('catalog'),head=cat.querySelector('.dk-catalog-head'),homeHead=head.cloneNode(true);homeHead.querySelector('small').removeAttribute('id');home.prepend(homeHead);const bear=document.createElement("img");bear.src="mascot.svg";bear.alt="Decks";bear.className="dk-mini-bear";homeHead.prepend(bear);
 const menu=document.createElement('div');menu.id='dkGearMenu';menu.hidden=true;menu.innerHTML='<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/></svg><span>Configurações</span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span></button>';document.body.append(menu);
 [head,homeHead].forEach(h=>{const b=h.querySelector('button');b.removeAttribute('onclick');b.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden))}});
 menu.children[0].onclick=()=>{menu.hidden=true;showPage('settings')};menu.children[1].onclick=()=>{menu.hidden=true;showPage('more')};document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.dk-catalog-head button'))menu.hidden=true});
@@ -1452,7 +1452,7 @@ function drawNeonFog(t){
  }
  g.restore();
 }
-function draw(t){if(device.classList.contains('dk-legacy-ps2'))drawPS2(t);else if(device.classList.contains('dk-blue-ps2'))drawBluePS2(t);else drawNeonFog(t)}
+function draw(t){drawNeonFog(t)}
 
 
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let frame=null,last=null,elapsed=0,lastPaint=-32;
@@ -1542,7 +1542,27 @@ body:has(#home.visible){overflow:hidden!important;overscroll-behavior:none}
  if(window.ResizeObserver)new ResizeObserver(schedule).observe(nav);
  art.addEventListener('load',schedule);schedule();
 })();
-</script></body>
+</script><style id="dkApprovedHome">
+#home .recent-heading,#home .recent-games,#home .home-category-title,#home .home-categories,#home #featuredGame{display:none!important}
+#home.visible{display:flex!important;flex-direction:column!important;gap:12px!important}
+#home .dk-catalog-head{flex:0 0 auto!important;gap:8px!important}
+#home .dk-mini-bear{width:34px;height:34px;object-fit:contain;flex:none}
+#home .premium-hero{flex:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:18px!important;min-height:0!important;margin:0!important;padding:0!important}
+#home .premium-hero::before{display:none!important}
+#home .dk-welcome-panel{position:relative!important;padding:clamp(20px,5vh,42px) 18px!important;min-height:0!important;flex:none!important}
+#home .dk-welcome-panel::before{inset:0!important;border-radius:22px!important;background:linear-gradient(145deg,#30223fcc,#160d20e6 58%,#241632cc)!important;border:1px solid #66517e!important;box-shadow:inset 0 1px 2px #ffffff24,0 5px 0 #0b0710,0 8px 20px #0006!important}
+#home .hero-copy h1{font-size:clamp(23px,6.8vw,32px)!important;line-height:1.2;margin:0 0 12px;color:white}
+#home .hero-copy h1 span{color:#b47af5}
+#home .dk-welcome-panel .hero-copy p{font-size:clamp(13px,3.8vw,16px)!important;line-height:1.5!important;margin:8px 0!important;color:#e1d6ed!important}
+.dk-welcome-rule{height:1px;background:linear-gradient(90deg,transparent,#9870c5,transparent);margin:18px 0}
+#home .decks-explore{flex:none!important;min-height:48px!important;border-radius:15px!important}
+body nav{gap:7px!important;background:transparent!important;border:0!important}
+body nav button{border-radius:13px!important;border:1px solid #514064!important;background:linear-gradient(145deg,#30223f,#160d20)!important;box-shadow:inset 0 1px 2px #ffffff22,0 3px 0 #09060d!important}
+body nav button.active{background:linear-gradient(145deg,#61447e,#30223f)!important}
+body,body.dk-static{background:linear-gradient(180deg,#030303,#08030e 32%,#140820 70%,#200d35) fixed!important}
+#dkShellTheme{background:linear-gradient(180deg,#030303,#08030e 32%,#140820 70%,#200d35)!important}
+body.dk-static #dkShellTheme{display:none!important}
+</style></body>
 </html>
 <style id="dkPS2LegacyCleanStyle">#dkShellTheme{background:#090909!important}#dkPS2LegacyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#dkShellTheme .dk-legacy-shade{position:absolute;inset:0;background:#09090912;pointer-events:none}</style><style id="dkExploreWithoutChevron">#home .decks-explore{position:relative!important;justify-content:center!important}#home .decks-explore>svg:first-child{position:absolute;left:12px}#home .decks-explore .action-copy{flex:0 1 auto!important;text-align:center!important;margin:0 36px!important}</style>
 
