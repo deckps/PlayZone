@@ -138,7 +138,21 @@
     "audioLanguages": [],
     "subtitleLanguages": [],
     "screenshots": [],
-    "sourcePage": "https://www.superpsx.com/alien-isolation-ps4-iso/"
+    "sourcePage": "https://www.superpsx.com/alien-isolation-ps4-iso/",
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/034aa29441de7d8cd6e8c07fcece5da7.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/4e849fcdf829fc1201ea4c450d115956.png",
+    "titleLogo": "",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/f2935f21495395717dc98a10447176dd.jpg",
+      "accent": "#005700"
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/f2935f21495395717dc98a10447176dd.jpg"
   },
   {
     "id": "8f22ed6e-1532-4da6-b20f-e701962748ea",
