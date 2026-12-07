@@ -6,8 +6,8 @@
 
     <application
         android:label="Decks"
-        android:icon="@drawable/decks_dk_icon"
-        android:roundIcon="@drawable/decks_dk_icon"
+        android:icon="@drawable/decks_adaptive_icon"
+        android:roundIcon="@drawable/decks_adaptive_icon"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="false"
         android:usesCleartextTraffic="true"
