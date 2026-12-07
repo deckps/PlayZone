@@ -1659,4 +1659,16 @@ body #catalog:not(.dk-themes) #gameGrid .cover-box,#home .recent-games .cover-bo
 #gameGrid .cover-box img,#home .recent-games .cover-box img{width:100%!important;height:100%!important;object-fit:cover!important}
 body,body.dk-static,#dkShellTheme{background:linear-gradient(180deg,#030303,#08030e 32%,#140820 70%,#200d35)!important}
 body.dk-static #dkShellTheme{display:none!important}
+</style><style id="dkStaticAndCompactFix">
+html{background:#08050d!important}
+body.dk-static{background:linear-gradient(180deg,#050406 0%,#10091a 55%,#251338 100%) fixed no-repeat!important;background-size:100% 100vh!important}
+body.dk-static #dkShellTheme,body.dk-static #dkPS2LegacyCanvas,body.dk-static #dkRemoteLayer{display:none!important}
+body.dk-static .screen,body.dk-static #home,body.dk-static #catalog,body.dk-static #settings,body.dk-static #console,body.dk-static #ftp{background:transparent!important}
+#settings .panel input:checked,#dkSettings input:checked{background:#8653c6!important}
+#catalog #homebrewSections{display:flex;flex-direction:column;gap:8px;min-height:0!important;height:auto!important}
+#catalog #homebrewSections[hidden]{display:none!important}
+#catalog #homebrewSections>*{min-height:0!important;height:auto!important;flex:0 0 auto!important;margin:0!important;padding:6px 0!important}
+#catalog #homebrewSections .hb-section,#catalog #homebrewSections .hb-track,#catalog #homebrewSections .hb-empty{min-height:0!important;height:auto!important;flex:0 0 auto!important}
+#catalog #homebrewSections .hb-empty{padding:12px 0!important;margin:0!important}
+#catalog #homebrewSections .catalog-heading{margin:6px 0!important}
 </style>
