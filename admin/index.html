@@ -18,6 +18,16 @@ async function dkFindSourcePage(game){
  }catch(e){return ""}finally{clearTimeout(timer)}
 }
 function dkFileCusa(v){const m=String(v||'').trim().match(/^(?:CUSA\s*)?(\d{5})$/i);return m?'CUSA'+m[1]:''}
+function dkEditionRecords(g){
+ const map=new Map(),primary=dkFileCusa(g?.cusa);
+ const keys=['region','size','dubPtBr','subPtBr','interfacePtBr','baseVersion','updateVersion','firmware','audioLanguages','subtitleLanguages'];
+ function add(c,src,overwrite){c=dkFileCusa(c);if(!c)return;const e=map.get(c)||{cusa:c};for(const k of keys)if(Object.prototype.hasOwnProperty.call(src,k)&&src[k]!==undefined&&(overwrite||e[k]===undefined))e[k]=src[k];map.set(c,e)}
+ if(primary)add(primary,g,false);
+ for(const p of (Array.isArray(g?.base)?g.base:[]))if(p)add(p.cusa,p,false);
+ for(const k of ['updates','dlcs'])for(const p of (Array.isArray(g?.[k])?g[k]:[]))if(p)add(p.cusa,{},false);
+ for(const e of (Array.isArray(g?.editions)?g.editions:[]))if(e)add(e.cusa,e,true);
+ return [...map.values()];
+}
 function dkFileKey(raw){const m=String(raw||'').trim().match(/^https:\/\/(?:www\.)?mocha\.my\/share\/([A-Za-z0-9_-]+)\/?(?:[?#].*)?$/i);return m?m[1]:''}
 function dkDuplicateFile(list,cusa,url,skip=-1){const k=dkFileKey(url);return !!k&&list.some((p,i)=>i!==skip&&dkFileCusa(p?.cusa)===dkFileCusa(cusa)&&dkFileKey(p?.directUrl)===k)}
 function dkFileType(k){return {base:'Game Base',updates:'Update',dlcs:'DLC'}[k]||'Arquivo'}
@@ -1200,16 +1210,6 @@ name.textContent=current()?'Jogo de destino: '+(current().name||current().title)
 (function(){
 
 function dkCusa(v){const m=String(v||'').trim().match(/^(?:CUSA\s*)?(\d{5})$/i);return m?'CUSA'+m[1]:''}
-function dkEditionRecords(g){
- const map=new Map(),primary=dkCusa(g?.cusa);
- const keys=['region','size','dubPtBr','subPtBr','interfacePtBr','baseVersion','updateVersion','firmware','audioLanguages','subtitleLanguages'];
- function add(c,src,overwrite){c=dkCusa(c);if(!c)return;const e=map.get(c)||{cusa:c};for(const k of keys)if(Object.prototype.hasOwnProperty.call(src,k)&&src[k]!==undefined&&(overwrite||e[k]===undefined))e[k]=src[k];map.set(c,e)}
- if(primary)add(primary,g,false);
- for(const p of (g?.base||[]))if(p)add(p.cusa,p,false);
- for(const k of ['updates','dlcs'])for(const p of (g?.[k]||[]))if(p)add(p.cusa,{},false);
- for(const e of (g?.editions||[]))if(e)add(e.cusa,e,true);
- return [...map.values()];
-}
 
 function dkSaveEditionRecord(g,c,fields){
  c=dkCusa(c);if(!c)throw Error('CUSA inválido.');
