@@ -193,15 +193,35 @@
       {
         "name": "Game Base",
         "version": "",
-        "firmware": "",
+        "firmware": "5.05+",
         "size": "",
         "cusa": "CUSA00009",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/L-vw8gM01tMhKmqiNfMNpcCCgHY3SxgM"
       }
     ],
-    "updates": [],
-    "dlcs": [],
+    "updates": [
+      {
+        "name": "Game Base",
+        "version": "v1.04",
+        "firmware": "",
+        "size": "1.83 GB",
+        "cusa": "CUSA00009",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/P4vsmywpl6H_095NttqJwKb93n_NbY-i"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "",
+        "size": "4.35 GB",
+        "cusa": "CUSA00009",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/Ah0YkRKgZ7gMR5gM1HjaSxD0tiFONqNd"
+      }
+    ],
     "audioLanguages": [],
     "subtitleLanguages": [],
     "screenshots": [
