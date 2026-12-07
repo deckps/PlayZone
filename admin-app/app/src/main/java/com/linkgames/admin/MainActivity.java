@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
 
     private interface BrowserNavigate {void accept(String raw);}
     // Independent browsing session: never expose the administration JavaScript bridges.
-    private static final String DK_COSMETIC_SCRIPT="(function(){\nif(window.__dkCosmetic){window.__dkCosmetic.scan();return}\nconst sels=[\n'ins.adsbygoogle','[data-ad-slot]','[data-ad-unit]','[data-ad-format]','[data-google-query-id]',\n'[id^=\"google_ads_iframe\"]','[id^=\"div-gpt-ad\"]','[id^=\"taboola-\"]','[class~=\"taboola\"]',\n'[class~=\"ad-container\"]','[class~=\"ads-container\"]','[class~=\"ad-banner\"]','[class~=\"ad-overlay\"]','[class~=\"ad-popup\"]','[class~=\"ads-popup\"]','[class~=\"sticky-ad\"]','[class~=\"floating-ad\"]','[class~=\"push-ad\"]','[class~=\"inpage-push\"]','[class~=\"in-page-push\"]','[class~=\"advertisement\"]','[class~=\"advertising-banner\"]','[class~=\"sponsored-ad\"]','[class~=\"ad-wrapper\"]','[class~=\"ad-unit\"]',\n'iframe[title=\"Advertisement\" i]','iframe[title=\"Publicidade\" i]','iframe[title=\"Anúncio\" i]','iframe[src*=\"doubleclick.net/\"]','iframe[src*=\"googlesyndication.com/\"]','iframe[src*=\"monetag.com/\"]','iframe[src*=\"adsterra.com/\"]'\n].join(',');\nlet pending=false; const hidden=new WeakSet();\nfunction protectedNode(e){\n if(!e||!e.matches||e===document.body||e===document.documentElement||e.matches('main,article,form,nav,header,footer'))return true;\n const security='[data-sitekey],input[type=\"password\"],iframe[src*=\"captcha\" i],iframe[src*=\"challenges.cloudflare.com\" i],iframe[src*=\"turnstile\" i],[id*=\"captcha\" i],[class*=\"captcha\" i]';\n return !!e.closest('form,'+security)||!!e.querySelector(security)||/^(?:verify|verification|verificação|login|sign in|consent|cookies|download file)$/i.test((e.getAttribute('aria-label')||'').trim());\n}\nfunction hide(e){if(protectedNode(e))return false; e.style.setProperty('display','none','important');e.setAttribute('data-dk-ad-hidden','1');hidden.add(e);return true}\nfunction viewport(){const v=window.visualViewport;return {w:v?v.width:innerWidth,h:v?v.height:innerHeight,x:v?v.offsetLeft:0,y:v?v.offsetTop:0}}\nfunction floating(e){\n const s=getComputedStyle(e),r=e.getBoundingClientRect(),v=viewport();\n return (s.position==='fixed'||s.position==='sticky')&&r.width>=110&&r.height>=30&&r.height<=Math.max(v.h,innerHeight)*.95&&r.bottom>v.y&&r.top<v.y+v.h;\n}\nfunction commercial(e){\n const t=(e.innerText||'').trim().slice(0,900);\n const cta=/(?:^|\\n)\\s*(?:open|shop now|buy now|learn more|comprar|saiba mais|ver oferta|abrir)\\s*(?:[→›»]|$)/im.test(t);\n const product=/\\b(?:headset|bluetooth|frete|desconto|oferta|promoção|compre|produto|shopping|shop|sale)\\b|R\\$\\s*\\d/i.test(t);\n const close=!!e.querySelector('[aria-label*=\"close\" i],[aria-label*=\"fechar\" i],[title*=\"close\" i],[title*=\"fechar\" i]')||[...e.querySelectorAll('button,[role=\"button\"],span')].some(n=>/^[×✕✖x]$/i.test((n.textContent||'').trim()));\n return t.length>=20&&t.length<=850&&cta&&product&&(close||!!e.querySelector('img'));\n}\nfunction manualAt(x,y){\n const v=viewport(),px=v.x+x*v.w,py=v.y+y*v.h;\n let e=document.elementFromPoint(px,py);if(!e)return false;\n let fallback=null,commercialCard=null;\n for(let n=e,i=0;n&&i<12;n=n.parentElement,i++){\n  if(protectedNode(n))break;\n  const r=n.getBoundingClientRect();\n  if(r.width<70||r.height<25||r.width>v.w*1.15||r.height>Math.max(v.h,innerHeight)*.95)continue;\n  if(commercial(n))commercialCard=n;\n  if(floating(n)&&!fallback)fallback=n;\n  if(!fallback&&n.matches('iframe'))fallback=n;\n }\n return hide(commercialCard||fallback);\n}\nfunction scan(){pending=false; if(!document.documentElement)return;\n document.querySelectorAll(sels).forEach(e=>{if(!hidden.has(e)||getComputedStyle(e).display!=='none')hide(e)});\n // A floating commercial card explicitly labelled as an advertisement can be hidden\n // without treating ordinary page dialogs or game content as ads.\n for(const e of document.querySelectorAll('div,aside,section,iframe')){\n  if(e.closest('[data-dk-ad-hidden]')&&getComputedStyle(e).display==='none')continue;\n  const s=e.style,cls=String(e.className||''),id=e.id||'';\n  if(!s.position&&!/(ad|push|float|sticky|banner|promo|sponsor)/i.test(cls+' '+id)&&!commercial(e))continue;\n  if(protectedNode(e))continue;\n  const floatParent=(()=>{for(let n=e,i=0;n&&i<8;n=n.parentElement,i++){if(protectedNode(n))break;if(floating(n))return n}return null})();\n  if(!floatParent)continue;\n  if(commercial(e)){hide(commercial(floatParent)?floatParent:e);continue;}\n  if(!floating(e))continue;\n  const label=[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('data-label')].filter(Boolean).join(' ');\n  const text=(e.innerText||'').trim().slice(0,450);\n  if(/^(advertisement|publicidade|anúncio|sponsored|patrocinado)$/i.test(label.trim())||/^(Publicidade|Anúncio|Sponsored|Patrocinado|Advertisement)(\\s|$)/i.test(text)||/(?:^|[-_\\s])(inpage[-_]?push|in[-_]page[-_]push|push[-_]ad|floating[-_]ad|ad[-_]overlay|ad[-_]popup)(?:$|[-_\\s])/i.test(cls+' '+id))hide(e);\n }\n}\nfunction schedule(){if(!pending){pending=true;setTimeout(scan,180)}}\nwindow.__dkCosmetic={scan:schedule,pickAt:manualAt};\nnew MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','id','style','aria-label','title']});schedule();\n})();";
+    private static final String DK_COSMETIC_SCRIPT="(function(){\nif(window.__dkCosmetic){window.__dkCosmetic.scan();return}\nconst sels=[\n'ins.adsbygoogle','[data-ad-slot]','[data-ad-unit]','[data-ad-format]','[data-google-query-id]',\n'[id^=\"google_ads_iframe\"]','[id^=\"div-gpt-ad\"]','[id^=\"taboola-\"]','[class~=\"taboola\"]',\n'[class~=\"ad-container\"]','[class~=\"ads-container\"]','[class~=\"ad-banner\"]','[class~=\"ad-overlay\"]','[class~=\"ad-popup\"]','[class~=\"ads-popup\"]','[class~=\"sticky-ad\"]','[class~=\"floating-ad\"]','[class~=\"push-ad\"]','[class~=\"inpage-push\"]','[class~=\"in-page-push\"]','[class~=\"advertisement\"]','[class~=\"advertising-banner\"]','[class~=\"sponsored-ad\"]','[class~=\"ad-wrapper\"]','[class~=\"ad-unit\"]','[class~=\"popunder-ad\"]','[class~=\"ad-interstitial\"]','[class~=\"ad-sticky\"]','[class~=\"ad-notification\"]','[data-ad-network]','[data-ad-placement]',\n'iframe[title=\"Advertisement\" i]','iframe[title=\"Publicidade\" i]','iframe[title=\"Anúncio\" i]','iframe[src*=\"doubleclick.net/\"]','iframe[src*=\"googlesyndication.com/\"]','iframe[src*=\"monetag.com/\"]','iframe[src*=\"adsterra.com/\"]'\n].join(',');\nlet pending=false; const hidden=new WeakSet();\nfunction protectedNode(e){\n if(!e||!e.matches||e===document.body||e===document.documentElement||e.matches('main,article,form,nav,header,footer'))return true;\n const security='[data-sitekey],input[type=\"password\"],iframe[src*=\"captcha\" i],iframe[src*=\"challenges.cloudflare.com\" i],iframe[src*=\"turnstile\" i],[id*=\"captcha\" i],[class*=\"captcha\" i]';\n return !!e.closest('form,'+security)||!!e.querySelector(security)||/^(?:verify|verification|verificação|login|sign in|consent|cookies|download file)$/i.test((e.getAttribute('aria-label')||'').trim());\n}\nfunction hide(e){if(protectedNode(e))return false; e.style.setProperty('display','none','important');e.setAttribute('data-dk-ad-hidden','1');hidden.add(e);return true}\nfunction viewport(){const v=window.visualViewport;return {w:v?v.width:innerWidth,h:v?v.height:innerHeight,x:v?v.offsetLeft:0,y:v?v.offsetTop:0}}\nfunction floating(e){\n const s=getComputedStyle(e),r=e.getBoundingClientRect(),v=viewport();\n return (s.position==='fixed'||s.position==='sticky')&&r.width>=110&&r.height>=30&&r.height<=Math.max(v.h,innerHeight)*.95&&r.bottom>v.y&&r.top<v.y+v.h;\n}\nfunction commercial(e){\n const t=(e.innerText||'').trim().slice(0,900);\n const cta=/(?:^|\\n)\\s*(?:open|shop now|buy now|learn more|comprar|saiba mais|ver oferta|abrir)\\s*(?:[→›»]|$)/im.test(t);\n const storeLink=!!e.querySelector('a[href*=\"shopee.com\" i],a[href*=\"shp.ee/\" i],a[href*=\"tiktok.com\" i],a[href*=\"temu.com\" i],a[href*=\"aliexpress.com\" i]');\n const product=storeLink||/\\b(?:headset|bluetooth|frete|desconto|oferta|promoção|compre|produto|shopping|shop|sale)\\b|R\\$\\s*\\d/i.test(t);\n const close=!!e.querySelector('[aria-label*=\"close\" i],[aria-label*=\"fechar\" i],[title*=\"close\" i],[title*=\"fechar\" i]')||[...e.querySelectorAll('button,[role=\"button\"],span')].some(n=>/^[×✕✖x]$/i.test((n.textContent||'').trim()));\n return t.length<=850&&((storeLink&&close)||(t.length>=20&&cta&&product&&(close||!!e.querySelector('img'))));\n}\nfunction manualAt(x,y){\n const v=viewport(),px=v.x+x*v.w,py=v.y+y*v.h;\n let e=document.elementFromPoint(px,py);if(!e)return false;\n let fallback=null,commercialCard=null;\n for(let n=e,i=0;n&&i<12;n=n.parentElement,i++){\n  if(protectedNode(n))break;\n  const r=n.getBoundingClientRect();\n  if(r.width<70||r.height<25||r.width>v.w*1.15||r.height>Math.max(v.h,innerHeight)*.95)continue;\n  if(commercial(n))commercialCard=n;\n  if(floating(n)&&!fallback)fallback=n;\n  if(!fallback&&n.matches('iframe'))fallback=n;\n }\n return hide(commercialCard||fallback);\n}\nfunction scan(){pending=false; if(!document.documentElement)return;\n document.querySelectorAll(sels).forEach(e=>{if(!hidden.has(e)||getComputedStyle(e).display!=='none')hide(e)});\n // A floating commercial card explicitly labelled as an advertisement can be hidden\n // without treating ordinary page dialogs or game content as ads.\n for(const e of document.querySelectorAll('div,aside,section,iframe')){\n  if(e.closest('[data-dk-ad-hidden]')&&getComputedStyle(e).display==='none')continue;\n  const s=e.style,cls=String(e.className||''),id=e.id||'';\n  if(!s.position&&!/(ad|push|float|sticky|banner|promo|sponsor)/i.test(cls+' '+id)&&!floating(e)&&!commercial(e))continue;\n  if(protectedNode(e))continue;\n  const floatParent=(()=>{for(let n=e,i=0;n&&i<8;n=n.parentElement,i++){if(protectedNode(n))break;if(floating(n))return n}return null})();\n  if(!floatParent)continue;\n  if(commercial(e)){hide(commercial(floatParent)?floatParent:e);continue;}\n  if(!floating(e))continue;\n  const label=[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('data-label')].filter(Boolean).join(' ');\n  const text=(e.innerText||'').trim().slice(0,450);\n  if(/^(advertisement|publicidade|anúncio|sponsored|patrocinado)$/i.test(label.trim())||/^(Publicidade|Anúncio|Sponsored|Patrocinado|Advertisement)(\\s|$)/i.test(text)||/(?:^|[-_\\s])(inpage[-_]?push|in[-_]page[-_]push|push[-_]ad|floating[-_]ad|ad[-_]overlay|ad[-_]popup)(?:$|[-_\\s])/i.test(cls+' '+id))hide(e);\n }\n}\nfunction schedule(){if(!pending){pending=true;setTimeout(scan,180)}}\nwindow.__dkCosmetic={scan:schedule,pickAt:manualAt};\nnew MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','id','style','aria-label','title','src','href']});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('scroll',schedule,{passive:true});schedule();\n})();";
     private static final String[] DK_AD_DOMAINS={
         "doubleclick.net","googlesyndication.com","googleadservices.com",
         "adservice.google.com","adnxs.com","adsrvr.org","advertising.com",
@@ -45,6 +45,26 @@ public class MainActivity extends Activity {
                 &&!host.equalsIgnoreCase("appassets.androidplatform.net")
                 &&!host.equalsIgnoreCase("appassets.androidplatform.net.");
         }catch(Exception e){return false;}
+    }
+    private boolean dkSourcePage(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);String host=u.getHost(),path=u.getPath();
+            return dkBrowserUrl(raw)&&("superpsx.com".equalsIgnoreCase(host)||"www.superpsx.com".equalsIgnoreCase(host))
+                &&(u.getPort()==-1||u.getPort()==443)&&u.getRawQuery()==null&&path!=null&&!path.isEmpty()&&!path.equals("/")
+                &&!path.toLowerCase(java.util.Locale.ROOT).matches("^/(?:wp-.*|(?:category|tag|author|page)(?:/.*)?)$");
+        }catch(Exception e){return false;}
+    }
+    private boolean dkCommercialRedirect(String host){
+        if(host==null)return false;
+        host=host.toLowerCase(java.util.Locale.ROOT).replaceFirst("\\.$","");
+        String[] domains={"shopee.com.br","shopee.com","shopee.sg","shp.ee","shope.ee","tiktok.com","tiktokv.com","tiktokshop.com","tiktokglobalshop.com","temu.com","temu.to","aliexpress.com","aliexpress.us","shein.com","kwai.com"};
+        for(String d:domains)if(host.equals(d)||host.endsWith("."+d))return true;
+        return false;
+    }
+    private boolean dkPackageTrustedHost(String host){
+        if(host==null)return false;
+        host=host.toLowerCase(java.util.Locale.ROOT);
+        return host.equals("superpsx.com")||host.equals("www.superpsx.com")||host.equals("mocha.my")||host.equals("www.mocha.my");
     }
     private int dkBrowserDp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
     private android.widget.Button dkBrowserButton(String title){
@@ -175,13 +195,13 @@ public class MainActivity extends Activity {
                 else input="https://duckduckgo.com/?q="+Uri.encode(input);
             }
             if(!dkBrowserUrl(input)){info.setText("Somente páginas HTTPS públicas são aceitas.");return;}
-            if(block.get()&&dkAdDomain(Uri.parse(input).getHost())){info.setText("Domínio de publicidade bloqueado.");return;}
+            if(block.get()&&(dkAdDomain(Uri.parse(input).getHost())||(packageTicket>0&&dkCommercialRedirect(Uri.parse(input).getHost())))){info.setText("Domínio de publicidade bloqueado.");return;}
             address.clearFocus();android.view.inputmethod.InputMethodManager keyboard=(android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);if(keyboard!=null)keyboard.hideSoftInputFromWindow(address.getWindowToken(),0);
             page.loadUrl(input);
         };
         page.setWebViewClient(new WebViewClient(){
             private boolean deny(String url){
-                return !dkBrowserUrl(url)||(block.get()&&dkAdDomain(Uri.parse(url).getHost()));
+                return !dkBrowserUrl(url)||(block.get()&&(dkAdDomain(Uri.parse(url).getHost())||(packageTicket>0&&dkCommercialRedirect(Uri.parse(url).getHost()))));
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest request){
                 if(deny(request.getUrl().toString())){if(request.isForMainFrame())info.setText("Navegação bloqueada: publicidade ou endereço não permitido.");return true;}
@@ -191,8 +211,8 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest request){
                 String url=request.getUrl().toString();
                 if(url.startsWith("data:")||url.startsWith("blob:"))return null;
-                if(!dkBrowserUrl(url)||(block.get()&&dkAdDomain(request.getUrl().getHost()))){
-                    if(block.get()&&dkAdDomain(request.getUrl().getHost())){int n=count.incrementAndGet();if(n<=5||n%5==0)runOnUiThread(update);}
+                if(!dkBrowserUrl(url)||(block.get()&&(dkAdDomain(request.getUrl().getHost())||(packageTicket>0&&dkCommercialRedirect(request.getUrl().getHost()))))){
+                    if(block.get()&&(dkAdDomain(request.getUrl().getHost())||(packageTicket>0&&dkCommercialRedirect(request.getUrl().getHost())))){int n=count.incrementAndGet();if(n<=5||n%5==0)runOnUiThread(update);}
                     return new WebResourceResponse("text/plain","UTF-8",204,"No Content",java.util.Collections.emptyMap(),new java.io.ByteArrayInputStream(new byte[0]));
                 }
                 return null;
@@ -241,8 +261,12 @@ public class MainActivity extends Activity {
                         if(closed.get()||pendingPopup[0]!=probe)return;
                         dispose.run();
                         if(!java.util.Objects.equals(origin,page.getUrl()))return;
-                        if(!dkBrowserUrl(target)||(block.get()&&dkAdDomain(Uri.parse(target).getHost()))){
+                        if(!dkBrowserUrl(target)||(block.get()&&(dkAdDomain(Uri.parse(target).getHost())||(packageTicket>0&&dkCommercialRedirect(Uri.parse(target).getHost()))))){
                             info.setText("Nova janela bloqueada: publicidade ou endereço não permitido.");return;
+                        }
+                        if(packageTicket>0&&block.get()&&dkPackageTrustedHost(Uri.parse(target).getHost())){navigate.accept(target);return;}
+                        if(packageTicket>0&&block.get()){
+                            info.setText("Nova aba externa bloqueada. Desative o filtro apenas se precisar abrir um destino legítimo.");return;
                         }
                         popupPrompt[0]=true;
                         android.app.AlertDialog prompt=new android.app.AlertDialog.Builder(MainActivity.this)
@@ -837,7 +861,12 @@ public class MainActivity extends Activity {
             @JavascriptInterface public void open(){runOnUiThread(()->dkOpenBrowser());}
             @JavascriptInterface public void openPackage(String title,int ticket){
                 if(ticket<=0||title==null||title.length()>200)return;
-                String start="https://www.superpsx.com/";
+                openPackageAt(title,"",ticket);
+            }
+            @JavascriptInterface public void openPackageAt(String title,String source,int ticket){
+                if(ticket<=0||title==null||title.length()>200)return;
+                String start=source!=null&&source.length()<=2048&&dkSourcePage(source)?source:
+                    "https://www.superpsx.com/?s="+Uri.encode(title);
                 runOnUiThread(()->dkOpenBrowser(start,0,ticket));
             }
         },"DKIntegratedBrowser");
