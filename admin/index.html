@@ -166,4 +166,20 @@ for(const [key,node] of Object.entries(panels)){tabs.parentElement.insertBefore(
 for(const b of [info,art]){const old=b.onclick;b.onclick=()=>{Object.values(panels).forEach(n=>n.hidden=true);old();};}art.textContent='Artes';
 const original=showTab;let active='home';history.replaceState({adminTab:'home'},'');showTab=function(tab){if(tab!==active){history.pushState({adminTab:tab},'');active=tab;}original(tab);};window.addEventListener('popstate',e=>{active=e.state?.adminTab||'home';original(active);});
 })();
-</script></html>
+</script></html><script>
+(function(){
+const anchor=$('bulkJson');if(!anchor)return;
+const panel=document.createElement('div');
+panel.innerHTML='<h3>Importar metadados externos</h3><p>Use um JSON de publicações WordPress de uma fonte autorizada. Apenas nomes e capas serão aproveitados; nenhum link de download será importado.</p><label>Arquivo JSON de metadados</label><input id="dkExternalMetadata" type="file" accept=".json,application/json"><button type="button" class="secondary" id="dkConvertMetadata">Converter e verificar até 100 jogos</button>';
+anchor.before(panel);
+$('dkConvertMetadata').onclick=async()=>{try{
+const f=$('dkExternalMetadata').files[0];if(!f)throw Error('Selecione um arquivo JSON.');
+if(f.size>10485760)throw Error('Arquivo muito grande.');
+const raw=JSON.parse(await f.text());if(!Array.isArray(raw))throw Error('Esperada uma lista de publicações.');
+const decode=s=>{const d=new DOMParser().parseFromString(String(s||''),'text/html');return d.body.textContent.trim()};
+const rows=raw.slice(0,100).map(p=>{const name=decode(p.title?.rendered||p.name||'');let cover=p.yoast_head_json?.og_image?.[0]?.url||p.cover||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch(e){cover=''}return {name,cover}}).filter(p=>p.name);
+if(!rows.length)throw Error('Nenhum nome encontrado.');
+anchor.value=JSON.stringify(rows,null,2);anchor.dispatchEvent(new Event('input'));$('bulkPreview').click();
+}catch(e){status(e.message)}};
+})();
+</script>
