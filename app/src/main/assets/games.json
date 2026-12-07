@@ -30,8 +30,8 @@
       {
         "name": "Game Base",
         "version": "",
-        "firmware": "",
-        "size": "",
+        "firmware": "5.05+",
+        "size": "1.58",
         "cusa": "CUSA03455",
         "server": "Mocha",
         "directUrl": "https://mocha.my/share/bSyizzvuSvOCEPVrogU6SWR2Ir3B47e3"
