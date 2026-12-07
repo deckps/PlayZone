@@ -108,29 +108,9 @@ main{max-width:760px;padding:14px 12px 100px}main>h1{font-size:25px;font-style:i
 </style><script>
 (function(){const info=$('gameName').parentElement;const layout=document.createElement('div');layout.id='editorLayout';const left=document.createElement('div');const img=document.createElement('img');img.id='editorCover';img.alt='Capa do jogo';const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Editar capa';edit.onclick=()=>document.querySelector('[data-meta=images]').click();left.append(img,edit);const fields=document.createElement('div');fields.id='editorFields';const wide=new Set(['gameName','description','lookupCusa','lookupResult']);const children=Array.from(info.children);for(let i=0;i<children.length;i++){const n=children[i];const f=document.createElement('div');f.className='field';if(n.tagName==='LABEL'&&children[i+1]){const next=children[++i];if(wide.has(next.id))f.classList.add('wide');f.append(n,next)}else{if(wide.has(n.id))f.classList.add('wide');f.append(n)}fields.append(f)}layout.append(left,fields);info.append(layout);function refresh(){const g=current();if(g&&g.cover){img.src=g.cover;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}}const old=loadMeta;loadMeta=function(){old.apply(this,arguments);refresh()};refresh();const actions=document.createElement('div');actions.id='editorActions';$('saveMeta').before(actions);actions.append($('removeGame'),$('saveMeta'));$('removeGame').textContent='Remover jogo';$('saveMeta').textContent='Salvar alterações';})();
 </script><script>
-(function(){
-const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Buscar capa no Orbis Patches';
-$('lookupCusa').after(b);
-b.onclick=()=>{const c=$('cusa').value.trim().toUpperCase();const search=$('dkCoverSearch'),query=$('dkCoverQuery');if(!search||!query)return status('Painel de capas indisponível.');const tab=document.querySelector('[data-meta=images]');if(tab)tab.click();query.value=$('gameName').value.trim()||c;search.click();search.scrollIntoView({block:'center'});};
-})();
+
 </script><script>
-(function(){
-const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Importar dados do Orbis';
-$('lookupCusa').after(b);
-b.onclick=()=>{
-const g=current();if(!g||!sha)return status('Carregue o catálogo e selecione um jogo.');
-const raw=prompt('Cole a URL da página do jogo no Orbis Patches (CUSA).');if(!raw)return;
-let u;try{u=new URL(raw)}catch(e){return status('URL inválida.')}
-if(u.protocol!=='https:'||u.hostname!=='orbispatches.com'||!/^\/CUSA[0-9]{5}\/?$/i.test(u.pathname))return status('Use a página de um CUSA no Orbis Patches.');
-const c=u.pathname.split('/')[1].toUpperCase();
-const region=prompt('Região confirmada na página (deixe vazio para manter a atual):',g.region||'');if(region===null)return;
-const cover=prompt('Cole a URL HTTPS da imagem confirmada na página (opcional):','');if(cover===null)return;
-if(cover){try{if(new URL(cover).protocol!=='https:')throw Error()}catch(e){return status('URL de imagem inválida.');}}
-if(!confirm('Aplicar a '+g.name+'?\nCUSA: '+c+'\nRegião: '+(region||g.region||'Não informada')+'\nCapa: '+(cover||'Manter atual')))return;
-$('cusa').value=c;if(region)$('region').value=region;if(cover)$('cover').value=cover;
-status('Dados preenchidos. Confira e aperte Salvar alterações; depois publique.');
-};
-})();
+
 </script><script>
 (function(){
 const section=document.createElement('section');section.className='page';section.dataset.page='games';section.hidden=true;
@@ -342,7 +322,7 @@ for(const [tab,icon,title,description] of tools){
 (function(){
 const cover=$('cover'), panel=document.createElement('div');
 panel.style.cssText='border:1px solid #454b55;border-radius:10px;padding:10px;margin:8px 0';
-panel.innerHTML='<h3>Capas PS4</h3><input id="dkCoverQuery" placeholder="Nome ou CUSA"><button type="button" id="dkCoverSearch">Buscar no catálogo</button><button type="button" class="secondary" id="dkCoverOfficial">Pesquisar na PlayStation Store</button><label>URL HTTPS da imagem encontrada</label><input id="dkCoverCandidate" type="url"><button type="button" class="secondary" id="dkCoverCheck">Verificar capa</button><div id="dkCoverResults"></div><small>Somente imagens quadradas. Use artes que você tem autorização para reutilizar.</small>';
+panel.innerHTML='<h3>Capas PS4</h3><input id="dkCoverQuery" placeholder="Nome ou CUSA"><button type="button" class="secondary" id="dkCoverOfficial">Pesquisar na PlayStation Store</button><label>URL HTTPS da imagem encontrada</label><input id="dkCoverCandidate" type="url"><button type="button" class="secondary" id="dkCoverCheck">Verificar capa</button><div id="dkCoverResults"></div><small>Somente imagens quadradas. Use artes que você tem autorização para reutilizar.</small>';
 cover.after(panel);
 const out=$('dkCoverResults');let generation=0;
 function candidate(url,name,gameId,run){
@@ -355,9 +335,8 @@ function candidate(url,name,gameId,run){
  row.append(img,label,pick);out.append(row);img.src=url;
 }
 function reset(){generation++;out.replaceChildren();$('dkCoverQuery').value=$('gameName').value||$('cusa').value;$('dkCoverCandidate').value=''}
-$('dkCoverSearch').textContent='Buscar capa quadrada (Orbis Patches)';
-$('dkCoverSearch').onclick=()=>{const g=current(),id=g?.id;if(!id)return status('Selecione um jogo.');if(!window.OrbisCover)return status('Atualize o APK do AdminDK.');const q=$('dkCoverQuery').value.trim()||$('gameName').value.trim()||$('cusa').value.trim();if(!q)return status('Informe o nome ou CUSA.');const explicit=q.match(/^(?:CUSA\s*)?(\d{5})$/i);out.replaceChildren();const run=++generation,btn=$('dkCoverSearch');btn.disabled=true;status('Consultando Orbis Patches...');setTimeout(()=>{try{const ids=explicit?['CUSA'+explicit[1]]:JSON.parse(OrbisCover.findCodes(q));for(const cusa of ids.slice(0,10)){if(run!==generation||current()?.id!==id)break;const url=OrbisCover.search(cusa);if(url)candidate(url,cusa+' — Orbis Patches',id,run);}if(run===generation){if(!out.children.length){out.textContent='Nenhuma capa encontrada. A capa atual foi preservada.';status('Nenhuma capa encontrada. Tente outro nome ou CUSA.');}else status('Consulta concluída. Selecione uma capa quadrada válida.');}}catch(e){status('Falha na consulta: '+e.message)}finally{btn.disabled=false}},50);};
-$('dkCoverOfficial').onclick=()=>{const q=$('dkCoverQuery').value.trim()||$('gameName').value.trim();if(q)window.open('https://store.playstation.com/pt-br/search/'+encodeURIComponent(q),'_blank','noopener,noreferrer')};
+window.dkSearchPlayStation=function(query){const q=String(query||'').trim();if(!q)return status('Selecione um jogo ou informe o nome.');if(q.length>200)return status('Nome muito longo.');if(window.DKPlayStationStore){DKPlayStationStore.search(q);return}const link=document.createElement('a');link.href='https://store.playstation.com/pt-br/search/'+encodeURIComponent(q);link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove()};
+$('dkCoverOfficial').onclick=()=>window.dkSearchPlayStation($('dkCoverQuery').value.trim()||$('gameName').value.trim());
 $('dkCoverCheck').onclick=()=>{out.replaceChildren();const run=++generation,id=current()?.id;if(!id)return status('Selecione um jogo.');candidate($('dkCoverCandidate').value.trim(),'Capa externa',id,run);if(!out.children.length)out.textContent='Informe uma URL HTTPS válida.'};
 const old=loadMeta;loadMeta=function(){old.apply(this,arguments);reset()};reset();
 })();
@@ -376,8 +355,7 @@ if(v&&l&&d&&visual&&logo&&dynamic){
  const tabs=[['Fundo','visual',visual],['Logo e arte','logo',logo],['Tema','dynamic',dynamic]];
  for(const [name,key,page] of tabs){const bar=document.createElement('div');bar.id='dkPersonalTabs';for(const [label,target] of tabs){const b=document.createElement('button');b.type='button';b.textContent=label;b.classList.toggle('active',target===key);b.onclick=()=>showTab(target);bar.append(b)}page.querySelector('select').after(bar);}
 }
-for(const b of document.querySelectorAll('button')){if(b.textContent.trim()==='Buscar capa na Steam'||b.id==='dkCoverOfficial')b.hidden=true;}
-$('dkCoverSearch').textContent='Buscar capa';
+for(const b of document.querySelectorAll('button')){if(b.textContent.trim()==='Buscar capa na Steam')b.hidden=true;}
 $('dkCoverCandidate').placeholder='URL direta da imagem';
 $('dkCoverCheck').textContent='Verificar URL manual';
 const cover=$('cover');if(cover){const label=cover.previousElementSibling;if(label&&label.tagName==='LABEL')label.textContent='URL da capa atual (editável)';}
@@ -495,7 +473,10 @@ if(logo&&sg){
  const logos=[labelFor('dkLogoUrl'),$('dkLogoUrl'),$('dkArtPreview').parentElement,labelFor('dkZoom'),$('dkZoom'),labelFor('dkX'),$('dkX'),labelFor('dkY'),$('dkY'),$('dkReset'),$('dkUploadLogo')];
  const file=$('dkLogoFile'),fileLabel=file.previousElementSibling;fileLabel.textContent='Imagem local (para capas ou logo)';
  const fileBox=make('div');fileBox.append(fileLabel,file);
- const select=subTabs(logo,[['covers','Capas',home],['logos','Logo',logos],['search','SteamGridDB',[sg]]]);
+ const official=btn('Pesquisar na PlayStation Store',()=>{const g=current();window.dkSearchPlayStation(g?.name||g?.title||'')});official.type='button';
+const officialTip=make('small',{},'Abre a loja oficial no navegador. Cole a URL da imagem quadrada ou envie a capa pela galeria.');
+home[1].append(official,officialTip);
+const select=subTabs(logo,[['covers','Capas',home],['logos','Logo',logos],['search','SteamGridDB',[sg]]]);
  const bar=logo.querySelector('.dk-admin-tabs');bar.after(fileBox);fileBox.className='dk-art-file';[...bar.children].forEach((b,i)=>{const prev=b.onclick;b.onclick=()=>{prev();fileBox.hidden=i===2}});select('covers');
 }
 const dyn=$('dynamicThemeEditor');
@@ -1374,7 +1355,7 @@ const editions=[...editionMap.values()],cusa=editions[0]?.cusa||'',region=editio
 const convert=$('dkConvertMetadata'),old=convert.onclick;convert.onclick=async function(){await old.apply(this,arguments);if(bulk.value.trim())pick(false)};pick(false);
  }
 }
-for(const b of main.querySelectorAll('button'))if(['Buscar capa na Steam','Editar capa','Buscar capa no Orbis Patches'].includes(b.textContent.trim()))b.hidden=true;
+for(const b of main.querySelectorAll('button'))if(['Buscar capa na Steam','Editar capa'].includes(b.textContent.trim()))b.hidden=true;
 enforce('home');
 })();
 </script>

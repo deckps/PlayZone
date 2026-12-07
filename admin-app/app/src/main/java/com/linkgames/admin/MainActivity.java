@@ -495,12 +495,18 @@ public class MainActivity extends Activity {
         }, "CollectionBrowser");
 
         w.addJavascriptInterface(new Object() {
-            @JavascriptInterface public void open(String url) {
-                Uri u = Uri.parse(url);
-                if (!"https".equals(u.getScheme()) || !"orbispatches.com".equals(u.getHost())) return;
-                runOnUiThread(() -> { try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, u)); } catch (android.content.ActivityNotFoundException e) { android.widget.Toast.makeText(MainActivity.this, "Navegador indisponível", android.widget.Toast.LENGTH_SHORT).show(); } });
+            @JavascriptInterface public void search(String query) {
+                if (query == null || query.trim().isEmpty() || query.length() > 200) return;
+                Uri u = Uri.parse("https://store.playstation.com/pt-br/search/" + Uri.encode(query.trim()));
+                runOnUiThread(() -> {
+                    try {
+                        startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, u));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        android.widget.Toast.makeText(MainActivity.this, "Navegador indisponível", android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
-        }, "OrbisBrowser");
+        }, "DKPlayStationStore");
 
         w.addJavascriptInterface(new Object() {
             @JavascriptInterface public String search(String title) {
@@ -525,50 +531,7 @@ public class MainActivity extends Activity {
             }
         }, "SteamCover");
 
-        w.addJavascriptInterface(new Object() {
-            @JavascriptInterface public String search(String cusa) {
-                if (cusa == null) return "";
-                cusa = cusa.trim().toUpperCase(java.util.Locale.ROOT);
-                if (!cusa.matches("CUSA[0-9]{5}")) return "";
-                java.net.HttpURLConnection c = null;
-                try {
-                    c = (java.net.HttpURLConnection) new java.net.URL("https://orbispatches.com/" + cusa).openConnection();
-                    c.setConnectTimeout(10000); c.setReadTimeout(10000);
-                    c.setRequestProperty("User-Agent", "Mozilla/5.0");
-                    try (java.io.InputStream in = c.getInputStream(); java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream()) {
-                        byte[] buf = new byte[4096]; int n;
-                        while ((n = in.read(buf)) != -1) {
-                            b.write(buf, 0, n);
-                            if (b.size() > 2000000) return "";
-                        }
-                        java.util.regex.Matcher m = java.util.regex.Pattern.compile("https://cdn\\.orbispatches\\.com/titles/" + cusa + "_[a-fA-F0-9]{64}/").matcher(b.toString("UTF-8"));
-                        if (m.find()) return m.group() + "icon0.webp";
-                    }
-                } catch (Exception e) { return ""; }
-                finally { if (c != null) c.disconnect(); }
-                return "";
-            }
-        
-            @JavascriptInterface public String findCodes(String name) {
-                org.json.JSONArray out = new org.json.JSONArray();
-                if (name == null || name.trim().isEmpty()) return out.toString();
-                java.net.HttpURLConnection c = null;
-                try {
-                    c = (java.net.HttpURLConnection) new java.net.URL("https://orbispatches.com/search?q="+java.net.URLEncoder.encode(name.trim(),"UTF-8")+"&p=1").openConnection();
-                    c.setConnectTimeout(10000); c.setReadTimeout(10000);
-                    c.setRequestProperty("User-Agent","Mozilla/5.0");
-                    try (java.io.InputStream in=c.getInputStream(); java.io.ByteArrayOutputStream b=new java.io.ByteArrayOutputStream()) {
-                        byte[] buf=new byte[4096]; int n;
-                        while((n=in.read(buf))!=-1){b.write(buf,0,n);if(b.size()>2000000)return out.toString();}
-                        java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?i)(?:href\\s*=\\s*[\"'](?:https://orbispatches\\.com)?/)(CUSA[0-9]{5})(?:[/?#\"'])").matcher(b.toString("UTF-8"));
-                        java.util.Set<String> seen=new java.util.LinkedHashSet<>();
-                        while(m.find() && seen.size()<10)seen.add(m.group(1).toUpperCase(java.util.Locale.ROOT));
-                        for(String code:seen)out.put(code);
-                    }
-                }catch(Exception e){}finally{if(c!=null)c.disconnect();}
-                return out.toString();
-            }
-}, "OrbisCover");
+
 
 
         w.addJavascriptInterface(new Object() {
