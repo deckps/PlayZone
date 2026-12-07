@@ -142,11 +142,11 @@
     "homeCover": "",
     "catalogCover": "https://cdn2.steamgriddb.com/grid/034aa29441de7d8cd6e8c07fcece5da7.jpg",
     "detailCover": "https://cdn2.steamgriddb.com/grid/4e849fcdf829fc1201ea4c450d115956.png",
-    "titleLogo": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/c12eadd7fc1fb5af7f1d3209e0bddda0.png",
     "logoTransform": {
-      "zoom": 100,
-      "x": 0,
-      "y": 0
+      "zoom": 143,
+      "x": -5,
+      "y": 14
     },
     "theme": {
       "background": "https://cdn2.steamgriddb.com/grid/f2935f21495395717dc98a10447176dd.jpg",
