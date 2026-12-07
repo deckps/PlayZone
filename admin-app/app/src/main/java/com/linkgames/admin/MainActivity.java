@@ -816,7 +816,7 @@ public class MainActivity extends Activity {
             @JavascriptInterface public void open(){runOnUiThread(()->dkOpenBrowser());}
             @JavascriptInterface public void openPackage(String title,int ticket){
                 if(ticket<=0||title==null||title.length()>200)return;
-                String start=title.trim().isEmpty()?null:"https://duckduckgo.com/?q="+Uri.encode(title.trim());
+                String start="https://www.superpsx.com/";
                 runOnUiThread(()->dkOpenBrowser(start,0,ticket));
             }
         },"DKIntegratedBrowser");
