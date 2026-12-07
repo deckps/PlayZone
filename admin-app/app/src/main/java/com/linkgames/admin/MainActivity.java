@@ -12,6 +12,292 @@ public class MainActivity extends Activity {
 
     private ValueCallback<Uri[]> picker;
 
+    private interface BrowserNavigate {void accept(String raw);}
+    // Independent browsing session: never expose the administration JavaScript bridges.
+    private static final String DK_COSMETIC_SCRIPT="(function(){\nif(window.__dkCosmetic){window.__dkCosmetic.scan();return}\nconst sels=[\n'ins.adsbygoogle','[data-ad-slot]','[data-ad-unit]','[data-ad-format]','[data-google-query-id]',\n'[id^=\"google_ads_iframe\"]','[id^=\"div-gpt-ad\"]','[id^=\"taboola-\"]','[class~=\"taboola\"]',\n'[class~=\"ad-container\"]','[class~=\"ads-container\"]','[class~=\"ad-banner\"]','[class~=\"ad-overlay\"]','[class~=\"ad-popup\"]','[class~=\"ads-popup\"]','[class~=\"sticky-ad\"]','[class~=\"floating-ad\"]','[class~=\"push-ad\"]','[class~=\"inpage-push\"]','[class~=\"in-page-push\"]','[class~=\"advertisement\"]','[class~=\"advertising-banner\"]','[class~=\"sponsored-ad\"]','[class~=\"ad-wrapper\"]','[class~=\"ad-unit\"]',\n'iframe[title=\"Advertisement\" i]','iframe[title=\"Publicidade\" i]','iframe[title=\"Anúncio\" i]','iframe[src*=\"doubleclick.net/\"]','iframe[src*=\"googlesyndication.com/\"]','iframe[src*=\"monetag.com/\"]','iframe[src*=\"adsterra.com/\"]'\n].join(',');\nlet pending=false, picking=false, deadline=0;\nfunction protectedNode(e){if(!e||!e.matches||e===document.body||e===document.documentElement||e.matches('main,article,form,nav,header,footer'))return true;return !!e.closest('[role=\"dialog\"][aria-modal=\"true\"],form')||!!e.querySelector('iframe[src*=\"captcha\"],iframe[src*=\"challenges.cloudflare.com\"],[data-sitekey],input[type=\"password\"]')}\nfunction hide(e){if(protectedNode(e))return;e.style.setProperty('display','none','important');e.setAttribute('data-dk-ad-hidden','1')}\nfunction floating(e){const s=getComputedStyle(e),r=e.getBoundingClientRect();return (s.position==='fixed'||s.position==='sticky')&&r.width>=120&&r.height>=38&&r.height<=innerHeight*.60&&r.bottom>innerHeight*.35&&r.top<innerHeight}\nfunction scan(){pending=false; if(!document.documentElement)return;\n document.querySelectorAll(sels).forEach(e=>{if(!e.hasAttribute('data-dk-ad-hidden'))hide(e)});\n // A floating commercial card explicitly labelled as an advertisement can be hidden\n // without treating ordinary page dialogs or game content as ads.\n for(const e of document.querySelectorAll('div,aside,section,iframe')){\n  if(e.hasAttribute('data-dk-ad-hidden')||e.closest('[data-dk-ad-hidden]'))continue;\n  const s=e.style,cls=String(e.className||''),id=e.id||'';\n  if(!s.position&&!/(ad|push|float|sticky|banner|promo|sponsor)/i.test(cls+' '+id))continue;\n  if(!floating(e)||protectedNode(e))continue;\n  const label=[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('data-label')].filter(Boolean).join(' ');\n  const text=(e.innerText||'').trim().slice(0,450);\n  if(/^(advertisement|publicidade|anúncio|sponsored|patrocinado)$/i.test(label.trim())||/^(Publicidade|Anúncio|Sponsored|Patrocinado|Advertisement)(\\s|$)/i.test(text)||/(?:^|[-_\\s])(inpage[-_]?push|in[-_]page[-_]push|push[-_]ad|floating[-_]ad|ad[-_]overlay|ad[-_]popup)(?:$|[-_\\s])/i.test(cls+' '+id))hide(e);\n }\n}\nfunction schedule(){if(!pending){pending=true;setTimeout(scan,180)}}\nfunction choose(ev){if(!picking)return;if(Date.now()>deadline){picking=false;return}\n ev.preventDefault();ev.stopImmediatePropagation();picking=false;let e=ev.target;if(!(e instanceof Element))return;\n let target=e,area=null;for(let i=0;e&&i<10&&!protectedNode(e);i++,e=e.parentElement){const r=e.getBoundingClientRect();if(r.width>=80&&r.height>=25&&r.height<innerHeight*.65&&r.width<=innerWidth+4){if(floating(e)){area=e;break}if(!area)area=e}}\n hide(area||target);\n}\ndocument.addEventListener('click',choose,true);\nwindow.__dkCosmetic={scan:schedule,pick(){picking=true;deadline=Date.now()+15000}};\nnew MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','id','style','aria-label','title']});schedule();\n})();";
+    private static final String[] DK_AD_DOMAINS={
+        "doubleclick.net","googlesyndication.com","googleadservices.com",
+        "adservice.google.com","adnxs.com","adsrvr.org","advertising.com",
+        "taboola.com","outbrain.com","popads.net","popcash.net","propellerads.com",
+        "adsterra.com","exoclick.com","adform.net","criteo.com","criteo.net",
+        "pubmatic.com","rubiconproject.com","openx.net","smartadserver.com",
+        "revcontent.com","adroll.com","trafficjunky.net",
+        "monetag.com","ad-maven.com","ad-maven.net","mgid.com","hilltopads.net",
+        "pushground.com","richads.com","zeropark.com","adnium.com","bidvertiser.com"
+    };
+    private boolean dkAdDomain(String host){
+        if(host==null)return false;
+        host=host.toLowerCase(java.util.Locale.ROOT);
+        if(host.endsWith("."))host=host.substring(0,host.length()-1);
+        for(String domain:DK_AD_DOMAINS)if(host.equals(domain)||host.endsWith("."+domain))return true;
+        return false;
+    }
+    private boolean dkBrowserUrl(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);
+            String host=u.getHost();
+            return "https".equalsIgnoreCase(u.getScheme())&&host!=null&&u.getUserInfo()==null
+                &&!host.equalsIgnoreCase("appassets.androidplatform.net")
+                &&!host.equalsIgnoreCase("appassets.androidplatform.net.");
+        }catch(Exception e){return false;}
+    }
+    private int dkBrowserDp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
+    private android.widget.Button dkBrowserButton(String title){
+        android.widget.Button b=new android.widget.Button(this);
+        b.setText(title);b.setAllCaps(false);b.setTextColor(0xfff5efff);b.setTextSize(12);
+        b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(dkBrowserDp(40));b.setMinimumHeight(dkBrowserDp(40));
+        b.setPadding(dkBrowserDp(4),0,dkBrowserDp(4),0);
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xff302341);bg.setCornerRadius(dkBrowserDp(9));bg.setStroke(dkBrowserDp(1),0xff644b83);
+        b.setBackground(bg);return b;
+    }
+    private void dkBrowserCopy(String url){
+        if(!dkBrowserUrl(url)){
+            android.widget.Toast.makeText(this,"Nenhum endereço HTTPS válido para copiar.",android.widget.Toast.LENGTH_SHORT).show();return;
+        }
+        android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+        if(clipboard!=null){clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link",url));android.widget.Toast.makeText(this,"Link copiado.",android.widget.Toast.LENGTH_SHORT).show();}
+    }
+    private void dkDesktopSettings(WebView view,boolean desktop,String mobileAgent){
+        WebSettings settings=view.getSettings();
+        settings.setUserAgentString(desktop
+            ? "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            : mobileAgent);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        settings.setSupportZoom(true);
+        view.setInitialScale(0);
+    }
+    private void dkOpenBrowser(){
+        final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
+        android.widget.LinearLayout root=new android.widget.LinearLayout(this);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
+        android.widget.LinearLayout top=new android.widget.LinearLayout(this);top.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        top.setPadding(dkBrowserDp(9),dkBrowserDp(8),dkBrowserDp(9),dkBrowserDp(5));
+        android.widget.TextView title=new android.widget.TextView(this);title.setText("Navegador AdminDK");title.setTextColor(0xfff5efff);title.setTextSize(17);title.setTypeface(null,android.graphics.Typeface.BOLD);
+        top.addView(title,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+        android.widget.Button desktopMode=dkBrowserButton("PC");desktopMode.setContentDescription("Alternar modo computador ou celular");
+        android.widget.LinearLayout.LayoutParams modeLp=new android.widget.LinearLayout.LayoutParams(dkBrowserDp(46),dkBrowserDp(40));modeLp.rightMargin=dkBrowserDp(6);top.addView(desktopMode,modeLp);
+        android.widget.Button close=dkBrowserButton("Fechar");top.addView(close,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(66),dkBrowserDp(40)));close.setOnClickListener(v->dialog.dismiss());
+        root.addView(top,new android.widget.LinearLayout.LayoutParams(-1,-2));
+
+        android.widget.LinearLayout location=new android.widget.LinearLayout(this);
+        location.setGravity(android.view.Gravity.CENTER_VERTICAL);location.setPadding(dkBrowserDp(9),0,dkBrowserDp(9),dkBrowserDp(5));
+        android.widget.EditText address=new android.widget.EditText(this);
+        address.setSingleLine(true);address.setTextSize(13);address.setTextColor(0xfff5efff);address.setHintTextColor(0xffc6b4d8);
+        address.setHint("URL HTTPS ou pesquisa");address.setSelectAllOnFocus(true);
+        address.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        address.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        android.graphics.drawable.GradientDrawable field=new android.graphics.drawable.GradientDrawable();
+        field.setColor(0xff20182d);field.setCornerRadius(dkBrowserDp(10));field.setStroke(dkBrowserDp(1),0xff644b83);
+        address.setBackground(field);address.setPadding(dkBrowserDp(10),0,dkBrowserDp(10),0);
+        location.addView(address,new android.widget.LinearLayout.LayoutParams(0,dkBrowserDp(45),1));
+        android.widget.Button go=dkBrowserButton("Ir");android.widget.LinearLayout.LayoutParams goLp=new android.widget.LinearLayout.LayoutParams(dkBrowserDp(48),dkBrowserDp(45));goLp.leftMargin=dkBrowserDp(6);location.addView(go,goLp);
+        root.addView(location,new android.widget.LinearLayout.LayoutParams(-1,-2));
+
+        android.widget.LinearLayout controls=new android.widget.LinearLayout(this);
+        controls.setPadding(dkBrowserDp(6),0,dkBrowserDp(6),dkBrowserDp(5));
+        android.widget.Button back=dkBrowserButton("‹"),next=dkBrowserButton("›"),reload=dkBrowserButton("Recarregar"),ads=dkBrowserButton("Anúncios: OFF"),copy=dkBrowserButton("Copiar URL");
+        back.setContentDescription("Voltar");next.setContentDescription("Avançar");
+        for(android.widget.Button b:new android.widget.Button[]{back,next,reload,ads,copy}){
+            android.widget.LinearLayout.LayoutParams lp=new android.widget.LinearLayout.LayoutParams(0,dkBrowserDp(40),(b==back||b==next) ? .55f : b==ads ? 1.65f : 1.25f);
+            lp.setMargins(dkBrowserDp(2),0,dkBrowserDp(2),0);controls.addView(b,lp);
+        }
+        root.addView(controls,new android.widget.LinearLayout.LayoutParams(-1,-2));
+        android.widget.ProgressBar progress=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(100);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xffa66af0));progress.setVisibility(android.view.View.GONE);root.addView(progress,new android.widget.LinearLayout.LayoutParams(-1,dkBrowserDp(3)));
+        android.widget.TextView info=new android.widget.TextView(this);info.setTextSize(11);info.setTextColor(0xffcbb8de);info.setPadding(dkBrowserDp(10),dkBrowserDp(5),dkBrowserDp(10),dkBrowserDp(5));info.setText("Bloqueio ativo. Segure um link para copiá-lo.");
+        android.widget.LinearLayout filterRow=new android.widget.LinearLayout(this);filterRow.setGravity(android.view.Gravity.CENTER_VERTICAL);filterRow.setPadding(dkBrowserDp(6),0,dkBrowserDp(6),dkBrowserDp(4));
+        filterRow.addView(info,new android.widget.LinearLayout.LayoutParams(0,-2,1));android.widget.Button hideAd=dkBrowserButton("Ocultar anúncio");filterRow.addView(hideAd,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(112),dkBrowserDp(36)));root.addView(filterRow,new android.widget.LinearLayout.LayoutParams(-1,-2));
+        final WebView page=new WebView(this);
+        page.setBackgroundColor(0xff100d17);
+        root.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+        WebSettings s=page.getSettings();
+        s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setSupportMultipleWindows(true);s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setGeolocationEnabled(false);s.setMediaPlaybackRequiresUserGesture(true);
+        s.setBuiltInZoomControls(true);s.setDisplayZoomControls(false);s.setSupportZoom(true);
+        s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setSaveFormData(false);
+        final String mobileAgent=s.getUserAgentString();
+        final boolean[] desktop={true};
+        dkDesktopSettings(page,true,mobileAgent);
+        desktopMode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);desktopMode.setText(desktop[0]?"PC":"CEL");if(dkBrowserUrl(page.getUrl()))page.reload();});
+        if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(page,false);
+        final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(true);
+        final java.util.concurrent.atomic.AtomicInteger count=new java.util.concurrent.atomic.AtomicInteger(0);
+        final java.util.concurrent.atomic.AtomicBoolean closed=new java.util.concurrent.atomic.AtomicBoolean(false);
+        Runnable update=()->{
+            if(closed.get())return;
+            back.setEnabled(page.canGoBack());next.setEnabled(page.canGoForward());
+            back.setAlpha(back.isEnabled()?1f:.45f);next.setAlpha(next.isEnabled()?1f:.45f);
+            ads.setText(block.get()?"Bloqueio ON":"Bloqueio OFF");hideAd.setEnabled(block.get());
+            info.setText(block.get()?"Filtro visual ativo • "+count.get()+" requisições bloqueadas.":"Bloqueio desativado nesta sessão.");
+        };
+        BrowserNavigate navigate=raw->{
+            String input=raw==null?"":raw.trim();if(input.isEmpty())return;
+            if(!input.contains("://")){
+                if(input.matches("(?i)^[a-z0-9.-]+\\.[a-z]{2,}(:[0-9]+)?([/?#].*)?$"))input="https://"+input;
+                else input="https://duckduckgo.com/?q="+Uri.encode(input);
+            }
+            if(!dkBrowserUrl(input)){info.setText("Somente páginas HTTPS públicas são aceitas.");return;}
+            if(block.get()&&dkAdDomain(Uri.parse(input).getHost())){info.setText("Domínio de publicidade bloqueado.");return;}
+            address.clearFocus();android.view.inputmethod.InputMethodManager keyboard=(android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);if(keyboard!=null)keyboard.hideSoftInputFromWindow(address.getWindowToken(),0);
+            page.loadUrl(input);
+        };
+        page.setWebViewClient(new WebViewClient(){
+            private boolean deny(String url){
+                return !dkBrowserUrl(url)||(block.get()&&dkAdDomain(Uri.parse(url).getHost()));
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest request){
+                if(deny(request.getUrl().toString())){if(request.isForMainFrame())info.setText("Navegação bloqueada: publicidade ou endereço não permitido.");return true;}
+                return false;
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return deny(url);}
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest request){
+                String url=request.getUrl().toString();
+                if(url.startsWith("data:")||url.startsWith("blob:"))return null;
+                if(!dkBrowserUrl(url)||(block.get()&&dkAdDomain(request.getUrl().getHost()))){
+                    if(block.get()&&dkAdDomain(request.getUrl().getHost())){int n=count.incrementAndGet();if(n<=5||n%5==0)runOnUiThread(update);}
+                    return new WebResourceResponse("text/plain","UTF-8",204,"No Content",java.util.Collections.emptyMap(),new java.io.ByteArrayInputStream(new byte[0]));
+                }
+                return null;
+            }
+            @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap favicon){
+                if(dkBrowserUrl(url)&&!address.hasFocus())address.setText(url);
+                count.set(0);progress.setVisibility(android.view.View.VISIBLE);update.run();
+            }
+            @Override public void onPageCommitVisible(WebView v,String url){if(block.get()&&dkBrowserUrl(url)&&!closed.get())v.evaluateJavascript(DK_COSMETIC_SCRIPT,null);}
+            @Override public void onPageFinished(WebView v,String url){
+                if(block.get()&&dkBrowserUrl(url)&&!closed.get())v.evaluateJavascript(DK_COSMETIC_SCRIPT,null);
+                if(dkBrowserUrl(url)&&!address.hasFocus())address.setText(url);progress.setVisibility(android.view.View.GONE);update.run();
+            }
+            @Override public void onReceivedSslError(WebView v,SslErrorHandler handler,android.net.http.SslError error){handler.cancel();info.setText("Certificado HTTPS inválido. A navegação foi interrompida.");}
+            @Override public void onReceivedError(WebView v,WebResourceRequest request,WebResourceError error){if(request.isForMainFrame()){progress.setVisibility(android.view.View.GONE);info.setText("Não foi possível carregar a página. Confira a URL ou tente novamente.");}}
+        });
+        final android.os.Handler popupHandler=new android.os.Handler(android.os.Looper.getMainLooper());
+        final WebView[] pendingPopup={null};
+        final boolean[] popupPrompt={false};
+        page.setWebChromeClient(new WebChromeClient(){
+            @Override public void onProgressChanged(WebView v,int p){progress.setProgress(p);progress.setVisibility(p>=100?android.view.View.GONE:android.view.View.VISIBLE);}
+            @Override public boolean onCreateWindow(WebView v,boolean isDialog,boolean gesture,android.os.Message result){
+                // Only consider an explicit user gesture. Never allow background pop-ups.
+                if(closed.get()||!gesture||pendingPopup[0]!=null||popupPrompt[0]){
+                    info.setText("Janela automática bloqueada.");return false;
+                }
+                if(result==null||!(result.obj instanceof WebView.WebViewTransport))return false;
+                final String origin=page.getUrl();
+                final WebView probe=new WebView(MainActivity.this);
+                pendingPopup[0]=probe;
+                WebSettings ps=probe.getSettings();
+                ps.setJavaScriptEnabled(false);ps.setDomStorageEnabled(false);
+                ps.setAllowFileAccess(false);ps.setAllowContentAccess(false);
+                ps.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                ps.setSupportMultipleWindows(false);ps.setJavaScriptCanOpenWindowsAutomatically(false);
+                ps.setBlockNetworkLoads(true);
+                if(android.os.Build.VERSION.SDK_INT>=26)ps.setSafeBrowsingEnabled(true);
+                final java.util.concurrent.atomic.AtomicBoolean resolved=new java.util.concurrent.atomic.AtomicBoolean(false);
+                final Runnable dispose=()->{
+                    if(pendingPopup[0]==probe){pendingPopup[0]=null;probe.stopLoading();probe.destroy();}
+                };
+                final BrowserNavigate offer=target->{
+                    if(target==null||target.isEmpty()||"about:blank".equals(target))return;
+                    if(!resolved.compareAndSet(false,true))return;
+                    popupHandler.post(()->{
+                        if(closed.get()||pendingPopup[0]!=probe)return;
+                        dispose.run();
+                        if(!java.util.Objects.equals(origin,page.getUrl()))return;
+                        if(!dkBrowserUrl(target)||(block.get()&&dkAdDomain(Uri.parse(target).getHost()))){
+                            info.setText("Nova janela bloqueada: publicidade ou endereço não permitido.");return;
+                        }
+                        popupPrompt[0]=true;
+                        android.app.AlertDialog prompt=new android.app.AlertDialog.Builder(MainActivity.this)
+                            .setTitle("Abrir nova página?")
+                            .setMessage("Confira o endereço de destino antes de continuar:\n\n"+target)
+                            .setPositiveButton("Abrir nesta aba",(d,k)->{
+                                if(!closed.get()&&java.util.Objects.equals(origin,page.getUrl()))navigate.accept(target);
+                            })
+                            .setNegativeButton("Cancelar",null).create();
+                        prompt.setOnDismissListener(d->popupPrompt[0]=false);
+                        prompt.show();
+                    });
+                };
+                probe.setWebViewClient(new WebViewClient(){
+                    @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){
+                        if(r.isForMainFrame()){
+                            if("GET".equalsIgnoreCase(r.getMethod()))offer.accept(r.getUrl().toString());
+                            else offer.accept("blocked:unsupported-method");
+                        }
+                        return true;
+                    }
+                    @Override public boolean shouldOverrideUrlLoading(WebView w,String u){offer.accept(u);return true;}
+                    @Override public void onPageStarted(WebView w,String u,android.graphics.Bitmap icon){offer.accept(u);}
+                    @Override public void onReceivedError(WebView w,WebResourceRequest r,WebResourceError e){
+                        if(r.isForMainFrame()&&"GET".equalsIgnoreCase(r.getMethod()))offer.accept(r.getUrl().toString());
+                    }
+                    @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
+                        if(r.isForMainFrame()&&"GET".equalsIgnoreCase(r.getMethod()))offer.accept(r.getUrl().toString());
+                        return new WebResourceResponse("text/plain","UTF-8",204,"No Content",java.util.Collections.emptyMap(),new java.io.ByteArrayInputStream(new byte[0]));
+                    }
+                    @Override public void onReceivedSslError(WebView w,SslErrorHandler h,android.net.http.SslError e){h.cancel();}
+                });
+                probe.setWebChromeClient(new WebChromeClient(){
+                    @Override public void onCloseWindow(WebView w){popupHandler.post(dispose);}
+                    @Override public void onPermissionRequest(PermissionRequest r){r.deny();}
+                });
+                try{
+                    ((WebView.WebViewTransport)result.obj).setWebView(probe);
+                    result.sendToTarget();
+                }catch(Exception e){dispose.run();return false;}
+                popupHandler.postDelayed(()->{
+                    if(pendingPopup[0]==probe){resolved.set(true);dispose.run();if(!closed.get())info.setText("Não foi possível identificar um endereço HTTPS para a nova janela.");}
+                },6000);
+                return true;
+            }
+            @Override public void onPermissionRequest(PermissionRequest request){request.deny();}
+            @Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback callback){callback.invoke(origin,false,false);}
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){cb.onReceiveValue(null);return true;}
+        });
+        page.setOnLongClickListener(v->{
+            WebView.HitTestResult hit=page.getHitTestResult();if(hit==null)return false;
+            int type=hit.getType();String link=hit.getExtra();
+            if(type==WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE){
+                android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper(),msg->{
+                    if(closed.get())return true;String u=msg.getData().getString("url");if(dkBrowserUrl(u))new android.app.AlertDialog.Builder(this).setTitle("Link da imagem").setMessage(u).setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(u)).setNegativeButton("Cancelar",null).show();return true;
+                });page.requestFocusNodeHref(handler.obtainMessage());return true;
+            }
+            if(type!=WebView.HitTestResult.SRC_ANCHOR_TYPE||!dkBrowserUrl(link))return false;
+            new android.app.AlertDialog.Builder(this).setTitle("Link encontrado").setMessage(link)
+                .setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(link)).setNegativeButton("Cancelar",null).show();return true;
+        });
+        page.setDownloadListener((url,userAgent,disposition,mime,length)->{
+            if(!dkBrowserUrl(url))return;
+            new android.app.AlertDialog.Builder(this).setTitle("Link de arquivo")
+                .setMessage("Copiar o endereço disponibilizado pelo site? Alguns links expiram ou precisam da sessão autenticada.")
+                .setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(url)).setNegativeButton("Cancelar",null).show();
+        });
+        go.setOnClickListener(v->navigate.accept(address.getText().toString()));
+        address.setOnEditorActionListener((v,action,event)->{if(action==android.view.inputmethod.EditorInfo.IME_ACTION_GO){navigate.accept(address.getText().toString());return true;}return false;});
+        back.setOnClickListener(v->{if(page.canGoBack())page.goBack();});next.setOnClickListener(v->{if(page.canGoForward())page.goForward();});
+        reload.setOnClickListener(v->{if(dkBrowserUrl(page.getUrl()))page.reload();else navigate.accept(address.getText().toString());});
+        ads.setOnClickListener(v->{block.set(!block.get());count.set(0);update.run();if(dkBrowserUrl(page.getUrl()))page.reload();});
+        copy.setOnClickListener(v->dkBrowserCopy(page.getUrl()));
+        hideAd.setOnClickListener(v->{if(!block.get()||!dkBrowserUrl(page.getUrl()))return;page.evaluateJavascript(DK_COSMETIC_SCRIPT+";window.__dkCosmetic&&window.__dkCosmetic.pick();",null);android.widget.Toast.makeText(this,"Toque no anúncio em até 15 segundos. Recarregue para restaurar.",android.widget.Toast.LENGTH_LONG).show();});
+        dialog.setContentView(root);
+        dialog.setOnKeyListener((d,key,event)->{if(key==android.view.KeyEvent.KEYCODE_BACK&&event.getAction()==android.view.KeyEvent.ACTION_UP&&page.canGoBack()){page.goBack();return true;}return false;});
+        dialog.setOnDismissListener(d->{closed.set(true);popupHandler.removeCallbacksAndMessages(null);if(pendingPopup[0]!=null){WebView p=pendingPopup[0];pendingPopup[0]=null;p.stopLoading();p.destroy();}page.stopLoading();root.removeView(page);page.destroy();});
+        dialog.show();
+        if(dialog.getWindow()!=null){dialog.getWindow().setLayout(-1,-1);dialog.getWindow().setStatusBarColor(0xff100d17);dialog.getWindow().setNavigationBarColor(0xff100d17);dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);}
+        root.setFocusableInTouchMode(true);root.requestFocus();update.run();
+        // Start with a local page; no browsing request until the user chooses an address.
+        page.loadDataWithBaseURL(null,"<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='background:#100d17;color:#e5d7f4;font:16px sans-serif;padding:24px'><h2>Navegue com o AdminDK</h2><p>Digite um endereço ou pesquise na barra acima.</p><p>Use Copiar URL ou pressione um link para copiar. Utilize apenas arquivos que voc&ecirc; tem autoriza&ccedil;&atilde;o para acessar.</p></body></html>","text/html","UTF-8",null);
+    }
+
+
     @Override
     protected void onActivityResult(int request, int result,
             android.content.Intent data) {
@@ -30,7 +316,7 @@ public class MainActivity extends Activity {
     public void onCreate(Bundle b) {
         super.onCreate(b);
 
-        getWindow().setFlags(8192, 8192);
+        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
 
         WebView w = new WebView(this);
         setContentView(w);
@@ -234,6 +520,52 @@ public class MainActivity extends Activity {
         }, "SteamCover");
 
         w.addJavascriptInterface(new Object() {
+            @JavascriptInterface public String search(String cusa) {
+                if (cusa == null) return "";
+                cusa = cusa.trim().toUpperCase(java.util.Locale.ROOT);
+                if (!cusa.matches("CUSA[0-9]{5}")) return "";
+                java.net.HttpURLConnection c = null;
+                try {
+                    c = (java.net.HttpURLConnection) new java.net.URL("https://orbispatches.com/" + cusa).openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(10000);
+                    c.setRequestProperty("User-Agent", "Mozilla/5.0");
+                    try (java.io.InputStream in = c.getInputStream(); java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream()) {
+                        byte[] buf = new byte[4096]; int n;
+                        while ((n = in.read(buf)) != -1) {
+                            b.write(buf, 0, n);
+                            if (b.size() > 2000000) return "";
+                        }
+                        java.util.regex.Matcher m = java.util.regex.Pattern.compile("https://cdn\\.orbispatches\\.com/titles/" + cusa + "_[a-fA-F0-9]{64}/").matcher(b.toString("UTF-8"));
+                        if (m.find()) return m.group() + "icon0.webp";
+                    }
+                } catch (Exception e) { return ""; }
+                finally { if (c != null) c.disconnect(); }
+                return "";
+            }
+        
+            @JavascriptInterface public String findCodes(String name) {
+                org.json.JSONArray out = new org.json.JSONArray();
+                if (name == null || name.trim().isEmpty()) return out.toString();
+                java.net.HttpURLConnection c = null;
+                try {
+                    c = (java.net.HttpURLConnection) new java.net.URL("https://orbispatches.com/search?q="+java.net.URLEncoder.encode(name.trim(),"UTF-8")+"&p=1").openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(10000);
+                    c.setRequestProperty("User-Agent","Mozilla/5.0");
+                    try (java.io.InputStream in=c.getInputStream(); java.io.ByteArrayOutputStream b=new java.io.ByteArrayOutputStream()) {
+                        byte[] buf=new byte[4096]; int n;
+                        while((n=in.read(buf))!=-1){b.write(buf,0,n);if(b.size()>2000000)return out.toString();}
+                        java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?i)(?:href\\s*=\\s*[\"'](?:https://orbispatches\\.com)?/)(CUSA[0-9]{5})(?:[/?#\"'])").matcher(b.toString("UTF-8"));
+                        java.util.Set<String> seen=new java.util.LinkedHashSet<>();
+                        while(m.find() && seen.size()<10)seen.add(m.group(1).toUpperCase(java.util.Locale.ROOT));
+                        for(String code:seen)out.put(code);
+                    }
+                }catch(Exception e){}finally{if(c!=null)c.disconnect();}
+                return out.toString();
+            }
+}, "OrbisCover");
+
+
+        w.addJavascriptInterface(new Object() {
             @JavascriptInterface public void open(String url) {
                 Uri u=Uri.parse(url);
                 if(!"https".equals(u.getScheme()) || u.getHost()==null) return;
@@ -244,6 +576,9 @@ public class MainActivity extends Activity {
                     page.getSettings().setDomStorageEnabled(true);
                     page.getSettings().setAllowFileAccess(false);
                     page.getSettings().setAllowContentAccess(false);
+                    page.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                    final String mobileAgent=page.getSettings().getUserAgentString();
+                    final boolean[] desktop={true};dkDesktopSettings(page,true,mobileAgent);
                     page.setWebViewClient(new WebViewClient(){
                         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req){
                             return !"https".equals(req.getUrl().getScheme()) || !u.getHost().equals(req.getUrl().getHost());
@@ -252,8 +587,15 @@ public class MainActivity extends Activity {
                     android.widget.LinearLayout layout=new android.widget.LinearLayout(MainActivity.this);
                     layout.setOrientation(1);
                     android.widget.Button read=new android.widget.Button(MainActivity.this);
-                    read.setText("Ler informações da página");
-                    layout.addView(read);
+                    read.setText("Ler edição visível");
+                    android.widget.LinearLayout bar=new android.widget.LinearLayout(MainActivity.this);
+                    android.widget.Button mode=dkBrowserButton("PC"),close=dkBrowserButton("Fechar");
+                    mode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);mode.setText(desktop[0]?"PC":"CEL");page.reload();});
+                    close.setOnClickListener(v->d.dismiss());
+                    bar.addView(read,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+                    bar.addView(mode,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(48),-2));
+                    bar.addView(close,new android.widget.LinearLayout.LayoutParams(dkBrowserDp(70),-2));
+                    layout.addView(bar);
                     layout.addView(page,new android.widget.LinearLayout.LayoutParams(-1,0,1));
                     read.setOnClickListener(v->page.evaluateJavascript("document.body ? document.body.innerText.slice(0,50000) : ''", result->{
                         try {
@@ -267,6 +609,199 @@ public class MainActivity extends Activity {
                 });
             }
         }, "MetadataBrowser");
+
+
+        w.addJavascriptInterface(new Object() {
+            private org.json.JSONArray request(String key,String path) throws Exception {
+                if(key==null||!key.matches("[A-Za-z0-9_-]{8,256}"))throw new Exception("Chave SteamGridDB inválida.");
+                java.net.HttpURLConnection c=null;
+                try{
+                    c=(java.net.HttpURLConnection)new java.net.URL("https://www.steamgriddb.com/api/v2/"+path).openConnection();
+                    c.setInstanceFollowRedirects(false);c.setConnectTimeout(9000);c.setReadTimeout(12000);
+                    c.setRequestProperty("Authorization","Bearer "+key);c.setRequestProperty("Accept","application/json");
+                    int code=c.getResponseCode();
+                    if(code==401||code==403)throw new Exception("Chave SteamGridDB recusada.");
+                    if(code==429)throw new Exception("Limite de consultas atingido.");
+                    if(code!=200)throw new Exception("SteamGridDB HTTP "+code);
+                    try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream b=new java.io.ByteArrayOutputStream()){
+                        byte[] buf=new byte[4096];int count;while((count=in.read(buf))!=-1){b.write(buf,0,count);if(b.size()>3000000)throw new Exception("Resposta muito grande.");}
+                        org.json.JSONArray data=new org.json.JSONObject(b.toString("UTF-8")).optJSONArray("data");return data==null?new org.json.JSONArray():data;
+                    }
+                }finally{if(c!=null)c.disconnect();}
+            }
+            private String error(Exception e){try{return new org.json.JSONObject().put("error",e.getMessage()==null?"Falha na consulta SteamGridDB":e.getMessage()).toString();}catch(Exception ignored){return "{\"error\":\"Falha na consulta\"}";}}
+            @JavascriptInterface public String search(String key,String name){
+                try{
+                    if(name==null||name.trim().isEmpty()||name.length()>200)return "[]";
+                    org.json.JSONArray rows=request(key,"search/autocomplete/"+java.net.URLEncoder.encode(name.trim(),"UTF-8").replace("+","%20")),out=new org.json.JSONArray();
+                    for(int i=0;i<Math.min(20,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g!=null&&g.optLong("id")>0)out.put(new org.json.JSONObject().put("id",g.optLong("id")).put("name",g.optString("name")));}
+                    return out.toString();
+                }catch(Exception e){return error(e);}
+            }
+            @JavascriptInterface public String art(String key,String id,String kind){
+                try{
+                    if(id==null||!id.matches("[0-9]{1,12}"))return "[]";String path;
+                    if("logo".equals(kind))path="logos/game/"+id+"?types=static&mimes=image%2Fpng&nsfw=false&humor=false";
+                    else if("home".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
+                    else if("catalog".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
+                    else if("detail".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
+                    else if("background".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
+                    else return "[]";
+                    org.json.JSONArray rows=request(key,path),out=new org.json.JSONArray();
+                    boolean alternative=false;
+                    for(int i=0;i<Math.min(40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;if("background".equals(kind)&&(g.optInt("width")!=600||g.optInt("height")!=900))continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
+                    return out.toString();
+                }catch(Exception e){return error(e);}
+            }
+
+            private final java.util.concurrent.ExecutorService backgroundPool=java.util.concurrent.Executors.newSingleThreadExecutor();
+            private void sendBackground(int ticket,String phase,String result){
+                String call="window.dkBackgroundResults&&window.dkBackgroundResults("+ticket+","+org.json.JSONObject.quote(phase)+","+org.json.JSONObject.quote(result)+")";
+                runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(call,null);});
+            }
+            @JavascriptInterface public void backgroundSearch(String key,String name,int ticket){
+                backgroundPool.execute(()->sendBackground(ticket,"games",search(key,name)));
+            }
+            @JavascriptInterface public void backgroundArt(String key,String id,int ticket){
+                backgroundPool.execute(()->sendBackground(ticket,"art",art(key,id,"background")));
+            }
+        }, "SteamGridArt");
+
+
+        w.addJavascriptInterface(new Object() {
+            private final java.util.concurrent.ExecutorService pool =
+                java.util.concurrent.Executors.newFixedThreadPool(2);
+
+            private org.json.JSONObject getJson(String address) throws Exception {
+                java.net.HttpURLConnection c=null;
+                try {
+                    c=(java.net.HttpURLConnection)new java.net.URL(address).openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(8000);c.setReadTimeout(10000);
+                    c.setRequestProperty("Accept","application/json");
+                    c.setRequestProperty("User-Agent","AdminDK/1.0 (soundtrack search)");
+                    int code=c.getResponseCode();
+                    if(code!=200)throw new java.io.IOException("HTTP "+code);
+                    try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream b=new java.io.ByteArrayOutputStream()){
+                        byte[] buf=new byte[4096];int count;
+                        while((count=in.read(buf))!=-1){b.write(buf,0,count);if(b.size()>2000000)throw new java.io.IOException("Resposta muito grande");}
+                        return new org.json.JSONObject(b.toString("UTF-8"));
+                    }
+                }finally{if(c!=null)c.disconnect();}
+            }
+            private boolean https(String u) {
+                try{java.net.URI x=new java.net.URI(u);return "https".equalsIgnoreCase(x.getScheme())&&x.getHost()!=null&&x.getUserInfo()==null;}catch(Exception e){return false;}
+            }
+            private void emit(int request,String provider,org.json.JSONArray rows,String error) {
+                try {
+                    String json=new org.json.JSONObject().put("items",rows).put("error",error).toString();
+                    String code="window.dkMusicResults&&window.dkMusicResults("+request+","+org.json.JSONObject.quote(provider)+","+org.json.JSONObject.quote(json)+")";
+                    runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(code,null);});
+                }catch(Exception ignored){}
+            }
+            @JavascriptInterface public void search(String query,int request) {
+                if(query==null||query.trim().isEmpty()||query.length()>180)return;
+                final String q=query.trim();
+                pool.execute(()->{
+                    org.json.JSONArray out=new org.json.JSONArray();String err="";
+                    try {
+                        String term=java.net.URLEncoder.encode(q,"UTF-8");
+                        org.json.JSONArray a=getJson("https://api.openverse.org/v1/audio/?q="+term+"&category=music&license=cc0,pdm&page_size=20").optJSONArray("results");
+                        if(a!=null)for(int i=0;i<Math.min(a.length(),20);i++){
+                            org.json.JSONObject x=a.optJSONObject(i);if(x==null)continue;
+                            String license=x.optString("license"),url=x.optString("url"),page=x.optString("foreign_landing_url");
+                            if(!("cc0".equals(license)||"pdm".equals(license))||!https(url)||!https(page)||x.optBoolean("mature",false))continue;
+                            out.put(new org.json.JSONObject().put("title",x.optString("title","Sem título")).put("creator",x.optString("creator","")).put("url",url).put("page",page).put("license",license).put("source",x.optString("source","Openverse")));
+                        }
+                    }catch(Exception e){err="Openverse indisponível: "+(e.getMessage()==null?"falha de conexão":e.getMessage());}
+                    emit(request,"open",out,err);
+                });
+                pool.execute(()->{
+                    org.json.JSONArray out=new org.json.JSONArray();String err="";
+                    try {
+                        String term=java.net.URLEncoder.encode(q,"UTF-8");
+                        org.json.JSONArray a=getJson("https://ostdb.net/api/v1/soundtracks?q="+term+"&limit=10").optJSONArray("data");
+                        if(a!=null)for(int i=0;i<Math.min(a.length(),10);i++){
+                            org.json.JSONObject x=a.optJSONObject(i);if(x==null)continue;
+                            String url=x.optString("album_link_url","");
+                            if(!https(url))url=x.optString("spotify_url","");
+                            if(!https(url))url=x.optString("apple_music_url","");
+                            if(!https(url))continue;
+                            out.put(new org.json.JSONObject().put("title",x.optString("album_name","Trilha oficial")).put("page",url));
+                        }
+                    }catch(Exception e){err="OSTDB indisponível: "+(e.getMessage()==null?"falha de conexão":e.getMessage());}
+                    emit(request,"official",out,err);
+                });
+            }
+            @JavascriptInterface public void openSource(String url) {
+                if(!https(url))return;
+                runOnUiThread(()->{
+                    try {startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,Uri.parse(url)));}
+                    catch(Exception e){android.widget.Toast.makeText(MainActivity.this,"Não foi possível abrir a fonte",0).show();}
+                });
+            }
+        }, "DKMusicSearch");
+
+
+        w.addJavascriptInterface(new Object(){
+            private final java.util.concurrent.ExecutorService pool=java.util.concurrent.Executors.newSingleThreadExecutor();
+            private org.json.JSONObject get(String path)throws Exception{
+                java.net.HttpURLConnection c=null;
+                try{
+                    c=(java.net.HttpURLConnection)new java.net.URL("https://store.steampowered.com/api/"+path).openConnection();
+                    c.setInstanceFollowRedirects(false);c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setRequestProperty("Accept","application/json");
+                    int code=c.getResponseCode();
+                    if(code!=200)throw new java.io.IOException("Steam HTTP "+code);
+                    try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){
+                        byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>4000000)throw new java.io.IOException("Resposta muito grande");}
+                        return new org.json.JSONObject(out.toString("UTF-8"));
+                    }
+                }finally{if(c!=null)c.disconnect();}
+            }
+            private void send(int id,String kind,org.json.JSONObject data){
+                String call="window.dkSteamMetaResult&&window.dkSteamMetaResult("+id+","+org.json.JSONObject.quote(kind)+","+org.json.JSONObject.quote(data.toString())+")";
+                runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(call,null);});
+            }
+            private void fail(int id,String kind,Exception e){
+                try{send(id,kind,new org.json.JSONObject().put("error",e.getMessage()==null?"Falha na consulta Steam":e.getMessage()));}catch(Exception ignored){}
+            }
+            private boolean https(String url){try{java.net.URI u=new java.net.URI(url);return "https".equals(u.getScheme())&&u.getHost()!=null&&u.getUserInfo()==null;}catch(Exception e){return false;}}
+            @JavascriptInterface public void search(String name,int ticket){
+                if(name==null||name.trim().isEmpty()||name.length()>200)return;
+                pool.execute(()->{
+                    try{
+                        org.json.JSONArray rows=get("storesearch/?term="+java.net.URLEncoder.encode(name.trim(),"UTF-8")+"&l=brazilian&cc=BR").optJSONArray("items"),out=new org.json.JSONArray();
+                        if(rows!=null)for(int i=0;i<Math.min(rows.length(),20);i++){org.json.JSONObject row=rows.optJSONObject(i);if(row==null||row.optLong("id")<=0)continue;out.put(new org.json.JSONObject().put("id",row.optLong("id")).put("name",row.optString("name")));}
+                        send(ticket,"search",new org.json.JSONObject().put("items",out));
+                    }catch(Exception e){fail(ticket,"search",e);}
+                });
+            }
+            @JavascriptInterface public void details(String appId,int ticket){
+                if(appId==null||!appId.matches("[0-9]{1,10}"))return;
+                pool.execute(()->{
+                    try{
+                        org.json.JSONObject wrapper=get("appdetails?appids="+appId+"&l=brazilian&cc=BR").optJSONObject(appId);
+                        if(wrapper==null||!wrapper.optBoolean("success"))throw new Exception("Jogo indisponível na Steam.");
+                        org.json.JSONObject data=wrapper.getJSONObject("data");
+                        if(!"game".equals(data.optString("type")))throw new Exception("Selecione o jogo base, não DLC ou outro conteúdo.");
+                        String desc=android.text.Html.fromHtml(data.optString("short_description"),android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();
+                        String language="PT-BR solicitado";
+                        if(desc.isEmpty()){
+                            org.json.JSONObject fallback=get("appdetails?appids="+appId+"&l=english&cc=BR").optJSONObject(appId);
+                            if(fallback!=null&&fallback.optBoolean("success")){org.json.JSONObject d=fallback.optJSONObject("data");if(d!=null)desc=android.text.Html.fromHtml(d.optString("short_description"),android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();}
+                            language="Inglês (alternativa)";
+                        }
+                        org.json.JSONArray shots=data.optJSONArray("screenshots"),out=new org.json.JSONArray();
+                        if(shots!=null)for(int i=0;i<Math.min(shots.length(),50);i++){org.json.JSONObject s=shots.optJSONObject(i);if(s==null)continue;String full=s.optString("path_full"),thumb=s.optString("path_thumbnail");if(https(full))out.put(new org.json.JSONObject().put("url",full).put("thumb",https(thumb)?thumb:full));}
+                        send(ticket,"details",new org.json.JSONObject().put("name",data.optString("name")).put("description",desc).put("language",language).put("screenshots",out));
+                    }catch(Exception e){fail(ticket,"details",e);}
+                });
+            }
+        },"DKSteamMetadata");
+
+        w.addJavascriptInterface(new Object(){
+            @JavascriptInterface public void open(){runOnUiThread(()->dkOpenBrowser());}
+        },"DKIntegratedBrowser");
 
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
