@@ -1303,7 +1303,7 @@ if(bulk&&external&&external.contains($('dkConvertMetadata'))){
   const a=button('Cadastro em massa',()=>pick(false)),b=button('Metadados externos',()=>pick(true));nav.append(a,b);
   function pick(ext){normal.hidden=ext;meta.hidden=!ext;a.classList.toggle('active',!ext);b.classList.toggle('active',ext)}
   const auto=document.createElement('div');
-auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Apenas nomes e capas de fonte autorizada.</p><label>Lote (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
+auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Nomes, capas e metadados disponíveis de fonte autorizada. Revise antes de publicar.</p><label>Lote (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
 external.prepend(auto);
 $('dkWpFetch').onclick=async()=>{
  const btn=$('dkWpFetch'),msg=$('dkWpStatus'),page=Number($('dkWpPage').value);
@@ -1312,16 +1312,25 @@ $('dkWpFetch').onclick=async()=>{
  btn.disabled=true;msg.textContent='Buscando jogos…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  try{
- const url='https://www.superpsx.com/wp-json/wp/v2/posts?categories=46&per_page=100&orderby=id&order=asc&page='+page+'&_fields=id,title,yoast_head_json.og_image';
+ const url='https://www.superpsx.com/wp-json/wp/v2/posts?categories=46&per_page=100&orderby=id&order=asc&page='+page+'&_fields=id,title,content,yoast_head_json.og_image';
  const res=await fetch(url,{credentials:'omit',signal:controller.signal});
  if(!res.ok)throw Error('Fonte retornou HTTP '+res.status);
  const data=await res.json();if(!Array.isArray(data))throw Error('Resposta inválida.');
  const names=new Set(games.map(g=>String(g.name||g.title||'').trim().toLowerCase()));
  const rows=[];for(const p of data.slice(0,100)){
- const name=new DOMParser().parseFromString(String(p.title?.rendered||''),'text/html').body.textContent.trim();
- if(!name||names.has(name.toLowerCase()))continue;names.add(name.toLowerCase());
- let cover=p.yoast_head_json?.og_image?.[0]?.url||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch{cover=''}
- rows.push({name,cover});
+ const doc=new DOMParser().parseFromString(String(p.content?.rendered||''),'text/html');
+ const fields=new Map();
+ for(const tr of doc.querySelectorAll('tr')){const cells=tr.querySelectorAll('td,th');if(cells.length>=2)fields.set(cells[0].textContent.trim().toLowerCase(),cells[1].textContent.trim())}
+ const title=new DOMParser().parseFromString(String(p.title?.rendered||''),'text/html').body.textContent.trim();
+ const name=title.replace(/\s+PS4$/i,'').trim();
+ if(!name||names.has(name.toLowerCase())||names.has(title.toLowerCase()))continue;names.add(name.toLowerCase());
+ let cover=p.yoast_head_json?.og_image?.[0]?.url||doc.querySelector('img.wp-post-image')?.getAttribute('src')||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch{cover=''}
+ const versionField=fields.get('version')||'';
+ const codes=[...new Set((versionField.match(/\bCUSA\d{5}\b/gi)||[]).map(x=>x.toUpperCase()))];
+ const region=codes.length===1?(versionField.match(/\b(ASIA|USA|EUR|EUROPE|JAPAN)\b/i)||[])[0]||'':'';
+ const overview=[...doc.querySelectorAll('p')].map(x=>x.textContent.trim()).filter(x=>x.length>100&&!/fake pkg|download and installation|follow us|facebook|summary:/i.test(x));
+ const description=overview[0]||'';
+ rows.push({name,cover,category:fields.get('genre')||'',size:fields.get('size')||fields.get('total size')||'',description,cusa:codes.length===1?codes[0]:'',region});
  }
  if(!rows.length){msg.textContent='Nenhum jogo novo neste lote. Escolha outro lote.';return}
  bulk.value=JSON.stringify(rows,null,2);bulk.dispatchEvent(new Event('input'));$('bulkPreview').click();pick(false);
