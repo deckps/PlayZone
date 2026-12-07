@@ -158,8 +158,7 @@ public class MainActivity extends Activity {
         desktopMode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);desktopMode.setText(desktop[0]?"PC":"CEL");if(dkBrowserUrl(page.getUrl()))page.reload();});
         if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(page,false);
-        final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(packageTicket<=0);
-        if(packageTicket>0){ads.setVisibility(android.view.View.GONE);hideAd.setVisibility(android.view.View.GONE);}
+        final java.util.concurrent.atomic.AtomicBoolean block=new java.util.concurrent.atomic.AtomicBoolean(true);
         final java.util.concurrent.atomic.AtomicInteger count=new java.util.concurrent.atomic.AtomicInteger(0);
         final java.util.concurrent.atomic.AtomicBoolean closed=new java.util.concurrent.atomic.AtomicBoolean(false);
         Runnable update=()->{
