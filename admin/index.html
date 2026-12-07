@@ -1,5 +1,13 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdminDK</title><style>*{box-sizing:border-box}body{margin:0;background:#080b12;color:#eef4ff;font:16px system-ui}main{max-width:620px;margin:auto;padding:24px}h1{margin-bottom:4px}span{color:#348cff}section{background:#111b2b;border:1px solid #243653;border-radius:16px;padding:18px;margin:18px 0}label{display:block;margin:12px 0 6px}input,select,button{font:inherit;border-radius:9px;padding:12px;width:100%;margin-bottom:8px}input,select{background:#080f1c;color:white;border:1px solid #354765}button{background:#0069e5;color:white;border:0;cursor:pointer}button.secondary{background:#27364b}small,p{color:#aebed5}article{border-top:1px solid #354765;padding:12px 0;overflow-wrap:anywhere}body{font-size:14px}main{padding:18px 16px 100px}h1{font-size:23px;letter-spacing:1px;margin:12px 0 3px}section{background:#101722;border-color:#202e42;padding:15px;margin:12px 0;border-radius:13px}label{font-size:12px;color:#b9c8dc}input,select,button{padding:11px;font-size:14px}button{font-weight:600}h2{font-size:17px;margin:0 0 12px}nav{position:fixed;bottom:0;left:0;right:0;background:#0c1420;border-top:1px solid #25354b;display:flex;gap:5px;padding:10px 12px max(10px,env(safe-area-inset-bottom));z-index:10}nav button{background:transparent;color:#aebed5;margin:0;font-size:12px}nav button.active{background:#153660;color:#70b5ff}.stats{display:flex;gap:12px}.stats div{flex:1;background:#0a111d;padding:15px;border-radius:10px}.stats strong{display:block;font-size:26px;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.page[hidden]{display:none}#status{position:sticky;bottom:65px;background:#14243a;padding:12px;border-radius:8px;overflow-wrap:anywhere}#status:empty{display:none}#items article button{width:48%;margin-right:2%}#gameList{max-height:240px;overflow:auto}#gameList button{text-align:left;background:#17253a}#gameList button.active{border:1px solid #348cff}</style><main><h1>LINK <span>GAMES</span></h1><small>Administração do catálogo • Edições + Steam</small><section class="page" data-page="home"><h2>Visão geral</h2><div class="stats"><div><strong id="countGames">0</strong>Jogos</div><div><strong id="countPackages">0</strong>Pacotes</div></div><p>Gerencie o catálogo do Deck's.</p></section><section class="page" data-page="home"><h2>Conexão GitHub</h2><label>Token GitHub (Contents: leitura e escrita, apenas este repositório)</label><input id="token" type="password" autocomplete="off"><button id="load">Conectar e carregar catálogo</button><p>O token fica apenas na memória desta página. Não é salvo no catálogo.</p></section><section class="page" data-page="games" hidden><h2>Catálogo</h2><label>Pesquisar jogo</label><input id="search" placeholder="Nome ou CUSA"><label>Disponibilidade</label><select id="availability"><option value="all">Todos</option><option value="yes">Com link Base</option><option value="no">Sem link Base</option></select><select id="game"></select><div id="gameList"></div><h2>Informações do jogo</h2><label>Nome</label><input id="gameName"><label>Categoria</label><input id="category"><label>URL da capa (HTTPS)</label><input id="cover" type="url"><label for="coverFile">Selecionar imagem da galeria</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="coverPreview" alt="Prévia da capa" hidden style="width:110px;border-radius:8px;margin:8px 0"><button id="uploadCover" type="button">Enviar capa selecionada</button><label>Descrição</label><textarea id="description" rows="4"></textarea><label>Código CUSA</label><input id="cusa" placeholder="CUSA12345" maxlength="10"><button id="lookupCusa" type="button" class="secondary">Consultar CUSA</button><p id="lookupResult"></p><label>Região</label><input id="region" placeholder="Ex.: América, Europa"><label>Dublagem PT-BR</label><select id="dub"><option value="">Não informado</option><option value="yes">✅</option><option value="no">❌</option></select><label>Legendas PT-BR</label><select id="sub"><option value="">Não informado</option><option value="yes">✅</option><option value="no">❌</option></select><div id="screensSection"><label>Capturas de tela (uma URL HTTPS por linha)</label><textarea id="screenshots" rows="4" placeholder="https://..."></textarea><div id="screensPreview"></div></div><button id="saveMeta">Salvar informações do jogo</button><button id="removeGame" type="button" style="background:#812b35">Remover jogo do catálogo</button></section><section class="page" data-page="packages" hidden><h2>Arquivos do jogo</h2><p id="selectedGame"></p><label>Conteúdo</label><select id="kind"><option value="base">Jogo base</option><option value="updates">Atualizações</option><option value="dlcs">DLCs</option></select><div id="items"></div><form id="form"><label>Nome do pacote</label><input id="name"><label>Versão</label><input id="version" placeholder="1.00"><label>Tamanho</label><input id="size" placeholder="20 GB"><label>Link autorizado do Mocha</label><input id="url" type="url" required placeholder="https://mocha.my/share/..."><label><input id="authorized" type="checkbox" required style="width:auto"> Tenho autorização para distribuir este arquivo.</label><button>Salvar pacote</button><button type="button" class="secondary" id="clearPackage">Limpar formulário</button></form></section><section class="page" data-page="new" hidden><h2>Cadastrar jogo</h2><label>Nome do jogo</label><input id="newName"><label>Categoria</label><input id="newCategory"><button id="addGame">Adicionar ao catálogo</button></section><section class="page" data-page="home"><button id="publish">Publicar catálogo no GitHub</button></section><p id="status" role="status"></p><nav><button data-tab="home" class="active">Início</button><button data-tab="games">Jogos</button><button data-tab="new">Cadastrar</button><button data-tab="packages">Arquivos</button></nav></main><script>
 const $=x=>document.getElementById(x), endpoint='https://api.github.com/repos/deckps/PlayZone/contents/app/src/main/assets/games.json';let games=[],sha='',editing=-1,busy=false;const status=s=>$('status').textContent=s;function headers(){return {Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json','Content-Type':'application/json'}}function current(){return games.find(g=>String(g.id)===$('game').value)}
+function dkGenrePt(value){
+ const original=String(value||"").trim();
+ const key=original.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘]/g,"'").replace(/[-–—]/g," ").replace(/\s+/g," ").trim();
+ const labels={"survival horror":"Terror de sobrevivência","horror":"Terror","terror":"Terror","action adventure":"Ação e aventura","action":"Ação","adventure":"Aventura","stealth":"Furtividade","platform":"Plataforma","platformer":"Plataforma","puzzle platformer":"Plataforma e quebra-cabeças","first person shooter":"Tiro em primeira pessoa","third person shooter":"Tiro em terceira pessoa","tactical shooter":"Tiro tático","shooter":"Tiro","racing simulation":"Simulação de corrida","racing":"Corrida","sports":"Esportes","sport":"Esportes","turn based strategy":"Estratégia por turnos","strategy":"Estratégia","action rpg":"RPG de ação","action role playing":"RPG de ação","role playing":"RPG","rpg":"RPG","point and click adventure":"Aventura point-and-click","simulation":"Simulação","social simulation":"Simulação social","fighting":"Luta","beat 'em up":"Briga de rua","beat em up":"Briga de rua","hack and slash":"Hack and slash","sandbox":"Mundo aberto (sandbox)","survival":"Sobrevivência","rhythm":"Ritmo","puzzle":"Quebra-cabeças","open world":"Mundo aberto","visual novel":"Romance visual","card game":"Jogo de cartas","music":"Música"};
+ return labels[key]||original;
+}
+function dkGenreLabels(raw){return [...new Set((Array.isArray(raw)?raw:[raw]).flatMap(v=>String(v||"").split(/\s*[•·,;|/]\s*/)).map(dkGenrePt).filter(Boolean))]}
+
 function dkSourcePage(raw){
  try{const u=new URL(String(raw||"").trim());if(u.protocol!=="https:"||!["superpsx.com","www.superpsx.com"].includes(u.hostname)||u.username||u.password||u.port||u.search||u.pathname==="/"||/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname))return "";u.hash="";return u.href}catch(e){return ""}
 }
@@ -754,7 +762,7 @@ refresh();
  const more=btn('Ver mais fundos',()=>render(false));more.id='dkBgMore';more.hidden=true;
  const key=()=>$('sgdkKey')?.value.trim()||'';
  const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}};
- panel.append(make('h3','','Fundo automático • SteamGridDB'),make('small','','Artes verticais sem título, 600 × 900 (2:3), iguais às capas dos detalhes. Escolha o fundo independentemente da capa. Use somente imagens autorizadas.'),make('label','','Nome do jogo'),query,search,btn('Configurar chave SteamGridDB',()=>showTab('settings')),message,gamesBox,results,more);
+ panel.append(make('h3','','Fundo automático • SteamGridDB'),make('small','','Fundos em resolução original, com opções verticais e panorâmicas. Confira o recorte no celular e escolha uma arte sem título. Use somente imagens autorizadas.'),make('label','','Nome do jogo'),query,search,btn('Configurar chave SteamGridDB',()=>showTab('settings')),message,gamesBox,results,more);
  const manualTitle=make('h3','dkBackgroundManualTitle','Fundo manual');
  preview.before(panel,manualTitle);
  const previewBox=make('div','dkBgPreviewBox'),original=make('div'),mobile=make('div'),phone=make('div','dkBgPhone'),cover=make('img','dkBgPhoneCover'),name=make('strong','dkBgPhoneTitle');
@@ -789,7 +797,7 @@ refresh();
   for(let i=visible;i<end;i++){
    const item=rows[i],url=safe(item.url),thumb=safe(item.thumb)||url;if(!url)continue;
    const tile=make('div');tile.className='dk-bg-result';const img=make('img');img.alt='Arte de fundo';img.loading='lazy';
-   const label=make('small','',['Sem título',item.width&&item.height?item.width+' × '+item.height:''].filter(Boolean).join(' · '));
+   const label=make('small','',[item.width>item.height?'Panorâmica · recorte central':'Vertical',item.width&&item.height?item.width+' × '+item.height:'',item.height>=1080?'Alta resolução':''].filter(Boolean).join(' · '));
    const pick=btn('Usar como fundo',()=>{if(current()?.id!==owner)return say('O jogo selecionado mudou. Faça outra busca.');input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));say('Fundo selecionado. Salve a personalização e publique.');previewBox.scrollIntoView({block:'center',behavior:'smooth'})},false);
    pick.disabled=true;img.onload=()=>{pick.disabled=false};img.onerror=()=>{pick.disabled=true;label.textContent='Imagem indisponível'};
    tile.append(img,label,pick);results.append(tile);img.src=thumb;
@@ -808,8 +816,8 @@ refresh();
    if(exact.length===1){const idx=data.indexOf(exact[0]);gamesBox.children[idx].classList.add('active');art(exact[0].id)}
    else say('Escolha o jogo correto para ver os fundos.');
   }else{
-   rows=data.filter(item=>safe(item.url)&&Number(item.width)===600&&Number(item.height)===900);
-   if(!rows.length)return say('Nenhuma arte vertical sem título de 600 × 900 encontrada. Cole uma URL ou envie uma imagem do celular.');
+   rows=data.filter(item=>safe(item.url)&&Number(item.width)>=600&&Number(item.height)>=720).sort((a,b)=>Math.min(b.width,b.height*9/16)-Math.min(a.width,a.height*9/16));
+   if(!rows.length)return say('Nenhum fundo de resolução adequada encontrado. Cole a URL de uma imagem original ou envie uma imagem do celular.');
    render(true);say(rows.length+' artes encontradas. Escolha o fundo que preferir.');
   }
  };
@@ -981,7 +989,7 @@ refresh();
   p('pad',16);p('gap',10);p('platform-gap',12);p('platform-pad',7);p('platform-x',12);p('platform-size',13);p('radius',9);p('min-logo',clamp(vw*.24,90,72,130));p('row-gap',6);p('chip-gap',5);p('chip-y',4);p('chip-x',8);p('panel-radius',12);p('info-x',6);p('info-y',8);p('font',clamp(vw*.029,11,9,12));p('icon',clamp(vw*.04,16,15,20));p('title',clamp(vw*.048,19,15,22));
   const bg=safe(t.background||g.background||g.cover);frame.style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':'none';frame.style.setProperty('--pv-accent',/^#[0-9a-f]{6}$/i.test(t.accent||'')?t.accent:'#a855f7');frame.style.setProperty('--pv-opacity',String(clamp(t.panelOpacity,75,20,100)/100));frame.style.setProperty('--pv-dark',String(clamp(t.darkness,35,0,85)/100));
   const genresRaw=Array.isArray(g.categories)&&g.categories.length?g.categories:g.category;
-  const labels=[...new Set((Array.isArray(genresRaw)?genresRaw:[genresRaw]).flatMap(v=>String(v||'').split(/\s*[•·,;|/]\s*/)).map(v=>v.trim()).filter(Boolean))];
+  const labels=dkGenreLabels(genresRaw);
   const data=[normRegion(e.region),mark(e.dubPtBr),mark(e.subPtBr),e.size||base.size||g.size||'Não informado'];
   const sig=JSON.stringify([g.id,g.name,g.title,g.platform,labels,data]);
   if(sig!==signature){signature=sig;platform.textContent=g.platform||'PS4';fallback.textContent=g.name||g.title||'Título do jogo';genres.replaceChildren(...labels.map(a=>make('span','',a)));genres.hidden=!labels.length;info.replaceChildren();['Região','Dublagem PT-BR','Legendas PT-BR','Tamanho'].forEach((name,i)=>{const row=make('div');row.className='dk-pv-line';const icon=make('span');icon.className='dk-pv-icon';icon.innerHTML='<svg viewBox="0 0 24 24">'+paths[i]+'</svg>';const value=make('b','',data[i]);if(i===1||i===2)value.className=data[i]==='✓'?'yes':data[i]==='×'?'no':'unknown';row.append(icon,make('span','',name),value);info.append(row)})}
@@ -1573,5 +1581,29 @@ refresh();
   if(desc.value.trim()&&desc.value.trim()!==value&&!confirm('Substituir a descrição atual?'))return;
   desc.value=value;desc.dispatchEvent(new Event('input',{bubbles:true}));desc.scrollIntoView({block:'center'});status('Descrição selecionada na loja brasileira. Confira o idioma, salve a seção e publique.');
  };
+})();
+</script>
+
+<script id="dkVisualOpacityControl">
+(function(){
+ const save=$('themeSave'),preview=$('dkBgPhone'),dyn=$('dt_panelOpacity');if(!save||!preview)return;
+ const label=document.createElement('label'),value=document.createElement('span'),range=document.createElement('input'),hint=document.createElement('small');
+ label.htmlFor='dkVisualPanelOpacity';label.textContent='Opacidade do painel do jogo: ';label.append(value);
+ range.type='range';range.id='dkVisualPanelOpacity';range.min='20';range.max='100';range.step='1';
+ hint.textContent='Menos opacidade mostra mais do fundo. O ajuste vale para a ficha deste jogo.';
+ save.before(label,range,hint);
+ const clamp=v=>Math.max(20,Math.min(100,Number(v??75)||75));
+ function paint(){const v=clamp(range.value);value.textContent=v+'%';const panel=preview.querySelector('small');if(panel)panel.style.background='rgba(15,15,18,'+v/100+')'}
+ function load(){range.value=clamp(current()?.theme?.panelOpacity);paint()}
+ range.oninput=paint;
+ const oldLoad=loadMeta;loadMeta=function(){oldLoad.apply(this,arguments);load()};
+ const oldTab=showTab;showTab=function(tab){oldTab.apply(this,arguments);if(tab==='visual')load()};
+ const oldSave=save.onclick;save.onclick=function(){
+  const g=current(),url=$('themeBackground').value.trim(),accent=$('themeAccent').value.trim();
+  if(busy||!g||(url&&!/^https:\/\//i.test(url))||(accent&&!/^#[0-9a-f]{6}$/i.test(accent)))return oldSave.apply(this,arguments);
+  oldSave.apply(this,arguments);g.theme={...(g.theme||{}),panelOpacity:clamp(range.value)};
+  if(dyn){dyn.value=range.value;dyn.dispatchEvent(new Event('input',{bubbles:true}))}
+ };
+ load();
 })();
 </script>

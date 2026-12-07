@@ -38,6 +38,14 @@ function showPage(page) {
     if (page === "transfers") renderHistory();
 }
 
+function dkGenrePt(value){
+ const original=String(value||"").trim();
+ const key=original.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘]/g,"'").replace(/[-–—]/g," ").replace(/\s+/g," ").trim();
+ const labels={"survival horror":"Terror de sobrevivência","horror":"Terror","terror":"Terror","action adventure":"Ação e aventura","action":"Ação","adventure":"Aventura","stealth":"Furtividade","platform":"Plataforma","platformer":"Plataforma","puzzle platformer":"Plataforma e quebra-cabeças","first person shooter":"Tiro em primeira pessoa","third person shooter":"Tiro em terceira pessoa","tactical shooter":"Tiro tático","shooter":"Tiro","racing simulation":"Simulação de corrida","racing":"Corrida","sports":"Esportes","sport":"Esportes","turn based strategy":"Estratégia por turnos","strategy":"Estratégia","action rpg":"RPG de ação","action role playing":"RPG de ação","role playing":"RPG","rpg":"RPG","point and click adventure":"Aventura point-and-click","simulation":"Simulação","social simulation":"Simulação social","fighting":"Luta","beat 'em up":"Briga de rua","beat em up":"Briga de rua","hack and slash":"Hack and slash","sandbox":"Mundo aberto (sandbox)","survival":"Sobrevivência","rhythm":"Ritmo","puzzle":"Quebra-cabeças","open world":"Mundo aberto","visual novel":"Romance visual","card game":"Jogo de cartas","music":"Música"};
+ return labels[key]||original;
+}
+function dkGenreLabels(raw){return [...new Set((Array.isArray(raw)?raw:[raw]).flatMap(v=>String(v||"").split(/\s*[•·,;|/]\s*/)).map(dkGenrePt).filter(Boolean))]}
+
 function normalizeText(value) {
     return String(value || "")
         .normalize("NFD")
@@ -2082,7 +2090,7 @@ const style=document.createElement("style");style.textContent=`
 #gameDetails .detail-content{background:transparent!important}
 `;document.head.append(style);
 const old=openGame;
-openGame=function(g){old.apply(this,arguments);const cat=el("detailCategory"),info=el("detailLanguage");el("detailName").after(cat);const genres=Array.isArray(g.categories)&&g.categories.length?g.categories:g.category;const labels=[...new Set((Array.isArray(genres)?genres:[genres]).flatMap(v=>String(v||"").split(/\s*[•·,;|/]\s*/)).map(v=>v.trim()).filter(Boolean))];cat.replaceChildren(...labels.map(label=>{const chip=document.createElement("span");chip.className="dk-genre-chip";chip.textContent=label;return chip}));cat.hidden=!labels.length;cat.style.setProperty("visibility",labels.length?"visible":"hidden");const badge=el("gameDetails").querySelector(".platform-tag");if(badge&&String(g.platform||"PS4").toUpperCase()==="PS4"){const img=document.createElement("img");img.src="ps4-wordmark.svg";img.alt="PS4";img.onerror=()=>{badge.textContent="PS4"};badge.replaceChildren(img)}const clean=()=>{const row=info.firstElementChild;if(row&&row.textContent.includes("Categoria"))row.remove()};clean();if(!info.dkCategoryObserver){info.dkCategoryObserver=new MutationObserver(clean);info.dkCategoryObserver.observe(info,{childList:true})}};
+openGame=function(g){old.apply(this,arguments);const cat=el("detailCategory"),info=el("detailLanguage");el("detailName").after(cat);const genres=Array.isArray(g.categories)&&g.categories.length?g.categories:g.category;const labels=dkGenreLabels(genres);cat.replaceChildren(...labels.map(label=>{const chip=document.createElement("span");chip.className="dk-genre-chip";chip.textContent=label;return chip}));cat.hidden=!labels.length;cat.style.setProperty("visibility",labels.length?"visible":"hidden");const badge=el("gameDetails").querySelector(".platform-tag");if(badge&&String(g.platform||"PS4").toUpperCase()==="PS4"){const img=document.createElement("img");img.src="ps4-wordmark.svg";img.alt="PS4";img.onerror=()=>{badge.textContent="PS4"};badge.replaceChildren(img)}const clean=()=>{const row=info.firstElementChild;if(row&&row.textContent.includes("Categoria"))row.remove()};clean();if(!info.dkCategoryObserver){info.dkCategoryObserver=new MutationObserver(clean);info.dkCategoryObserver.observe(info,{childList:true})}};
 })();
 
 ;(()=>{const style=document.createElement('style');style.textContent='#gameDetails #detailCategory{color:#fff!important}#gameDetails #detailLanguage .dk-icon{color:#b8b8bd!important}';document.head.append(style);})();

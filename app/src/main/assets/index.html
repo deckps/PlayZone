@@ -1711,3 +1711,14 @@ body #console #consoleConnect.connected{background:linear-gradient(180deg,#23834
 body:not(.dk-remote-home) #home .home-categories button,body:not(.dk-remote-home) #home .decks-explore,body:not(.dk-remote-home) #home .dk-catalog-head button,body:not(.dk-remote-catalog) #catalog .dk-catalog-head button,body:not(.dk-remote-catalog) #catalog #categories button,body:not(.dk-remote-nav) nav button,body #dkGearMenu button,body #ftp .panel button,body #more .full,body #themeDetail .full,body #console .connect-button:not(.connected),body #console #consoleConnect:not(.connected),body #console #dkInstaller{background:linear-gradient(145deg,#242424,#090909)!important;box-shadow:none!important;border-color:#353535!important}
 body:not(.dk-remote-home) #home .decks-explore,body:not(.dk-remote-catalog) #catalog #categories button.selected,body:not(.dk-remote-nav) nav button.active,body #console #consoleConnect:not(.connected),body #console #dkInstaller{border-color:#a48b43!important;color:#e4c477!important}
 </style>
+
+<style id="dkDetailGlassButtonsV2">
+#gameDetails #decksEditions .dk-choices button,#gameDetails #packageTabs button,#gameDetails #gamePackages button.full.red:disabled{
+ background:linear-gradient(180deg,#ffffff15,#0003 39%,#0006 100%),rgba(25,25,28,.58)!important;
+ border-color:#ffffff35!important;
+}
+#gameDetails #decksEditions .dk-choices button.selected,#gameDetails #packageTabs button.selected,#gameDetails #gamePackages .dk-server.selected,#gameDetails #gamePackages button.full.red:not(:disabled){
+ background:linear-gradient(180deg,#ffffff15,#0003 39%,#0006 100%),color-mix(in srgb,var(--accent) 54%,transparent)!important;
+ border-color:color-mix(in srgb,var(--accent) 75%,#777777)!important;
+}
+</style>
