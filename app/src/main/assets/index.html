@@ -747,7 +747,7 @@ oninput="renderGames()">
 
 <!-- CONSOLES -->
 
-<div id="console" class="page"><section><h2>Conectar ao PS4</h2><div class="panel"><div class="console-heading"><div class="connection-title"><svg><use href="#consoleIcon"/></svg>PlayStation 4</div><p id="status" class="status">Desconectado</p></div><label for="ip" class="status">Endereço IP</label><input id="ip" class="console-field" placeholder="192.168.0.10" inputmode="decimal" autocomplete="off" oninput="syncIp(this.value)"><button id="consoleConnect" class="connect-button" onclick="connectPS4()">Conectar</button></div><details class="console-help"><summary>Como conectar</summary><ol class="tutorial"><li>Conecte o celular e o PS4 à mesma rede.</li><li>Abra o PKG Installer no PS4.</li><li>Informe o IP e toque em Conectar.</li></ol></details><div class="warning"><div class="warning-title"><svg><use href="#warningIcon"/></svg>AVISO IMPORTANTE</div><p>Abra o <strong>PKG Installer</strong> no seu PS4 para estabelecer a conexão com o DECK'S.</p><div class="dk-warning-full"><p>Após escolher o jogo e confirmar que o download foi iniciado no PS4, você poderá fechar o PKG Installer normalmente, sem interromper o download.</p></div></div><div class="panel" style="margin-top:16px"><h3>Transferência FTP</h3><p class="status">Envie um PKG do celular ao PS4 pela rede local.</p><button class="connect-button" type="button" onclick="PlayZone.openFtp()">Selecionar arquivo .PKG</button></div></section></div>
+<div id="console" class="page"><section><h2>Conectar ao PS4</h2><div class="panel"><div class="console-heading"><div class="connection-title"><svg><use href="#consoleIcon"/></svg>PlayStation 4</div><p id="status" class="status">Desconectado</p></div><label for="ip" class="status">Endereço IP</label><input id="ip" class="console-field" placeholder="192.168.0.10" inputmode="decimal" autocomplete="off" oninput="syncIp(this.value)"><button id="consoleConnect" class="connect-button" onclick="connectPS4()">Conectar</button></div><details class="console-help"><summary>Como conectar</summary><ol class="tutorial"><li>Conecte o celular e o PS4 à mesma rede.</li><li>Abra o PKG Installer no PS4.</li><li>Informe o IP e toque em Conectar.</li></ol></details><div class="warning"><div class="warning-title"><svg><use href="#warningIcon"/></svg>AVISO IMPORTANTE</div><p>Abra o <strong>PKG Installer</strong> no seu PS4 para estabelecer a conexão com o DECK'S.</p><div class="dk-warning-full"><p>Após escolher o jogo e confirmar que o download foi iniciado no PS4, você poderá fechar o PKG Installer normalmente, sem interromper o download.</p></div></div><div class="dk-download-recommendation"><div class="dk-recommendation-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8z"/></svg>RECOMENDAÇÃO</div><p>Para uma melhor experiência durante o download, recomendamos manter o PKG Installer aberto ou em segundo plano no PS4.</p></div><div class="panel" style="margin-top:16px"><h3>Transferência FTP</h3><p class="status">Envie um PKG do celular ao PS4 pela rede local.</p><button class="connect-button" type="button" onclick="PlayZone.openFtp()">Selecionar arquivo .PKG</button></div></section></div>
 <!-- DOWNLOADS -->
 
 <div id="transfers" class="page">
@@ -1440,14 +1440,14 @@ function createFog(seed){
 function drawNeonFog(t){
  if(!W||!H)return;
  const bg=g.createLinearGradient(0,0,0,H);
- [[0,'#030303'],[.32,'#08030e'],[.70,'#140820'],[1,'#200d35']].forEach(([p,c])=>bg.addColorStop(p,c));
+ [[0,'#0b0b0b'],[.32,'#101010'],[.70,'#131313'],[1,'#101010']].forEach(([p,c])=>bg.addColorStop(p,c));
  g.fillStyle=bg;g.fillRect(0,0,W,H);
  g.save();g.globalCompositeOperation='screen';
  for(let i=0;i<3;i++){
  const y=H*(.48+i*.18+.045*Math.sin(t*.22+i*1.8));
  const x=W*(.5+.18*Math.sin(t*.16+i*2));
  const beam=g.createLinearGradient(0,y-H*.10,0,y+H*.10);
- beam.addColorStop(0,'#8c55db00');beam.addColorStop(.48,'#8c55db16');beam.addColorStop(.53,'#b18aef25');beam.addColorStop(1,'#8c55db00');
+ beam.addColorStop(0,'#b38a3900');beam.addColorStop(.48,'#b38a3912');beam.addColorStop(.53,'#d4af371c');beam.addColorStop(1,'#b38a3900');
  g.fillStyle=beam;g.beginPath();g.moveTo(-W*.2,y-H*.09);g.bezierCurveTo(x,y-H*.20,x,y+H*.10,W*1.2,y-H*.04);g.lineTo(W*1.2,y+H*.09);g.bezierCurveTo(x,y+H*.20,x,y-H*.04,-W*.2,y+H*.06);g.closePath();g.fill();
  }
  g.restore();
@@ -1672,3 +1672,38 @@ body.dk-static .screen,body.dk-static #home,body.dk-static #catalog,body.dk-stat
 #catalog #homebrewSections .hb-empty{padding:12px 0!important;margin:0!important}
 #catalog #homebrewSections .catalog-heading{margin:6px 0!important}
 </style><style id="dkCatalogCoverOnly">body #catalog #gameGrid .game-name,body #catalog #homebrewSections .game-name{display:none!important}</style>
+<style id="dkPremiumBlackGold">
+:root{--dk-gold:#d4af37;--dk-gold-soft:#e4c477;--dk-black:#030303;--dk-background:#101010;--dk-glass:linear-gradient(155deg,#090909,#030303);--dk-glass-edge:#292929;--dk-glass-depth:0 3px 8px #0005}
+html{background:#101010!important}
+body,body.dk-static,#dkShellTheme{background:linear-gradient(180deg,#0b0b0b,#101010 35%,#131313 72%,#101010) fixed!important}
+body.dk-static{background-size:100% 100vh!important}
+#dkShellTheme .dk-legacy-shade{background:transparent!important}
+#home.visible,#catalog.visible,#console.visible,#ftp.visible,#settings.visible,#more.visible{background:transparent!important}
+body:not(.dk-remote-home) #home .dk-welcome-panel::before{background:linear-gradient(145deg,#080808,#030303)!important;border-color:#292929!important;box-shadow:0 4px 10px #0006!important}
+#home .hero-copy h1 span,#home .decks-welcome span,#home .hero h1 span,#home .logo span{color:var(--dk-gold)!important}
+#home .dk-welcome-panel .hero-copy p{color:#e3e3e3!important}
+.dk-welcome-rule{background:linear-gradient(90deg,transparent,#8b7134,transparent)!important}
+#home .dk-welcome-art{filter:grayscale(1) sepia(.75) saturate(1.35) brightness(.82)!important}
+#home .dk-mini-bear,.dk-catalog-head img[src="mascot.svg"]{filter:grayscale(1) sepia(.65) saturate(1.3)!important}
+#dkBoot svg path[fill="#086eae"],.dk-hero-logo path[fill="#086eae"]{fill:var(--dk-gold)!important}
+body:not(.dk-remote-home) #home .home-categories button,body:not(.dk-remote-home) #home .decks-explore,body:not(.dk-remote-home) #home .dk-catalog-head button,body:not(.dk-remote-catalog) #catalog .dk-catalog-head button,body:not(.dk-remote-catalog) #catalog #categories button,body:not(.dk-remote-nav) nav button,body #dkGearMenu button,body #ftp .panel button,body #more .full,body #themeDetail .full,body #console .connect-button:not(.connected),body #console #consoleConnect:not(.connected),body #console #dkInstaller,body #catalogTop,body #catalogSentinel,body #dkThemesBack{
+background:#030303!important;border:1px solid #292929!important;box-shadow:0 2px 5px #0005!important;color:#eee!important}
+body:not(.dk-remote-home) #home .decks-explore,body:not(.dk-remote-catalog) #catalog #categories button.selected,body:not(.dk-remote-nav) nav button.active,body #console #consoleConnect:not(.connected),body #console #dkInstaller,body #catalogTop{color:var(--dk-gold-soft)!important;border-color:#78632e!important}
+body:not(.dk-remote-nav) nav button.active svg,body:not(.dk-remote-home) #home .decks-explore svg,body:not(.dk-remote-catalog) #catalog #categories button.selected svg{color:var(--dk-gold)!important}
+body:not(.dk-remote-nav) nav,body:not(.dk-remote-nav):has(#catalog.visible):not(:has(#gameDetails.visible)) nav{background:#101010ed!important;border-color:#292929!important;box-shadow:none!important}
+body #settings .panel,body #more .panel,body #ftp .panel,body #console .panel,body #console .console-help,body #themeDetail .panel,body #dkGearMenu{background:#080808!important;border-color:#292929!important;box-shadow:0 2px 6px #0005!important}
+body:not(.dk-remote-catalog) #catalog #gameSearch{background-color:#030303!important;border-color:#51462b!important;box-shadow:none!important}
+body:not(.dk-remote-catalog) #catalog #gameSearch:focus{outline-color:var(--dk-gold)!important}
+body:not(.dk-remote-catalog) #catalog #catalogOrder{background:#030303!important;border-color:#292929!important;color:#e4e4e4!important}
+body #console input,body #ftp input{background:#030303!important;border-color:#343434!important}
+body #console input:focus,body #ftp input:focus{border-color:var(--dk-gold)!important}
+body #settings .panel input,body #dkSettings input{background:#343434!important;border-color:#555!important}
+body #settings .panel input:checked,body #dkSettings input:checked{background:var(--dk-gold)!important;border-color:#d4af37!important}
+body #settings .panel input:checked:before,body #dkSettings input:checked:before{background:#111!important}
+body #console #consoleConnect.connected{background:linear-gradient(180deg,#23834b,#15532e)!important;border-color:#40bb71!important;color:white!important}
+.download-progress-bar{background:linear-gradient(90deg,#9b782b,#d4af37)!important}
+#console .dk-download-recommendation{margin-top:12px;padding:15px;border:1px solid #806326;border-radius:12px;background:#201b10;box-sizing:border-box}
+#console .dk-recommendation-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#d4af37}
+#console .dk-recommendation-title svg{width:22px;height:22px;flex:none}
+#console .dk-download-recommendation p{font-size:12px;line-height:1.65;margin:10px 0 0;color:#e8deca}
+</style>
