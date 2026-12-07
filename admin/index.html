@@ -516,7 +516,7 @@ function subTabs(panel,entries){
  const tab=make('div',{className:'dk-admin-tabs'}),groups={};
  for(const [key,name,nodes] of entries){const g=make('div',{hidden:true});g.dataset.adminGroup=key;for(const n of nodes)if(n)g.append(n);groups[key]=g;tab.append(btn(name,()=>select(key)))}
  function select(k){for(const [key,g] of Object.entries(groups))g.hidden=key!==k;[...tab.children].forEach((b,i)=>{b.classList.toggle('active',entries[i][0]===k);b.setAttribute('aria-selected',String(entries[i][0]===k))})}
- panel.querySelector('h3,h2').after(tab,...Object.values(groups));select(entries[0][0]);return select
+ const heading=[...panel.children].find(n=>n.tagName==='H3'||n.tagName==='H2');if(heading)heading.after(tab,...Object.values(groups));else panel.prepend(tab,...Object.values(groups));select(entries[0][0]);return select
 }
 const logo=$('logoEditor'),sg=$('sgdkName')?.closest('section');
 const labelFor=id=>$(id)?.previousElementSibling;
@@ -527,8 +527,9 @@ if(logo&&sg){
  const fileBox=make('div');fileBox.append(fileLabel,file);
  const kinds=['home','catalog','detail'],names={home:'Em destaque · quadrada',catalog:'Catálogo · quadrada',detail:'Detalhes · vertical sem título',logo:'Logo transparente'};
  const sgKind=$('sgdkKind');sgKind.previousElementSibling.hidden=true;sgKind.hidden=true;
- const sgHeading=sg.querySelector('h3'),closeSteam=btn('Fechar busca',()=>{window.dkCloseSteamArtwork();sg.hidden=true});
- const context=make('p',{id:'dkSteamArtContext'});sgHeading.after(context);sg.append(closeSteam);sg.hidden=true;
+ const parkSteam=()=>{window.dkCloseSteamArtwork();sg.hidden=true;logo.append(sg)};
+ const sgHeading=sg.querySelector('h3'),closeSteam=btn('Fechar busca',parkSteam);
+ const context=make('p',{id:'dkSteamArtContext'});sgHeading.after(context);sg.append(closeSteam);sg.hidden=true;logo.append(sg);
  function openSteam(kind,host){
   if(!current())return status('Selecione um jogo.');
   host.append(sg);sg.hidden=false;context.textContent=names[kind];
@@ -543,8 +544,8 @@ if(logo&&sg){
  home.forEach((card,i)=>{const host=make('div',{className:'dk-art-search-host'});card.append(sourceButtons(kinds[i],host,i!==2),host);if(i===2){const note=make('small',{},'Para detalhes sem título, use o SteamGridDB ou envie a imagem pela galeria.');note.style.gridColumn='1/-1';card.append(note)}});
  const logoHost=make('div',{className:'dk-art-search-host'});logos.push(sourceButtons('logo',logoHost),logoHost,make('small',{},'Logos novos: confira a transparência ao salvar. PNG é recomendado.'));
  const select=subTabs(logo,[['covers','Capas',home],['logos','Logo',logos]]);
- const bar=logo.querySelector('.dk-admin-tabs');bar.after(fileBox);fileBox.className='dk-art-file';
- [...bar.children].forEach(b=>{const prev=b.onclick;b.onclick=()=>{window.dkCloseSteamArtwork();sg.hidden=true;prev()}});
+ const bar=[...logo.children].find(n=>n.classList.contains('dk-admin-tabs'));bar.after(fileBox);fileBox.className='dk-art-file';
+ [...bar.children].forEach(b=>{const prev=b.onclick;b.onclick=()=>{parkSteam();prev()}});
  select('covers');
 }
 const dyn=$('dynamicThemeEditor');
