@@ -75,7 +75,8 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(true);
         view.setInitialScale(0);
     }
-    private void dkOpenBrowser(){
+    private void dkOpenBrowser(){ dkOpenBrowser(null); }
+    private void dkOpenBrowser(String initialUrl){
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         android.widget.LinearLayout root=new android.widget.LinearLayout(this);
         root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
@@ -270,6 +271,9 @@ public class MainActivity extends Activity {
         page.setOnLongClickListener(v->{
             WebView.HitTestResult hit=page.getHitTestResult();if(hit==null)return false;
             int type=hit.getType();String link=hit.getExtra();
+            if(type==WebView.HitTestResult.IMAGE_TYPE&&dkBrowserUrl(link)){
+                new android.app.AlertDialog.Builder(this).setTitle("Link da imagem").setMessage(link).setPositiveButton("Copiar link",(d,x)->dkBrowserCopy(link)).setNegativeButton("Cancelar",null).show();return true;
+            }
             if(type==WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE){
                 android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper(),msg->{
                     if(closed.get())return true;String u=msg.getData().getString("url");if(dkBrowserUrl(u))new android.app.AlertDialog.Builder(this).setTitle("Link da imagem").setMessage(u).setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(u)).setNegativeButton("Cancelar",null).show();return true;
@@ -299,6 +303,7 @@ public class MainActivity extends Activity {
         if(dialog.getWindow()!=null){dialog.getWindow().setLayout(-1,-1);dialog.getWindow().setStatusBarColor(0xff100d17);dialog.getWindow().setNavigationBarColor(0xff100d17);dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);}
         root.setFocusableInTouchMode(true);root.requestFocus();update.run();
         // Start with a local page; no browsing request until the user chooses an address.
+        if(dkBrowserUrl(initialUrl)){navigate.accept(initialUrl);return;}
         page.loadDataWithBaseURL(null,"<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='background:#100d17;color:#e5d7f4;font:16px sans-serif;padding:24px'><h2>Navegue com o AdminDK</h2><p>Digite um endereço ou pesquise na barra acima.</p><p>Use Copiar URL ou pressione um link para copiar. Utilize apenas arquivos que voc&ecirc; tem autoriza&ccedil;&atilde;o para acessar.</p></body></html>","text/html","UTF-8",null);
     }
 
@@ -497,14 +502,8 @@ public class MainActivity extends Activity {
         w.addJavascriptInterface(new Object() {
             @JavascriptInterface public void search(String query) {
                 if (query == null || query.trim().isEmpty() || query.length() > 200) return;
-                Uri u = Uri.parse("https://store.playstation.com/pt-br/search/" + Uri.encode(query.trim()));
-                runOnUiThread(() -> {
-                    try {
-                        startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, u));
-                    } catch (android.content.ActivityNotFoundException e) {
-                        android.widget.Toast.makeText(MainActivity.this, "Navegador indisponível", android.widget.Toast.LENGTH_SHORT).show();
-                    }
-                });
+                String url = "https://store.playstation.com/pt-br/search/" + Uri.encode(query.trim());
+                runOnUiThread(() -> dkOpenBrowser(url));
             }
         }, "DKPlayStationStore");
 
@@ -611,7 +610,7 @@ public class MainActivity extends Activity {
                 try{
                     if(id==null||!id.matches("[0-9]{1,12}"))return "[]";String path;
                     if("logo".equals(kind))path="logos/game/"+id+"?types=static&mimes=image%2Fpng&nsfw=false&humor=false";
-                    else if("home".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
+                    else if("home".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("catalog".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("detail".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
                     else if("background".equals(kind))path="grids/game/"+id+"?dimensions=600x900&styles=no_logo&types=static&nsfw=false&humor=false";
