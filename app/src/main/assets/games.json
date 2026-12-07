@@ -271,20 +271,51 @@
   {
     "id": "bded586e-8147-462b-845c-a25dd16df3f0",
     "name": "Assassins Creed Syndicate",
-    "cusa": "",
+    "cusa": "CUSA02389",
     "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/Assassins-Creed-Syndicate-PS4-PKG.webp",
     "category": "Action-adventure, stealth",
-    "region": "",
-    "description": "In Assassin’s Creed Syndicate, players can control two characters: the twin siblings Jacob and Evie Frye. Jacob is known for his combat skills and hot-headed nature, excelling in close-quarters fighting, while Evie is a master of stealth, relying on her intelligence and tactical prowess. Notably, Evie is the first playable female protagonist in the main series.",
-    "size": "31 GB",
+    "region": "América",
+    "description": "Londres, 1868. Lidere sua organização do submundo em meio à Revolução Industrial para romper os grilhões da corrupção na cidade, em uma aventura visceral repleta de ação, intriga e combates brutais.",
+    "size": "37.53 GB",
     "version": "",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
-    "editions": [],
+    "editions": [
+      {
+        "cusa": "CUSA02389",
+        "region": "América",
+        "size": "37.53 GB",
+        "dubPtBr": null,
+        "subPtBr": null,
+        "audioLanguages": [],
+        "subtitleLanguages": [],
+        "baseVersion": "",
+        "updateVersion": "",
+        "firmware": ""
+      }
+    ],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "sourcePage": "https://www.superpsx.com/assassins-creed-syndicate-ps4-iso/",
+    "audioLanguages": [],
+    "subtitleLanguages": [],
+    "screenshots": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/6a5fe5a77cbd7f9d75a6f1486223d8a3.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/a8ef6ade804f60342a1994fefb00c75f.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/04b87e76cf69fae8913f00c979d2fdf5.png",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/18e5da437ebd96ea77ce1631c64207e1.png",
+      "accent": "#070038"
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/18e5da437ebd96ea77ce1631c64207e1.png"
   },
   {
     "id": "dbf00924-3557-4921-99ea-3ff535123b22",
