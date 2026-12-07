@@ -1439,12 +1439,18 @@ function createFog(seed){
 }
 function drawNeonFog(t){
  if(!W||!H)return;
- if(!fogTextures)fogTextures=[createFog(15),createFog(61),createFog(103)];
- g.globalAlpha=1;const background=g.createLinearGradient(0,0,0,H);
- for(const [p,c] of [[0,"#092945"],[0.09,"#010912"],[0.13,"#01070c"],[0.33,"#011729"],[0.62,"#011d34"],[0.74,"#01192c"],[0.96,"#010609"],[1,"#020204"]])background.addColorStop(p,c);
- g.fillStyle=background;g.fillRect(0,0,W,H);
- for(let i=0;i<fogTextures.length;i++){const tex=fogTextures[i];if(!tex)continue;g.globalAlpha=[.50,.43,.32][i];const x=W*(-.43+.27*i+.21*Math.sin(t*.085+i*2.1)),y=H*(-.33+.29*i+.11*Math.cos(t*.065+i*1.8));g.drawImage(tex,x,y,W*1.62,H*.95)}
- g.globalAlpha=1;
+ const bg=g.createLinearGradient(0,0,0,H);
+ [[0,'#030303'],[.32,'#08030e'],[.70,'#140820'],[1,'#200d35']].forEach(([p,c])=>bg.addColorStop(p,c));
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();g.globalCompositeOperation='screen';
+ for(let i=0;i<3;i++){
+ const y=H*(.48+i*.18+.045*Math.sin(t*.22+i*1.8));
+ const x=W*(.5+.18*Math.sin(t*.16+i*2));
+ const beam=g.createLinearGradient(0,y-H*.10,0,y+H*.10);
+ beam.addColorStop(0,'#8c55db00');beam.addColorStop(.48,'#8c55db16');beam.addColorStop(.53,'#b18aef25');beam.addColorStop(1,'#8c55db00');
+ g.fillStyle=beam;g.beginPath();g.moveTo(-W*.2,y-H*.09);g.bezierCurveTo(x,y-H*.20,x,y+H*.10,W*1.2,y-H*.04);g.lineTo(W*1.2,y+H*.09);g.bezierCurveTo(x,y+H*.20,x,y-H*.04,-W*.2,y+H*.06);g.closePath();g.fill();
+ }
+ g.restore();
 }
 function draw(t){if(device.classList.contains('dk-legacy-ps2'))drawPS2(t);else if(device.classList.contains('dk-blue-ps2'))drawBluePS2(t);else drawNeonFog(t)}
 
@@ -1581,18 +1587,18 @@ body nav,body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{backgrou
 #home .hero-copy p,#home .dk-welcome-panel .hero-copy p{color:#e1e1e1!important}
 </style>
 <style id="dkMonochromeIdentity">
-:root{--dk-glass:linear-gradient(145deg,#492828e6,#261010f2 55%,#351717e6);--dk-glass-edge:#654040a0;--dk-glass-depth:inset 0 1px 1px #ffffff24,inset 0 -2px 5px #0005,0 3px 0 #080808,0 4px 8px #0008}
-body,body.dk-static{background:linear-gradient(180deg,#030303 0%,#100303 32%,#290606 70%,#450909 100%) fixed!important}
-#dkShellTheme{background:linear-gradient(180deg,#030303 0%,#100303 32%,#290606 70%,#450909 100%)!important}
-#dkPS2LegacyCanvas{filter:grayscale(1)}
-#home .dk-welcome-art{filter:grayscale(1)!important}
-#home .dk-welcome-panel::before{background:linear-gradient(145deg,#392323cc,#1b0b0bdc 58%,#2a1414cc)!important;border-color:#654040!important}
-#home .decks-explore,#catalog #categories button.selected,body nav button.active,#ftp .panel button,#more .full,#themeDetail .full,#console .connect-button:not(.connected),#console #consoleConnect:not(.connected),#console #dkInstaller{background:linear-gradient(160deg,#593535,#402020 42%,#261010 80%,#452323)!important;border-color:#795050!important;box-shadow:inset 0 1px 2px #ffffff35,inset 0 -2px 6px #0005,0 3px 0 #080808!important;color:#f5f5f5!important}
-#catalog #gameSearch{background-color:#241010!important;border-color:#654040!important;color:#f5f5f5!important}
+:root{--dk-glass:linear-gradient(145deg,#30223fe6,#180d25f2 55%,#241632e6);--dk-glass-edge:#514064a0;--dk-glass-depth:inset 0 1px 1px #ffffff24,inset 0 -2px 5px #0005,0 3px 0 #080808,0 4px 8px #0008}
+body,body.dk-static{background:linear-gradient(180deg,#030303 0%,#08030e 32%,#140820 70%,#200d35 100%) fixed!important}
+#dkShellTheme{background:linear-gradient(180deg,#030303 0%,#08030e 32%,#140820 70%,#200d35 100%)!important}
+#dkPS2LegacyCanvas{filter:none}
+#home .dk-welcome-art{filter:none!important}
+#home .dk-welcome-panel::before{background:linear-gradient(145deg,#30223fcc,#160d20dc 58%,#241632cc)!important;border-color:#514064!important}
+#home .decks-explore,#catalog #categories button.selected,body nav button.active,#ftp .panel button,#more .full,#themeDetail .full,#console .connect-button:not(.connected),#console #consoleConnect:not(.connected),#console #dkInstaller{background:linear-gradient(160deg,#48365d,#30223f 42%,#1b1029 80%,#38274b)!important;border-color:#66517e!important;box-shadow:inset 0 1px 2px #ffffff35,inset 0 -2px 6px #0005,0 3px 0 #080808!important;color:#f5f5f5!important}
+#catalog #gameSearch{background-color:#1b1029!important;border-color:#514064!important;color:#f5f5f5!important}
 #catalog #gameSearch::placeholder{color:#bcbcbc!important}
-#catalog #catalogOrder,#dkThemesBack{background:#321919!important;border-color:#654040!important;color:#f5f5f5!important}
-body #catalog:not(.dk-themes) #gameGrid .game-card .cover-box,#home .recent-games .cover-box{box-shadow:0 3px 8px #0008!important;border-color:#65404088!important}
-body nav,body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{background:#200909e8!important;border-color:#4b2828!important}
+#catalog #catalogOrder,#dkThemesBack{background:#241632!important;border-color:#514064!important;color:#f5f5f5!important}
+body #catalog:not(.dk-themes) #gameGrid .game-card .cover-box,#home .recent-games .cover-box{box-shadow:0 3px 8px #0008!important;border-color:#51406488!important}
+body nav,body:has(#catalog.visible):not(:has(#gameDetails.visible)) nav{background:#160b24e8!important;border-color:#38274b!important}
 body nav button.active,body nav button.active svg{color:#f5f5f5!important}
 </style>
 <style id="dkRemoteAppearance">
