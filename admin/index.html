@@ -362,7 +362,22 @@ function candidate(url,name,gameId,run){
  row.append(img,label,pick);out.append(row);img.src=url;
 }
 function reset(){generation++;out.replaceChildren();$('dkCoverQuery').value=$('gameName').value||$('cusa').value;$('dkCoverCandidate').value=''}
-window.dkSearchPlayStation=function(query){const q=String(query||'').trim();if(!q)return status('Selecione um jogo ou informe o nome.');if(q.length>200)return status('Nome muito longo.');if(window.DKPlayStationStore){DKPlayStationStore.search(q);return}status('Atualize o APK para abrir a PlayStation Store dentro do AdminDK.')};
+let psArtTicket=0,psArtOwner=null;
+window.dkSearchPlayStation=function(query){const q=String(query||'').trim(),g=current();if(!q||!g)return status('Selecione um jogo.');if(q.length>200)return status('Nome muito longo.');if(window.DKPlayStationStore){psArtOwner=g;DKPlayStationStore.search(q,++psArtTicket);return}status('Atualize o APK para abrir a PlayStation Store dentro do AdminDK.')};
+window.dkApplyPlayStationArt=async function(ticket,kind,url){
+ const g=psArtOwner,fields={home:'dkHomeArt',catalog:'dkSquareArt',logo:'dkLogoUrl'},target=Object.prototype.hasOwnProperty.call(fields,kind)?$(fields[kind]):null;
+ if(ticket!==psArtTicket||!g||current()!==g||!target)return status('O jogo mudou. Abra a busca novamente.');
+ let u;try{u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||u.hostname==='appassets.androidplatform.net'||u.href.length>8192)throw Error()}catch(e){return status('Endereço de imagem inválido.')}
+ const original=target.value;status('Verificando a imagem selecionada...');
+ const shape=await window.dkInspectArtwork(u.href,false);
+ if(shape==='unknown')return status('O endereço não carregou uma imagem. Escolha outra imagem ou envie pela galeria.');
+ if(kind!=='logo'&&shape!=='yes')return status('Escolha uma capa quadrada (1:1).');
+ if(kind==='logo'){const alpha=await window.dkInspectArtwork(u.href,true);if(alpha!=='yes')return status(alpha==='no'?'O logo não possui fundo transparente.':'Não foi possível confirmar a transparência. Envie um PNG pela galeria.')}
+ if(ticket!==psArtTicket||current()!==g||target.value!==original)return status('A seleção mudou. Abra a busca novamente.');
+ if(original&&original!==u.href&&!confirm('Substituir a arte atual nesta seção?'))return;
+ target.value=u.href;target.dispatchEvent(new Event('input',{bubbles:true}));
+ status('Arte selecionada. Confira a prévia e toque em Salvar seção. Não foi publicada.');
+};
 $('dkCoverOfficial').onclick=()=>window.dkSearchPlayStation($('dkCoverQuery').value.trim()||$('gameName').value.trim());
 $('dkCoverCheck').onclick=()=>{out.replaceChildren();const run=++generation,id=current()?.id;if(!id)return status('Selecione um jogo.');candidate($('dkCoverCandidate').value.trim(),'Capa externa',id,run);if(!out.children.length)out.textContent='Informe uma URL HTTPS válida.'};
 const old=loadMeta;loadMeta=function(){old.apply(this,arguments);reset()};reset();
@@ -501,7 +516,7 @@ if(logo&&sg){
  const file=$('dkLogoFile'),fileLabel=file.previousElementSibling;fileLabel.textContent='Imagem local (para capas ou logo)';
  const fileBox=make('div');fileBox.append(fileLabel,file);
  const official=btn('Pesquisar na PlayStation Store',()=>{const g=current();window.dkSearchPlayStation(g?.name||g?.title||'')});official.type='button';
-const officialTip=make('small',{},'Abre a loja dentro do AdminDK. Pressione uma imagem autorizada para copiar o link, ou envie a imagem pela galeria.');
+const officialTip=make('small',{},'Abre a loja dentro do AdminDK. Segure uma imagem autorizada e escolha onde usar. Você também pode copiar o endereço ou enviar pela galeria.');
 official.style.gridColumn='1/-1';officialTip.style.gridColumn='1/-1';home[1].append(official,officialTip);
 const logoOfficial=btn('Pesquisar na PlayStation Store',()=>{const g=current();window.dkSearchPlayStation(g?.name||g?.title||'')});logoOfficial.type='button';logos.push(logoOfficial);
 const alphaTip=make('small',{},'Logos novos: confira a transparência ao salvar. PNG é recomendado.');logos.push(alphaTip);

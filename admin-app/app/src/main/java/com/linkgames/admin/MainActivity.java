@@ -76,7 +76,8 @@ public class MainActivity extends Activity {
         view.setInitialScale(0);
     }
     private void dkOpenBrowser(){ dkOpenBrowser(null); }
-    private void dkOpenBrowser(String initialUrl){
+    private void dkOpenBrowser(String initialUrl){ dkOpenBrowser(initialUrl,0); }
+    private void dkOpenBrowser(String initialUrl,int artTicket){
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         android.widget.LinearLayout root=new android.widget.LinearLayout(this);
         root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
@@ -268,19 +269,40 @@ public class MainActivity extends Activity {
             @Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback callback){callback.invoke(origin,false,false);}
             @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){cb.onReceiveValue(null);return true;}
         });
+        java.util.function.Consumer<String> imageMenu=source->{
+            if(closed.get()||!dialog.isShowing())return;
+            if(!dkBrowserUrl(source)||source.length()>8192){
+                android.widget.Toast.makeText(this,"Não foi possível obter o endereço direto da imagem.",android.widget.Toast.LENGTH_SHORT).show();return;
+            }
+            if(artTicket<=0){
+                new android.app.AlertDialog.Builder(this).setTitle("Endereço da imagem").setMessage(source).setPositiveButton("Copiar endereço da imagem",(d,x)->dkBrowserCopy(source)).setNegativeButton("Cancelar",null).show();return;
+            }
+            String[] options={"Usar como capa de destaque","Usar como capa do catálogo","Usar como logo transparente","Copiar endereço da imagem"};
+            new android.app.AlertDialog.Builder(this).setTitle("Imagem selecionada").setItems(options,(d,which)->{
+                if(which==3){dkBrowserCopy(source);return;}
+                if(which<0||which>2||adminWeb==null||isFinishing()||isDestroyed())return;
+                String[] kinds={"home","catalog","logo"};
+                String call="window.dkApplyPlayStationArt&&window.dkApplyPlayStationArt("+artTicket+","+org.json.JSONObject.quote(kinds[which])+","+org.json.JSONObject.quote(source)+")";
+                dialog.dismiss();adminWeb.evaluateJavascript(call,null);
+            }).setNegativeButton("Cancelar",null).show();
+        };
         page.setOnLongClickListener(v->{
             WebView.HitTestResult hit=page.getHitTestResult();if(hit==null)return false;
             int type=hit.getType();String link=hit.getExtra();
-            if(type==WebView.HitTestResult.IMAGE_TYPE&&dkBrowserUrl(link)){
-                new android.app.AlertDialog.Builder(this).setTitle("Link da imagem").setMessage(link).setPositiveButton("Copiar link",(d,x)->dkBrowserCopy(link)).setNegativeButton("Cancelar",null).show();return true;
-            }
-            if(type==WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE){
+            if(type==WebView.HitTestResult.IMAGE_TYPE||type==WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE){
                 android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper(),msg->{
-                    if(closed.get())return true;String u=msg.getData().getString("url");if(dkBrowserUrl(u))new android.app.AlertDialog.Builder(this).setTitle("Link da imagem").setMessage(u).setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(u)).setNegativeButton("Cancelar",null).show();return true;
-                });page.requestFocusNodeHref(handler.obtainMessage());return true;
+                    if(closed.get())return true;
+                    String src=msg.getData().getString("src");
+                    if(dkBrowserUrl(src)){imageMenu.accept(src);return true;}
+                    android.os.Handler fallback=new android.os.Handler(android.os.Looper.getMainLooper(),im->{
+                        if(!closed.get())imageMenu.accept(im.getData().getString("url"));return true;
+                    });
+                    page.requestImageRef(fallback.obtainMessage());return true;
+                });
+                page.requestFocusNodeHref(handler.obtainMessage());return true;
             }
             if(type!=WebView.HitTestResult.SRC_ANCHOR_TYPE||!dkBrowserUrl(link))return false;
-            new android.app.AlertDialog.Builder(this).setTitle("Link encontrado").setMessage(link)
+            new android.app.AlertDialog.Builder(this).setTitle("Link da página (não é uma imagem)").setMessage(link)
                 .setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(link)).setNegativeButton("Cancelar",null).show();return true;
         });
         page.setDownloadListener((url,userAgent,disposition,mime,length)->{
@@ -500,10 +522,10 @@ public class MainActivity extends Activity {
         }, "CollectionBrowser");
 
         w.addJavascriptInterface(new Object() {
-            @JavascriptInterface public void search(String query) {
-                if (query == null || query.trim().isEmpty() || query.length() > 200) return;
+            @JavascriptInterface public void search(String query,int ticket) {
+                if (query == null || query.trim().isEmpty() || query.length() > 200 || ticket<=0) return;
                 String url = "https://store.playstation.com/pt-br/search/" + Uri.encode(query.trim());
-                runOnUiThread(() -> dkOpenBrowser(url));
+                runOnUiThread(() -> dkOpenBrowser(url,ticket));
             }
         }, "DKPlayStationStore");
 
