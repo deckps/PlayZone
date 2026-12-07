@@ -93,12 +93,52 @@
         "cusa": "CUSA00363",
         "region": "USA",
         "size": "19 GB",
-        "updateVersion": "1.04"
+        "dubPtBr": null,
+        "subPtBr": null,
+        "updateVersion": "1.04",
+        "baseVersion": "",
+        "firmware": "",
+        "audioLanguages": [],
+        "subtitleLanguages": []
       }
     ],
-    "base": [],
-    "updates": [],
-    "dlcs": []
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "5.05+",
+        "size": "16.91 GB",
+        "cusa": "CUSA00363",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/yHqh_iTWn8P2t8jlDRu_eDVdf-XleY0m"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Game Base",
+        "version": "v1.04",
+        "firmware": "",
+        "size": "772.19 MB",
+        "cusa": "CUSA00363",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/-iTxRRwwG_SKij8d5YxaySPczO9oi_uL"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "",
+        "size": "7.99 GB",
+        "cusa": "CUSA00363",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/ogmQHmabq0j4V8R_CR16tg5byOqjSxgA"
+      }
+    ],
+    "audioLanguages": [],
+    "subtitleLanguages": [],
+    "screenshots": [],
+    "sourcePage": "https://www.superpsx.com/alien-isolation-ps4-iso/"
   },
   {
     "id": "8f22ed6e-1532-4da6-b20f-e701962748ea",
