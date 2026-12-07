@@ -1,5 +1,58 @@
 [
   {
+    "id": "dad4a312-949b-4a25-8314-cb184fe90073",
+    "name": "Detached",
+    "cusa": "CUSA11492",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/12/Detached-PS4-PKG.jpg",
+    "category": "Simulation, Adventure, Action",
+    "region": "EUR",
+    "description": "Detached é um duelo interestelar cheio de suspense que exige tática e habilidade. Separado da sua unidade, tome decisões inteligentes e corra para a segurança no espaço profundo. Coloque seu traje espacial para uma emocionante jogabilidade em VR.",
+    "size": "10 GB",
+    "version": "",
+    "platform": "PS4",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA11492",
+        "region": "EUR",
+        "size": "10 GB",
+        "dubPtBr": null,
+        "subPtBr": null,
+        "updateVersion": "1.02",
+        "baseVersion": "",
+        "firmware": "",
+        "audioLanguages": [],
+        "subtitleLanguages": []
+      }
+    ],
+    "base": [],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.02",
+        "firmware": "5.05+",
+        "size": "9.52 GB",
+        "cusa": "CUSA11492",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/MGn5w6H8hcrzR9TnLlDzpnZOAL43pegQ"
+      }
+    ],
+    "dlcs": [],
+    "audioLanguages": [],
+    "subtitleLanguages": [],
+    "screenshots": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/1e7be69147c4da59271c9b8a7e58a64a.png",
+    "detailCover": "",
+    "titleLogo": "",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
     "id": "little-nightmares",
     "name": "Little Nightmares",
     "category": "Terror",
@@ -224,58 +277,5 @@
       "es",
       "fr"
     ]
-  },
-  {
-    "id": "dad4a312-949b-4a25-8314-cb184fe90073",
-    "name": "Detached",
-    "cusa": "CUSA11492",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2026/12/Detached-PS4-PKG.jpg",
-    "category": "Simulation, Adventure, Action",
-    "region": "EUR",
-    "description": "Detached é um duelo interestelar cheio de suspense que exige tática e habilidade. Separado da sua unidade, tome decisões inteligentes e corra para a segurança no espaço profundo. Coloque seu traje espacial para uma emocionante jogabilidade em VR.",
-    "size": "10 GB",
-    "version": "",
-    "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA11492",
-        "region": "EUR",
-        "size": "10 GB",
-        "dubPtBr": null,
-        "subPtBr": null,
-        "updateVersion": "1.02",
-        "baseVersion": "",
-        "firmware": "",
-        "audioLanguages": [],
-        "subtitleLanguages": []
-      }
-    ],
-    "base": [],
-    "updates": [
-      {
-        "name": "Update",
-        "version": "v1.02",
-        "firmware": "5.05+",
-        "size": "9.52 GB",
-        "cusa": "CUSA11492",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/MGn5w6H8hcrzR9TnLlDzpnZOAL43pegQ"
-      }
-    ],
-    "dlcs": [],
-    "audioLanguages": [],
-    "subtitleLanguages": [],
-    "screenshots": [],
-    "homeCover": "",
-    "catalogCover": "https://cdn2.steamgriddb.com/grid/1e7be69147c4da59271c9b8a7e58a64a.png",
-    "detailCover": "",
-    "titleLogo": "",
-    "logoTransform": {
-      "zoom": 100,
-      "x": 0,
-      "y": 0
-    }
   }
 ]
