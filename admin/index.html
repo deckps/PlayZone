@@ -1304,6 +1304,11 @@ main #adminTiles button svg{width:19px!important;height:19px!important;color:#b6
 #dkFeaturedList input[type=number]{width:64px;margin:0}
 #dkFeaturedList input[type=checkbox]{width:18px;margin:0 6px 0 0;accent-color:#a78bfa}
 #dkFeaturedList label{margin:0}
+#dkAdvancedImport{border:1px solid #393047;border-radius:10px;padding:11px;margin:14px 0}
+#dkAdvancedImport summary{font-weight:600;cursor:pointer;color:#cbb9eb}
+#dkImportReview{scroll-margin-top:100px}
+.dk-simple-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.dk-simple-tools button{font-size:12px!important;background:#29282e!important}
 #dkFeaturedList small{display:block}
 </style>
 <script id="dkCompactSeparatedAdminUI">
@@ -1343,7 +1348,7 @@ function enforce(tab){
  login.hidden=connected;
  if(!connected)return;
  selected=tab;const title=$('dkPageName');if(title)title.textContent=names[tab]||'Painel';
- const back=$('adminBack');if(back)back.hidden=tab==='home';
+ const back=$('adminBack');if(back){back.hidden=tab==='home';back.textContent=tab==='home'||!['logo','visual','dynamic','new','availability','links'].includes(tab)?'‹ Painel':'‹ Voltar'}
  if(tab==='featured'){search.value='';drawFeatured()}
 }
 showTab=function(tab){
@@ -1353,12 +1358,21 @@ showTab=function(tab){
  enforce(tab);window.scrollTo(0,0);
 };
 const priorLoad=$('load').onclick;$('load').onclick=async function(){await priorLoad.apply(this,arguments);if(sha&&login.hidden)enforce('home')};
-const back=$('adminBack');if(back)back.onclick=()=>showTab('home');
-window.dkAdminBack=function(){if(!sha||!login.hidden||selected==='home')return false;showTab('home');return true};
-const menus=[['games','Catálogo','Dados e edições'],['new','Cadastrar','Novo conteúdo'],['availability','Disponibilidade','Com ou sem link'],['packages','Arquivos','Base, updates e DLCs'],['import','Importação','Cadastro em massa'],['logo','Capas e logo','Artes dos jogos'],['visual','Fundo e cores','Aparência dos jogos'],['dynamic','Temas dinâmicos','Vídeo e música'],['featured','Em destaque','Carrossel do Decks'],['publish','Publicar','Sincronizar catálogo'],['settings','Configurações','Integrações e links']];
+const parentPage=tab=>['logo','visual','dynamic'].includes(tab)?'personalHub':['new','availability'].includes(tab)?'games':tab==='links'?'settings':'home';
+const back=$('adminBack');if(back)back.onclick=()=>showTab(parentPage(selected));
+window.dkAdminBack=function(){if(!sha||!login.hidden||selected==='home')return false;showTab(parentPage(selected));return true};
+const hub=mk('section');hub.className='page';hub.dataset.page='personalHub';hub.hidden=true;
+hub.append(mk('h2','Personalização'),mk('p','Escolha o que deseja editar no jogo.'));
+const hubOptions=[['logo','Capas e logo'],['visual','Fundo e cores'],['dynamic','Temas dinâmicos e músicas']];
+for(const [key,title] of hubOptions)hub.append(button(title,()=>showTab(key)));
+hub.append(button('Capturas e trailer',()=>{showTab('games');document.querySelector('[data-meta="screens"]')?.click()}));main.append(hub);names.personalHub='Personalização';
+const catalogTools=mk('div');catalogTools.className='dk-simple-tools';
+catalogTools.append(button('Cadastrar jogo manualmente',()=>showTab('new')),button('Disponibilidade dos jogos',()=>showTab('availability')));
+const gamePage=pageFor('games');if(gamePage)gamePage.querySelector('h2')?.after(catalogTools);
+const menus=[['games','Catálogo','Jogos, CUSAs e idiomas'],['import','Importação','Buscar jogos no SuperPSX'],['packages','Arquivos','Game Base, updates e DLCs'],['personalHub','Personalização','Capas, logos, fundos e temas'],['featured','Em destaque','Escolher os jogos em destaque'],['publish','Publicar','Atualizar o Decks'],['settings','Configurações','Tokens, ferramentas e links']];
 const previousTiles=[...tiles.querySelectorAll('button')];const browser=previousTiles.find(b=>b.textContent.includes('Navegador'));tiles.replaceChildren();
 for(const [key,title,desc] of menus){if(!pageFor(key))continue;const b=button('',()=>showTab(key)),existing=previousTiles.find(x=>x.querySelector('strong')?.textContent===title);const icon=existing?.querySelector('svg');if(icon)b.append(icon.cloneNode(true));b.append(mk('strong',title),mk('small',desc));tiles.append(b)}
-if(browser)tiles.append(browser);
+if(browser){browser.querySelector('small').textContent='Abrir navegador integrado';pageFor('settings')?.append(browser)}
 const tabs=$('metaTabs'),artTab=tabs?.querySelector('[data-meta=images]'),infoTab=tabs?.querySelector('[data-meta=info]');
 if(tabs&&artTab&&infoTab){
  const artGroup=$('cover')?.parentElement,infoGroup=$('editorLayout')?.parentElement,actions=$('editorActions'),screens=$('screensSection');
@@ -1396,11 +1410,14 @@ if(tabs&&artTab&&infoTab){
 const bulk=$('bulkJson'),external=$('dkExternalMetadata')?.closest('div');
 if(bulk&&external&&external.contains($('dkConvertMetadata'))){
  const page=bulk.closest('section[data-page]');if(page&&page.dataset.page==='import'){
-  const heading=page.querySelector('h2'),nav=mk('div');nav.className='dk-import-tabs';const normal=mk('div'),meta=mk('div');
-  for(const n of [...page.childNodes])if(n!==heading&&n!==external)normal.append(n);
-  meta.append(external);page.append(nav,normal,meta);
-  const a=button('Cadastro em massa',()=>pick(false)),b=button('Metadados externos',()=>pick(true));nav.append(a,b);
-  function pick(ext){normal.hidden=ext;meta.hidden=!ext;a.classList.toggle('active',!ext);b.classList.toggle('active',ext)}
+  const heading=page.querySelector('h2'),normal=mk('details'),review=mk('div');
+  heading.textContent='Importação de jogos';normal.id='dkAdvancedImport';review.id='dkImportReview';
+  normal.append(mk('summary','Importação avançada (JSON / CSV)'));
+  const results=$('bulkResults'),add=$('bulkAdd'),auth=$('bulkAuthorized').closest('label');
+  for(const n of [...page.childNodes])if(n!==heading&&n!==external&&n!==results&&n!==add&&n!==auth)normal.append(n);
+  normal.append(external);review.append(results,auth,add);page.append(normal,review);
+  function showReview(scroll=false){const hasResults=results.children.length>0;review.hidden=!hasResults;if(hasResults&&scroll){normal.open=false;review.scrollIntoView({block:'start'})}}
+  new MutationObserver(()=>showReview()).observe(results,{childList:true});showReview();
   
 function dkReadGameFacts(pairs){
  const vals=new Map(),codes=new Map(),ambiguous=new Set();
@@ -1434,8 +1451,8 @@ function dkReadMetadataDocument(doc){
 }
 
 const auto=document.createElement('div');
-auto.innerHTML='<h3>Busca automática</h3><p>SuperPSX — PS4. Nomes, capas e metadados de fonte autorizada. Confira sugestões de CUSA, região, tamanho, update e firmware. Idiomas e links continuam manuais.</p><label>Nome do jogo (opcional)</label><input id="dkWpQuery" type="search" maxlength="100" placeholder="Ex.: Resident Evil 4"><label>Lote / página (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p><h3>Importação manual</h3>';
-external.prepend(auto);
+auto.innerHTML='<h3>SuperPSX · PS4</h3><p>Busque nomes, capas e metadados disponíveis. Idiomas e links continuam manuais.</p><label>Nome do jogo (opcional)</label><input id="dkWpQuery" type="search" maxlength="100" placeholder="Deixe vazio para buscar em massa"><label>Lote / página (até 100 jogos)</label><input id="dkWpPage" type="number" min="1" max="10000" value="1"><button type="button" id="dkWpFetch">Buscar jogos</button><p id="dkWpStatus" role="status"></p>';
+heading.after(auto);
 $('dkWpFetch').onclick=async()=>{
  const btn=$('dkWpFetch'),msg=$('dkWpStatus'),page=Number($('dkWpPage').value),query=$('dkWpQuery').value.trim();
  if(!Number.isInteger(page)||page<1||page>10000){msg.textContent='Informe um lote válido.';return}
@@ -1462,11 +1479,12 @@ const facts=dkReadMetadataDocument(doc);
  rows.push({name,cover,description,...facts,dubPtBr:null,subPtBr:null});
  }
  if(!rows.length){msg.textContent='Nenhum resultado neste lote. Ajuste o nome ou lote.';return}
- bulk.value=JSON.stringify(rows,null,2);bulk.dispatchEvent(new Event('input'));$('bulkPreview').click();pick(false);
+ bulk.value=JSON.stringify(rows,null,2);bulk.dispatchEvent(new Event('input'));$('bulkPreview').click();msg.textContent=rows.length+' registros encontrados. Revise os resultados abaixo.';showReview(true);
  }catch(e){msg.textContent='Não foi possível buscar: '+e.message+'. Use a importação manual se necessário.'}
  finally{clearTimeout(timer);btn.disabled=false}
 };
-const convert=$('dkConvertMetadata'),old=convert.onclick;convert.onclick=async function(){await old.apply(this,arguments);if(bulk.value.trim())pick(false)};pick(false);
+const convert=$('dkConvertMetadata'),old=convert.onclick;convert.onclick=async function(){await old.apply(this,arguments);showReview(true)};
+const preview=$('bulkPreview'),oldPreview=preview.onclick;preview.onclick=function(){oldPreview.apply(this,arguments);showReview(true)};
  }
 }
 for(const b of main.querySelectorAll('button'))if(['Buscar capa na Steam','Editar capa'].includes(b.textContent.trim()))b.hidden=true;
