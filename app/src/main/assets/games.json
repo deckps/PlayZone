@@ -1154,20 +1154,57 @@
   {
     "id": "3ded1261-cb76-4c60-8eb8-f556fb77a178",
     "name": "7 Days to Die",
-    "cusa": "",
+    "cusa": "CUSA03455",
     "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/7-Days-to-Die-PS4-PKG.webp",
     "category": "Survival horror",
-    "region": "",
-    "description": "7 Days to Die offers an immersive survival experience where players must manage their hunger and hydration while navigating a world populated by zombies and wildlife. The voxel-based graphics allow for detailed building and destruction, creating a dynamic and challenging environment. Players can craft and build tools from natural resources and remnants of human civilization to survive as long as possible.",
-    "size": "2.6 GB",
+    "region": "Europa",
+    "description": "7 Days to Die é um jogo de mundo aberto único que combina jogo de tiro em primeira pessoa, terror de sobrevivência, defesa de torre e RPG. Jogue o definitivo RPG de mundo aberto e sobrevivência zumbi que chegou primeiro. Navezgane está à sua espera!",
+    "size": "1.58 GB",
     "version": "",
     "platform": "PS4",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [],
+    "dubPtBr": false,
+    "subPtBr": false,
+    "editions": [
+      {
+        "cusa": "CUSA03455",
+        "region": "Europa",
+        "size": "1.58 GB",
+        "baseVersion": "",
+        "updateVersion": "v1.18",
+        "firmware": "5.05+",
+        "dubPtBr": false,
+        "subPtBr": false,
+        "audioLanguages": [],
+        "subtitleLanguages": []
+      }
+    ],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/e0c5b3b6fbd749291dd38f605aa261af.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/4c32d40abb5a5227d863f37a87979bef.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/e6a4f65e7355bb8b7671c3a18003b146.png",
+    "logoTransform": {
+      "zoom": 126,
+      "x": 2,
+      "y": 16
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/4c32d40abb5a5227d863f37a87979bef.png",
+      "accent": "#1a313d"
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/4c32d40abb5a5227d863f37a87979bef.png",
+    "screenshots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/766ed3debfe7b894fbb5650aa89fa213fa254d5d/ss_766ed3debfe7b894fbb5650aa89fa213fa254d5d.1920x1080.jpg?t=1796335623",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/2d243d95de4989b37df448f29de123f0d662088c/ss_2d243d95de4989b37df448f29de123f0d662088c.1920x1080.jpg?t=1796335623",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/33edbeefc7f5ff8ccda4bda274b01eff84eb4eb8/ss_33edbeefc7f5ff8ccda4bda274b01eff84eb4eb8.1920x1080.jpg?t=1796335623",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/70c05a775f747e9d556435bfd8795536ddd4117d/ss_70c05a775f747e9d556435bfd8795536ddd4117d.1920x1080.jpg?t=1796335623",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/8aff547df25c2d393fbdef2977dc109806de3112/ss_8aff547df25c2d393fbdef2977dc109806de3112.1920x1080.jpg?t=1796335623",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/b3d537dd5b265d73aa33820b1393077d835114f8/ss_b3d537dd5b265d73aa33820b1393077d835114f8.1920x1080.jpg?t=1796335623"
+    ],
+    "audioLanguages": [],
+    "subtitleLanguages": []
   },
   {
     "id": "3501cc42-1479-4e3b-bc50-b5b837fc0914",
