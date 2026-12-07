@@ -165,20 +165,47 @@
   {
     "id": "8f22ed6e-1532-4da6-b20f-e701962748ea",
     "name": "Assassins Creed 4 Black Flag",
-    "cusa": "",
+    "cusa": "CUSA00009",
     "cover": "https://www.superpsx.com/wp-content/uploads/2018/03/Assassins-Creed-4-Black-Flag-PS4-PKG.webp",
     "category": "Action-adventure, Stealth",
-    "region": "",
-    "description": "In Assassin’s Creed 4 Black Flag, players also command the Jackdaw, a pirate ship that can be upgraded throughout the game. The game features an underwater exploration segment, allowing players to use a spyglass to survey distant ships, their cargo, and their strength, enhancing the immersive experience.",
-    "size": "18 GB",
+    "region": "Europa",
+    "description": "Descubra Assassin's Creed IV Black Flag, o clássico jogo de ação e aventura pirata de 2013. Comande seu navio, cace Templários e escreva sua lenda como Edward Kenway durante a Era de Ouro da Pirataria no Caribe.",
+    "size": "19.19 GB",
     "version": "",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
-    "editions": [],
-    "base": [],
+    "editions": [
+      {
+        "cusa": "CUSA00009",
+        "region": "Europa",
+        "size": "19.19 GB",
+        "dubPtBr": null,
+        "subPtBr": null,
+        "audioLanguages": [],
+        "subtitleLanguages": [],
+        "firmware": "",
+        "baseVersion": "",
+        "updateVersion": "v1.04"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "",
+        "size": "",
+        "cusa": "CUSA00009",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/L-vw8gM01tMhKmqiNfMNpcCCgHY3SxgM"
+      }
+    ],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "audioLanguages": [],
+    "subtitleLanguages": [],
+    "screenshots": [],
+    "sourcePage": "https://www.superpsx.com/assassins-creed-4-black-flag-ps4-iso/"
   },
   {
     "id": "fea931b9-faf7-45c9-9286-74665a032755",
