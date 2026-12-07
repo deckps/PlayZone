@@ -1491,3 +1491,35 @@ for(const b of main.querySelectorAll('button'))if(['Buscar capa na Steam','Edita
 enforce('home');
 })();
 </script>
+<script>
+(function(){
+const form=$('form'),cusa=$('dkManualPackageCusa'),kind=$('kind'),version=$('version'),size=$('size'),fw=$('dkManualFirmware');
+if(!form||!cusa||!kind||!version||!size||!fw)return;
+const make=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
+const details=make('details');details.id='dkPackageOverrides';
+const summary=make('summary','Dados específicos do arquivo (opcional)');
+const note=make('small','Preencha somente se souber os dados deste arquivo. Os dados da edição continuam em Catálogo → Informações.');
+const reference=make('small');reference.id='dkPackageEditionReference';
+reference.style.cssText='display:block;margin:8px 0;line-height:1.5';
+details.style.cssText='margin:12px 0;padding:12px;border:1px solid #50445d;border-radius:12px';
+details.append(summary,note,reference);
+const label=version.previousElementSibling;label.before(details);
+for(const field of [version,fw,size]){const lab=field.previousElementSibling;details.append(lab,field)}
+const help=$('dkManualPackageHelp');if(help)help.textContent='Escolha o CUSA e o tipo de arquivo. Informe o link autorizado do Mocha. Só preencha os dados específicos se necessário.';
+function refresh(){
+ const ed=dkEditionRecords(current()).find(e=>e.cusa===dkFileCusa(cusa.value))||{};
+ const type=kind.value,ver=type==='base'?ed.baseVersion:type==='updates'?ed.updateVersion:'';
+ const hints=[ed.region,ed.size?'Tamanho da edição: '+ed.size:'',ver?'Versão informada: '+ver:'',ed.firmware?'Firmware da edição: '+ed.firmware:''].filter(Boolean);
+ reference.textContent=hints.length?'Referência do CUSA: '+hints.join(' • '):'Nenhuma informação adicional cadastrada para este CUSA.';
+ version.placeholder=ver?'Edição: '+ver:'Opcional';
+ fw.placeholder=ed.firmware?'Edição: '+ed.firmware:'Opcional';
+ size.placeholder='Tamanho deste arquivo (opcional)';
+}
+const previousReset=resetPackageForm;resetPackageForm=function(){previousReset.apply(this,arguments);details.open=false;refresh()};
+const previousRender=render;render=function(){previousRender.apply(this,arguments);refresh()};
+const previousLoad=loadMeta;loadMeta=function(){previousLoad.apply(this,arguments);refresh()};
+cusa.addEventListener('change',refresh);kind.addEventListener('change',refresh);
+$('items').addEventListener('click',e=>{if(e.target.closest('button')?.textContent.trim()==='Editar'){details.open=!!(version.value||size.value||fw.value);refresh()}});
+refresh();
+})();
+</script>
