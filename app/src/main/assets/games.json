@@ -407,7 +407,22 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_facd76eb6789402e9caea63d0d0b18b84abdabae.1920x1080.jpg?t=1786632648",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_adc858ddceb956fa7e653e6190957a4712f6c05e.1920x1080.jpg?t=1786632648",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_74122312de60a4f3e951e25f41dcd8f5f779a523.1920x1080.jpg?t=1786632648"
-    ]
+    ],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/9de28ca3f3877ff6fe54310f71c5c24a.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/5a089f0306cb2eb76455cd3ec45705c2.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/7b7bd53ba5107cf5fb2c2a51dd887c95.png",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/hero/329d1dac4debaf492b7f99bb31c735e9.jpg",
+      "accent": "",
+      "panelOpacity": 75
+    },
+    "background": "https://cdn2.steamgriddb.com/hero/329d1dac4debaf492b7f99bb31c735e9.jpg"
   },
   {
     "id": "610ab75b-4727-4728-810b-6ca559ed495d",
