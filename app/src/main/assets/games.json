@@ -2554,5 +2554,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "86baa254-8a3b-42cb-b472-aeaa9e9e43d6",
+    "name": "Switchfin",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Cliente não oficial do Jellyfin que permite assistir a filmes, séries, canais de TV ao vivo e ouvir músicas diretamente no PS4. Possui suporte a legendas, diferentes faixas de áudio e reprodução de mídia via WebDAV, FTP, SFTP e HTTP. Requer acesso a um servidor Jellyfin ou uma fonte de mídia compatível.",
+    "developer": "dragonflylee",
+    "developerGithub": "https://github.com/dragonflylee",
+    "version": "00.96",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-0e0a1d75-5920-427f-a66d-9a7aee7c441e/icon0.png",
+    "titleId": "SFIN00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-0e0a1d75-5920-427f-a66d-9a7aee7c441e/homebrew.pkg",
+      "sizeBytes": 58654720,
+      "contentId": "IV0001-SFIN00000_00-SFIN000000009600",
+      "digest": "2F446063800EB9C0C495375D05F67160D2049FDF623E2CC0BD5A6AAF04309C73",
+      "version": "00.96"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
