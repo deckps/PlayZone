@@ -1052,7 +1052,23 @@ conn.onclick=()=>{const id=++request;pick.disabled=true;conn.disabled=true;statu
 window.dkFtpResult=(id,ok)=>{if(id!==request)return;conn.disabled=false;pick.disabled=!ok;status.textContent=ok?'Servidor FTP conectado':'Servidor FTP indisponível';status.style.color=ok?'#4ade80':'#ff8888';conn.textContent=ok?'Conectado — verificar novamente':'Conectar ao PS4';if(ok){localStorage.setItem('dkFtpIp',ip.value.trim());localStorage.setItem('dkFtpPort',port.value)}};
 pick.onclick=()=>PlayZone.selectFtpFile(ip.value.trim(),Number(port.value));
 const themeDetail=document.createElement('div');themeDetail.id='themeDetail';themeDetail.className='page';el('more').after(themeDetail);
-const open=openGame;openGame=function(g){if(platformCategory(g)!=='Temas')return open.apply(this,arguments);showPage('themeDetail');themeDetail.innerHTML='<section><button id="dkThemeBack">‹ Voltar</button><h2 id="dkThemeName"></h2><p id="dkThemeType"></p><div class="theme-gallery"></div><p>Deslize para visualizar as imagens do tema.</p><div class="panel" id="dkThemeDownload"></div></section>';el('dkThemeBack').onclick=()=>showPage('catalog');el('dkThemeName').textContent=g.name||g.title||'Tema';const type=normalizeText(g.themeType||g.theme?.type||g.type||'');el('dkThemeType').textContent=g.dynamic===true||type.includes('dinam')||type.includes('dynamic')?'Tema dinâmico':g.dynamic===false||type.includes('estatic')||type.includes('static')?'Tema estático':'Tipo de tema não informado';const gallery=themeDetail.querySelector('.theme-gallery');[...new Set([g.cover,...(Array.isArray(g.screenshots)?g.screenshots:[])])].filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)).slice(0,10).forEach(x=>{const im=document.createElement('img');im.src=x;im.alt=g.name||g.title||'Prévia do tema';gallery.append(im)});const panel=el('dkThemeDownload'),items=Array.isArray(g.base)?g.base:[];if(!items.length)panel.textContent='Download indisponível';items.forEach(p=>{const t=document.createElement('p');t.textContent='PS4'+(p.size?' · '+p.size:'')+' · Mocha';const b=document.createElement('button');b.className='full';b.textContent='Baixar no PS4';b.disabled=!/^https:\/\/(?:www\.)?mocha\.my\/share\//i.test(p.directUrl||'');b.onclick=()=>startRemoteDownload(g,p);panel.append(t,b)});el('nav-catalog').classList.add('active')};
+const open=openGame;let themeRequest=2000000;openGame=function(g){
+if(platformCategory(g)!=='Temas')return open.apply(this,arguments);
+showPage('themeDetail');themeDetail.replaceChildren();const mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n};const section=mk('section','dk-theme-detail');themeDetail.append(section);
+const back=mk('button','dk-theme-back','‹ Voltar');back.type='button';back.onclick=()=>window.dkHandleAndroidBack?window.dkHandleAndroidBack():showPage('catalog');section.append(back,mk('h2','',g.name||g.title||'Tema'));
+const type=normalizeText(g.themeType||g.theme?.type||g.type||''),label=g.dynamic===true||type.includes('dinam')||type.includes('dynamic')?'Tema dinâmico':g.dynamic===false||type.includes('estatic')||type.includes('static')?'Tema estático':'Tipo não informado';
+const meta=mk('div','dk-theme-meta');[label,'PS4','PKG',g.homebrewPkg?.sizeBytes?(g.homebrewPkg.sizeBytes/1048576).toFixed(1)+' MB':''].filter(Boolean).forEach(t=>meta.append(mk('span','',t)));section.append(meta);
+const safe=u=>{try{const p=new URL(u);return p.protocol==='https:'&&!p.username&&!p.password?p.href:''}catch(e){return ''}};
+const pics=[...new Set([...(Array.isArray(g.screenshots)?g.screenshots:[]),g.cover].map(safe).filter(Boolean))].slice(0,10),video=safe(g.themePreviewVideo),media=pics.map(src=>({src,kind:'image'}));if(video)media.push({src:video,kind:'video'});
+const stage=mk('div','dk-theme-stage'),thumbs=mk('div','dk-theme-thumbs'),help=mk('p','dk-theme-help');section.append(stage,thumbs,help);
+function select(i){const m=media[i];stage.querySelectorAll('video').forEach(v=>v.pause());stage.replaceChildren();if(!m){stage.append(mk('p','','Prévia indisponível'));return}if(m.kind==='video'){const v=mk('video');v.src=m.src;v.controls=true;v.playsInline=true;v.preload='metadata';if(pics[0])v.poster=pics[0];v.onerror=()=>{help.textContent='Vídeo indisponível. Confira a URL da prévia.'};stage.append(v);help.textContent='Demonstração do tema em movimento.'}else{const im=mk('img');im.src=m.src;im.alt='Prévia do tema';stage.append(im);help.textContent='Imagem de prévia '+(i+1)+' de '+pics.length;const full=mk('button','dk-theme-full','⛶');full.setAttribute('aria-label','Ampliar imagem');full.onclick=()=>{if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});};stage.append(full)}Array.from(thumbs.children).forEach((b,k)=>b.classList.toggle('selected',i===k))}
+media.forEach((m,i)=>{const b=mk('button','dk-theme-thumb');b.type='button';b.setAttribute('aria-label',m.kind==='video'?'Assistir demonstração':'Imagem '+(i+1));if(m.kind==='image'||pics[0]){const im=mk('img');im.src=m.kind==='image'?m.src:pics[0];im.alt='';b.append(im)}if(m.kind==='video')b.append(mk('span','','▶'));b.onclick=()=>select(i);thumbs.append(b)});thumbs.hidden=media.length<2;select(0);
+if(g.description){const about=mk('div','dk-theme-about');about.append(mk('h3','','Sobre o tema'),mk('p','',g.description));section.append(about)}
+const panel=mk('div','dk-theme-download');section.append(panel);const p=g.homebrewPkg,valid=p&&typeof p.url==='string'&&/^https:\/\/github\.com\/deckps\/PlayZone\/releases\/download\/homebrew-[0-9a-f-]+\/homebrew\.pkg$/i.test(p.url);
+if(valid){const b=mk('button','full','Instalar no PS4'),cancel=mk('button','full','Cancelar envio'),st=mk('p','dk-theme-status','Instalação direta experimental para temas. Mantenha o Decks aberto e o Payload Server ativo.');cancel.hidden=true;panel.append(b,cancel,st);b.onclick=()=>{const ip=String(el('ip')?.value||'').trim();if(!ip){showPage('console');return}if(typeof PlayZone.installHomebrewGoldHen!=='function'){st.textContent='Atualize o Decks.';return}if(PlayZone.directPkgBusy?.()){st.textContent='Já existe um envio ativo.';return}if(!confirm('Instalar este tema no PS4?'))return;b.disabled=true;cancel.hidden=false;st.textContent='Preparando PKG…';const req=++themeRequest;window.dkThemeInstallStatus=(id,message,busy)=>{if(id!==req)return;st.textContent=message;b.disabled=!!busy;cancel.hidden=!busy};try{PlayZone.installHomebrewGoldHen(ip,p.url,String(g.name||g.title||'Tema'),req)}catch(e){b.disabled=false;cancel.hidden=true;st.textContent='Não foi possível iniciar a instalação.'}};cancel.onclick=()=>{if(confirm('Cancelar envio?'))PlayZone.cancelDirectPkg()};panel.append(mk('p','dk-theme-help','Depois de instalar, acesse Configurações → Temas no PS4.'))}
+else{const items=Array.isArray(g.base)?g.base:[];if(!items.length)panel.textContent='Download indisponível';items.forEach(p=>{const t=mk('p','','PS4'+(p.size?' · '+p.size:'')+' · Mocha'),b=mk('button','full','Baixar no PS4');b.disabled=!/^https:\/\/(?:www\.)?mocha\.my\/share\//i.test(p.directUrl||'');b.onclick=()=>startRemoteDownload(g,p);panel.append(t,b)})}
+el('nav-catalog').classList.add('active');
+};
 const oldPage=showPage;showPage=function(page){oldPage.apply(this,arguments);if(page==='ftp'&&!ip.value)ip.value=el('ip').value||'';if(page==='settings'||page==='more')el('nav-home').classList.add('active')};
 })();
 </script><style id="dkApprovedRefinements">
@@ -1786,4 +1802,28 @@ body #catalog .catalog-tools{margin:12px 0!important}
  cancel.onclick=()=>{if(confirm("Cancelar o envio direto?")){PlayZone.cancelDirectPkg();status.textContent="Cancelando…";pick.disabled=false;cancel.hidden=true;}};
  const prev=showPage;showPage=function(page){prev.apply(this,arguments);if(page==="ftp"){if(!ip.value)ip.value=el("ip")?.value||"";if(typeof PlayZone.directPkgBusy==="function"&&PlayZone.directPkgBusy())cancel.hidden=false}};
 })();
+</script>
+
+<style id="dkThemeGalleryV2">
+#themeDetail .dk-theme-detail{padding:18px 16px 110px!important}
+#themeDetail .dk-theme-back{display:inline-flex!important;margin-bottom:12px;font-size:13px}
+#themeDetail .dk-theme-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}
+#themeDetail .dk-theme-meta span{padding:6px 10px;background:#ffffff0e;border-radius:7px;color:#cfcfcf;font-size:12px}
+#themeDetail .dk-theme-stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;overflow:hidden;background:#171717;border-radius:10px}
+#themeDetail .dk-theme-stage img,#themeDetail .dk-theme-stage video{width:100%;height:100%;object-fit:contain}
+#themeDetail .dk-theme-stage:fullscreen{background:#000}
+#themeDetail .dk-theme-full{position:absolute;bottom:10px;right:10px;border:0;background:#0009;border-radius:50%;padding:8px;color:#fff}
+#themeDetail .dk-theme-thumbs{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+#themeDetail .dk-theme-thumbs[hidden],#themeDetail button[hidden]{display:none!important}
+#themeDetail .dk-theme-thumb{position:relative;flex:0 0 29%;aspect-ratio:16/9;overflow:hidden;padding:0!important;border:0!important;border-radius:6px;background:#222;opacity:.65}
+#themeDetail .dk-theme-thumb.selected{opacity:1;box-shadow:inset 0 0 0 2px #c6a654}
+#themeDetail .dk-theme-thumb img{width:100%;height:100%;object-fit:cover}
+#themeDetail .dk-theme-thumb span{position:absolute;inset:0;display:grid;place-items:center;background:#0005;color:#fff}
+#themeDetail .dk-theme-help,#themeDetail .dk-theme-status{font-size:12px;color:#aaa;white-space:pre-line;line-height:1.5}
+#themeDetail .dk-theme-about{margin:25px 0;color:#ccc;line-height:1.6}
+#themeDetail .dk-theme-download{margin:24px 0}
+#themeDetail .dk-theme-download button{width:100%;margin:5px 0}
+</style>
+<script>
+(function(){const old=window.dkToolInstallStatus;window.dkToolInstallStatus=function(id,message,busy){if(id>2000000){window.dkThemeInstallStatus?.(id,message,busy);return}if(typeof old==='function')old.apply(this,arguments)};const prev=showPage;showPage=function(page){if(page!=='themeDetail')document.querySelectorAll('#themeDetail video').forEach(v=>v.pause());return prev.apply(this,arguments)};})();
 </script>
