@@ -1890,3 +1890,29 @@ body #dkToolDetail .dk-tool-ambient{max-height:78vh;mask-image:linear-gradient(#
 #homebrewSections .hb-icon img[src="https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/icon0.png"],
 #dkToolDetail .dk-tool-icon img[src="https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/icon0.png"]{transform:scale(1.29);transform-origin:center;}
 </style>
+
+<style id="dkToolDetailViewport">
+/* Fixed viewport above the actual navigation bar; allow only necessary content scrolling. */
+html:has(#dkToolDetail.visible),body:has(#dkToolDetail.visible){height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+body:has(#dkToolDetail.visible){padding-bottom:0!important;background:#101010!important}
+body #dkToolDetail.visible{position:fixed!important;inset:0 0 var(--dk-tool-nav-height,84px) 0!important;display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;padding:0!important;margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:none!important;scrollbar-width:none;touch-action:pan-y;isolation:isolate}
+body #dkToolDetail.visible::-webkit-scrollbar{display:none}
+body #dkToolDetail.visible section{padding:12px 16px 10px!important;min-height:0!important;height:auto!important;margin:0!important}
+body #dkToolDetail .dk-tool-head{margin:14px 0 18px!important;gap:14px!important}
+body #dkToolDetail .dk-tool-meta{margin:0 0 16px!important;gap:8px!important}
+body #dkToolDetail .dk-tool-about,body #dkToolDetail .dk-tool-actions{padding:13px 15px!important;margin:0 0 12px!important}
+body #dkToolDetail .dk-tool-about h3{margin:0 0 7px!important}
+body #dkToolDetail .dk-tool-desc{line-height:1.55!important}
+body #dkToolDetail .dk-tool-actions{margin-bottom:0!important}
+body #dkToolDetail .dk-tool-download{margin:0!important;padding:12px!important}
+body #dkToolDetail .dk-tool-back{padding:8px 12px!important;min-height:0!important}
+body:has(#dkToolDetail.visible) nav{background:#101010!important}
+</style>
+<script id="dkToolDetailViewportScript">
+(function(){
+ const nav=document.querySelector('nav');if(!nav)return;
+ function measure(){const h=nav.getBoundingClientRect().height;if(h>0)document.documentElement.style.setProperty('--dk-tool-nav-height',Math.ceil(h)+'px')}
+ measure();window.addEventListener('resize',measure);
+ if(window.ResizeObserver)new ResizeObserver(measure).observe(nav);
+})();
+</script>
