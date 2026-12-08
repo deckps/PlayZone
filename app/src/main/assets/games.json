@@ -2513,7 +2513,7 @@
   {
     "id": "7fbf4a99-52bf-42de-a272-6e1ecbc58061",
     "name": "SteamLink PS4 - English Build",
-    "category": "Homebrews",
+    "category": "Aplicativos",
     "platform": "PS4",
     "description": "Jogue os jogos da sua biblioteca Steam diretamente no PS4 através do Remote Play, com transmissão de até 1080p a 60 FPS e suporte ao DualShock 4. Requer um computador ligado com a Steam aberta, Remote Play ativado e ambos os dispositivos conectados à mesma rede. Não exige assinatura paga. Interface em inglês.",
     "developer": "kidseib, raulllima e colaboradores",
@@ -2530,6 +2530,7 @@
     },
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "accentColor": ""
   }
 ]
