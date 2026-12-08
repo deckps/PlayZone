@@ -1743,11 +1743,12 @@ refresh();
    const path='game-media/'+crypto.randomUUID()+'.mp4';
    const response=await fetch(endpoint.replace('app/src/main/assets/games.json',path),{method:'PUT',headers:headers(),body:JSON.stringify({message:'Upload authorized theme video from link',content,branch:'main'})});
    if(!response.ok)throw Error('GitHub HTTP '+response.status);
-   if(current()===p.g){$('dtVideo').value='https://raw.githubusercontent.com/deckps/PlayZone/main/'+path;$('dtVideo').dispatchEvent(new Event('change'));input.value='';clear();say('Vídeo importado. Ajuste a aparência, salve o tema e publique quando quiser.')}
+   if(games.includes(p.g)){const url='https://raw.githubusercontent.com/deckps/PlayZone/main/'+path;p.g.theme={...(p.g.theme||{}),videoUrl:url};if(current()===p.g){$('dtVideo').value=url;$('dtVideo').dispatchEvent(new Event('change'));}input.value='';clear();say('Vídeo importado e vinculado a '+p.g.name+'. Ajuste a aparência, salve o tema e publique quando quiser.')}
    else{clear();say('Vídeo enviado, mas o jogo selecionado mudou. Nenhum tema alterado.')}
   }catch(e){say('Falha na importação: '+(e.message||'erro de envio')+'. Você pode tentar novamente.')}
   finally{busy=false;use.disabled=false;read.disabled=false;cancel.disabled=false}
  };
+ const previousSave=$('dtSave').onclick;$('dtSave').onclick=function(){if(busy)return status('Aguarde a transferência terminar.');if(pending&&pending.g===current())return say('Conclua a importação ou descarte a prévia antes de salvar.');return previousSave.apply(this,arguments)};
  const oldLoad=loadMeta;loadMeta=function(){clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
 })();
 </script>
@@ -1870,11 +1871,12 @@ refresh();
    const path='game-media/'+crypto.randomUUID()+'.'+p.ext;
    const response=await fetch(endpoint.replace('app/src/main/assets/games.json',path),{method:'PUT',headers:headers(),body:JSON.stringify({message:'Upload authorized theme audio from link',content,branch:'main'})});
    if(!response.ok)throw Error('GitHub HTTP '+response.status);
-   if(current()===p.g){$('dtMusic').value='https://raw.githubusercontent.com/deckps/PlayZone/main/'+path;$('dtMusic').dispatchEvent(new Event('input',{bubbles:true}));if($('dkMusicFileInfo'))$('dkMusicFileInfo').textContent='Música importada · '+p.ext.toUpperCase();input.value='';clear();say('Música importada. Ajuste o volume, salve o tema e publique quando quiser.')}
+   if(games.includes(p.g)){const url='https://raw.githubusercontent.com/deckps/PlayZone/main/'+path;p.g.musicUrl=url;if(current()===p.g){$('dtMusic').value=url;$('dtMusic').dispatchEvent(new Event('input',{bubbles:true}));if($('dkMusicFileInfo'))$('dkMusicFileInfo').textContent='Música importada · '+p.ext.toUpperCase();}input.value='';clear();say('Música importada e vinculada a '+p.g.name+'. Ajuste o volume, salve o tema e publique quando quiser.')}
    else{clear();say('Música enviada, mas o jogo selecionado mudou. Nenhum tema alterado.')}
   }catch(e){say('Falha na importação: '+(e.message||'erro de envio')+'. Você pode tentar novamente.')}
   finally{busy=false;use.disabled=false;read.disabled=false;cancel.disabled=false}
  };
+ const previousSave=$('dtSave').onclick;$('dtSave').onclick=function(){if(busy)return status('Aguarde a transferência terminar.');if(pending&&pending.g===current())return say('Conclua a importação ou descarte a prévia antes de salvar.');return previousSave.apply(this,arguments)};
  const oldLoad=loadMeta;loadMeta=function(){clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
  const oldTab=showTab;showTab=function(){preview.pause();return oldTab.apply(this,arguments)};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)preview.pause()});
