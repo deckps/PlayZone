@@ -2532,5 +2532,27 @@
     "updates": [],
     "dlcs": [],
     "accentColor": ""
+  },
+  {
+    "id": "8b20ba66-9ffe-4dbc-a214-b0663cd6f49d",
+    "name": "PS MTP Explorer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Gerenciador de arquivos para PS4 que permite transferir arquivos entre celulares Android, dispositivos USB e o armazenamento do console. Possui instalação direta de PKGs via cabo USB, visualizador de imagens, editor de textos e reprodutor de músicas e vídeos. Compatível com o aplicativo auxiliar JetBird para Android. Requer GoldHEN ativo e um cabo USB com suporte à transferência de dados (MTP).",
+    "developer": "nueex",
+    "developerGithub": "https://github.com/nueex",
+    "version": "03.00",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-68eaee19-1096-431b-8eae-0ded603566ba/icon0.png",
+    "titleId": "NUEX00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-68eaee19-1096-431b-8eae-0ded603566ba/homebrew.pkg",
+      "sizeBytes": 7012352,
+      "contentId": "IV0000-NUEX00001_00-NUEEXMTP00000000",
+      "digest": "6140CADC30397BF9B3C3E06B7555BFC812AB397D7CDF17B8A0BF3AAEB138B88F",
+      "version": "03.00"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
