@@ -84,6 +84,8 @@ function renderCategories() {
  var heading=el("catalogHeading");if(heading)heading.textContent=currentCategory==="PS4"||currentCategory==="PS2"?"Jogos de "+currentCategory:currentCategory;
  el("gameSearch").placeholder="Pesquisar "+(currentCategory==="PS4"||currentCategory==="PS2"?"jogos de "+currentCategory:currentCategory.toLowerCase())+"...";
 }
+function dkThemeKind(g){if(g.dynamic===true)return "dynamic";if(g.dynamic===false)return "static";const t=String(g.themeType||g.type||g.tipo||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const n=String(g.name||g.nombre||g.title||g.nome||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();for(const v of [t,n]){const dy=/\b(?:dynamic|dinamic[oa]s?)\b/.test(v),st=/\b(?:static|estatic[oa]s?)\b/.test(v);if(dy!==st)return dy?"dynamic":"static";if(dy&&st)return ""}return ""}
+var dkThemeFilter='all';
 var catalogItems=[], catalogLoaded=0, catalogObserver=null;
 function renderGames() {
     var grid = el("gameGrid");
@@ -98,6 +100,7 @@ function renderGames() {
             platformCategory(game) === currentCategory || (currentCategory === "Homebrews" && ["Aplicativos"].includes(platformCategory(game))));
     });
 
+    if(currentCategory==="Temas"&&dkThemeFilter!=="all")filtered=filtered.filter(g=>dkThemeKind(g)===dkThemeFilter);
     setText("emptyCatalog", filtered.length
         ? "" : catalogError || "Nenhum jogo encontrado.");
 
@@ -155,6 +158,7 @@ function appendCatalogBatch(){
 
         card.appendChild(box);
         card.appendChild(name);
+        if(currentCategory==="Temas"){const type=document.createElement("small");type.className="dk-theme-card-kind";type.textContent=dkThemeKind(game)==="dynamic"?"Dinâmico":dkThemeKind(game)==="static"?"Estático":"Tipo não informado";card.append(type);}
 
         card.onclick = function() {
             openGame(game);
@@ -165,7 +169,7 @@ function appendCatalogBatch(){
     catalogLoaded=Math.min(catalogLoaded+30,catalogItems.length);
     if(currentCategory==="Homebrews" && catalogLoaded===catalogItems.length){["Aplicativos"].forEach(function(group){if(!catalogItems.some(g=>platformCategory(g)===group)){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";const e=document.createElement("div");e.textContent="Ainda indisponível";e.style.cssText="grid-column:1/-1;color:#aaa";if(group==="Aplicativos"){const next=Array.from(grid.querySelectorAll("h3")).find(n=>n.textContent==="Temas");if(next){grid.insertBefore(h,next);grid.insertBefore(e,next);return;}}grid.append(h,e);}});}
     var sentinel=el('catalogSentinel');if(sentinel){sentinel.hidden=catalogLoaded>=catalogItems.length;sentinel.style.display=sentinel.hidden?'none':'block';}
-    var count=el('catalogCount');if(count)count.textContent=catalogItems.length+' jogos';
+    var count=el('catalogCount');if(count)count.textContent=catalogItems.length+(currentCategory==='Temas'?' temas disponíveis':' jogos');
 }
 
 function openGame(game) {
