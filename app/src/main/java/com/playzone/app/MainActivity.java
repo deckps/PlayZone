@@ -53,6 +53,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         decksHeartbeat.shutdownNow();
+        homebrewInstall.close();
         super.onDestroy();
     }
 
@@ -656,7 +657,20 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    private final HomebrewInstall homebrewInstall = new HomebrewInstall();
+    private void homebrewStatus(int request,String message,boolean busy){
+        runOnUiThread(()->{
+            if(isDestroyed()||webView==null)return;
+            if(busy)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            webView.evaluateJavascript("window.dkToolInstallStatus && window.dkToolInstallStatus("+request+","+JSONObject.quote(message)+","+busy+")",null);
+        });
+    }
     public class ConsoleBridge {
+        @JavascriptInterface public void installHomebrewGoldHen(String host,String url,String title,int request){
+            if(!validIp(host)){homebrewStatus(request,"IP do PS4 inválido.",false);return;}
+            homebrewInstall.start(getCacheDir(),host,url,title,(message,busy)->homebrewStatus(request,message,busy));
+        }
         @JavascriptInterface public void openFtp() { runOnUiThread(() -> chooseFtp()); }
         @JavascriptInterface public void checkFtp(String host,int port,int request) {
             new Thread(()->{
