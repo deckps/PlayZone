@@ -2643,5 +2643,49 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "f4d22ec3-d80b-47c4-b5fe-0dba8332c0a2",
+    "name": "NaviFreq",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente de streaming musical para PS4 integrado ao Navidrome. Permite navegar por álbuns, pesquisar músicas, organizar filas de reprodução e utilizar os modos aleatório e repetição. Possui interface em 1080p, controle de volume e visualizador de áudio de 24 bandas em tempo real. Requer acesso a um servidor Navidrome.",
+    "developer": "TechFreq",
+    "developerGithub": "https://github.com/TechFreq",
+    "version": "0.5.9",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-55984cf6-48e5-47eb-ab52-e242139f96c1/icon0.png",
+    "titleId": "NAVF00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-55984cf6-48e5-47eb-ab52-e242139f96c1/homebrew.pkg",
+      "sizeBytes": 10420224,
+      "contentId": "IV0000-NAVF00001_00-NAVIFQHOMEAPP000",
+      "digest": "85BCD788A197C40B98FA07DD1051B023163463E09EC4D4FBC2BF511502FCDFC4",
+      "version": "0.5.9"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dc97a4c5-efa4-4f6f-a064-e9fde5173e25",
+    "name": "Itemzflow Game Manager",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Gerenciador de jogos e alternativa ao menu original do PS4. Permite organizar e iniciar jogos, instalar PKGs, realizar backups de jogos e saves, reconstruir o banco de dados e personalizar a interface com capas e temas. Requer um PS4 desbloqueado.",
+    "developer": "LightningMods e Masterzorag",
+    "developerGithub": "https://github.com/LightningMods",
+    "version": "01.09",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-e2a6d9a6-3f9b-452d-af2f-254fe1185d1d/icon0.png",
+    "titleId": "ITEM00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-e2a6d9a6-3f9b-452d-af2f-254fe1185d1d/homebrew.pkg",
+      "sizeBytes": 27131904,
+      "contentId": "IV0002-ITEM00001_00-STOREUPD00000000",
+      "digest": "F06754331BCB182B606D73920B664622A279886F6E920FBF8509C1AAC8339477",
+      "version": "01.09"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
