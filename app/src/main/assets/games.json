@@ -2488,5 +2488,26 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
+    "name": "Xcloud4",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
+    "developer": "asp11edgr",
+    "version": "v1.3.0 BETA",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
+    "titleId": "XCLD00003",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
+      "sizeBytes": 18219008,
+      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
+      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
+      "version": "v1.3.0 BETA"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
