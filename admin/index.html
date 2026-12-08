@@ -2132,3 +2132,81 @@ refresh();
 </script>
 
 <style id="dkScopedToolForms">#dkToolType[hidden],#dkEditCategory[hidden],#dkEditFilter[hidden],label[for="dkToolType"][hidden],label[for="dkEditCategory"][hidden],label[for="dkEditFilter"][hidden],#dkMediaFireThemeImportPanel[hidden]{display:none!important}</style>
+<script id="dkJsonImport">
+(function(){
+ const anchor=document.getElementById('newName');
+ if(!anchor)return;
+ const panel=document.createElement('details');
+ panel.style.cssText='margin:16px 0;padding:12px;background:#101722;border-radius:10px';
+ panel.innerHTML=`
+ <summary>Importar catálogo JSON</summary>
+ <p>Importação de metadados FPKGi</p>
+ <input id="dkJsonFile" type="file" accept=".json,application/json">
+ <p id="dkJsonStatus"></p>
+ <input id="dkJsonSearch" placeholder="Pesquisar nome ou CUSA">
+ <button id="dkJsonPrev" class="secondary">Anterior</button>
+ <small id="dkJsonPage"></small>
+ <button id="dkJsonNext" class="secondary">Próxima</button>
+ <div id="dkJsonRows"></div>
+ <button id="dkJsonSave">Salvar lista local</button>
+ `;
+ anchor.closest('section').append(panel);
+ const el=id=>document.getElementById(id);
+ let rows=[],page=0;
+ function draw(){
+ const q=el('dkJsonSearch').value.toLowerCase();
+ const filtered=rows.filter(r=>(r.name+' '+r.cusa).toLowerCase().includes(q));
+ const pages=Math.max(1,Math.ceil(filtered.length/50));
+ page=Math.max(0,Math.min(page,pages-1));
+ el('dkJsonPage').textContent=(page+1)+' / '+pages;
+ el('dkJsonPrev').disabled=page===0;
+ el('dkJsonNext').disabled=page>=pages-1;
+ el('dkJsonRows').replaceChildren();
+ for(const r of filtered.slice(page*50,page*50+50)){
+ const a=document.createElement('article');
+ a.textContent=[r.name,r.cusa,r.region,r.version].filter(Boolean).join(' • ');
+ el('dkJsonRows').append(a);
+ }
+ }
+ el('dkJsonFile').onchange=async()=>{
+ try{
+ const f=el('dkJsonFile').files[0];
+ if(!f||f.size>10485760)throw Error('Arquivo inválido ou maior que 10 MB.');
+ const j=JSON.parse(await f.text());
+ if(!j.DATA||typeof j.DATA!=='object'||Array.isArray(j.DATA))throw Error('Formato JSON inválido.');
+ const seen=new Set(),next=[];
+ for(const r of Object.values(j.DATA)){
+ if(!r||typeof r.name!=='string'||!r.name.trim())continue;
+ const cusa=String(r.title_id||'').toUpperCase();
+ if(!/^CUSA\d{5}$/.test(cusa)||seen.has(cusa))continue;
+ seen.add(cusa);
+ next.push({
+ name:r.name,
+ cusa,
+ region:String(r.region||''),
+ version:String(r.version||''),
+ size:Number(r.size)||0,
+ firmware:String(r.min_fw||'')
+ });
+ }
+ rows=next;
+ page=0;
+ el('dkJsonStatus').textContent=rows.length+' registros importados.';
+ draw();
+ }catch(e){el('dkJsonStatus').textContent=e.message}
+ };
+ el('dkJsonSearch').oninput=()=>{page=0;draw()};
+ el('dkJsonPrev').onclick=()=>{page--;draw()};
+ el('dkJsonNext').onclick=()=>{page++;draw()};
+ el('dkJsonSave').onclick=()=>{
+ try{
+ localStorage.setItem('dk.json.import.v1',JSON.stringify(rows));
+ el('dkJsonStatus').textContent=rows.length+' registros salvos neste celular.';
+ }catch(e){el('dkJsonStatus').textContent=e.message}
+ };
+ try{
+ rows=JSON.parse(localStorage.getItem('dk.json.import.v1')||'[]');
+ }catch(e){}
+ draw();
+})();
+</script>
