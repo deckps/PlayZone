@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
             });
     }
     private ValueCallback<Uri[]> picker;
+    private HomebrewUpload homebrewUpload;
     private WebView adminWeb;
     @Override public void onBackPressed() {
         if (adminWeb == null) { super.onBackPressed(); return; }
@@ -544,9 +545,9 @@ public class MainActivity extends Activity {
         if (request == 42 && picker != null) {
             ValueCallback<Uri[]> cb = picker;
             picker = null;
-            cb.onReceiveValue(
-                WebChromeClient.FileChooserParams.parseResult(result, data)
-            );
+            Uri[] chosen=WebChromeClient.FileChooserParams.parseResult(result,data);
+            if(homebrewUpload!=null&&chosen!=null&&chosen.length==1)homebrewUpload.rememberSelection(chosen[0]);
+            cb.onReceiveValue(chosen);
         }
     }
 
@@ -1024,7 +1025,8 @@ public class MainActivity extends Activity {
             }
         },"DKIntegratedBrowser");
 
-        w.addJavascriptInterface(new HomebrewUpload(this,w),"DKHomebrewUpload");
+        homebrewUpload=new HomebrewUpload(this,w);
+        w.addJavascriptInterface(homebrewUpload,"DKHomebrewUpload");
 
         dkInstallCredentials(w);
         w.loadUrl(
