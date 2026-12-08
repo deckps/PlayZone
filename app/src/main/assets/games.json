@@ -163,6 +163,27 @@
     "background": "https://cdn2.steamgriddb.com/grid/f2935f21495395717dc98a10447176dd.jpg"
   },
   {
+    "id": "845f385c-ad90-4db7-8428-2464e97f65bc",
+    "name": "Apollo Save Tool",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de gerenciamento de saves para PS4. Permite editar, importar, exportar e restaurar dados salvos, realizar backups, aplicar cheats e baixar saves de jogos através de uma biblioteca online.",
+    "developer": "Bucanero",
+    "version": "02.4.0",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/icon0.png",
+    "titleId": "APOL00004",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/homebrew.pkg",
+      "sizeBytes": 22806528,
+      "contentId": "IV0000-APOL00004_00-APOLLO0000000PS4",
+      "digest": "94FD75641A6A41DA16809633F845B03BCF3E60CA42887BB71FE9591CBAB3B10C",
+      "version": "02.4.0"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "8f22ed6e-1532-4da6-b20f-e701962748ea",
     "name": "Assassins Creed 4 Black Flag",
     "cusa": "CUSA00009",
@@ -438,6 +459,27 @@
     "dubPtBr": null,
     "subPtBr": null,
     "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
+    "name": "Avatar Changer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Personalize seu perfil no PS4 com avatares exclusivos e imagens personalizadas. Altere sua foto de perfil e nome de usuário de forma simples e rápida, diretamente pelo console, sem precisar acessar a PSN.",
+    "developer": "Lapy",
+    "version": "v1.02",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/icon0.png",
+    "titleId": "LAPY20015",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/homebrew.pkg",
+      "sizeBytes": 54788096,
+      "contentId": "ED1234-LAPY20015_00-0000000000000000",
+      "digest": "088FAEEE5AD262DEDE74145409A78C339B45E281C098F75F16889DFC89AF7816",
+      "version": "v1.02"
+    },
     "base": [],
     "updates": [],
     "dlcs": []
@@ -1725,6 +1767,27 @@
     "dlcs": []
   },
   {
+    "id": "ee388bbc-9b68-412d-a7a2-3bee7247ddad",
+    "name": "PlayTube",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente alternativo do YouTube para PS4, que permite assistir a vídeos, transmissões ao vivo e Shorts em até 1080p. Conta com bloqueio de segmentos patrocinados, suporte a legendas, playlists e login na conta do YouTube, com interface adaptada ao controle do console.",
+    "developer": "LowganDev",
+    "version": "v1.4.0",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/icon0.png",
+    "titleId": "PLTB00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/homebrew.pkg",
+      "sizeBytes": 53608448,
+      "contentId": "IV0001-PLTB00000_00-PLTB000000100000",
+      "digest": "B37C7157075C9B06878952BE75AB01E01CED6917F1E859EF18D347FD96ADED4B",
+      "version": "v1.4.0"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "resident-evil-4",
     "name": "Resident Evil 4",
     "category": "Terror",
@@ -2391,6 +2454,27 @@
     "dlcs": []
   },
   {
+    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
+    "name": "Xcloud4",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
+    "developer": "asp11edgr",
+    "version": "v1.3.0 BETA",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
+    "titleId": "XCLD00003",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
+      "sizeBytes": 18219008,
+      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
+      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
+      "version": "v1.3.0 BETA"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "62ba0efd-92c0-4c79-b295-79e916797015",
     "name": "Yooka Laylee",
     "cusa": "",
@@ -2427,105 +2511,22 @@
     "dlcs": []
   },
   {
-    "id": "845f385c-ad90-4db7-8428-2464e97f65bc",
-    "name": "Apollo Save Tool",
+    "id": "7fbf4a99-52bf-42de-a272-6e1ecbc58061",
+    "name": "SteamLink PS4 - English Build",
     "category": "Homebrews",
     "platform": "PS4",
-    "description": "Ferramenta de gerenciamento de saves para PS4. Permite editar, importar, exportar e restaurar dados salvos, realizar backups, aplicar cheats e baixar saves de jogos através de uma biblioteca online.",
-    "developer": "Bucanero",
-    "version": "02.4.0",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/icon0.png",
-    "titleId": "APOL00004",
+    "description": "Jogue os jogos da sua biblioteca Steam diretamente no PS4 através do Remote Play, com transmissão de até 1080p a 60 FPS e suporte ao DualShock 4. Requer um computador ligado com a Steam aberta, Remote Play ativado e ambos os dispositivos conectados à mesma rede. Não exige assinatura paga. Interface em inglês.",
+    "developer": "kidseib, raulllima e colaboradores",
+    "developerGithub": "https://github.com/kidseib",
+    "version": "1.0.45",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/icon0.png",
+    "titleId": "STLQ00001",
     "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/homebrew.pkg",
-      "sizeBytes": 22806528,
-      "contentId": "IV0000-APOL00004_00-APOLLO0000000PS4",
-      "digest": "94FD75641A6A41DA16809633F845B03BCF3E60CA42887BB71FE9591CBAB3B10C",
-      "version": "02.4.0"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
-    "name": "Avatar Changer",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Personalize seu perfil no PS4 com avatares exclusivos e imagens personalizadas. Altere sua foto de perfil e nome de usuário de forma simples e rápida, diretamente pelo console, sem precisar acessar a PSN.",
-    "developer": "Lapy",
-    "version": "v1.02",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/icon0.png",
-    "titleId": "LAPY20015",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/homebrew.pkg",
-      "sizeBytes": 54788096,
-      "contentId": "ED1234-LAPY20015_00-0000000000000000",
-      "digest": "088FAEEE5AD262DEDE74145409A78C339B45E281C098F75F16889DFC89AF7816",
-      "version": "v1.02"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "ee388bbc-9b68-412d-a7a2-3bee7247ddad",
-    "name": "PlayTube",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente alternativo do YouTube para PS4, que permite assistir a vídeos, transmissões ao vivo e Shorts em até 1080p. Conta com bloqueio de segmentos patrocinados, suporte a legendas, playlists e login na conta do YouTube, com interface adaptada ao controle do console.",
-    "developer": "LowganDev",
-    "version": "v1.4.0",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/icon0.png",
-    "titleId": "PLTB00000",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/homebrew.pkg",
-      "sizeBytes": 53608448,
-      "contentId": "IV0001-PLTB00000_00-PLTB000000100000",
-      "digest": "B37C7157075C9B06878952BE75AB01E01CED6917F1E859EF18D347FD96ADED4B",
-      "version": "v1.4.0"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
-    "name": "Xcloud4",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
-    "developer": "asp11edgr",
-    "version": "v1.3.0 BETA",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
-    "titleId": "XCLD00003",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
-      "sizeBytes": 18219008,
-      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
-      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
-      "version": "v1.3.0 BETA"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "ee6ad66e-2a59-46a9-8994-f69e518a69af",
-    "name": "NoBD Toolkit",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Ferramenta que permite atualizar o firmware de consoles PS4 com leitor Blu-ray defeituoso, além de realizar backups do sistema.",
-    "developer": "LightningMods",
-    "version": "v2.05",
-    "cover": "",
-    "titleId": "UDAT99998",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7c7c699-ede5-49f1-88d6-8a1a23475751/homebrew.pkg",
-      "sizeBytes": 8781824,
-      "contentId": "IV0000-UDAT99998_00-UPDATE0000000PS4",
-      "digest": "97E2B2806DFF97B20D09D165E19385357B524F54878EC044FCC3B93134B00D3E",
-      "version": "v2.05"
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/homebrew.pkg",
+      "sizeBytes": 12582912,
+      "contentId": "IV0000-STLQ00001_00-STEAMLINKPROBE00",
+      "digest": "885D57DAA0EB45E426B1B3966901B9F077DFF4B1D368C3BB4EB3EDD03316F31D",
+      "version": "1.0.45"
     },
     "base": [],
     "updates": [],
