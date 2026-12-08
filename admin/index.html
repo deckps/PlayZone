@@ -133,7 +133,7 @@ $('lookupCusa').onclick=async()=>{const c=$('cusa').value.trim().toUpperCase().r
 (function(){
 const box=document.createElement('section');
 box.className='page';box.dataset.page='new';box.hidden=true;
-box.innerHTML='<h2>Cadastro em massa</h2><p>Importe até 100 jogos por vez, revise os registros e publique.</p><label>Arquivo JSON ou CSV</label><input type="file" id="bulkFile" accept=".json,.csv,application/json,text/csv"><label>Ou cole o JSON ou CSV</label><textarea id="bulkJson" rows="7" style="width:100%;background:#080f1c;color:white"></textarea><button class="secondary" id="bulkExample">Preencher modelo</button><label><input type="checkbox" id="bulkAuthorized" style="width:auto"> Confirmo que tenho autorização para distribuir os arquivos importados.</label><button id="bulkPreview">Verificar jogos</button><div id="bulkResults"></div><button id="bulkAdd" disabled>Adicionar jogos ao catálogo</button>';
+box.innerHTML='<h2>Cadastro em massa</h2><p>Importe até 2.000 registros por vez, revise os registros e publique.</p><label>Arquivo JSON ou CSV</label><input type="file" id="bulkFile" accept=".json,.csv,application/json,text/csv"><label>Ou cole o JSON ou CSV</label><textarea id="bulkJson" rows="7" style="width:100%;background:#080f1c;color:white"></textarea><button class="secondary" id="bulkExample">Preencher modelo</button><label><input type="checkbox" id="bulkAuthorized" style="width:auto"> Confirmo que tenho autorização para distribuir os arquivos importados.</label><button id="bulkPreview">Verificar jogos</button><div id="bulkResults"></div><button id="bulkAdd" disabled>Adicionar jogos ao catálogo</button>';
 document.querySelector('[data-page="new"]').after(box);
 let pending=[],snapshot='',manualRaw='',manualEdits=new Map();
 const keys=['base','updates','dlcs'],norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '),code=s=>String(s||'').trim().toUpperCase(),valid=c=>/^CUSA\d{5}$/.test(c);
@@ -202,7 +202,7 @@ if(!keys.some(k=>g[k].length)){const edit=node('button',g.editions.length?'Edita
 all.onclick=()=>{for(const x of pending)if(!x.check.disabled){x.selected=true;x.check.checked=true}update()};none.onclick=()=>{for(const x of pending){x.selected=false;x.check.checked=false}update()};update()}
 $('bulkPreview').onclick=()=>{if($('dkBulkCusaEditor')&&!confirm('Descartar a edição de CUSA ainda aberta?'))return;clear(true);try{if(!sha)throw Error('Carregue o catálogo primeiro.');const raw=$('bulkJson').value.trim();if(raw!==manualRaw){manualEdits.clear();manualRaw=raw}
 function csv(raw){let rows=[],row=[],field='',quoted=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){if(quoted&&raw[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===','||c==='\n')){row.push(field.trim());field='';if(c==='\n'){rows.push(row);row=[];}}else if(c!=='\r'||quoted)field+=c;}if(quoted)throw Error('CSV com aspas abertas.');row.push(field.trim());rows.push(row);const keys=rows.shift();return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]||''])));}
-const parsed=/^[\[{]/.test(raw)?JSON.parse(raw):csv(raw),data=Array.isArray(parsed)?parsed:parsed.games;if(!Array.isArray(data)||!data.length||data.length>100)throw Error('Use JSON ou CSV com 1 a 100 jogos.');
+const parsed=/^[\[{]/.test(raw)?JSON.parse(raw):csv(raw),data=Array.isArray(parsed)?parsed:parsed.games;if(!Array.isArray(data)||!data.length||data.length>2000)throw Error('Use JSON ou CSV com 1 a 2.000 jogos.');
 function packages(g,key){let v=g[key];if(typeof v==='string'&&v.trim()){v=v.trim();v=v.startsWith('[')?JSON.parse(v):[v];}if(v==null||v==='')return [];if(!Array.isArray(v))throw Error(g.name+': '+key+' deve ser uma lista.');const seen=new Set();return v.map(p=>{if(typeof p==='string')p={directUrl:p};if(!p||typeof p!=='object')throw Error(g.name+': pacote inválido.');const u=new URL(p.directUrl||p.url||'');if(u.protocol!=='https:'||u.hostname!=='mocha.my'||u.username||u.password||!/^\/share\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))throw Error(g.name+': use um link autorizado do Mocha em '+key);return {name:String(p.name||g.name),version:String(p.version||''),size:String(p.size||''),server:'Mocha',directUrl:u.href};}).filter(p=>{if(seen.has(p.directUrl))return false;seen.add(p.directUrl);return true;});}
 const grouped=new Map(),conflicts=new Set();
 for(const [i,g] of data.entries()){if(!g||typeof g.name!=='string'||!g.name.trim())throw Error('Jogo '+(i+1)+': nome obrigatório.');const name=g.name.trim(),cover=String(g.cover||'').trim(),ed=parseEditions(g);if(cover&&new URL(cover).protocol!=='https:')throw Error(name+': capa deve usar HTTPS.');
@@ -1371,12 +1371,19 @@ loadMeta();
 (function(){
 const anchor=$('bulkJson');if(!anchor)return;
 const panel=document.createElement('div');
-panel.innerHTML='<h3>Importar metadados externos</h3><p>Use um JSON de publicações WordPress de uma fonte autorizada. Apenas nomes e capas serão aproveitados; nenhum link de download será importado.</p><label>Arquivo JSON de metadados</label><input id="dkExternalMetadata" type="file" accept=".json,application/json"><button type="button" class="secondary" id="dkConvertMetadata">Converter e verificar até 100 jogos</button>';
+panel.innerHTML='<h3>Importar metadados externos</h3><p>Aceita JSON FPKGi (DATA) ou publicações WordPress. Importa metadados, sem links de download.</p><label>Arquivo JSON de metadados</label><input id="dkExternalMetadata" type="file" accept=".json,application/json"><button type="button" class="secondary" id="dkConvertMetadata">Converter e verificar JSON</button>';
 anchor.before(panel);
 $('dkConvertMetadata').onclick=async()=>{try{
 const f=$('dkExternalMetadata').files[0];if(!f)throw Error('Selecione um arquivo JSON.');
 if(f.size>10485760)throw Error('Arquivo muito grande.');
-const raw=JSON.parse(await f.text());if(!Array.isArray(raw))throw Error('Esperada uma lista de publicações.');
+const raw=JSON.parse(await f.text());if(raw&&raw.DATA&&typeof raw.DATA==='object'&&!Array.isArray(raw.DATA)){
+const seen=new Set(),rows=[];
+for(const p of Object.values(raw.DATA)){if(!p||typeof p.name!=='string'||!p.name.trim())continue;const cusa=String(p.title_id||'').toUpperCase();if(!/^CUSA\d{5}$/.test(cusa)||seen.has(cusa))continue;seen.add(cusa);const region=String(p.region||'').slice(0,60);const bytes=Number(p.size);const size=Number.isFinite(bytes)&&bytes>0?(bytes/1073741824).toFixed(2)+' GiB':'';rows.push({name:p.name.trim().slice(0,240),cusa,region,size,version:String(p.version||'').slice(0,30),editions:[{cusa,region,size}]});}
+if(!rows.length)throw Error('Nenhum registro FPKGi válido.');
+if(rows.length>2000)throw Error('Limite de 2.000 registros.');
+anchor.value=JSON.stringify(rows,null,2);anchor.dispatchEvent(new Event('input'));$('bulkPreview').click();return;
+}
+if(!Array.isArray(raw))throw Error('Esperada uma lista de publicações ou JSON FPKGi DATA.');
 const decode=s=>{const d=new DOMParser().parseFromString(String(s||''),'text/html');return d.body.textContent.trim()};
 const rows=raw.slice(0,100).map(p=>{const name=decode(p.title?.rendered||p.name||'');let cover=p.yoast_head_json?.og_image?.[0]?.url||p.cover||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch(e){cover=''}return {name,cover,sourcePage:dkSourcePage(p.link||p.sourcePage)}}).filter(p=>p.name);
 if(!rows.length)throw Error('Nenhum nome encontrado.');
@@ -2132,81 +2139,3 @@ refresh();
 </script>
 
 <style id="dkScopedToolForms">#dkToolType[hidden],#dkEditCategory[hidden],#dkEditFilter[hidden],label[for="dkToolType"][hidden],label[for="dkEditCategory"][hidden],label[for="dkEditFilter"][hidden],#dkMediaFireThemeImportPanel[hidden]{display:none!important}</style>
-<script id="dkJsonImport">
-(function(){
- const anchor=document.getElementById('newName');
- if(!anchor)return;
- const panel=document.createElement('details');
- panel.style.cssText='margin:16px 0;padding:12px;background:#101722;border-radius:10px';
- panel.innerHTML=`
- <summary>Importar catálogo JSON</summary>
- <p>Importação de metadados FPKGi</p>
- <input id="dkJsonFile" type="file" accept=".json,application/json">
- <p id="dkJsonStatus"></p>
- <input id="dkJsonSearch" placeholder="Pesquisar nome ou CUSA">
- <button id="dkJsonPrev" class="secondary">Anterior</button>
- <small id="dkJsonPage"></small>
- <button id="dkJsonNext" class="secondary">Próxima</button>
- <div id="dkJsonRows"></div>
- <button id="dkJsonSave">Salvar lista local</button>
- `;
- anchor.closest('section').append(panel);
- const el=id=>document.getElementById(id);
- let rows=[],page=0;
- function draw(){
- const q=el('dkJsonSearch').value.toLowerCase();
- const filtered=rows.filter(r=>(r.name+' '+r.cusa).toLowerCase().includes(q));
- const pages=Math.max(1,Math.ceil(filtered.length/50));
- page=Math.max(0,Math.min(page,pages-1));
- el('dkJsonPage').textContent=(page+1)+' / '+pages;
- el('dkJsonPrev').disabled=page===0;
- el('dkJsonNext').disabled=page>=pages-1;
- el('dkJsonRows').replaceChildren();
- for(const r of filtered.slice(page*50,page*50+50)){
- const a=document.createElement('article');
- a.textContent=[r.name,r.cusa,r.region,r.version].filter(Boolean).join(' • ');
- el('dkJsonRows').append(a);
- }
- }
- el('dkJsonFile').onchange=async()=>{
- try{
- const f=el('dkJsonFile').files[0];
- if(!f||f.size>10485760)throw Error('Arquivo inválido ou maior que 10 MB.');
- const j=JSON.parse(await f.text());
- if(!j.DATA||typeof j.DATA!=='object'||Array.isArray(j.DATA))throw Error('Formato JSON inválido.');
- const seen=new Set(),next=[];
- for(const r of Object.values(j.DATA)){
- if(!r||typeof r.name!=='string'||!r.name.trim())continue;
- const cusa=String(r.title_id||'').toUpperCase();
- if(!/^CUSA\d{5}$/.test(cusa)||seen.has(cusa))continue;
- seen.add(cusa);
- next.push({
- name:r.name,
- cusa,
- region:String(r.region||''),
- version:String(r.version||''),
- size:Number(r.size)||0,
- firmware:String(r.min_fw||'')
- });
- }
- rows=next;
- page=0;
- el('dkJsonStatus').textContent=rows.length+' registros importados.';
- draw();
- }catch(e){el('dkJsonStatus').textContent=e.message}
- };
- el('dkJsonSearch').oninput=()=>{page=0;draw()};
- el('dkJsonPrev').onclick=()=>{page--;draw()};
- el('dkJsonNext').onclick=()=>{page++;draw()};
- el('dkJsonSave').onclick=()=>{
- try{
- localStorage.setItem('dk.json.import.v1',JSON.stringify(rows));
- el('dkJsonStatus').textContent=rows.length+' registros salvos neste celular.';
- }catch(e){el('dkJsonStatus').textContent=e.message}
- };
- try{
- rows=JSON.parse(localStorage.getItem('dk.json.import.v1')||'[]');
- }catch(e){}
- draw();
-})();
-</script>
