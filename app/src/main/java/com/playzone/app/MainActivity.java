@@ -755,6 +755,38 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public String getAppVersion() { try { return getPackageManager().getPackageInfo(getPackageName(),0).versionName; } catch(Exception e) { return ""; } }
         @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
+        @JavascriptInterface public void resolveToolAccent(String raw,int request) {
+            if(raw==null||raw.length()>1024)return;
+            new Thread(()->{
+                HttpURLConnection connection=null;
+                android.graphics.Bitmap bitmap=null,scaled=null;
+                try{
+                    URL u=new URL(raw);
+                    if(!"https".equals(u.getProtocol())||!"github.com".equalsIgnoreCase(u.getHost())||u.getUserInfo()!=null||u.getPort()!=-1||u.getQuery()!=null||!u.getPath().matches("/deckps/PlayZone/releases/download/homebrew-[0-9a-fA-F-]{36}/icon0\\.png"))return;
+                    for(int i=0;i<5;i++){
+                        connection=(HttpURLConnection)u.openConnection();connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(5000);connection.setReadTimeout(8000);
+                        int code=connection.getResponseCode();
+                        if(code==200)break;
+                        String next=connection.getHeaderField("Location");connection.disconnect();connection=null;
+                        if(code<300||code>=400||next==null)return;
+                        u=new URL(u,next);String host=u.getHost().toLowerCase(java.util.Locale.ROOT);
+                        if(!"https".equals(u.getProtocol())||u.getUserInfo()!=null||(u.getPort()!=-1&&u.getPort()!=443)||!(host.equals("release-assets.githubusercontent.com")||host.equals("objects.githubusercontent.com")||host.equals("github-releases.githubusercontent.com")))return;
+                    }
+                    if(connection==null||connection.getResponseCode()!=200)return;
+                    ByteArrayOutputStream out=new ByteArrayOutputStream();
+                    try(InputStream in=connection.getInputStream()){byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){if(out.size()+n>4194304)return;out.write(buf,0,n);}}
+                    byte[] bytes=out.toByteArray();android.graphics.BitmapFactory.Options opts=new android.graphics.BitmapFactory.Options();opts.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,opts);
+                    if(opts.outWidth<=0||opts.outHeight<=0||opts.outWidth>8192||opts.outHeight>8192)return;
+                    opts.inJustDecodeBounds=false;opts.inSampleSize=1;while(Math.max(opts.outWidth,opts.outHeight)/opts.inSampleSize>128)opts.inSampleSize*=2;
+                    bitmap=android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,opts);if(bitmap==null)return;scaled=android.graphics.Bitmap.createScaledBitmap(bitmap,32,32,true);
+                    double[][] bins=new double[12][4];float[] hsv=new float[3];
+                    for(int y=0;y<32;y++)for(int x=0;x<32;x++){int c=scaled.getPixel(x,y),r=Color.red(c),g=Color.green(c),b=Color.blue(c);int max=Math.max(r,Math.max(g,b)),min=Math.min(r,Math.min(g,b)),delta=max-min;if(Color.alpha(c)<180||max<45||delta<28)continue;Color.colorToHSV(c,hsv);int idx=Math.min(11,(int)(hsv[0]/30));double w=delta*delta;bins[idx][0]+=w;bins[idx][1]+=r*w;bins[idx][2]+=g*w;bins[idx][3]+=b*w;}
+                    double[] best=bins[0];for(double[] bin:bins)if(bin[0]>best[0])best=bin;if(best[0]<=0)return;
+                    double peak=Math.max(best[1],Math.max(best[2],best[3]));String rgb=Math.round(35+best[1]/peak*195)+","+Math.round(35+best[2]/peak*195)+","+Math.round(35+best[3]/peak*195);
+                    runOnUiThread(()->{if(!isDestroyed()&&webView!=null)webView.evaluateJavascript("window.dkToolAccent&&window.dkToolAccent("+request+","+JSONObject.quote(rgb)+")",null);});
+                }catch(Exception ignored){}finally{if(connection!=null)connection.disconnect();if(scaled!=null&&scaled!=bitmap)scaled.recycle();if(bitmap!=null)bitmap.recycle();}
+            },"Decks-IconAccent").start();
+        }
         @JavascriptInterface public void openOfficialLink(String url) {
             runOnUiThread(() -> { try {
                 android.net.Uri uri = android.net.Uri.parse(url);
