@@ -1941,6 +1941,26 @@ function dkEditionSize(){const sizes=dkBaseSizes(),e=edition||game;return sizes.
 function rows(){let e=edition||game,root=el("detailLanguage");root.replaceChildren();[["category","Categoria",game.category||"Não informado"],["region","Região",dkRegion(e.region)],["dub","Dublagem",e.dubPtBr],["sub","Legendas",e.subPtBr],["size","Tamanho",dkEditionSize()]].forEach(([k,label,v])=>{let row=node("div","dk-row");row.append(svg(paths[k]));let caption=node("span","dk-info-label",label);if(k==="dub"||k==="sub"){caption.append(document.createTextNode(" "),node("b","","PT-BR"));row.append(caption,status(v))}else row.append(caption,node("b","dk-value",v));root.append(row)})}
 function packages(k){return (Array.isArray(game[k])?game[k]:[]).filter(p=>p&&(!edition||norm(p.cusa)===edition.cusa||(!p.cusa&&editions.length===1&&norm(game.cusa)===edition.cusa)))}
 
+const dkLanguageNames=[["pt-br","Português brasileiro","Português (Brasil)","Português do Brasil","Brazilian Portuguese","Portuguese (Brazil)","Portuguese - Brazil","Portuguese Brazilian","Português BR"],["pt-pt","Português de Portugal","Português (Portugal)","Portuguese (Portugal)","European Portuguese","Português europeu"],["pt","Português (variante não informada)","Português","Portuguese"],["en","Inglês","English"],["en-us","Inglês americano","English (United States)","English (US)"],["en-gb","Inglês britânico","English (United Kingdom)","English (UK)"],["es","Espanhol","Spanish","Castelhano","Español"],["es-es","Espanhol da Espanha","Spanish (Spain)","Espanhol (Espanha)","Castilian Spanish"],["es-419","Espanhol latino-americano","Spanish (Latin America)","Latin American Spanish","Espanhol (América Latina)"],["es-mx","Espanhol mexicano","Spanish (Mexico)"],["fr","Francês","French","Français"],["fr-ca","Francês canadense","French (Canada)"],["de","Alemão","German","Deutsch"],["it","Italiano","Italian"],["ja","Japonês","Japanese"],["ko","Coreano","Korean"],["zh","Chinês","Chinese"],["zh-hans","Chinês simplificado","Simplified Chinese","Chinese (Simplified)"],["zh-hant","Chinês tradicional","Traditional Chinese","Chinese (Traditional)"],["ru","Russo","Russian"],["pl","Polonês","Polish"],["nl","Holandês","Dutch","Neerlandês"],["tr","Turco","Turkish"],["ar","Árabe","Arabic"],["cs","Tcheco","Czech","Checo"],["hu","Húngaro","Hungarian"],["sv","Sueco","Swedish"],["no","Norueguês","Norwegian"],["da","Dinamarquês","Danish"],["fi","Finlandês","Finnish"],["uk","Ucraniano","Ukrainian"],["el","Grego","Greek"],["th","Tailandês","Thai"],["id","Indonésio","Indonesian"],["vi","Vietnamita","Vietnamese"],["ro","Romeno","Romanian"],["he","Hebraico","Hebrew"],["hi","Hindi"],["bg","Búlgaro","Bulgarian"],["hr","Croata","Croatian"],["sk","Eslovaco","Slovak"],["sl","Esloveno","Slovenian"],["ms","Malaio","Malay"],["ca","Catalão","Catalan"]];
+function dkLanguageKey(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function dkLanguageCode(v){
+ const original=String(v||"").trim().replace(/\s+/g," ");if(!original)return "";
+ const key=dkLanguageKey(original);
+ const match=dkLanguageNames.find(row=>row.some(name=>dkLanguageKey(name)===key));
+ if(match)return match[0];
+ return /^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(original)?original.toLowerCase().replace(/_/g,"-"):original;
+}
+function dkLanguageName(v){
+ const code=dkLanguageCode(v),row=dkLanguageNames.find(x=>x[0]===code);
+ if(row)return row[1];
+ if(/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(code)){try{const name=new Intl.DisplayNames(["pt-BR"],{type:"language",fallback:"none"}).of(code);if(name)return name.charAt(0).toUpperCase()+name.slice(1)}catch(e){}}
+ return code;
+}
+function dkLanguageUnique(values){
+ const seen=new Set(),out=[];
+ for(const v of values){const code=dkLanguageCode(v),key=dkLanguageKey(code);if(key&&!seen.has(key)){seen.add(key);out.push(code)}}
+ return out;
+}
 const dkLanguageMap={
  "pt-br":["🇧🇷","Português brasileiro"],"pt-pt":["🇵🇹","Português de Portugal"],"pt":["🇵🇹","Português (variante não informada)"],
  "en":["🇺🇸","Inglês"],"en-us":["🇺🇸","Inglês americano"],"en-gb":["🇬🇧","Inglês britânico"],
@@ -1954,7 +1974,7 @@ function dkLanguageList(pkg,index,key,ptKey){
  const source=edition||game;
  const explicit=index===0&&Array.isArray(source[key])?source[key]:(Array.isArray(pkg[key])?pkg[key]:null);
  const pt=index===0?source[ptKey]:(typeof pkg[ptKey]==="boolean"?pkg[ptKey]:null);
- const codes=new Set((explicit||[]).filter(v=>typeof v==="string"&&v.trim()).map(v=>v.trim().toLowerCase().replace(/_/g,"-")));
+ const codes=new Set(dkLanguageUnique((explicit||[]).filter(v=>typeof v==="string")));
  if(pt===true)codes.add("pt-br");else if(pt===false)codes.delete("pt-br");
  return {codes:[...codes],known:explicit!==null,partial:explicit===null&&codes.size>0};
 }
@@ -1962,18 +1982,17 @@ function dkCloseLanguageHint(){document.querySelectorAll(".dk-language-hint").fo
 document.addEventListener("click",e=>{if(!e.target.closest(".dk-language-flag,.dk-language-hint"))dkCloseLanguageHint()});
 function dkLanguageLine(meta,pkg,index,label,key,ptKey,icon){
  const data=dkLanguageList(pkg,index,key,ptKey);
- const otherCodes=data.codes.filter(code=>code!=="pt-br");
- if(!otherCodes.length)return;
- const line=node("div","dk-package-line dk-language-line"),values=node("div","dk-language-values");
- line.append(svg(icon),node("span","",label),values);
- otherCodes.forEach(code=>{
-  const lang=dkLanguageMap[code]||["🌐",code];
-  const wrap=node("span","dk-language-item"),button=node("button","dk-language-flag",code.toUpperCase());
-  button.type="button";button.setAttribute("aria-label",lang[1]);button.setAttribute("aria-expanded","false");
-  button.onclick=()=>{const open=button.getAttribute("aria-expanded")==="true";dkCloseLanguageHint();if(open)return;const hint=node("span","dk-language-hint",lang[1]);hint.setAttribute("role","status");wrap.append(hint);button.setAttribute("aria-expanded","true");const bounds=hint.getBoundingClientRect();if(bounds.right>window.innerWidth-8)hint.style.marginLeft=(window.innerWidth-8-bounds.right)+"px";else if(bounds.left<8)hint.style.marginLeft=(8-bounds.left)+"px"};
-  wrap.append(button);values.append(wrap);
- });
- meta.append(line);
+ const names=[...new Set(data.codes.filter(code=>code!=="pt-br").map(dkLanguageName).filter(Boolean))];
+ if(!names.length)return;
+ const line=node("div","dk-package-line dk-language-line dk-language-full"),values=node("div","dk-language-values"),heading=node("div","dk-language-heading");
+ heading.append(svg(icon),node("span","",label));line.append(heading,values);
+ let expanded=false;
+ const paint=()=>{
+  values.replaceChildren();
+  for(const name of (expanded?names:names.slice(0,3)))values.append(node("span","dk-language-name",name));
+  if(names.length>3){const toggle=node("button","dk-language-more",expanded?"Ver menos":"Ver todos ("+names.length+")");toggle.type="button";toggle.setAttribute("aria-expanded",String(expanded));toggle.onclick=()=>{expanded=!expanded;paint();values.querySelector(".dk-language-more")?.focus({preventScroll:true})};values.append(toggle)}
+ };
+ paint();meta.append(line);
 }
 function dkPackageMetadata(p,index,e,primaryVersion,single){
  const known=v=>{const t=String(v??"").trim();return /^(?:não informado|nao informado|n\/a|—|-|unknown)$/i.test(t)?"":t};

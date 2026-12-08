@@ -18,6 +18,27 @@ function dkPortraitBackgrounds(data,safe){
  }).sort((a,b)=>Math.min(Number(b.width),Number(b.height)*9/16)-Math.min(Number(a.width),Number(a.height)*9/16)||Number(b.width)*Number(b.height)-Number(a.width)*Number(a.height));
 }
 
+const dkLanguageNames=[["pt-br","Português brasileiro","Português (Brasil)","Português do Brasil","Brazilian Portuguese","Portuguese (Brazil)","Portuguese - Brazil","Portuguese Brazilian","Português BR"],["pt-pt","Português de Portugal","Português (Portugal)","Portuguese (Portugal)","European Portuguese","Português europeu"],["pt","Português (variante não informada)","Português","Portuguese"],["en","Inglês","English"],["en-us","Inglês americano","English (United States)","English (US)"],["en-gb","Inglês britânico","English (United Kingdom)","English (UK)"],["es","Espanhol","Spanish","Castelhano","Español"],["es-es","Espanhol da Espanha","Spanish (Spain)","Espanhol (Espanha)","Castilian Spanish"],["es-419","Espanhol latino-americano","Spanish (Latin America)","Latin American Spanish","Espanhol (América Latina)"],["es-mx","Espanhol mexicano","Spanish (Mexico)"],["fr","Francês","French","Français"],["fr-ca","Francês canadense","French (Canada)"],["de","Alemão","German","Deutsch"],["it","Italiano","Italian"],["ja","Japonês","Japanese"],["ko","Coreano","Korean"],["zh","Chinês","Chinese"],["zh-hans","Chinês simplificado","Simplified Chinese","Chinese (Simplified)"],["zh-hant","Chinês tradicional","Traditional Chinese","Chinese (Traditional)"],["ru","Russo","Russian"],["pl","Polonês","Polish"],["nl","Holandês","Dutch","Neerlandês"],["tr","Turco","Turkish"],["ar","Árabe","Arabic"],["cs","Tcheco","Czech","Checo"],["hu","Húngaro","Hungarian"],["sv","Sueco","Swedish"],["no","Norueguês","Norwegian"],["da","Dinamarquês","Danish"],["fi","Finlandês","Finnish"],["uk","Ucraniano","Ukrainian"],["el","Grego","Greek"],["th","Tailandês","Thai"],["id","Indonésio","Indonesian"],["vi","Vietnamita","Vietnamese"],["ro","Romeno","Romanian"],["he","Hebraico","Hebrew"],["hi","Hindi"],["bg","Búlgaro","Bulgarian"],["hr","Croata","Croatian"],["sk","Eslovaco","Slovak"],["sl","Esloveno","Slovenian"],["ms","Malaio","Malay"],["ca","Catalão","Catalan"]];
+function dkLanguageKey(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function dkLanguageCode(v){
+ const original=String(v||"").trim().replace(/\s+/g," ");if(!original)return "";
+ const key=dkLanguageKey(original);
+ const match=dkLanguageNames.find(row=>row.some(name=>dkLanguageKey(name)===key));
+ if(match)return match[0];
+ return /^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(original)?original.toLowerCase().replace(/_/g,"-"):original;
+}
+function dkLanguageName(v){
+ const code=dkLanguageCode(v),row=dkLanguageNames.find(x=>x[0]===code);
+ if(row)return row[1];
+ if(/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(code)){try{const name=new Intl.DisplayNames(["pt-BR"],{type:"language",fallback:"none"}).of(code);if(name)return name.charAt(0).toUpperCase()+name.slice(1)}catch(e){}}
+ return code;
+}
+function dkLanguageUnique(values){
+ const seen=new Set(),out=[];
+ for(const v of values){const code=dkLanguageCode(v),key=dkLanguageKey(code);if(key&&!seen.has(key)){seen.add(key);out.push(code)}}
+ return out;
+}
+
 function dkSourcePage(raw){
  try{const u=new URL(String(raw||"").trim());if(u.protocol!=="https:"||!["superpsx.com","www.superpsx.com"].includes(u.hostname)||u.username||u.password||u.port||u.search||u.pathname==="/"||/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname))return "";u.hash="";return u.href}catch(e){return ""}
 }
@@ -1241,7 +1262,13 @@ function dkSaveEditionRecord(g,c,fields){
  if(dkCusa(g.cusa)===c){g.cusa=c;for(const k of ['region','size','dubPtBr','subPtBr','audioLanguages','subtitleLanguages'])if(k in saved)g[k]=saved[k]}
  return saved;
 }
-function dkCodes(v){const codes=String(v||'').split(/[,;\s]+/).map(s=>s.trim().toLowerCase().replace(/_/g,'-')).filter(Boolean);if(codes.some(s=>! /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(s)))throw Error('Use siglas de idioma, ex.: EN, ES, FR, PT-PT.');return [...new Set(codes.filter(s=>s!=='pt-br'))]}
+function dkCodes(v,flag){
+ const parts=String(v||"").split(/[,;\n\r]+/).flatMap(s=>/^(?:[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*\s+)+[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(s.trim())?s.trim().split(/\s+/):[s.trim()]).filter(Boolean);
+ if(parts.some(s=>s.length>80)||parts.length>100)throw Error("Separe os idiomas por vírgula ou por linha.");
+ const codes=dkLanguageUnique(parts);
+ if(codes.includes("pt-br")&&flag!=="yes")throw Error("Marque Português brasileiro no campo PT-BR correspondente antes de salvar.");
+ return codes.filter(s=>s!=="pt-br");
+}
 
 const fields=$('editorFields'),form=$('form'),oldPanel=$('editionPanel');if(!fields||!form)return;
 const make=(tag,text='',id='')=>{const e=document.createElement(tag);if(text)e.textContent=text;if(id)e.id=id;return e};
@@ -1249,10 +1276,10 @@ const button=(t,fn)=>{const e=make('button',t);e.type='button';e.className='seco
 if(oldPanel){const toggle=oldPanel.previousElementSibling;if(toggle?.tagName==='BUTTON')toggle.id='dkOldEditionToggle';oldPanel.hidden=true}
 const box=make('div','','dkUnifiedCusa'),choose=make('select','','dkUnifiedEdition'),grid=make('div');grid.className='dk-ed-grid';
 const cusa=$('cusa'),region=$('region'),dub=$('dub'),sub=$('sub'),size=$('dkManualGameSize');
-const aud=make('input','','dkOtherAudio'),subs=make('input','','dkOtherSubs'),ver=make('input','','dkUnifiedBaseVersion');
-const updateVer=make('input','','dkUnifiedUpdateVersion'),firmwareInfo=make('input','','dkUnifiedFirmwareInfo');updateVer.placeholder='Ex.: 1.02';firmwareInfo.placeholder='Ex.: 9.00+';aud.placeholder=subs.placeholder='Ex.: EN, ES, FR';ver.placeholder='Opcional';region.placeholder='Ex.: EUR, USA, JPN';cusa.maxLength=14;cusa.inputMode='numeric';cusa.placeholder='Ex.: 12345 ou CUSA12345';
+const aud=make('textarea','','dkOtherAudio'),subs=make('textarea','','dkOtherSubs'),ver=make('input','','dkUnifiedBaseVersion');aud.rows=subs.rows=2;
+const updateVer=make('input','','dkUnifiedUpdateVersion'),firmwareInfo=make('input','','dkUnifiedFirmwareInfo');updateVer.placeholder='Ex.: 1.02';firmwareInfo.placeholder='Ex.: 9.00+';aud.placeholder=subs.placeholder='Ex.: Inglês, Espanhol, Francês';ver.placeholder='Opcional';region.placeholder='Ex.: EUR, USA, JPN';cusa.maxLength=14;cusa.inputMode='numeric';cusa.placeholder='Ex.: 12345 ou CUSA12345';
 function field(label,input,wide=false){const old=input.closest('.field');const wrap=make('div');if(wide)wrap.className='dk-ed-wide';const l=make('label',label);l.htmlFor=input.id;wrap.append(l,input);if(old&&old!==wrap){old.querySelectorAll('label').forEach(n=>n.remove());if(!old.children.length)old.remove()}grid.append(wrap)}
-field('CUSA',cusa);field('Região',region);field('Dublagem PT-BR',dub);field('Legendas PT-BR',sub);field('Tamanho',size);field('Versão base',ver);field('Versão do update',updateVer);field('Firmware informado',firmwareInfo);field('Outros idiomas de dublagem',aud,true);field('Outros idiomas de legendas',subs,true);
+field('CUSA',cusa);field('Região',region);field('Dublagem PT-BR',dub);field('Legendas PT-BR',sub);field('Tamanho',size);field('Versão base',ver);field('Versão do update',updateVer);field('Firmware informado',firmwareInfo);field('Outros idiomas de dublagem',aud,true);field('Outros idiomas de legendas',subs,true);grid.append(make('small','Separe por vírgula ou linha. Pode colar nomes completos ou siglas. Português brasileiro continua nos campos PT-BR.'));
 let owner=null,selected='',snapshot=null;
 const note=make('small','Escolha uma edição existente ou adicione outro CUSA. Salve a seção antes de trocar de edição.');
 box.append(make('h3','Informações por CUSA'),choose,button('Adicionar outro CUSA',()=>switchTo('')),note,grid);
@@ -1264,7 +1291,7 @@ if(pkg){pkg.replaceWith(pkgSelect);pkgSelect.before(make('small','As edições s
 function option(s,v,t){const o=make('option',t);o.value=v;s.append(o)}
 function options(s,g,newOption){s.replaceChildren();option(s,'',newOption?'Novo CUSA':'Selecione o CUSA (se aplicável)');for(const e of dkEditionRecords(g))option(s,e.cusa,e.cusa+(e.region?' — '+e.region:''))}
 function values(){return [cusa.value,region.value,dub.value,sub.value,size.value,ver.value,updateVer.value,firmwareInfo.value,aud.value,subs.value]}
-function fill(c){const g=current(),e=dkEditionRecords(g).find(x=>x.cusa===c)||{};selected=c;choose.value=c;cusa.value=c;cusa.readOnly=!!c;region.value=e.region||'';dub.value=e.dubPtBr===true?'yes':e.dubPtBr===false?'no':'';sub.value=e.subPtBr===true?'yes':e.subPtBr===false?'no':'';size.value=e.size||'';ver.value=e.baseVersion||'';updateVer.value=e.updateVersion||'';firmwareInfo.value=e.firmware||'';aud.value=(Array.isArray(e.audioLanguages)?e.audioLanguages:[]).filter(x=>String(x).toLowerCase()!=='pt-br').join(', ').toUpperCase();subs.value=(Array.isArray(e.subtitleLanguages)?e.subtitleLanguages:[]).filter(x=>String(x).toLowerCase()!=='pt-br').join(', ').toUpperCase();snapshot=JSON.stringify(values())}
+function fill(c){const g=current(),e=dkEditionRecords(g).find(x=>x.cusa===c)||{};selected=c;choose.value=c;cusa.value=c;cusa.readOnly=!!c;region.value=e.region||'';dub.value=e.dubPtBr===true?'yes':e.dubPtBr===false?'no':'';sub.value=e.subPtBr===true?'yes':e.subPtBr===false?'no':'';size.value=e.size||'';ver.value=e.baseVersion||'';updateVer.value=e.updateVersion||'';firmwareInfo.value=e.firmware||'';aud.value=dkLanguageUnique(Array.isArray(e.audioLanguages)?e.audioLanguages:[]).filter(x=>x!=='pt-br').map(dkLanguageName).join(', ');subs.value=dkLanguageUnique(Array.isArray(e.subtitleLanguages)?e.subtitleLanguages:[]).filter(x=>x!=='pt-br').map(dkLanguageName).join(', ');snapshot=JSON.stringify(values())}
 function switchTo(c){if(snapshot!==null&&JSON.stringify(values())!==snapshot&&!confirm('Trocar CUSA sem salvar os campos desta edição?')){choose.value=selected;return}fill(c)}
 choose.onchange=()=>switchTo(choose.value);
 function refreshPackageOptions(){const prior=pkgSelect.value;options(pkgSelect,current(),false);if([...pkgSelect.options].some(o=>o.value===prior)&&prior)pkgSelect.value=prior;else pkgSelect.value=dkCusa(current()?.cusa)||''}
@@ -1279,7 +1306,7 @@ $('saveMeta').onclick=()=>{
  if(!c&&[region.value,dub.value,sub.value,size.value,ver.value,updateVer.value,firmwareInfo.value,aud.value,subs.value].some(v=>v.trim()))return status('Informe o CUSA desta edição antes de salvar.');
  const shots=$('screenshots').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if((cover&&!/^https:\/\//i.test(cover))||shots.some(x=>!/^https:\/\//i.test(x)))return status('Use URLs HTTPS nas imagens.');
- let audio,subtitle;try{audio=dkCodes(aud.value);subtitle=dkCodes(subs.value)}catch(e){return status(e.message)}
+ let audio,subtitle;try{audio=dkCodes(aud.value,dub.value);subtitle=dkCodes(subs.value,sub.value)}catch(e){return status(e.message)}
  const val=v=>v==='yes'?true:v==='no'?false:null;
  const data={region:region.value.trim(),size:size.value.trim(),baseVersion:ver.value.trim(),updateVersion:updateVer.value.trim(),firmware:firmwareInfo.value.trim(),dubPtBr:val(dub.value),subPtBr:val(sub.value),audioLanguages:audio,subtitleLanguages:subtitle};
  if(c){if(dub.value==='yes')data.audioLanguages.unshift('pt-br');if(sub.value==='yes')data.subtitleLanguages.unshift('pt-br');dkSaveEditionRecord(g,c,data);selected=c}
