@@ -419,8 +419,8 @@
     },
     "theme": {
       "background": "https://cdn2.steamgriddb.com/hero/329d1dac4debaf492b7f99bb31c735e9.jpg",
-      "accent": "",
-      "panelOpacity": 75
+      "accent": "#380000",
+      "panelOpacity": 86
     },
     "background": "https://cdn2.steamgriddb.com/hero/329d1dac4debaf492b7f99bb31c735e9.jpg"
   },
