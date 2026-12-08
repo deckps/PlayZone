@@ -1,14 +1,14 @@
-name: Build AdminDK APK
+name: Build AdminDK Lab APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, decks-v2]
+    branches: [admindk-lab]
     paths:
       - 'admin-app/**'
       - 'admin/index.html'
       - '.github/workflows/admin-build.yml'
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -39,15 +39,11 @@ jobs:
         run: |
           umask 077
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/admin.p12"
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks "$RUNNER_TEMP/admin.p12" --ks-type PKCS12 --ks-key-alias playzone --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out AdminDK.apk admin-app/app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify AdminDK.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks "$RUNNER_TEMP/admin.p12" --ks-type PKCS12 --ks-key-alias playzone --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out AdminDK-Lab.apk admin-app/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify AdminDK-Lab.apk
       - if: always()
         run: rm -f "$RUNNER_TEMP/admin.p12"
       - uses: actions/upload-artifact@v4
         with:
-          name: AdminDK
-          path: AdminDK.apk
-      - name: Publish admin download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "admin-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" AdminDK.apk --target "$GITHUB_SHA" --title "AdminDK" --notes "Requires authorized GitHub token." --latest=false
+          name: AdminDK-Lab
+          path: AdminDK-Lab.apk
