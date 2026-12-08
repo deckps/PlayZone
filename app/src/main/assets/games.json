@@ -163,6 +163,28 @@
     "background": "https://cdn2.steamgriddb.com/grid/f2935f21495395717dc98a10447176dd.jpg"
   },
   {
+    "id": "8550c1e6-5af8-4382-b098-dcf9a3d631f5",
+    "name": "Android TV for PS4 16",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Projeto que transforma o PS4 em um dispositivo Android TV, permitindo utilizar aplicativos de streaming, reprodução de mídias e entretenimento diretamente no console, com suporte ao DualShock 4 como controle remoto.",
+    "developer": "odiecay",
+    "developerGithub": "https://github.com/odiecay",
+    "version": "0.10",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/icon0.png",
+    "titleId": "ATVX16001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/homebrew.part01.pkg#dkparts=3&size=3166371840",
+      "sizeBytes": 3166371840,
+      "contentId": "IV0000-ATVX16001_00-PS4ANDROIDTV1600",
+      "digest": "12775E48F74E19081004B2276EE4AD4B6771E00D88D98E91DDDD75928498B4F2",
+      "version": "0.10"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "845f385c-ad90-4db7-8428-2464e97f65bc",
     "name": "Apollo Save Tool",
     "category": "Homebrews",
@@ -1757,6 +1779,28 @@
     "dlcs": []
   },
   {
+    "id": "f0d42d8e-b6a8-4cee-849c-c26c0b27685e",
+    "name": "OrbisWeb",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Navegador de internet moderno para PS4, baseado no motor WebKit, com suporte a múltiplas abas, downloads, extensões, WebGL, WebGPU e WebAssembly. Oferece uma experiência de navegação mais completa que o navegador original do console.",
+    "developer": "iHaeDeez",
+    "developerGithub": "https://github.com/iHaiDeeZ",
+    "version": "01.00",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/icon0.png",
+    "titleId": "WISP00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/homebrew.pkg",
+      "sizeBytes": 660013056,
+      "contentId": "IV0000-WISP00001_00-WISPBROWSER00000",
+      "digest": "754F7AC60AFE40C6DE6FD6296BF50DD5AC1B3AB90F99B40FAA169DC25A784C0A",
+      "version": "01.00"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "d827a016-9041-40e7-8117-51e31b5cb6f6",
     "name": "Outlast",
     "cusa": "",
@@ -2711,44 +2755,22 @@
     "dlcs": []
   },
   {
-    "id": "f0d42d8e-b6a8-4cee-849c-c26c0b27685e",
-    "name": "OrbisWeb",
-    "category": "Aplicativos",
+    "id": "726e86f0-3bdf-4131-a73a-f3051c6db93d",
+    "name": "RPCS3 Port For PS4",
+    "category": "Emuladores",
     "platform": "PS4",
-    "description": "Navegador de internet moderno para PS4, baseado no motor WebKit, com suporte a múltiplas abas, downloads, extensões, WebGL, WebGPU e WebAssembly. Oferece uma experiência de navegação mais completa que o navegador original do console.",
-    "developer": "iHaeDeez",
-    "developerGithub": "https://github.com/iHaiDeeZ",
-    "version": "01.00",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/icon0.png",
-    "titleId": "WISP00001",
+    "description": "Port não oficial do emulador RPCS3 para PS4, com o objetivo de executar jogos de PlayStation 3 diretamente no console. O projeto ainda está em fase experimental.",
+    "developer": "Roberix Studio & Mifi Studios",
+    "developerGithub": "https://github.com/RoberixStudios",
+    "version": "00.40",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/icon0.png",
+    "titleId": "RPCS30010",
     "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/homebrew.pkg",
-      "sizeBytes": 660013056,
-      "contentId": "IV0000-WISP00001_00-WISPBROWSER00000",
-      "digest": "754F7AC60AFE40C6DE6FD6296BF50DD5AC1B3AB90F99B40FAA169DC25A784C0A",
-      "version": "01.00"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "8550c1e6-5af8-4382-b098-dcf9a3d631f5",
-    "name": "Android TV for PS4 16",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Projeto que transforma o PS4 em um dispositivo Android TV, permitindo utilizar aplicativos de streaming, reprodução de mídias e entretenimento diretamente no console, com suporte ao DualShock 4 como controle remoto.",
-    "developer": "odiecay",
-    "developerGithub": "https://github.com/odiecay",
-    "version": "0.10",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/icon0.png",
-    "titleId": "ATVX16001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/homebrew.part01.pkg#dkparts=3&size=3166371840",
-      "sizeBytes": 3166371840,
-      "contentId": "IV0000-ATVX16001_00-PS4ANDROIDTV1600",
-      "digest": "12775E48F74E19081004B2276EE4AD4B6771E00D88D98E91DDDD75928498B4F2",
-      "version": "0.10"
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/homebrew.pkg",
+      "sizeBytes": 138936320,
+      "contentId": "IV0000-RPCS30010_00-RPCS3NATIVE00001",
+      "digest": "EA7717A74867816E0827A1061DD25EA934FCE584B3FF6FF9B09F7575EAA8F69B",
+      "version": "00.40"
     },
     "base": [],
     "updates": [],
