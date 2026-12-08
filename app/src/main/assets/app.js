@@ -1884,13 +1884,20 @@ function onDownloadControl(d){if(!d.ok)alert("Comando não aceito pelo console."
  const track=document.createElement("div");track.className="hb-track";section.append(track);
  const dots=document.createElement("div");dots.className="hb-dots";section.append(dots);
  if(!items.length){const p=document.createElement("p");p.textContent="Nenhum item encontrado.";p.className="hb-empty";track.append(p);}
- for(let i=0;i<items.length;i+=3){
- const page=document.createElement("div");page.className="hb-page";
- items.slice(i,i+3).forEach(g=>{const b=document.createElement("button");b.className="hb-card";const icon=document.createElement("div");icon.className="hb-icon";if(g.cover){const img=document.createElement("img");img.loading="lazy";img.src=g.cover;img.alt=g.name||g.title;img.onerror=()=>{img.remove();icon.textContent="▣"};icon.append(img)}else icon.textContent="▣";const label=document.createElement("span");label.textContent=g.name||g.title;b.append(icon,label);b.onclick=()=>openGame(g);page.append(b);});track.append(page);
- const dot=document.createElement("button");dot.className=i===0?"active":"";dot.setAttribute("aria-label","Página "+(i/3+1));dot.onclick=()=>track.scrollTo({left:page.offsetLeft-track.offsetLeft,behavior:"smooth"});dots.append(dot);
- }
- dots.hidden=items.length<=3;
- track.addEventListener("scroll",()=>{const n=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));Array.from(dots.children).forEach((d,i)=>d.classList.toggle("active",i===n));},{passive:true});
+ if(items.length){
+ const key=g=>String(g.id||g.name||g.title), positions=window.dkHbPositions||(window.dkHbPositions={});
+ let active=Math.max(0,items.findIndex(g=>key(g)===positions[type]));let startX=0,startY=0,dragging=false,blockClick=0;
+ track.classList.add("hb-flow");track.setAttribute("aria-label",type);
+ const title=document.createElement("div");title.className="hb-selected-name";section.insertBefore(title,dots);
+ const cards=items.map((g,i)=>{const b=document.createElement("button");b.type="button";b.className="hb-flow-card";b.setAttribute("aria-label",g.name||g.title);const icon=document.createElement("div");icon.className="hb-icon";if(g.cover){const img=document.createElement("img");img.src=g.cover;img.alt=g.name||g.title;img.loading="lazy";img.draggable=false;img.onerror=()=>{img.remove();icon.textContent="▣"};icon.append(img)}else icon.textContent="▣";b.append(icon);b.onclick=()=>{if(Date.now()<blockClick)return;if(i===active)openGame(g);else select(i)};track.append(b);return b});
+ const points=items.map((g,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Selecionar "+(g.name||g.title));d.onclick=()=>select(i);dots.append(d);return d});
+ function select(i){active=Math.min(items.length-1,Math.max(0,i));positions[type]=key(items[active]);title.textContent=items[active].name||items[active].title;cards.forEach((b,j)=>{const d=j-active,n=Math.abs(d);b.style.setProperty("--hb-x",(d*78)+"%");b.style.setProperty("--hb-r",(d===0?0:d>0?-28:28)+"deg");b.style.setProperty("--hb-scale",d===0?"1":".76");b.style.zIndex=String(10-Math.min(n,9));b.style.opacity=n===0?"1":n===1?".64":"0";b.style.pointerEvents=n<=1?"auto":"none";b.tabIndex=n<=1?0:-1;b.setAttribute("aria-hidden",String(n>1));b.classList.toggle("active",n===0)});points.forEach((d,j)=>{d.classList.toggle("active",j===active);d.setAttribute("aria-current",j===active?"true":"false")});}
+ track.addEventListener("pointerdown",e=>{startX=e.clientX;startY=e.clientY;dragging=true});
+ track.addEventListener("pointercancel",()=>{dragging=false});
+ track.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)*1.25){blockClick=Date.now()+350;select(active+(dx<0?1:-1))}});
+ track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();select(active+(e.key==="ArrowRight"?1:-1));cards[active].focus()}});
+ dots.hidden=items.length<=1;select(active);
+ }else dots.hidden=true;
  area.append(section);
  });
  };
@@ -2145,3 +2152,42 @@ openGame=function(g){old.apply(this,arguments);const cat=el("detailCategory"),in
 `;document.head.append(style)})();
 
 (function(){const style=document.createElement("style");style.id="dkHomebrewUniform";style.textContent=`#catalog:has(#homebrewSections:not([hidden])) .catalog-tools{display:none!important}#catalog #homebrewSections .hb-heading{font-size:18px!important;font-weight:700!important;line-height:1.25!important;color:#f5f5f5!important;border-left:3px solid #c7a64d!important;padding-left:9px!important;margin:0 0 10px!important}#catalog #homebrewSections .hb-section{padding:8px 0 12px!important;margin:0!important;min-width:0!important;width:100%!important}#catalog #homebrewSections .hb-track{display:flex!important;width:100%!important;min-width:0!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important}#catalog #homebrewSections .hb-page{flex:0 0 100%!important;min-width:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;scroll-snap-align:start}#catalog #homebrewSections .hb-card{min-width:0!important;width:100%!important}#catalog #homebrewSections .hb-empty{font-size:13px!important;padding:12px 0!important}#catalog #homebrewSections .hb-dots[hidden]{display:none!important}`;document.head.append(style);})();
+
+;(()=>{const style=document.createElement("style");style.id="dkHomebrewCoverFlow";style.textContent=`
+#catalog #homebrewSections .hb-track.hb-flow{position:relative!important;display:block!important;height:clamp(138px,43vw,206px)!important;min-height:138px!important;overflow:hidden!important;scroll-snap-type:none!important;perspective:650px;touch-action:pan-y;user-select:none}
+#catalog #homebrewSections .hb-flow-card{position:absolute!important;left:50%;top:50%;width:clamp(114px,42%,180px)!important;aspect-ratio:1!important;padding:0!important;border:1px solid #ffffff29!important;border-radius:12px!important;background:#111!important;box-shadow:0 5px 14px #0008!important;transform:translate(-50%,-50%) translateX(var(--hb-x)) rotateY(var(--hb-r)) scale(var(--hb-scale));transition:transform .28s cubic-bezier(.22,.8,.28,1),opacity .28s,border-color .28s;overflow:hidden}
+#catalog #homebrewSections .hb-flow-card.active{border-color:#b89a50!important}
+#catalog #homebrewSections .hb-flow-card .hb-icon{height:100%;width:100%;border-radius:inherit}
+#catalog #homebrewSections .hb-selected-name{text-align:center;font-size:14px;font-weight:650;margin:0 0 5px;color:#eee}
+#catalog #homebrewSections .hb-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0 12px}
+#catalog #homebrewSections .hb-dots button{width:7px!important;height:7px!important;min-height:0!important;min-width:0!important;border:0!important;border-radius:9px!important;background:#555!important;padding:0!important;box-shadow:none!important}
+#catalog #homebrewSections .hb-dots button.active{width:16px!important;background:#d4af37!important}
+@media(prefers-reduced-motion:reduce){#catalog #homebrewSections .hb-flow-card{transition:none!important}}
+#dkToolDetail section{padding:16px 14px 115px}
+#dkToolDetail .dk-tool-head{display:flex;align-items:center;gap:16px;margin:18px 0 24px}
+#dkToolDetail .dk-tool-icon{width:36%;max-width:150px;aspect-ratio:1;border-radius:14px;background:#191919;border:1px solid #333;overflow:hidden;display:grid;place-items:center}
+#dkToolDetail .dk-tool-icon img{width:100%;height:100%;object-fit:cover}
+#dkToolDetail .dk-tool-copy{flex:1;min-width:0}
+#dkToolDetail h2{overflow-wrap:anywhere;margin:0 0 8px;font-size:22px}
+#dkToolDetail .dk-tool-type{color:#d4b66b;font-size:12px}
+#dkToolDetail .dk-tool-desc{white-space:pre-wrap;line-height:1.65;color:#ddd;font-size:14px}
+#dkToolDetail .panel{background:#101010;border-color:#333}
+#dkToolDetail .dk-tool-download{width:100%;margin:14px 0 8px;padding:14px;background:#161616!important;border:1px solid #a48b43!important;color:#d4b66b!important;border-radius:12px}
+#dkToolDetail .dk-tool-download:disabled{opacity:.5}
+#dkToolDetail .dk-tool-status{font-size:12px;color:#bcbcbc;line-height:1.5}
+`;document.head.append(style);})();
+;(()=>{const previous=openGame;const types=["Homebrews","Aplicativos","Emuladores"];const mk=(tag,cls,txt)=>{const n=document.createElement(tag);n.className=cls||"";if(txt)n.textContent=txt;return n};
+let detail,request=0;
+window.dkToolInstallStatus=(id,message,busy)=>{if(id!==request||!detail)return;const t=detail.querySelector(".dk-tool-status"),b=detail.querySelector(".dk-tool-download");if(t)t.textContent=message;if(b)b.disabled=!!busy;};
+openGame=function(g){const type=platformCategory(g);if(!types.includes(type))return previous.apply(this,arguments);
+if(!detail){detail=mk("div","page");detail.id="dkToolDetail";el("catalog").after(detail)}
+detail.replaceChildren();const section=mk("section"),back=mk("button","","‹ Voltar");back.type="button";back.onclick=()=>{if(window.dkHandleAndroidBack)window.dkHandleAndroidBack();else showPage("catalog")};section.append(back);
+const head=mk("div","dk-tool-head"),icon=mk("div","dk-tool-icon"),copy=mk("div","dk-tool-copy");if(g.cover){const img=mk("img");img.src=g.cover;img.alt=g.name||g.title;img.onerror=()=>{img.remove();icon.textContent="▣"};icon.append(img)}else icon.textContent="▣";
+copy.append(mk("h2","",g.name||g.title),mk("div","dk-tool-type","PS4 • "+type));if(g.developer)copy.append(mk("p","",g.developer));head.append(icon,copy);section.append(head);
+const about=mk("div","panel");about.append(mk("h3","","Sobre o aplicativo"),mk("p","dk-tool-desc",g.description||"Descrição ainda não cadastrada."));section.append(about);
+const p=g.homebrewPkg||null;const meta=mk("div","panel");meta.append(mk("p","","Formato: PKG"));if(p?.version||g.version)meta.append(mk("p","","Versão: "+(p?.version||g.version)));if(p?.sizeBytes)meta.append(mk("p","","Tamanho: "+(p.sizeBytes/1048576).toFixed(1)+" MB"));section.append(meta);
+const b=mk("button","dk-tool-download","Baixar no PS4"),st=mk("p","dk-tool-status");b.type="button";const valid=p&&typeof p.url==="string"&&/^https:\/\/github\.com\/deckps\/PlayZone\/releases\/download\//i.test(p.url);b.disabled=!valid;
+st.textContent=valid?"Instalação direta experimental: mantenha o Payload Server do GoldHEN ativo, o Decks aberto e ambos na mesma rede.":"Arquivo PKG direto ainda não cadastrado.";
+b.onclick=()=>{const ip=String(el("ip")?.value||"").trim();if(!ip){alert("Informe o IP do PS4 na aba Conexão.");showPage("console");return}if(typeof PlayZone.installHomebrewGoldHen!=="function"){st.textContent="Instalação direta ainda não disponível nesta versão.";return}if(!confirm("Instalar "+(g.name||g.title)+" no PS4 via GoldHEN?"))return;b.disabled=true;st.textContent="Preparando arquivo PKG…";try{PlayZone.installHomebrewGoldHen(ip,p.url,String(g.name||g.title||"Homebrew"),++request)}catch(e){b.disabled=false;st.textContent="Não foi possível iniciar a instalação."}};
+section.append(b,st);detail.append(section);showPage("dkToolDetail");el("nav-catalog")?.classList.add("active");
+};})();
