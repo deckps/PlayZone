@@ -810,20 +810,19 @@ public class MainActivity extends Activity {
                     path=path.replaceAll("/+$","").replaceFirst("/file$","");
                     String normalized="https://www.mediafire.com"+path+"/file";
                     boolean archive=path.toLowerCase(java.util.Locale.ROOT).endsWith(".rar");
-                    String destination="/data/decks-"+java.util.UUID.randomUUID().toString()+".rar";
+                    
                     JSONObject payload=new JSONObject().put("url",normalized).put("use_alldebrid",false).put("use_realdebrid",false);
-                    if(archive)payload.put("dest",destination);
-                    else payload.put("enable_rpi",true).put("use_disk_cache",false);
-                    HttpURLConnection c=(HttpURLConnection)new URL("http",host,RPI_PORT,archive?"/__local__/download_url":"/__local__/install_url").openConnection();
+                    payload.put("enable_rpi",true).put("use_disk_cache",false);
+                    HttpURLConnection c=(HttpURLConnection)new URL("http",host,RPI_PORT,"/__local__/install_url").openConnection();
                     try {
-                        c.setConnectTimeout(5000);c.setReadTimeout(60000);c.setInstanceFollowRedirects(false);c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");
+                        c.setConnectTimeout(5000);c.setReadTimeout(archive?180000:60000);c.setInstanceFollowRedirects(false);c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");
                         try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
                         int code=c.getResponseCode();
                         if(code!=200)throw new Exception("HTTP "+code);
                         JSONObject result=new JSONObject(readStream(c.getInputStream())).getJSONObject("result");
                         if(!result.optBoolean("success"))throw new Exception(result.optString("error","Solicitação recusada"));
                     }finally{c.disconnect();}
-                    final String message=archive?"RAR na fila do PS4. Aguarde a conclusão e confira o arquivo "+destination+" na interface web do PKG Installer. Extração e instalação ainda são manuais.":"Solicitação de PKG aceita. Confira o progresso no PS4.";
+                    final String message=archive?"Solicitação de extração e instalação aceita pelo PKG Installer. Isso não confirma a conclusão. Não envie novamente enquanto o processo estiver em andamento.":"Solicitação de PKG aceita. Confira o progresso no PS4.";
                     runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setTitle("MediaFire").setMessage(message).setPositiveButton("OK",null).show());
                 }catch(Exception e){
                     final String message=String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+","[URL omitida]");
