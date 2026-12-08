@@ -1823,3 +1823,18 @@ body #dkToolDetail.visible{min-height:100vh;background:linear-gradient(180deg,rg
 body #dkToolDetail .dk-tool-ambient{max-height:78vh;mask-image:linear-gradient(#000 18%,transparent 100%)!important;-webkit-mask-image:linear-gradient(#000 18%,transparent 100%)!important}
 @media(prefers-reduced-motion:reduce){#dkShellTheme .wave,#dkShellTheme .dk-fog-layer{animation:none!important}}
 </style>
+
+<style id="dkSolidTabsAndTransfer">
+#gameDetails #decksEditions .dk-choices button,#gameDetails #packageTabs button{background:linear-gradient(145deg,#252525,#111111)!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:#444!important}
+#gameDetails #decksEditions .dk-choices button.selected,#gameDetails #packageTabs button.selected{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 65%,#242424),color-mix(in srgb,var(--accent) 35%,#080808))!important;border-color:var(--accent)!important}
+#gameDetails #packageTabs button:disabled,#gameDetails #decksEditions .dk-choices button:disabled{opacity:1!important;color:#a4a4a4!important;background:#171717!important}
+#dkToolDetail .dk-tool-progress{position:relative;height:7px;border-radius:99px;overflow:hidden;background:#353535;margin:10px 0 8px}
+#dkToolDetail .dk-tool-progress i{display:block;height:100%;border-radius:inherit;background:rgb(var(--tool-rgb));transition:width .35s ease}
+#dkToolDetail .dk-tool-progress.complete i{background:#38c978!important}
+#dkToolDetail .dk-tool-progress.indeterminate i{width:30%!important;animation:dkToolProgressMove 1.8s ease-in-out infinite}
+#dkToolDetail .dk-tool-progress[hidden],#dkToolDetail .dk-tool-status[hidden],#dkToolDetail .dk-tool-cancel[hidden]{display:none!important}
+#dkToolDetail .dk-tool-status{margin:8px 0;color:#e2e2e2}
+#dkToolDetail .dk-tool-cancel{width:100%;margin-top:10px;background:#242424!important;border:1px solid #505050!important;color:#e7e7e7!important}
+@keyframes dkToolProgressMove{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){#dkToolDetail .dk-tool-progress.indeterminate i{animation:none!important}}
+</style>

@@ -81,7 +81,7 @@ final class HomebrewInstall {
                 checkCancelled();String part=parts==1?base:base.replace("homebrew.part01.pkg",String.format(Locale.ROOT,"homebrew.part%02d.pkg",i));long want=parts==1?-1:Math.min(PART_SIZE,expected-total);
                 HttpURLConnection c=https(part,false);downloading=c;long length=c.getContentLengthLong(),received=0;
                 try{if(length>LIMIT||length>=0&&length>space-total||want>=0&&length>=0&&length!=want)throw new IOException("Tamanho da parte não aceito ou espaço insuficiente.");
-                    try(InputStream in=c.getInputStream()){byte[] b=new byte[262144];int n;while((n=in.read(b))!=-1){checkCancelled();total+=n;received+=n;if(total>LIMIT||total>space||want>=0&&received>want)throw new IOException("Limite de 5 GB ou espaço disponível excedido.");out.write(b,0,n);long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG no celular: "+(total/1048576)+" MB"+(parts>1?" — parte "+i+"/"+parts:""),true);}}}
+                    try(InputStream in=c.getInputStream()){byte[] b=new byte[262144];int n;while((n=in.read(b))!=-1){checkCancelled();total+=n;received+=n;if(total>LIMIT||total>space||want>=0&&received>want)throw new IOException("Limite de 5 GB ou espaço disponível excedido.");out.write(b,0,n);long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG: "+((expected>0||length>0)?Math.min(100,total*100/Math.max(1,expected>0?expected:length))+"% — ":"")+(total/1048576)+" MB",true);}}}
                     if(length>=0&&length!=received||want>=0&&want!=received||received==0)throw new IOException("Parte incompleta.");
                 }finally{c.disconnect();downloading=null;}
             }
@@ -110,6 +110,14 @@ final class HomebrewInstall {
         final java.util.concurrent.atomic.AtomicLong last=new java.util.concurrent.atomic.AtomicLong(System.currentTimeMillis()), served=new java.util.concurrent.atomic.AtomicLong();
         final java.util.concurrent.atomic.AtomicInteger manifests=new java.util.concurrent.atomic.AtomicInteger(), requests=new java.util.concurrent.atomic.AtomicInteger(), errors=new java.util.concurrent.atomic.AtomicInteger();
         volatile String latest="Aguardando PS4";
+        final java.util.TreeMap<Long,Long> ranges=new java.util.TreeMap<>();
+        synchronized void record(long from,long to){
+            java.util.Map.Entry<Long,Long> p=ranges.floorEntry(from);
+            if(p!=null&&p.getValue()>=from){from=p.getKey();to=Math.max(to,p.getValue());served.addAndGet(-(p.getValue()-p.getKey()));ranges.remove(p.getKey());}
+            p=ranges.ceilingEntry(from);
+            while(p!=null&&p.getKey()<=to){to=Math.max(to,p.getValue());served.addAndGet(-(p.getValue()-p.getKey()));ranges.remove(p.getKey());p=ranges.ceilingEntry(from);}
+            ranges.put(from,to);served.addAndGet(to-from);last.set(System.currentTimeMillis());
+        }
         synchronized void mark(String text){latest=text;last.set(System.currentTimeMillis());}
         String summary(long total){return "Manifesto: "+manifests.get()+" | PKG: "+requests.get()+" | "+(served.get()/1048576)+"/"+(total/1048576)+" MB enviados | Erros HTTP: "+errors.get()+"\n"+latest;}
     }
@@ -127,7 +135,7 @@ final class HomebrewInstall {
                 catch(Exception e){trace.errors.incrementAndGet();trace.mark(method+" PKG HTTP 416");respond(s,"416 Range Not Satisfiable","text/plain",0,"Content-Range: bytes */"+size+"\r\n",false);return;}}
             long len=end-start+1;trace.requests.incrementAndGet();trace.mark(method+" PKG HTTP "+(partial?"206":"200")+" ("+start+"-"+end+")");respond(s,partial?"206 Partial Content":"200 OK","application/octet-stream",len,partial?"Content-Range: bytes "+start+"-"+end+"/"+size+"\r\n":"",keep&&!head);
             if(head)return;
-            try(RandomAccessFile file=new RandomAccessFile(f,"r")){file.seek(start);byte[] buf=new byte[262144];while(len>0&&!stopped()){int n=file.read(buf,0,(int)Math.min(len,buf.length));if(n<0)throw new EOFException();out.write(buf,0,n);len-=n;trace.served.addAndGet(n);trace.last.set(System.currentTimeMillis());}out.flush();}
+            try(RandomAccessFile file=new RandomAccessFile(f,"r")){file.seek(start);byte[] buf=new byte[262144];while(len>0&&!stopped()){int n=file.read(buf,0,(int)Math.min(len,buf.length));if(n<0)throw new EOFException();out.write(buf,0,n);len-=n;trace.record(end-len-n+1,end-len+1);}out.flush();}
             if(!keep)return;
         }
     }
@@ -162,9 +170,9 @@ final class HomebrewInstall {
             status.report("Solicitação enviada ("+pkgCategory+"). Aguardando o PS4.",true);
             long size=file.length();while(!stopped()&&http.isAlive()){
                 Thread.sleep(1000);long idle=System.currentTimeMillis()-trace.last.get();
-                status.report(trace.summary(size),true);
+                status.report("Enviando ao PS4: "+Math.min(100,trace.served.get()*100/Math.max(1,size))+"%",true);
                 if(idle>60000&&trace.served.get()==0){finalMessage="O PS4 não iniciou o download. "+trace.summary(size);break;}
-                if(idle>30000&&trace.served.get()>=size){finalMessage="Transferência de bytes concluída; confira a instalação no PS4. "+trace.summary(size);break;}
+                if(idle>30000&&trace.served.get()>=size){finalMessage="Transferência concluída. Confira a instalação no PS4.";break;}
                 if(idle>120000){finalMessage="Transferência sem atividade. "+trace.summary(size);break;}
             }
             if(cancelled)finalMessage="Envio cancelado no Decks. Cancele também a tarefa no PS4, se existir.";

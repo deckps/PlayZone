@@ -81,7 +81,20 @@ public class MainActivity extends Activity {
         webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
 
         webView.setWebChromeClient(
-            new WebChromeClient()
+            new WebChromeClient() {
+                @Override public boolean onJsConfirm(WebView view,String url,String message,android.webkit.JsResult result){
+                    new android.app.AlertDialog.Builder(MainActivity.this,R.style.DecksAlertTheme)
+                        .setTitle("Decks").setMessage(message)
+                        .setPositiveButton("Confirmar",(d,w)->result.confirm())
+                        .setNegativeButton("Cancelar",(d,w)->result.cancel())
+                        .setOnCancelListener(d->result.cancel()).show();return true;
+                }
+                @Override public boolean onJsAlert(WebView view,String url,String message,android.webkit.JsResult result){
+                    new android.app.AlertDialog.Builder(MainActivity.this,R.style.DecksAlertTheme)
+                        .setTitle("Decks").setMessage(message).setPositiveButton("OK",(d,w)->result.confirm())
+                        .setOnCancelListener(d->result.confirm()).show();return true;
+                }
+            }
         );
 
         webView.setWebViewClient(new WebViewClient() {
