@@ -937,6 +937,10 @@ public class MainActivity extends Activity {
 
         w.addJavascriptInterface(new Object(){
             @JavascriptInterface public void open(){runOnUiThread(()->dkOpenBrowser());}
+            @JavascriptInterface public void openPkgZone(String titleId){
+                String url=titleId!=null&&titleId.matches("[A-Z0-9]{9}")?"https://pkg-zone.com/details/"+titleId:"https://pkg-zone.com/";
+                runOnUiThread(()->dkOpenBrowser(url));
+            }
             @JavascriptInterface public void openPackage(String title,int ticket){
                 if(ticket<=0||title==null||title.length()>200)return;
                 openPackageAt(title,"",ticket);
