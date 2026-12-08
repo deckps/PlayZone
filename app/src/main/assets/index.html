@@ -722,7 +722,7 @@ body:has(#gameDetails.visible) #dkShellAudio{display:none}
 </div>
 
 <div class="hero premium-hero"><div class="dk-welcome-panel"><div class="hero-copy"><h1>Bem-vindo ao <span>Deck’s.</span></h1><p>Seu universo PlayStation em um só lugar.</p><div class="dk-welcome-rule"></div><p>Explore, escolha e envie seus jogos diretamente para o PS4, sem complicações.</p></div></div><button class="explore decks-explore" onclick="showPage('catalog')"><svg><use href="#gridIcon"/></svg><span class="action-copy">Explorar catálogo</span></button></div>
-<div class="recent-heading"><h3 id="recentTitle">Em destaque</h3><button aria-label="Ver novidades" onclick="dkOpenRecent()"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='PS4';renderCategories();renderGames()"><span>🎮</span>PS4</button><button onclick="showPage('catalog');currentCategory='PS2';renderCategories();renderGames()"><span>🎮</span>PS2</button><button onclick="showPage('catalog');currentCategory='Homebrews';renderCategories();renderGames()"><span>⚒</span>Homebrews</button><button onclick="showPage('catalog');currentCategory='Aplicativos';renderCategories();renderGames()"><span>▦</span>Aplicativos</button><button onclick="showPage('catalog');currentCategory='Temas';renderCategories();renderGames()"><span>▣</span>Temas</button></div>
+<section id="dkFeaturedPanel"><div class="recent-heading"><h3 id="recentTitle">Em destaque</h3><button aria-label="Ver novidades" onclick="dkOpenRecent()"><svg><use href="#arrowIcon"/></svg></button></div><div id="recentGames" class="recent-games"></div></section><button id="featuredGame" class="featured-game" hidden><span>EM DESTAQUE</span><strong id="featuredName"></strong><small>Ver jogo ›</small></button><h3 class="home-category-title">Categorias</h3><div class="home-categories"><button onclick="showPage('catalog');currentCategory='PS4';renderCategories();renderGames()"><span>🎮</span>PS4</button><button onclick="showPage('catalog');currentCategory='PS2';renderCategories();renderGames()"><span>🎮</span>PS2</button><button onclick="showPage('catalog');currentCategory='Homebrews';renderCategories();renderGames()"><span>⚒</span>Homebrews</button><button onclick="showPage('catalog');currentCategory='Aplicativos';renderCategories();renderGames()"><span>▦</span>Aplicativos</button><button onclick="showPage('catalog');currentCategory='Temas';renderCategories();renderGames()"><span>▣</span>Temas</button></div>
 </div><!-- CATALOGO -->
 
 <div id="catalog" class="page">
@@ -867,7 +867,33 @@ Conexão
 <button id="nav-settings" onclick="showPage('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/></svg>Configurações</button></nav>
 
 <script src="app.js"></script><script>
-(function(){function recent(){var root=document.getElementById("recentGames");if(!root||!Array.isArray(games))return;var list=games.filter(function(g){return dkArtwork(g,"home").length>0&&platformCategory(g)!=="Temas"});var date=function(g){return Date.parse(g.createdAt||g.addedAt||g.publishedAt||"")||0};var dated=list.some(function(g){return date(g)>0});if(dated)list.sort(function(a,b){return date(b)-date(a)});document.getElementById("recentTitle").textContent="Em destaque";root.replaceChildren();list.filter(g=>g.featured===true).sort((a,b)=>(a.featuredOrder||0)-(b.featuredOrder||0)).forEach(function(g){var card=document.createElement("button");card.className="game-card";var box=document.createElement("div");box.className="cover-box";if(dkArtwork(g,"home").length){var img=document.createElement("img");img.alt=g.name||g.title;dkSetArtwork(img,dkArtwork(g,"home"),()=>{box.textContent=g.name||g.title});box.appendChild(img)}else box.textContent=g.name||g.title;card.appendChild(box);card.onclick=function(){openGame(g)};root.appendChild(card)});if(!list.length){var empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum jogo disponível.";root.appendChild(empty)}}var original=renderGames;renderGames=function(){original.apply(this,arguments);recent()};recent()})();
+(function(){
+let activeKey="",signature="";
+function recent(){
+ const root=document.getElementById("recentGames");if(!root||!Array.isArray(games))return;
+ const heading=document.getElementById("recentTitle");heading.textContent="Em destaque";
+ const date=g=>Date.parse(g.createdAt||g.addedAt||g.publishedAt||"")||0;
+ const items=games.filter(g=>g.featured===true&&dkArtwork(g,"home").length>0&&platformCategory(g)!=="Temas").sort((a,b)=>(a.featuredOrder||0)-(b.featuredOrder||0)||date(b)-date(a));
+ const key=g=>String(g.id||g.name||g.title);
+ const sig=JSON.stringify(items.map(g=>[key(g),g.name||g.title,dkArtwork(g,"home")]));
+ if(sig===signature&&root.childElementCount)return;signature=sig;root.replaceChildren();
+ if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum jogo em destaque.";root.append(empty);return}
+ const track=document.createElement("div"),title=document.createElement("div"),dots=document.createElement("div");
+ track.className="dk-featured-track";track.setAttribute("aria-label","Jogos em destaque");title.className="dk-featured-name";dots.className="dk-featured-dots";root.append(track,title,dots);
+ let active=Math.max(0,items.findIndex(g=>key(g)===activeKey)),startX=0,startY=0,dragging=false,swipe=false,blockClick=0;
+ const cards=items.map((g,i)=>{const b=document.createElement("button");b.type="button";b.className="dk-featured-card";b.setAttribute("aria-label",g.name||g.title||"Jogo");const box=document.createElement("div");box.className="dk-featured-cover";const img=document.createElement("img");img.alt=g.name||g.title||"";img.loading="lazy";img.decoding="async";img.draggable=false;box.append(img);dkSetArtwork(img,dkArtwork(g,"home"),()=>{box.textContent=g.name||g.title});b.append(box);b.onclick=()=>{if(Date.now()<blockClick)return;if(i===active){const current=games.find(x=>key(x)===key(g))||g;openGame(current)}else select(i)};track.append(b);return b});
+ const points=items.map((g,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Selecionar "+(g.name||g.title));b.onclick=()=>select(i);dots.append(b);return b});
+ function select(i){active=Math.min(items.length-1,Math.max(0,i));activeKey=key(items[active]);title.textContent=items[active].name||items[active].title;track.style.setProperty("--hb-drag","0%");cards.forEach((b,j)=>{const d=j-active,n=Math.abs(d);b.style.setProperty("--hb-x",(d*78)+"%");b.style.setProperty("--hb-r",(d===0?0:d>0?-28:28)+"deg");b.style.setProperty("--hb-scale",d===0?"1":".76");b.style.zIndex=String(10-Math.min(n,9));b.style.opacity=n===0?"1":n===1?".64":"0";b.style.pointerEvents=n<=1?"auto":"none";b.tabIndex=n<=1?0:-1;b.setAttribute("aria-hidden",String(n>1));b.classList.toggle("active",n===0)});points.forEach((b,j)=>{b.classList.toggle("active",j===active);b.setAttribute("aria-current",String(j===active))})}
+ track.addEventListener("pointerdown",e=>{if(!e.isPrimary)return;startX=e.clientX;startY=e.clientY;dragging=true;swipe=false});
+ track.addEventListener("pointermove",e=>{if(!dragging||!e.isPrimary)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(!swipe&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.25){swipe=true;track.classList.add("dk-featured-dragging");try{track.setPointerCapture(e.pointerId)}catch(_){}}if(swipe){let delta=dx/(cards[active].offsetWidth||150)*100;if(active===0&&delta>0||active===items.length-1&&delta<0)delta*=.28;track.style.setProperty("--hb-drag",Math.max(-78,Math.min(78,delta))+"%")}});
+ function cancel(){dragging=false;swipe=false;track.classList.remove("dk-featured-dragging");track.style.setProperty("--hb-drag","0%")}
+ track.addEventListener("pointercancel",cancel);
+ track.addEventListener("pointerup",e=>{if(!dragging||!e.isPrimary)return;const dx=e.clientX-startX,dy=e.clientY-startY;track.classList.remove("dk-featured-dragging");if(swipe){blockClick=Date.now()+350;select(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)*1.25?active+(dx<0?1:-1):active)}cancel()});
+ track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();select(active+(e.key==="ArrowRight"?1:-1));cards[active].focus()}});
+ dots.hidden=items.length<=1;select(active)
+}
+const original=renderGames;renderGames=function(){original.apply(this,arguments);recent()};recent()
+})();
 </script>
 
 <script>(function(){var old=renderGames;renderGames=function(){var order=document.getElementById("catalogOrder");if(order){var date=function(g){return Date.parse(g.createdAt||g.addedAt||g.publishedAt||"")||0};games.sort(function(a,b){return (order.value==="recent"?date(b)-date(a):order.value==="old"?date(a)-date(b):0)||String(a.name||a.title||"").localeCompare(String(b.name||b.title||""),"pt-BR")})}old.apply(this,arguments);document.getElementById("catalogCount").textContent=catalogItems.length+" jogos disponíveis"};renderGames()})();</script><script>(function(){function feature(){var b=document.getElementById('featuredGame');var g=games.find(function(x){return /ghost of tsushima/i.test(x.name||x.title||'')&&x.cover});if(!g){b.hidden=true;return}b.hidden=false;document.getElementById('featuredName').textContent=g.name||g.title;b.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('+JSON.stringify(g.cover)+')';b.onclick=function(){openGame(g)}}var old=renderGames;renderGames=function(){old.apply(this,arguments);feature()};feature()})();</script><script>try{document.getElementById('appVersion').textContent='Versão '+PlayZone.getAppVersion()+' BETA'}catch(e){}</script><script>(function(){const old=renderGames;renderGames=function(){old.apply(this,arguments);const em=currentCategory==="Emuladores";document.getElementById("catalogOrder").style.display=(em||currentCategory==="Homebrews")?"none":"";document.getElementById("gameGrid").classList.toggle("emulator-grid",em)};renderGames();const buttons=[...document.querySelectorAll("[data-official]")];function apply(data){buttons.forEach(b=>{let u;try{u=new URL(data[b.dataset.official]);if(u.protocol!=="https:"||u.username||u.password)throw Error()}catch(e){b.disabled=true;return}b.disabled=false;b.onclick=()=>{try{PlayZone.openOfficialLink(u.href)}catch(e){alert("Atualize o aplicativo.")}}})}function refresh(){fetch("https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/official-links.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(apply).catch(()=>{})}refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});})();</script>
@@ -1532,12 +1558,12 @@ body:has(#home.visible){overflow:hidden!important;overscroll-behavior:none}
   const navRect=nav.getBoundingClientRect();
   home.style.setProperty('--dk-home-nav-height',Math.max(0,window.innerHeight-navRect.top)+'px');
   props.forEach(p=>home.style.removeProperty(p));home.classList.remove('dk-home-small','dk-home-accessible');home.scrollTop=0;
-  const over=()=>Math.max(0,cats.getBoundingClientRect().bottom-home.getBoundingClientRect().bottom+9);
+  const over=()=>Math.max(0,(document.getElementById('dkFeaturedPanel')||recent).getBoundingClientRect().bottom-home.getBoundingClientRect().bottom+9,cats.getClientRects().length?cats.getBoundingClientRect().bottom-home.getBoundingClientRect().bottom+9:0);
   if(over()>0){home.classList.add('dk-home-small');home.style.setProperty('--dk-home-panel-padding','5px')}
   let extra=over();
   if(extra>0){const height=art.getBoundingClientRect().height;home.style.setProperty('--dk-home-art-height',Math.max(76,height-extra)+'px')}
   extra=over();
-  if(extra>0){const card=recent.querySelector('.game-card');if(card){const width=card.getBoundingClientRect().width;home.style.setProperty('--dk-home-card-width',Math.max(48,width-extra/1.5)+'px')}}
+  if(extra>0){const card=recent.querySelector('.dk-featured-card');if(card){const width=card.offsetWidth;home.style.setProperty('--dk-home-card-width',Math.max(86,width-extra)+'px')}}
   extra=over();
   if(extra>0){const button=cats.querySelector('button');if(button)home.style.setProperty('--dk-home-category-height',Math.max(40,button.getBoundingClientRect().height-extra/2)+'px')}
   if(over()>1)home.classList.add('dk-home-accessible');
@@ -1922,3 +1948,23 @@ body:has(#dkToolDetail.visible) nav{background:#101010!important}
  if(window.ResizeObserver)new ResizeObserver(measure).observe(nav);
 })();
 </script>
+
+<style id="dkFeaturedCoverflow">
+#home #dkFeaturedPanel{box-sizing:border-box;flex:0 0 auto;min-width:0;width:100%;padding:9px 8px 5px;margin:0;border-radius:12px;border:0;background:linear-gradient(180deg,#ffffff04,#ffffff02);box-shadow:none}
+#home #dkFeaturedPanel .recent-heading{display:flex!important;margin:0 0 4px!important;padding:0 3px!important;align-items:center}
+#home #dkFeaturedPanel .recent-heading h3{font-size:14px!important;font-weight:500!important;letter-spacing:.15px;line-height:1.3;color:#e5e5e5!important;margin:0!important;border:0!important;padding:0!important}
+#home #recentGames{display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important;scroll-snap-type:none!important;min-height:0!important;width:100%;align-items:stretch!important}
+#home #recentGames .dk-featured-track{--dk-featured-size:min(clamp(104px,43vw,176px),var(--dk-home-card-width,176px));position:relative;display:block;flex:none;height:calc(var(--dk-featured-size) + 10px);width:100%;overflow:hidden;perspective:650px;touch-action:pan-y;user-select:none}
+#home #recentGames .dk-featured-card{position:absolute!important;left:50%;top:50%;width:var(--dk-featured-size)!important;aspect-ratio:1;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:10px;overflow:hidden;transform:translate(-50%,-50%) translateX(calc(var(--hb-x) + var(--hb-drag,0%))) rotateY(var(--hb-r)) scale(var(--hb-scale));transition:transform .28s cubic-bezier(.22,.8,.28,1),opacity .28s}
+#home #recentGames .dk-featured-dragging .dk-featured-card{transition:none!important}
+#home #recentGames .dk-featured-card:focus-visible{outline:2px solid #aaa}
+#home #recentGames .dk-featured-cover{width:100%;height:100%;display:grid;place-items:center;background:#171717;border-radius:inherit;overflow:hidden;color:#ccc;font-size:12px}
+#home #recentGames .dk-featured-cover img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;pointer-events:none}
+#home #recentGames .dk-featured-name{text-align:center;font-size:13px;font-weight:600;color:#eee;line-height:1.3;margin:2px 3px 3px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#home #recentGames .dk-featured-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:1px;margin:0;align-items:center}
+#home #recentGames .dk-featured-dots[hidden]{display:none!important}
+#home #recentGames .dk-featured-dots button{display:grid;place-items:center;width:14px;height:18px;min-width:0;min-height:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home #recentGames .dk-featured-dots button:before{content:"";width:5px;height:5px;border-radius:10px;background:#bdbdbd;opacity:.65}
+#home #recentGames .dk-featured-dots button.active:before{width:9px;background:white;opacity:1}
+@media(prefers-reduced-motion:reduce){#home #recentGames .dk-featured-card{transition:none!important}}
+</style>
