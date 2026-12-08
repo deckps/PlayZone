@@ -958,6 +958,8 @@ public class MainActivity extends Activity {
             }
         },"DKIntegratedBrowser");
 
+        w.addJavascriptInterface(new HomebrewUpload(this,w),"DKHomebrewUpload");
+
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
