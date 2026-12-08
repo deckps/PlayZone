@@ -2558,7 +2558,7 @@
   {
     "id": "86baa254-8a3b-42cb-b472-aeaa9e9e43d6",
     "name": "Switchfin",
-    "category": "Homebrews",
+    "category": "Aplicativos",
     "platform": "PS4",
     "description": "Cliente não oficial do Jellyfin que permite assistir a filmes, séries, canais de TV ao vivo e ouvir músicas diretamente no PS4. Possui suporte a legendas, diferentes faixas de áudio e reprodução de mídia via WebDAV, FTP, SFTP e HTTP. Requer acesso a um servidor Jellyfin ou uma fonte de mídia compatível.",
     "developer": "dragonflylee",
@@ -2575,6 +2575,7 @@
     },
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "accentColor": ""
   }
 ]
