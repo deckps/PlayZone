@@ -978,7 +978,7 @@ nav button{color:white!important;min-width:0!important;font-size:clamp(9px,2.6vw
 #dkNotice{position:fixed;bottom:86px;left:12px;right:12px;z-index:2147483646;background:#242424;border:1px solid #727272;border-radius:15px;padding:14px;color:white;box-shadow:0 5px 25px #0008;display:none;overflow-wrap:anywhere}#dkNotice.show{display:block;animation:dkRise .2s ease-out}#dkNotice p{margin:6px 0;font-size:13px;color:#cfcfcf}#dkNotice button{background:none;border:0;padding:5px;color:#d1d1d1}#dkNotice pre{white-space:pre-wrap;font-size:11px;max-height:35vh;overflow:auto}@keyframes dkRise{from{transform:translateY(15px);opacity:0}to{transform:translateY(0);opacity:1}}
 </style><script>
 (function(){
-const cat=el('catalog'),head=document.createElement('div');head.className='dk-catalog-head';head.innerHTML='<button type="button" class="dk-menu-toggle" aria-label="Abrir menu" aria-controls="dkSideMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke-linecap="round"/></svg></button>';cat.prepend(head);
+const cat=el('catalog'),head=document.createElement('div');head.className='dk-catalog-head';head.innerHTML='<button type="button" class="dk-menu-toggle" aria-label="Abrir menu" aria-controls="dkSideMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h11" stroke-linecap="round"/></svg></button>';cat.prepend(head);
 
 const st=document.createElement('div');st.className='dk-catalog-status';st.innerHTML='<i></i><span></span>';head.after(st);
 function sync(){st.classList.toggle('ok',!!connected);st.lastChild.textContent=connected?'CONECTADO AO PS4':connecting?'CONECTANDO...':'DESCONECTADO DO PS4'}
@@ -1739,7 +1739,7 @@ body:not(.dk-remote-home) #home .decks-explore,body:not(.dk-remote-catalog) #cat
 <style id="dkSideDrawerUI">
 body #home .dk-catalog-head,body #catalog .dk-catalog-head{justify-content:flex-start!important;align-items:center!important;gap:0!important}
 body #home .dk-catalog-head .dk-menu-toggle,body #catalog .dk-catalog-head .dk-menu-toggle{margin:0!important;width:40px!important;height:40px!important;min-height:40px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#eee!important;padding:7px!important;border-radius:8px!important}
-body #home .dk-catalog-head .dk-menu-toggle svg,body #catalog .dk-catalog-head .dk-menu-toggle svg{width:26px!important;height:26px!important;stroke-width:1.9!important}
+body #home .dk-catalog-head .dk-menu-toggle svg,body #catalog .dk-catalog-head .dk-menu-toggle svg{width:22px!important;height:22px!important;stroke-width:1.65!important}
 #settings .decks-version{display:none!important}
 #dkSideMenu[hidden]{display:none!important}
 #dkSideMenu{position:fixed;inset:0;z-index:100000;display:block;color:#eee;isolation:isolate}
