@@ -23,14 +23,28 @@ final class HomebrewInstall {
     private static final String PAYLOAD="https://raw.githubusercontent.com/Loopayeh/pkg-sender/dd41438b4912298dd467cbbf5c9cb282045da53d/LoopDPI.Core/ps4_dpi_payload.bin";
     private static final String PAYLOAD_BLOB="990e14b152b0a6edb0bfa8db9dd947b5ac6e375f";
     private final AtomicBoolean busy=new AtomicBoolean(false);
-    private volatile boolean closed;
+    private volatile boolean closed, cancelled;
+    private volatile InputStream localInput;
+    private final java.util.Set<Socket> clients=java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Socket,Boolean>());
+    private volatile HttpURLConnection downloading;
+    private volatile Socket sendingSocket;
     private volatile ServerSocket server,callback;
     private volatile Socket active;
-    void start(File cache,String host,String url,String title,Status status){
+    synchronized void start(File cache,String host,String url,String title,Status status){
         if(closed||!busy.compareAndSet(false,true)){status.report("Já existe um envio direto ativo. Aguarde no Decks.",false);return;}
-        new Thread(()->run(cache,host,url,title,status),"Decks-Homebrew").start();
+        cancelled=false;
+        new Thread(()->run(cache,host,url,title,null,-1,status),"Decks-Homebrew").start();
     }
-    void close(){closed=true;quiet(server);quiet(callback);quiet(active);}
+    synchronized void startLocal(File cache,String host,String title,InputStream input,long length,Status status){
+        if(closed||!busy.compareAndSet(false,true)){quiet(input);status.report("Já existe um envio ativo. Cancele ou aguarde.",false);return;}
+        cancelled=false;localInput=input;
+        new Thread(()->run(cache,host,null,title,input,length,status),"Decks-Local-PKG").start();
+    }
+    boolean isBusy(){return busy.get();}
+    void cancel(){cancelled=true;quiet(server);quiet(callback);quiet(active);quiet(sendingSocket);quiet(localInput);HttpURLConnection d=downloading;if(d!=null)d.disconnect();for(Socket s:clients)quiet(s);}
+    void close(){closed=true;cancel();}
+    private boolean stopped(){return closed||cancelled;}
+    private void checkCancelled()throws IOException{if(stopped())throw new IOException("Envio cancelado");}
     private static void quiet(Closeable c){if(c!=null)try{c.close();}catch(Exception ignored){}}
     private static String hex(byte[] a){StringBuilder s=new StringBuilder();for(byte b:a)s.append(String.format(Locale.ROOT,"%02X",b&255));return s.toString();}
     private static HttpURLConnection https(String raw,boolean payload)throws Exception{
@@ -52,64 +66,93 @@ final class HomebrewInstall {
         return bytes;
     }
     private void download(String url,File file,Status status)throws Exception{
-        HttpURLConnection c=https(url,false);long length=c.getContentLengthLong(),total=0,last=0;
+        HttpURLConnection c=https(url,false);downloading=c;long length=c.getContentLengthLong(),total=0,last=0;
         try{if(length>LIMIT||length>=0&&length<4096)throw new IOException("Tamanho do PKG não aceito.");
-            try(InputStream in=c.getInputStream();OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1){if(closed)throw new IOException("Envio interrompido.");total+=n;if(total>LIMIT)throw new IOException("PKG maior que 256 MiB.");out.write(b,0,n);long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG no celular: "+(total/1048576)+" MB",true);}}}
+            try(InputStream in=c.getInputStream();OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1){checkCancelled();total+=n;if(total>LIMIT)throw new IOException("PKG maior que 256 MiB.");out.write(b,0,n);long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG no celular: "+(total/1048576)+" MB",true);}}}
             if(length>=0&&length!=total||total<4096)throw new IOException("Arquivo incompleto.");
-        }finally{c.disconnect();}
+        }finally{c.disconnect();downloading=null;}
+    }
+    private void copyLocal(InputStream input,File file,long expected,Status status)throws Exception{
+        long total=0,last=0;if(expected>=0&&expected>file.getUsableSpace()-16777216L)throw new IOException("Espaço insuficiente para preparar o PKG local.");
+        try(InputStream in=input;OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){byte[] b=new byte[262144];int n;while((n=in.read(b))!=-1){checkCancelled();out.write(b,0,n);total+=n;long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG local: "+(total/1048576)+" MB",true);}}}
+        if(total<4096||expected>=0&&expected!=total)throw new IOException("PKG incompleto.");
+    }
+    private static String category(File pkg)throws Exception{
+        try(RandomAccessFile f=new RandomAccessFile(pkg,"r")){
+            f.seek(16);long count=Integer.toUnsignedLong(f.readInt());f.seek(24);long offset=Integer.toUnsignedLong(f.readInt());if(count<1||count>65536||offset+count*32>f.length())return "PS4GD";
+            for(int i=0;i<count;i++){f.seek(offset+i*32);int id=f.readInt();f.readInt();int flags=f.readInt();f.readInt();long off=Integer.toUnsignedLong(f.readInt()),len=Integer.toUnsignedLong(f.readInt());if(id!=0x1000||(flags&0x80000000)!=0||len<20||len>1048576||off+len>f.length())continue;byte[] s=new byte[(int)len];f.seek(off);f.readFully(s);ByteBuffer v=ByteBuffer.wrap(s).order(ByteOrder.LITTLE_ENDIAN);if(v.getInt(0)!=0x46535000)continue;int k=v.getInt(8),d=v.getInt(12),n=v.getInt(16);if(k<0||d<0||n<0||n>512)continue;for(int j=0;j<n&&20+j*16+16<=s.length;j++){int p=20+j*16;long ks=(long)k+Short.toUnsignedInt(v.getShort(p)),ds=(long)d+v.getInt(p+12);int l=v.getInt(p+4);if(ks<0||ks>=s.length||ds<0||l<1||ds+l>s.length)continue;int end=(int)ks;while(end<s.length&&s[end]!=0)end++;if(!new String(s,(int)ks,end-(int)ks,StandardCharsets.UTF_8).equals("CATEGORY"))continue;String cat=new String(s,(int)ds,l,StandardCharsets.UTF_8).replace("\0","").trim().toUpperCase(Locale.ROOT);if(cat.matches("[A-Z0-9]{2}"))return "PS4"+cat;}}}
+        return "PS4GD";
     }
     private static void word(OutputStream o,int n)throws IOException{o.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(n).array());}
     private static void blob(OutputStream o,String s)throws IOException{byte[] b=s.getBytes(StandardCharsets.UTF_8);word(o,b.length);o.write(b);}
-    private static void respond(Socket s,String code,String type,long length,String extra)throws IOException{
-        String h="HTTP/1.1 "+code+"\r\nContent-Type: "+type+"\r\nContent-Length: "+length+"\r\nConnection: close\r\nAccept-Ranges: bytes\r\n"+extra+"\r\n";
+    private static void respond(Socket s,String code,String type,long length,String extra,boolean keep)throws IOException{
+        String h="HTTP/1.1 "+code+"\r\nContent-Type: "+type+"\r\nContent-Length: "+length+"\r\nConnection: "+(keep?"keep-alive":"close")+"\r\nAccept-Ranges: bytes\r\n"+extra+"\r\n";
         s.getOutputStream().write(h.getBytes(StandardCharsets.US_ASCII));
     }
-    private static String line(InputStream in)throws IOException{ByteArrayOutputStream o=new ByteArrayOutputStream();for(int i=0;i<8192;i++){int c=in.read();if(c==-1||c==10)return o.toString("US-ASCII").replace("\r","");o.write(c);}throw new IOException("Cabeçalho longo.");}
-    private static boolean serve(Socket s,File f,byte[] manifest,String path)throws Exception{
-        s.setSoTimeout(15000);InputStream in=s.getInputStream();String[] req=line(in).split(" ");if(req.length<3)return false;String range="";for(int i=0;i<50;i++){String h=line(in);if(h.isEmpty())break;if(h.toLowerCase(Locale.ROOT).startsWith("range:"))range=h.substring(6).trim();}
-        boolean head=req[0].equals("HEAD");if(!head&&!req[0].equals("GET")){respond(s,"405 Method Not Allowed","text/plain",0,"");return false;}
-        if(req[1].equals(path+"/manifest.json")){respond(s,"200 OK","application/json",manifest.length,"");if(!head)s.getOutputStream().write(manifest);return true;}
-        if(!req[1].equals(path+"/file.pkg")){respond(s,"404 Not Found","text/plain",0,"");return false;}
-        long size=f.length(),start=0,end=size-1;
-        if(!range.isEmpty()){
-            try{if(!range.startsWith("bytes=")||range.contains(","))throw new Exception();String[] parts=range.substring(6).split("-",2);if(parts.length!=2)throw new Exception();if(parts[0].isEmpty()){long suffix=Long.parseLong(parts[1]);if(suffix<=0)throw new Exception();start=Math.max(0,size-suffix);}else{start=Long.parseLong(parts[0]);if(!parts[1].isEmpty())end=Math.min(end,Long.parseLong(parts[1]));}if(start<0||start>=size||end<start)throw new Exception();}
-            catch(Exception e){respond(s,"416 Range Not Satisfiable","text/plain",0,"Content-Range: bytes */"+size+"\r\n");return false;}
-        }
-        long len=end-start+1;respond(s,range.isEmpty()?"200 OK":"206 Partial Content","application/octet-stream",len,range.isEmpty()?"":"Content-Range: bytes "+start+"-"+end+"/"+size+"\r\n");
-        if(!head)try(RandomAccessFile file=new RandomAccessFile(f,"r")){file.seek(start);byte[] buf=new byte[65536];OutputStream out=s.getOutputStream();while(len>0){int n=file.read(buf,0,(int)Math.min(len,buf.length));if(n<0)throw new EOFException();out.write(buf,0,n);len-=n;}out.flush();}
-        return true;
+    private static String line(InputStream in)throws IOException{ByteArrayOutputStream o=new ByteArrayOutputStream();for(int i=0;i<8192;i++){int c=in.read();if(c==-1)return o.size()==0?null:o.toString("US-ASCII").replace("\r","");if(c==10)return o.toString("US-ASCII").replace("\r","");o.write(c);}throw new IOException("Cabeçalho longo.");}
+    private static final class Trace {
+        final java.util.concurrent.atomic.AtomicLong last=new java.util.concurrent.atomic.AtomicLong(System.currentTimeMillis()), served=new java.util.concurrent.atomic.AtomicLong();
+        final java.util.concurrent.atomic.AtomicInteger manifests=new java.util.concurrent.atomic.AtomicInteger(), requests=new java.util.concurrent.atomic.AtomicInteger(), errors=new java.util.concurrent.atomic.AtomicInteger();
+        volatile String latest="Aguardando PS4";
+        synchronized void mark(String text){latest=text;last.set(System.currentTimeMillis());}
+        String summary(long total){return "Manifesto: "+manifests.get()+" | PKG: "+requests.get()+" | "+(served.get()/1048576)+"/"+(total/1048576)+" MB enviados | Erros HTTP: "+errors.get()+"\n"+latest;}
     }
-    private void run(File cache,String host,String url,String title,Status status){
-        File file=null;Thread http=null;boolean sent=false;
+    private void serve(Socket s,File f,byte[] manifest,String manifestPath,String pkgPath,Trace trace)throws Exception{
+        s.setSoTimeout(15000);InputStream in=new BufferedInputStream(s.getInputStream());OutputStream out=s.getOutputStream();
+        for(int round=0;round<512&&!stopped();round++){
+            String first=line(in);if(first==null||first.isEmpty())return;String[] req=first.split(" +");if(req.length<3)return;
+            String range="",connection="";for(int i=0;i<50;i++){String header=line(in);if(header==null)return;if(header.isEmpty())break;String lower=header.toLowerCase(Locale.ROOT);if(lower.startsWith("range:"))range=header.substring(6).trim();if(lower.startsWith("connection:"))connection=header.substring(11).trim();}
+            String method=req[0].toUpperCase(Locale.ROOT),target=req[1].split("\\?",2)[0];boolean head=method.equals("HEAD");boolean keep=!connection.equalsIgnoreCase("close")&&(req[2].equalsIgnoreCase("HTTP/1.1")||connection.equalsIgnoreCase("keep-alive"));
+            if(!head&&!method.equals("GET")){trace.errors.incrementAndGet();trace.mark(method+" HTTP 405");respond(s,"405 Method Not Allowed","text/plain",0,"",false);return;}
+            if(target.equals(manifestPath)){trace.manifests.incrementAndGet();trace.mark(method+" manifesto HTTP 200");respond(s,"200 OK","application/json",manifest.length,"",false);if(!head)out.write(manifest);out.flush();return;}
+            if(!target.equals(pkgPath)){trace.errors.incrementAndGet();trace.mark(method+" endereço desconhecido HTTP 404");respond(s,"404 Not Found","text/plain",0,"",false);return;}
+            long size=f.length(),start=0,end=size-1;boolean partial=!range.isEmpty();
+            if(partial){try{if(!range.toLowerCase(Locale.ROOT).startsWith("bytes=")||range.contains(","))throw new Exception();String[] parts=range.substring(6).trim().split("-",2);if(parts.length!=2)throw new Exception();if(parts[0].isEmpty()){long suffix=Long.parseLong(parts[1]);if(suffix<=0)throw new Exception();start=Math.max(0,size-suffix);}else{start=Long.parseLong(parts[0]);if(!parts[1].isEmpty())end=Math.min(end,Long.parseLong(parts[1]));}if(start<0||start>=size||end<start)throw new Exception();}
+                catch(Exception e){trace.errors.incrementAndGet();trace.mark(method+" PKG HTTP 416");respond(s,"416 Range Not Satisfiable","text/plain",0,"Content-Range: bytes */"+size+"\r\n",false);return;}}
+            long len=end-start+1;trace.requests.incrementAndGet();trace.mark(method+" PKG HTTP "+(partial?"206":"200")+" ("+start+"-"+end+")");respond(s,partial?"206 Partial Content":"200 OK","application/octet-stream",len,partial?"Content-Range: bytes "+start+"-"+end+"/"+size+"\r\n":"",keep&&!head);
+            if(head)return;
+            try(RandomAccessFile file=new RandomAccessFile(f,"r")){file.seek(start);byte[] buf=new byte[262144];while(len>0&&!stopped()){int n=file.read(buf,0,(int)Math.min(len,buf.length));if(n<0)throw new EOFException();out.write(buf,0,n);len-=n;trace.served.addAndGet(n);trace.last.set(System.currentTimeMillis());}out.flush();}
+            if(!keep)return;
+        }
+    }
+    private void run(File cache,String host,String url,String title,InputStream input,long localSize,Status status){
+        File file=null;Thread http=null;boolean sent=false;Trace trace=new Trace();java.util.concurrent.ExecutorService workers=java.util.concurrent.Executors.newFixedThreadPool(8);String finalMessage="Sessão encerrada.";
         try{
             InetAddress ps=InetAddress.getByName(host);if(!ps.isSiteLocalAddress()||!(ps instanceof Inet4Address))throw new IOException("Use o IP local do seu PS4.");
-            URI uri=new URI(url);if(!"https".equals(uri.getScheme())||!"github.com".equalsIgnoreCase(uri.getHost())||uri.getUserInfo()!=null||uri.getPort()!=-1||!uri.getPath().matches("/deckps/PlayZone/releases/download/homebrew-[0-9a-fA-F-]+/homebrew\\.pkg"))throw new IOException("Arquivo não pertence ao cadastro autorizado do AdminDK.");
+            if(input==null){URI uri=new URI(url);if(!"https".equals(uri.getScheme())||!"github.com".equalsIgnoreCase(uri.getHost())||uri.getUserInfo()!=null||uri.getPort()!=-1||!uri.getPath().matches("/deckps/PlayZone/releases/download/homebrew-[0-9a-fA-F-]+/homebrew\\.pkg"))throw new IOException("Arquivo não pertence ao cadastro autorizado do AdminDK.");}checkCancelled();
             InetAddress local;try(DatagramSocket route=new DatagramSocket()){route.connect(ps,9090);local=route.getLocalAddress();}if(local.isAnyLocalAddress()||!local.isSiteLocalAddress())throw new IOException("Não foi possível localizar o celular na rede.");
             status.report("Preparando o homebrew. Mantenha o Decks aberto.",true);
-            file=File.createTempFile("decks-homebrew-", ".pkg",cache);download(url,file,status);
+            file=File.createTempFile("decks-homebrew-", ".pkg",cache);if(input==null)download(url,file,status);else copyLocal(input,file,localSize,status);checkCancelled();
             byte[] hdr=new byte[4096];try(DataInputStream in=new DataInputStream(new FileInputStream(file))){in.readFully(hdr);}
             if(hdr[0]!=127||hdr[1]!=67||hdr[2]!=78||hdr[3]!=84)throw new IOException("PKG PS4 inválido.");
             String id=new String(hdr,64,48,StandardCharsets.US_ASCII).split("\0",2)[0].trim();
             if(!id.matches("[A-Z]{2}[0-9]{4}-[A-Z0-9]{9}_[0-9]{2}-[A-Z0-9_]{16}"))throw new IOException("Content ID inválido.");
             String digest=hex(java.util.Arrays.copyOfRange(hdr,4064,4096));if(digest.matches("0+"))throw new IOException("Digest inválido.");
-            byte[] payload=getPayload();int marker=-1;for(int i=0;i<payload.length-5;i++){boolean match=true;for(int k=0;k<6;k++)if(payload[i+k]!=(byte)0xB4)match=false;if(match){marker=i;break;}}if(marker<0)throw new IOException("Instalador incompatível.");
-            server=new ServerSocket();server.bind(new InetSocketAddress(local,0));server.setSoTimeout(1000);
+            String pkgCategory=category(file);byte[] payload=getPayload();checkCancelled();int marker=-1;for(int i=0;i<payload.length-5;i++){boolean match=true;for(int k=0;k<6;k++)if(payload[i+k]!=(byte)0xB4)match=false;if(match){marker=i;break;}}if(marker<0)throw new IOException("Instalador incompatível.");
+            server=new ServerSocket();server.setReuseAddress(true);server.bind(new InetSocketAddress(local,9898),32);server.setSoTimeout(1000);
             callback=new ServerSocket();callback.bind(new InetSocketAddress(local,0));callback.setSoTimeout(15000);
-            String path="/"+java.util.UUID.randomUUID(),root="http://"+local.getHostAddress()+":"+server.getLocalPort()+path;
-            JSONObject piece=new JSONObject().put("url",root+"/file.pkg").put("fileOffset",0).put("fileSize",file.length()).put("hashValue","0000000000000000000000000000000000000000");
+            String token=java.util.UUID.randomUUID().toString(),manifestPath="/json/"+token+".json",pkgPath="/pkg/"+token,root="http://"+local.getHostAddress()+":"+server.getLocalPort();
+            JSONObject piece=new JSONObject().put("url",root+pkgPath).put("fileOffset",0).put("fileSize",file.length()).put("hashValue","0000000000000000000000000000000000000000");
             byte[] manifest=new JSONObject().put("originalFileSize",file.length()).put("packageDigest",digest).put("numberOfSplitFiles",1).put("pieces",new JSONArray().put(piece)).toString().getBytes(StandardCharsets.UTF_8);
-            final File shared=file;final ServerSocket listener=server;final long[] last={System.currentTimeMillis()};
-            http=new Thread(()->{while(!closed&&!listener.isClosed()&&System.currentTimeMillis()-last[0]<180000){try(Socket s=listener.accept()){if(!s.getInetAddress().equals(ps))continue;active=s;if(serve(s,shared,manifest,path))last[0]=System.currentTimeMillis();}catch(SocketTimeoutException ignored){}catch(Exception ignored){}finally{active=null;}}quiet(listener);},"Decks-Homebrew-HTTP");http.start();
+            final File shared=file;final ServerSocket listener=server;
+            http=new Thread(()->{while(!stopped()&&!listener.isClosed()){try{Socket s=listener.accept();if(!s.getInetAddress().equals(ps)||clients.size()>=16){quiet(s);continue;}clients.add(s);workers.execute(()->{try(Socket client=s){serve(client,shared,manifest,manifestPath,pkgPath,trace);}catch(SocketTimeoutException ignored){}catch(Exception e){if(!stopped()){trace.errors.incrementAndGet();trace.mark("HTTP: "+e.getClass().getSimpleName());}}finally{clients.remove(s);}});}catch(SocketTimeoutException ignored){}catch(Exception e){if(!stopped())trace.mark("Servidor HTTP encerrado: "+e.getClass().getSimpleName());break;}}},"Decks-PKG-HTTP");http.start();
             System.arraycopy(local.getAddress(),0,payload,marker,4);int port=callback.getLocalPort();payload[marker+4]=(byte)(port>>>8);payload[marker+5]=(byte)port;
-            Socket psSocket=null;for(int p:new int[]{9090,9021,9020}){Socket s=new Socket();try{s.connect(new InetSocketAddress(ps,p),2500);psSocket=s;break;}catch(IOException e){quiet(s);}}
+            Socket psSocket=null;for(int p:new int[]{9090,9021,9020}){checkCancelled();Socket s=new Socket();sendingSocket=s;try{s.connect(new InetSocketAddress(ps,p),2500);psSocket=s;break;}catch(IOException e){quiet(s);}}
             if(psSocket==null)throw new IOException("Ative o Payload Server do GoldHEN.");
             status.report("Solicitando instalação ao GoldHEN...",true);
-            try(Socket s=psSocket){s.getOutputStream().write(payload);s.getOutputStream().flush();s.shutdownOutput();}
-            try(Socket cb=callback.accept()){if(!cb.getInetAddress().equals(ps))throw new IOException("Resposta de outro dispositivo.");OutputStream out=cb.getOutputStream();word(out,1);blob(out,root+"/manifest.json");blob(out,title==null||title.trim().isEmpty()?id:title);blob(out,id);blob(out,"PS4GD");out.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(file.length()).array());word(out,0);out.flush();cb.shutdownOutput();}
-            quiet(callback);sent=true;status.report("Solicitação enviada. Confira o download no PS4 e mantenha o Decks aberto até terminar.",true);
-            while(http.isAlive()&&!closed)http.join(1000);
-            status.report("Sessão de envio encerrada. Confira se o PS4 concluiu a instalação.",false);
-        }catch(Exception e){status.report((sent?"Envio interrompido: ":"Não foi possível iniciar: ")+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage())+". Confira o console antes de tentar novamente.",false);}
-        finally{quiet(callback);quiet(server);quiet(active);if(http!=null)try{http.join(1000);}catch(InterruptedException ignored){}if(file!=null)file.delete();callback=null;server=null;active=null;busy.set(false);}
+            checkCancelled();try(Socket s=psSocket){s.getOutputStream().write(payload);s.getOutputStream().flush();s.shutdownOutput();}
+            sendingSocket=null;try(Socket cb=callback.accept()){sendingSocket=cb;checkCancelled();if(!cb.getInetAddress().equals(ps))throw new IOException("Resposta de outro dispositivo.");OutputStream out=cb.getOutputStream();word(out,1);blob(out,root+manifestPath);blob(out,title==null||title.trim().isEmpty()?id:title);blob(out,id);blob(out,pkgCategory);out.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(file.length()).array());word(out,0);out.flush();cb.shutdownOutput();}
+            sendingSocket=null;quiet(callback);sent=true;trace.last.set(System.currentTimeMillis());
+            status.report("Solicitação enviada ("+pkgCategory+"). Aguardando o PS4.",true);
+            long size=file.length();while(!stopped()&&http.isAlive()){
+                Thread.sleep(1000);long idle=System.currentTimeMillis()-trace.last.get();
+                status.report(trace.summary(size),true);
+                if(idle>60000&&trace.served.get()==0){finalMessage="O PS4 não iniciou o download. "+trace.summary(size);break;}
+                if(idle>30000&&trace.served.get()>=size){finalMessage="Transferência de bytes concluída; confira a instalação no PS4. "+trace.summary(size);break;}
+                if(idle>120000){finalMessage="Transferência sem atividade. "+trace.summary(size);break;}
+            }
+            if(cancelled)finalMessage="Envio cancelado no Decks. Cancele também a tarefa no PS4, se existir.";
+        }catch(Exception e){finalMessage=cancelled?"Envio cancelado no Decks.":(sent?"Envio interrompido: ":"Não foi possível iniciar: ")+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage());}
+        finally{quiet(callback);quiet(server);quiet(active);quiet(sendingSocket);quiet(localInput);for(Socket c:clients)quiet(c);workers.shutdownNow();try{workers.awaitTermination(3,java.util.concurrent.TimeUnit.SECONDS);}catch(InterruptedException ignored){}if(http!=null)try{http.join(1500);}catch(InterruptedException ignored){}if(file!=null)file.delete();callback=null;server=null;active=null;localInput=null;sendingSocket=null;clients.clear();busy.set(false);status.report(finalMessage,false);}
     }
 }

@@ -1771,3 +1771,19 @@ body #catalog #categories{margin:0 0 12px!important}
 body #catalog #gameSearch{display:block;margin:0!important}
 body #catalog .catalog-tools{margin:12px 0!important}
 </style>
+
+<style id="dkDirectPkgControls">#ftp #dkPkgStatus,.dk-tool-status{white-space:pre-line;overflow-wrap:anywhere}#ftp .panel #dkPkgCancel,.dk-tool-cancel{margin-top:10px!important;width:100%;background:#232323!important;color:#eee!important;border:1px solid #545454!important;border-radius:9px;padding:10px}#dkPkgCancel[hidden],.dk-tool-cancel[hidden]{display:none!important}</style>
+<script>
+(function(){
+ const section=el("ftp").firstChild,nav=el("nav-ftp");
+ if(!section||!nav)return;
+ nav.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg>PKG';
+ section.innerHTML='<h2>Instalar PKG</h2><p>Envie um PKG do celular para instalação automática no PS4.</p><div class="panel"><h3>Conexão GoldHEN</h3><label>Endereço IP do PS4<input id="dkPkgIp" inputmode="decimal" placeholder="192.168.1.100"></label><p>Ative o Payload Server do GoldHEN e mantenha os dispositivos na mesma rede.</p><button class="full" id="dkPkgPick">Selecionar PKG</button><button id="dkPkgCancel" hidden>Cancelar envio</button><p id="dkPkgStatus" role="status">Nenhum envio ativo.</p></div><div class="panel"><h3>Como funciona</h3><p>O PS4 baixa o arquivo pelo servidor local do Decks e solicita a instalação via GoldHEN. Não precisa abrir o PKG Installer nem transferir para /data/pkg/.</p><small>Mantenha o Decks aberto. O arquivo local é preparado no cache do celular, exigindo espaço livre adicional.</small></div>';
+ const ip=el("dkPkgIp"),pick=el("dkPkgPick"),cancel=el("dkPkgCancel"),status=el("dkPkgStatus");ip.value=localStorage.getItem("dkDirectPkgIp")||el("ip")?.value||"";let req=1000000;
+ const old=window.dkToolInstallStatus;
+ window.dkToolInstallStatus=function(id,message,busy){if(id===req){status.textContent=message;pick.disabled=!!busy;cancel.hidden=!busy;}else if(typeof old==="function")old.apply(this,arguments)};
+ pick.onclick=()=>{const host=ip.value.trim();if(!host){status.textContent="Informe o IP do PS4.";return;}if(typeof PlayZone.selectDirectPkg!=="function"){status.textContent="Atualize o Decks.";return;}if(PlayZone.directPkgBusy()){status.textContent="Há um envio ativo. Cancele-o antes de iniciar outro.";cancel.hidden=false;return;}localStorage.setItem("dkDirectPkgIp",host);pick.disabled=true;status.textContent="Selecione o arquivo PKG.";PlayZone.selectDirectPkg(host,++req)};
+ cancel.onclick=()=>{if(confirm("Cancelar o envio direto?")){PlayZone.cancelDirectPkg();status.textContent="Cancelando…";pick.disabled=false;cancel.hidden=true;}};
+ const prev=showPage;showPage=function(page){prev.apply(this,arguments);if(page==="ftp"){if(!ip.value)ip.value=el("ip")?.value||"";if(typeof PlayZone.directPkgBusy==="function"&&PlayZone.directPkgBusy())cancel.hidden=false}};
+})();
+</script>

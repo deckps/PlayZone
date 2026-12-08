@@ -548,6 +548,9 @@ public class MainActivity extends Activity {
 
 
     private static final int FTP_PICK = 7341;
+    private static final int DIRECT_PKG_PICK=7342;
+    private String directPkgHost;
+    private int directPkgRequest;
     private String ftpHost;
     private int ftpPort;
     private boolean ftpBusy;
@@ -575,6 +578,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
         super.onActivityResult(request,result,data);
+        if(request==DIRECT_PKG_PICK){handleDirectPkg(result,data);return;}
         if(request!=FTP_PICK||result!=RESULT_OK||data==null||data.getData()==null||ftpBusy)return;
         final android.net.Uri file=data.getData();
         String name=null; long size=-1;
@@ -657,6 +661,22 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    private void handleDirectPkg(int result,android.content.Intent data){
+        final int req=directPkgRequest;final String host=directPkgHost;
+        if(result!=RESULT_OK||data==null||data.getData()==null){homebrewStatus(req,"Seleção cancelada.",false);return;}
+        final android.net.Uri uri=data.getData();String name=null;long size=-1;
+        try(android.database.Cursor c=getContentResolver().query(uri,null,null,null,null)){if(c!=null&&c.moveToFirst()){int n=c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME),z=c.getColumnIndex(android.provider.OpenableColumns.SIZE);if(n>=0)name=c.getString(n);if(z>=0&&!c.isNull(z))size=c.getLong(z);}}catch(Exception ignored){}
+        if(name==null||!name.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")){homebrewStatus(req,"Selecione um arquivo .pkg válido.",false);return;}
+        final String filename=name;final long total=size;
+        new android.app.AlertDialog.Builder(this).setTitle("Instalar PKG no PS4?")
+          .setMessage(filename+"\nConfirme que possui autorização para instalar este pacote. Mantenha o Decks aberto durante o envio.")
+          .setNegativeButton("Cancelar",(d,w)->homebrewStatus(req,"Seleção cancelada.",false))
+          .setOnCancelListener(d->homebrewStatus(req,"Seleção cancelada.",false))
+          .setPositiveButton("Instalar",(d,w)->{
+              try{InputStream in=getContentResolver().openInputStream(uri);if(in==null)throw new java.io.IOException("Arquivo indisponível.");homebrewInstall.startLocal(getCacheDir(),host,filename,in,total,(m,b)->homebrewStatus(req,m,b));}
+              catch(Exception e){homebrewStatus(req,"Não foi possível abrir o PKG.",false);}
+          }).show();
+    }
     private final HomebrewInstall homebrewInstall = new HomebrewInstall();
     private void homebrewStatus(int request,String message,boolean busy){
         runOnUiThread(()->{
@@ -667,6 +687,9 @@ public class MainActivity extends Activity {
         });
     }
     public class ConsoleBridge {
+        @JavascriptInterface public void cancelDirectPkg(){homebrewInstall.cancel();}
+        @JavascriptInterface public boolean directPkgBusy(){return homebrewInstall.isBusy();}
+        @JavascriptInterface public void selectDirectPkg(String host,int request){runOnUiThread(()->{if(!validIp(host)){homebrewStatus(request,"IP inválido.",false);return;}if(homebrewInstall.isBusy()){homebrewStatus(request,"Já existe um envio ativo.",false);return;}directPkgHost=host;directPkgRequest=request;android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);intent.setType("*/*");intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);try{startActivityForResult(intent,DIRECT_PKG_PICK);}catch(Exception e){homebrewStatus(request,"Não foi possível abrir o seletor de arquivos.",false);}});}
         @JavascriptInterface public void installHomebrewGoldHen(String host,String url,String title,int request){
             if(!validIp(host)){homebrewStatus(request,"IP do PS4 inválido.",false);return;}
             homebrewInstall.start(getCacheDir(),host,url,title,(message,busy)->homebrewStatus(request,message,busy));
