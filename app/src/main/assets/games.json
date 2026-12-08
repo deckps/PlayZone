@@ -470,20 +470,48 @@
   {
     "id": "610ab75b-4727-4728-810b-6ca559ed495d",
     "name": "Assetto Corsa Ultimate Edition",
-    "cusa": "",
+    "cusa": "CUSA01830",
     "cover": "https://www.superpsx.com/wp-content/uploads/2018/03/Assetto-Corsa-Ultimate-Edition-PS4-PKG.webp",
     "category": "Racing Simulation",
-    "region": "",
-    "description": "Assetto Corsa features an array of session modes and settings for both offline and online play. You can engage in campaign mode, custom events, hot laps, and more. The game includes a setup interface for car customization and a versatile in-game HUD, enhancing the racing experience.",
-    "size": "13.5 GB",
+    "region": "América",
+    "description": "",
+    "size": "12.38 GB",
     "version": "",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
-    "editions": [],
+    "editions": [
+      {
+        "cusa": "CUSA01830",
+        "region": "América",
+        "size": "12.38 GB",
+        "dubPtBr": null,
+        "subPtBr": null,
+        "audioLanguages": [],
+        "subtitleLanguages": [],
+        "baseVersion": "",
+        "updateVersion": "v1.20",
+        "firmware": "5.05+"
+      }
+    ],
     "base": [],
-    "updates": [],
-    "dlcs": []
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.20",
+        "firmware": "",
+        "size": "15.31 GB",
+        "cusa": "CUSA01830",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/l7a_MbZF6zPf0hZUzYnWuU3NPsbo2acj",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [],
+    "sourcePage": "https://www.superpsx.com/assetto-corsa-ps4-iso/",
+    "audioLanguages": [],
+    "subtitleLanguages": [],
+    "screenshots": []
   },
   {
     "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
