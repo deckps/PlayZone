@@ -1161,6 +1161,28 @@
     "dlcs": []
   },
   {
+    "id": "a3d05b4a-8e93-47cb-aed0-6cedb076edd3",
+    "name": "EmuSuNi",
+    "category": "Emuladores",
+    "platform": "PS4",
+    "description": "Emulador multissistema para PS4 que permite jogar clássicos de diversas plataformas, como Super Nintendo, PSP, PS1, Nintendo 64 e Dreamcast, com melhorias gráficas, conquistas e recursos de salvamento.",
+    "developer": "Arturo Fuentes",
+    "developerGithub": "https://github.com/arturofuentes1988",
+    "version": "00.27",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/icon0.png",
+    "titleId": "EMSN00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/homebrew.pkg",
+      "sizeBytes": 219611136,
+      "contentId": "IV0000-EMSN00001_00-EMUSUNI000000000",
+      "digest": "EED4A248CB03FF7A66810C225A64B158898AA391D61482A01D46CE7A1537FBCF",
+      "version": "00.27"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "59a5f2f1-a62c-4435-b4c5-9d107947c816",
     "name": "Fallout 4 Game of The Year Edition",
     "cusa": "",
@@ -1300,6 +1322,28 @@
     "dubPtBr": null,
     "subPtBr": null,
     "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "f4de2f95-2874-487b-a96b-09a642706213",
+    "name": "Hyper Neiva",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Aplicativo multifuncional para PS4 que reúne gerenciamento de arquivos, reprodução de músicas e vídeos, downloads, emuladores e diversas ferramentas para o console.",
+    "developer": "Marco Neiva",
+    "developerGithub": "https://github.com/marconeivajp",
+    "version": "4.24",
+    "cover": "",
+    "titleId": "MARC00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d1467e28-c1d6-49f2-9b35-d31e8d2861f7/homebrew.pkg",
+      "sizeBytes": 185466880,
+      "contentId": "UP0001-MARC00001_00-0000000000000000",
+      "digest": "2A44859DFC6F4F9F1A3D233577D4B2104330DD065E1E1FBDD7DF6298B179629A",
+      "version": "4.24"
+    },
     "base": [],
     "updates": [],
     "dlcs": []
@@ -1920,6 +1964,28 @@
     "dlcs": []
   },
   {
+    "id": "2ddd92a6-aaa9-4efa-bec2-d0ca67203cc9",
+    "name": "Plugin Manager",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Aplicativo para gerenciar plugins do GoldHEN diretamente no PS4, permitindo configurar plugins por jogo, editar configurações e realizar backups sem precisar de um computador.",
+    "developer": "aidam1980",
+    "developerGithub": "https://github.com/aidam1980",
+    "version": "2.01",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/icon0.png",
+    "titleId": "PLUG00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/homebrew.pkg",
+      "sizeBytes": 7667712,
+      "contentId": "IV0000-PLUG00001_00-PLUGINEDITOR0001",
+      "digest": "8E7DFA9891474206B793F5EA563790598A94492C99783405C0D4A130D9FF8017",
+      "version": "2.01"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "8b20ba66-9ffe-4dbc-a214-b0663cd6f49d",
     "name": "PS MTP Explorer",
     "category": "Homebrews",
@@ -1980,6 +2046,28 @@
       "contentId": "ED1234-LAPY20009_00-PS4XPLORER200000",
       "digest": "F3F8BE94E8B09FFF2035001AC5C215CB714D5FC5AF6C06A593342E178245DAFE",
       "version": "02.10"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "5b85242d-e584-4c1f-acd6-811763e59961",
+    "name": "PSBox Cloud Gaming",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Aplicativo que permite jogar títulos do Xbox Cloud Gaming diretamente no PS4 via streaming, sem precisar baixar ou instalar os jogos no console.",
+    "developer": "RafaelNGP",
+    "developerGithub": "https://github.com/RafaelNGP",
+    "version": "01.93",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/icon0.png",
+    "titleId": "PSBX00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/homebrew.pkg",
+      "sizeBytes": 146866176,
+      "contentId": "IV0000-PSBX00001_00-PSBOXCLOUDGAME00",
+      "digest": "1DB6278A9D7A412B5073D45F3377FCAB0AF8999D4D677B5F202FB24E160EF3C2",
+      "version": "01.93"
     },
     "base": [],
     "updates": [],
@@ -2221,6 +2309,28 @@
     "dubPtBr": null,
     "subPtBr": null,
     "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "726e86f0-3bdf-4131-a73a-f3051c6db93d",
+    "name": "RPCS3 Port For PS4",
+    "category": "Emuladores",
+    "platform": "PS4",
+    "description": "Port não oficial do emulador RPCS3 para PS4, com o objetivo de executar jogos de PlayStation 3 diretamente no console. O projeto ainda está em fase experimental.",
+    "developer": "Roberix Studio & Mifi Studios",
+    "developerGithub": "https://github.com/RoberixStudios",
+    "version": "00.40",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/icon0.png",
+    "titleId": "RPCS30010",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/homebrew.pkg",
+      "sizeBytes": 138936320,
+      "contentId": "IV0000-RPCS30010_00-RPCS3NATIVE00001",
+      "digest": "EA7717A74867816E0827A1061DD25EA934FCE584B3FF6FF9B09F7575EAA8F69B",
+      "version": "00.40"
+    },
     "base": [],
     "updates": [],
     "dlcs": []
@@ -2756,113 +2866,74 @@
     "dlcs": []
   },
   {
-    "id": "726e86f0-3bdf-4131-a73a-f3051c6db93d",
-    "name": "RPCS3 Port For PS4",
-    "category": "Emuladores",
+    "id": "783b1fd4-1405-4323-852c-bbdd6bea17ac",
+    "name": "Ghost of Tsushima - Dynamic",
+    "category": "Temas",
     "platform": "PS4",
-    "description": "Port não oficial do emulador RPCS3 para PS4, com o objetivo de executar jogos de PlayStation 3 diretamente no console. O projeto ainda está em fase experimental.",
-    "developer": "Roberix Studio & Mifi Studios",
-    "developerGithub": "https://github.com/RoberixStudios",
-    "version": "00.40",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/icon0.png",
-    "titleId": "RPCS30010",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/homebrew.pkg",
-      "sizeBytes": 138936320,
-      "contentId": "IV0000-RPCS30010_00-RPCS3NATIVE00001",
-      "digest": "EA7717A74867816E0827A1061DD25EA934FCE584B3FF6FF9B09F7575EAA8F69B",
-      "version": "00.40"
-    },
-    "base": [],
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/06rxmt5u5ul0y2r/Ghost%20of%20Tsushima%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.932Z"
   },
   {
-    "id": "f4de2f95-2874-487b-a96b-09a642706213",
-    "name": "Hyper Neiva",
-    "category": "Homebrews",
+    "id": "faa1172f-4a01-436e-8886-f601de2e0911",
+    "name": "Ghost of Tsushima - Jin - Dynamic",
+    "category": "Temas",
     "platform": "PS4",
-    "description": "Aplicativo multifuncional para PS4 que reúne gerenciamento de arquivos, reprodução de músicas e vídeos, downloads, emuladores e diversas ferramentas para o console.",
-    "developer": "Marco Neiva",
-    "developerGithub": "https://github.com/marconeivajp",
-    "version": "4.24",
-    "cover": "",
-    "titleId": "MARC00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d1467e28-c1d6-49f2-9b35-d31e8d2861f7/homebrew.pkg",
-      "sizeBytes": 185466880,
-      "contentId": "UP0001-MARC00001_00-0000000000000000",
-      "digest": "2A44859DFC6F4F9F1A3D233577D4B2104330DD065E1E1FBDD7DF6298B179629A",
-      "version": "4.24"
-    },
-    "base": [],
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Jin - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mcx9cwkxnhybcbu/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.944Z"
   },
   {
-    "id": "5b85242d-e584-4c1f-acd6-811763e59961",
-    "name": "PSBox Cloud Gaming",
-    "category": "Aplicativos",
+    "id": "120d8d69-20c6-49dd-b1dd-a757dd62ba76",
+    "name": "Ghost of Tsushima - Samurai",
+    "category": "Temas",
     "platform": "PS4",
-    "description": "Aplicativo que permite jogar títulos do Xbox Cloud Gaming diretamente no PS4 via streaming, sem precisar baixar ou instalar os jogos no console.",
-    "developer": "RafaelNGP",
-    "developerGithub": "https://github.com/RafaelNGP",
-    "version": "01.93",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/icon0.png",
-    "titleId": "PSBX00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/homebrew.pkg",
-      "sizeBytes": 146866176,
-      "contentId": "IV0000-PSBX00001_00-PSBOXCLOUDGAME00",
-      "digest": "1DB6278A9D7A412B5073D45F3377FCAB0AF8999D4D677B5F202FB24E160EF3C2",
-      "version": "01.93"
-    },
-    "base": [],
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Samurai.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Samurai.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Samurai",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/5fe77rwnutb4ju3/Ghost%20of%20Tsushima%20-%20Samurai.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "2ddd92a6-aaa9-4efa-bec2-d0ca67203cc9",
-    "name": "Plugin Manager",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Aplicativo para gerenciar plugins do GoldHEN diretamente no PS4, permitindo configurar plugins por jogo, editar configurações e realizar backups sem precisar de um computador.",
-    "developer": "aidam1980",
-    "developerGithub": "https://github.com/aidam1980",
-    "version": "2.01",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/icon0.png",
-    "titleId": "PLUG00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/homebrew.pkg",
-      "sizeBytes": 7667712,
-      "contentId": "IV0000-PLUG00001_00-PLUGINEDITOR0001",
-      "digest": "8E7DFA9891474206B793F5EA563790598A94492C99783405C0D4A130D9FF8017",
-      "version": "2.01"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "a3d05b4a-8e93-47cb-aed0-6cedb076edd3",
-    "name": "EmuSuNi",
-    "category": "Emuladores",
-    "platform": "PS4",
-    "description": "Emulador multissistema para PS4 que permite jogar clássicos de diversas plataformas, como Super Nintendo, PSP, PS1, Nintendo 64 e Dreamcast, com melhorias gráficas, conquistas e recursos de salvamento.",
-    "developer": "Arturo Fuentes",
-    "developerGithub": "https://github.com/arturofuentes1988",
-    "version": "00.27",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/icon0.png",
-    "titleId": "EMSN00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/homebrew.pkg",
-      "sizeBytes": 219611136,
-      "contentId": "IV0000-EMSN00001_00-EMUSUNI000000000",
-      "digest": "EED4A248CB03FF7A66810C225A64B158898AA391D61482A01D46CE7A1537FBCF",
-      "version": "00.27"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.944Z"
   }
 ]
