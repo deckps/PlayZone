@@ -2687,5 +2687,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "1656beb5-1187-4313-8daf-87876905215c",
+    "name": "PS4 Ambilight",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de iluminação ambiente que sincroniza fitas de LED RGB com as cores exibidas na tela do PS4 em tempo real, proporcionando maior imersão durante os jogos. Permite configurar o brilho, as cores e a distribuição dos LEDs sem precisar de computador ou placa de captura. Requer GoldHEN ativo, uma fita de LED compatível e um controlador WLED conectado à mesma rede.",
+    "developer": "mitchshimy",
+    "developerGithub": "https://github.com/mitchshimy",
+    "version": "1.02",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dfe1ffd5-c7df-41a9-8bef-ba49003458e8/icon0.png",
+    "titleId": "SHMY00091",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dfe1ffd5-c7df-41a9-8bef-ba49003458e8/homebrew.pkg",
+      "sizeBytes": 7667712,
+      "contentId": "IV0000-SHMY00091_00-PS4AMBILIGHT0000",
+      "digest": "ACA98CE3DB26396564025F7B68AF20AC18F009DA1598367E46CF86A2DA540763",
+      "version": "1.02"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
