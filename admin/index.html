@@ -1751,3 +1751,133 @@ refresh();
  const oldLoad=loadMeta;loadMeta=function(){clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
 })();
 </script>
+
+
+<script id="dkMusicLinkImport">
+(function(){
+ const host=$('dynamicThemeEditor')?.querySelector('[data-admin-group="music"]');if(!host)return;
+ const limit=5000000;
+ function parseLink(raw){
+  let u;try{u=new URL(raw.trim())}catch(e){throw Error('Cole um link HTTPS completo.')}
+  if(u.protocol!=='https:'||u.username||u.password)throw Error('Use um link HTTPS sem credenciais.');
+  const mega=['mega.nz','mega.co.nz','www.mega.nz','www.mega.co.nz','mega.io','www.mega.io'].includes(u.hostname);
+  if(mega){
+   const modern=u.pathname.match(/^\/file\/([A-Za-z0-9_-]{8})\/?$/),key=u.hash.match(/^#([A-Za-z0-9_-]{43})$/);
+   const legacy=u.pathname==='/'&&u.hash.match(/^#!([A-Za-z0-9_-]{8})!([A-Za-z0-9_-]{43})$/);
+   if(u.port||u.search||(!legacy&&!(modern&&key)))throw Error('MEGA: use o link público de um único arquivo com a chave completa, não uma pasta.');
+   return {mega:true,url:'https://mega.nz/file/'+(legacy?legacy[1]:modern[1])+'#'+(legacy?legacy[2]:key[1])};
+  }
+  if(u.hash)u.hash='';
+  return {mega:false,url:u.href};
+ }
+
+ function validSize(n){return Number.isSafeInteger(n)&&n>=12&&n<=limit}
+ function audioFormat(bytes,hint=''){
+  const ascii=(p,n)=>String.fromCharCode(...bytes.slice(p,p+n));
+  if(bytes.length<12)return '';
+  if(ascii(0,3)==='ID3'||(bytes[0]===255&&(bytes[1]&224)===224&&(bytes[1]&24)!==8&&(bytes[1]&6)!==0))return 'mp3';
+  if(ascii(0,4)==='OggS')return 'ogg';
+  if(ascii(0,4)==='RIFF'&&ascii(8,4)==='WAVE')return 'wav';
+  if(ascii(0,4)==='fLaC')return 'flac';
+  if(bytes[0]===255&&(bytes[1]&246)===240)return 'aac';
+  if(ascii(4,4)==='ftyp'&&(/(?:audio\/|\.(?:m4a|m4b)(?:$|[?# ]))/i.test(hint)||['M4A ','M4B '].includes(ascii(8,4))))return 'm4a';
+  return '';
+ }
+ const mime={mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',flac:'audio/flac',aac:'audio/aac',m4a:'audio/mp4'};
+ const node=(tag,txt)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;return n};
+ const box=node('section');box.style.cssText='padding:12px;margin:10px 0';
+ const heading=node('h3','Importar música por link'),note=node('small','Link direto de áudio ou arquivo público do MEGA. Até 5 MB.');
+ const input=node('input');input.type='url';input.placeholder='Cole o link da música';input.autocomplete='off';input.spellcheck=false;
+ const read=node('button','Buscar e ouvir');read.type='button';
+ const info=node('p');info.setAttribute('role','status');info.style.overflowWrap='anywhere';
+ const preview=node('audio');preview.controls=true;preview.preload='metadata';preview.loop=true;preview.hidden=true;preview.style.width='100%';
+ const use=node('button','Importar música');use.type='button';use.hidden=true;
+ const cancel=node('button','Descartar prévia');cancel.type='button';cancel.className='secondary';cancel.hidden=true;
+ box.append(heading,note,input,read,info,preview,use,cancel);host.append(box);
+ let pending=null,objectUrl='',sdkPromise=null,generation=0;
+ const say=m=>{info.textContent=m;status(m)};
+ function clear(){generation++;pending=null;preview.pause();preview.removeAttribute('src');preview.load();preview.hidden=true;use.hidden=true;cancel.hidden=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=''}}
+ function sdk(){
+  if(window.mega?.File)return Promise.resolve(window.mega);
+  if(!sdkPromise)sdkPromise=new Promise((resolve,reject)=>{const s=node('script');s.src='./vendor/megajs.min.js';s.onload=()=>window.mega?.File?resolve(window.mega):reject(Error('Biblioteca MEGA indisponível nesta versão.'));s.onerror=()=>{s.remove();reject(Error('Biblioteca MEGA não incluída. Use o APK atualizado.'))};document.head.append(s)}).catch(e=>{sdkPromise=null;throw e});
+  return sdkPromise;
+ }
+
+ async function readDirect(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
+  try{
+   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!r.ok)throw Error('Servidor HTTP '+r.status);
+   if(!r.url.startsWith('https://'))throw Error('Redirecionamento inseguro.');
+   const n=Number(r.headers.get('content-length'));
+   if(n>limit)throw Error('Áudio acima de 5 MB.');
+   if(/(?:text\/|application\/(?:json|xml))/i.test(r.headers.get('content-type')||''))throw Error('O link abre uma página, não um arquivo de áudio.');
+   if(!r.body?.getReader)throw Error('WebView sem suporte à leitura segura. Atualize o Android System WebView.');
+   const reader=r.body.getReader();let total=0;const parts=[];
+   try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>limit){await reader.cancel();throw Error('Áudio acima de 5 MB.')}parts.push(value);}}finally{reader.releaseLock()}
+   return new Blob(parts,{type:r.headers.get('content-type')||'application/octet-stream'});
+  }catch(e){if(e.name==='AbortError')throw Error('Tempo limite de download atingido.');if(e instanceof TypeError)throw Error('O servidor não permitiu a importação direta (CORS ou conexão). Tente um link público do MEGA ou outra hospedagem.');throw e}finally{clearTimeout(timer);controller.abort()}
+ }
+
+ async function readMega(url){
+  const lib=await sdk(),file=lib.File.fromURL(url);await file.loadAttributes();
+  if(file.directory||!file.key)throw Error('Selecione um arquivo público com a chave.');
+  if(!/\.(mp3|m4a|m4b|aac|ogg|wav|flac)$/i.test(file.name||''))throw Error('O arquivo do MEGA não é um áudio compatível.');
+  if(!validSize(file.size))throw Error('Arquivo vazio ou acima de 5 MB.');
+  const data=await file.downloadBuffer({forceHttps:true,maxConnections:2});
+  if(data.length!==file.size||!validSize(data.length))throw Error('Download incompleto ou tamanho inválido.');
+  return {blob:new Blob([data]),hint:file.name};
+ }
+ function metadata(url){return new Promise((resolve,reject)=>{
+  const a=node('audio');a.preload='metadata';let timer;
+  function done(error){clearTimeout(timer);const duration=a.duration;a.onloadedmetadata=a.onerror=null;a.removeAttribute('src');a.load();if(error)reject(error);else resolve(duration)}
+  a.onloadedmetadata=()=>Number.isFinite(a.duration)&&a.duration>0?done():done(Error('Áudio sem duração válida.'));
+  a.onerror=()=>done(Error('O celular não conseguiu reproduzir este formato.'));
+  timer=setTimeout(()=>done(Error('Não foi possível validar o áudio.')),15000);a.src=url;
+ })}
+ read.onclick=async()=>{
+  if(busy||!sha||!current())return say('Conecte e selecione um jogo primeiro.');
+  let link;try{link=parseLink(input.value);const domain=new URL(link.url).hostname;if(/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com|googlevideo\.com)$/i.test(domain))throw Error('Use um link de arquivo de áudio, não uma página do YouTube ou YouTube Music.')}catch(e){return say(e.message)}
+  clear();const ticket=generation,g=current();busy=true;read.disabled=true;
+  try{
+   say('Obtendo música...');
+   const result=link.mega?await readMega(link.url):{blob:await readDirect(link.url),hint:link.url};
+   if(!validSize(result.blob.size))throw Error('Áudio vazio ou acima de 5 MB.');
+   const ext=audioFormat(new Uint8Array(await result.blob.slice(0,64).arrayBuffer()),result.hint+' '+result.blob.type);
+   if(!ext)throw Error('Arquivo de áudio não reconhecido. Use MP3, M4A, AAC, OGG, WAV ou FLAC.');
+   const blob=new Blob([result.blob],{type:mime[ext]});
+   if(ticket!==generation||current()!==g)return;
+   objectUrl=URL.createObjectURL(blob);
+   const duration=await metadata(objectUrl);
+   if(ticket!==generation||current()!==g)return;
+   pending={g,blob,ext};preview.src=objectUrl;preview.hidden=false;use.hidden=false;cancel.hidden=false;
+   preview.volume=Math.max(0,Math.min(1,Number($('dt_volume').value)/100));
+   say(ext.toUpperCase()+' · '+(blob.size/1000000).toFixed(2)+' MB · '+Math.floor(duration/60)+':'+String(Math.floor(duration%60)).padStart(2,'0')+' · Ouça a prévia antes de importar.');
+  }catch(e){if(ticket===generation){clear();say('Não foi possível obter a música: '+(e.message||'falha de conexão'))}}
+  finally{busy=false;read.disabled=false}
+ };
+ cancel.onclick=()=>{if(!busy){clear();say('Prévia descartada.')}};
+ $('dt_volume').addEventListener('input',()=>{preview.volume=Math.max(0,Math.min(1,Number($('dt_volume').value)/100))});
+ $('dtListen').addEventListener('click',()=>preview.pause());
+ preview.addEventListener('play',()=>{if($('dtListen').textContent==='Silenciar prévia')$('dtListen').click()});
+ use.onclick=async()=>{
+  const p=pending;if(!p||busy||!sha||current()!==p.g)return say('Selecione novamente a música para este jogo.');
+  if(!confirm('Importar esta música autorizada para o repositório?'))return;
+  preview.pause();busy=true;use.disabled=true;read.disabled=true;cancel.disabled=true;
+  try{
+   say('Enviando música...');
+   const content=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(p.blob)});
+   const path='game-media/'+crypto.randomUUID()+'.'+p.ext;
+   const response=await fetch(endpoint.replace('app/src/main/assets/games.json',path),{method:'PUT',headers:headers(),body:JSON.stringify({message:'Upload authorized theme audio from link',content,branch:'main'})});
+   if(!response.ok)throw Error('GitHub HTTP '+response.status);
+   if(current()===p.g){$('dtMusic').value='https://raw.githubusercontent.com/deckps/PlayZone/main/'+path;$('dtMusic').dispatchEvent(new Event('input',{bubbles:true}));if($('dkMusicFileInfo'))$('dkMusicFileInfo').textContent='Música importada · '+p.ext.toUpperCase();input.value='';clear();say('Música importada. Ajuste o volume, salve o tema e publique quando quiser.')}
+   else{clear();say('Música enviada, mas o jogo selecionado mudou. Nenhum tema alterado.')}
+  }catch(e){say('Falha na importação: '+(e.message||'erro de envio')+'. Você pode tentar novamente.')}
+  finally{busy=false;use.disabled=false;read.disabled=false;cancel.disabled=false}
+ };
+ const oldLoad=loadMeta;loadMeta=function(){clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
+ const oldTab=showTab;showTab=function(){preview.pause();return oldTab.apply(this,arguments)};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)preview.pause()});
+ new MutationObserver(()=>{if(host.hidden||host.closest('[hidden]'))preview.pause()}).observe(host,{attributes:true,attributeFilter:['hidden','class','style']});
+})();
+</script>
