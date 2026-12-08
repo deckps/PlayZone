@@ -2509,5 +2509,26 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "ee6ad66e-2a59-46a9-8994-f69e518a69af",
+    "name": "NoBD Toolkit",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta que permite atualizar o firmware de consoles PS4 com leitor Blu-ray defeituoso, além de realizar backups do sistema.",
+    "developer": "LightningMods",
+    "version": "v2.05",
+    "cover": "",
+    "titleId": "UDAT99998",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7c7c699-ede5-49f1-88d6-8a1a23475751/homebrew.pkg",
+      "sizeBytes": 8781824,
+      "contentId": "IV0000-UDAT99998_00-UPDATE0000000PS4",
+      "digest": "97E2B2806DFF97B20D09D165E19385357B524F54878EC044FCC3B93134B00D3E",
+      "version": "v2.05"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
