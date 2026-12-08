@@ -22,7 +22,7 @@ final class HomebrewUpload {
     @JavascriptInterface public synchronized String prepare(int id,long size){
         if(sending)return "Já existe um envio ativo.";
         clear();
-        if(id<=0||size<=0||size>268435456L)return "Tamanho de arquivo inválido.";
+        if(id<=0||size<=0||size>1073741824L)return "Tamanho de arquivo inválido.";
         try{staged=File.createTempFile("dk-homebrew-",".upload",activity.getCacheDir());stageId=id;expected=size;return "";}
         catch(Exception e){clear();return "Não foi possível preparar arquivo temporário.";}
     }
@@ -39,7 +39,8 @@ final class HomebrewUpload {
     private String error(String msg){try{return new JSONObject().put("message",msg).toString();}catch(Exception e){return "{}";}}
     @JavascriptInterface public synchronized void request(int id,String action,String release,String token,String json){
         if(sending){reply(id,0,error("Outro envio em andamento."));return;}
-        boolean asset="pkg".equals(action)||"icon".equals(action);
+        boolean part=action!=null&&action.matches("pkg-part0[1-5]");
+        boolean asset="pkg".equals(action)||"icon".equals(action)||part;
         if(id<=0||token==null||token.isEmpty()||token.length()>512||token.contains("\n")||token.contains("\r")){reply(id,0,error("Token inválido."));return;}
         if(!"create".equals(action)&&!"delete".equals(action)&&!asset){reply(id,0,error("Operação inválida."));return;}
         if(!"create".equals(action)&&(release==null||!release.matches("[0-9]{1,20}"))){reply(id,0,error("Hospedagem inválida."));return;}
@@ -50,7 +51,7 @@ final class HomebrewUpload {
             HttpURLConnection c=null;int code=0;String response;
             try{
                 String root="https://api.github.com/repos/deckps/PlayZone/releases";
-                String endpoint="create".equals(action)?root:"delete".equals(action)?root+"/"+release:"https://uploads.github.com/repos/deckps/PlayZone/releases/"+release+"/assets?name="+("pkg".equals(action)?"homebrew.pkg":"icon0.png");
+                String endpoint="create".equals(action)?root:"delete".equals(action)?root+"/"+release:"https://uploads.github.com/repos/deckps/PlayZone/releases/"+release+"/assets?name="+("pkg".equals(action)?"homebrew.pkg":part?"homebrew."+action.substring(4)+".pkg":"icon0.png");
                 c=(HttpURLConnection)new URL(endpoint).openConnection();
                 c.setInstanceFollowRedirects(false);c.setConnectTimeout(20000);c.setReadTimeout(180000);
                 c.setRequestProperty("Authorization","Bearer "+token);

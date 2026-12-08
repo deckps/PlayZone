@@ -19,7 +19,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 final class HomebrewInstall {
     interface Status { void report(String message, boolean busy); }
-    private static final long LIMIT=268435456L;
+    private static final long LIMIT=5000000000L;
+    private static final long PART_SIZE=1073741824L;
     private static final String PAYLOAD="https://raw.githubusercontent.com/Loopayeh/pkg-sender/dd41438b4912298dd467cbbf5c9cb282045da53d/LoopDPI.Core/ps4_dpi_payload.bin";
     private static final String PAYLOAD_BLOB="990e14b152b0a6edb0bfa8db9dd947b5ac6e375f";
     private final AtomicBoolean busy=new AtomicBoolean(false);
@@ -65,12 +66,27 @@ final class HomebrewInstall {
         if(!hex(sha.digest()).equalsIgnoreCase(PAYLOAD_BLOB))throw new IOException("A verificação do instalador falhou.");
         return bytes;
     }
+    private static boolean authorized(URI uri){
+        return "https".equals(uri.getScheme())&&"github.com".equalsIgnoreCase(uri.getHost())&&uri.getUserInfo()==null&&uri.getPort()==-1&&uri.getRawQuery()==null&&uri.getPath().matches("/deckps/PlayZone/releases/download/homebrew-[0-9a-fA-F-]+/homebrew(?:\\.part01)?\\.pkg");
+    }
     private void download(String url,File file,Status status)throws Exception{
-        HttpURLConnection c=https(url,false);downloading=c;long length=c.getContentLengthLong(),total=0,last=0;
-        try{if(length>LIMIT||length>=0&&length<4096)throw new IOException("Tamanho do PKG não aceito.");
-            try(InputStream in=c.getInputStream();OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1){checkCancelled();total+=n;if(total>LIMIT)throw new IOException("PKG maior que 256 MiB.");out.write(b,0,n);long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG no celular: "+(total/1048576)+" MB",true);}}}
-            if(length>=0&&length!=total||total<4096)throw new IOException("Arquivo incompleto.");
-        }finally{c.disconnect();downloading=null;}
+        URI uri=new URI(url);if(!authorized(uri))throw new IOException("Arquivo não pertence ao cadastro autorizado do AdminDK.");
+        String fragment=uri.getFragment(),base=uri.getScheme()+"://"+uri.getHost()+uri.getPath();int parts=1;long expected=-1;
+        if(fragment!=null){if(!uri.getPath().endsWith("homebrew.part01.pkg")||!fragment.matches("dkparts=[2-5]&size=[0-9]{1,10}"))throw new IOException("Partes inválidas.");String[] fields=fragment.split("&");parts=Integer.parseInt(fields[0].substring(8));expected=Long.parseLong(fields[1].substring(5));if(expected>LIMIT||expected<=PART_SIZE||(expected+PART_SIZE-1)/PART_SIZE!=parts)throw new IOException("Tamanho das partes inválido.");}
+        else if(!uri.getPath().endsWith("/homebrew.pkg"))throw new IOException("Cadastro de partes incompleto.");
+        long space=file.getUsableSpace()-16777216L;if(expected>space)throw new IOException("Espaço insuficiente no celular para preparar o PKG.");
+        long total=0,last=0;
+        try(OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){
+            for(int i=1;i<=parts;i++){
+                checkCancelled();String part=parts==1?base:base.replace("homebrew.part01.pkg",String.format(Locale.ROOT,"homebrew.part%02d.pkg",i));long want=parts==1?-1:Math.min(PART_SIZE,expected-total);
+                HttpURLConnection c=https(part,false);downloading=c;long length=c.getContentLengthLong(),received=0;
+                try{if(length>LIMIT||length>=0&&length>space-total||want>=0&&length>=0&&length!=want)throw new IOException("Tamanho da parte não aceito ou espaço insuficiente.");
+                    try(InputStream in=c.getInputStream()){byte[] b=new byte[262144];int n;while((n=in.read(b))!=-1){checkCancelled();total+=n;received+=n;if(total>LIMIT||total>space||want>=0&&received>want)throw new IOException("Limite de 5 GB ou espaço disponível excedido.");out.write(b,0,n);long now=System.currentTimeMillis();if(now-last>1000){last=now;status.report("Preparando PKG no celular: "+(total/1048576)+" MB"+(parts>1?" — parte "+i+"/"+parts:""),true);}}}
+                    if(length>=0&&length!=received||want>=0&&want!=received||received==0)throw new IOException("Parte incompleta.");
+                }finally{c.disconnect();downloading=null;}
+            }
+        }
+        if(total<4096||expected>=0&&total!=expected)throw new IOException("Arquivo incompleto.");
     }
     private void copyLocal(InputStream input,File file,long expected,Status status)throws Exception{
         long total=0,last=0;if(expected>=0&&expected>file.getUsableSpace()-16777216L)throw new IOException("Espaço insuficiente para preparar o PKG local.");
@@ -119,7 +135,7 @@ final class HomebrewInstall {
         File file=null;Thread http=null;boolean sent=false;Trace trace=new Trace();java.util.concurrent.ExecutorService workers=java.util.concurrent.Executors.newFixedThreadPool(8);String finalMessage="Sessão encerrada.";
         try{
             InetAddress ps=InetAddress.getByName(host);if(!ps.isSiteLocalAddress()||!(ps instanceof Inet4Address))throw new IOException("Use o IP local do seu PS4.");
-            if(input==null){URI uri=new URI(url);if(!"https".equals(uri.getScheme())||!"github.com".equalsIgnoreCase(uri.getHost())||uri.getUserInfo()!=null||uri.getPort()!=-1||!uri.getPath().matches("/deckps/PlayZone/releases/download/homebrew-[0-9a-fA-F-]+/homebrew\\.pkg"))throw new IOException("Arquivo não pertence ao cadastro autorizado do AdminDK.");}checkCancelled();
+            if(input==null&&!authorized(new URI(url)))throw new IOException("Arquivo não pertence ao cadastro autorizado do AdminDK.");checkCancelled();
             InetAddress local;try(DatagramSocket route=new DatagramSocket()){route.connect(ps,9090);local=route.getLocalAddress();}if(local.isAnyLocalAddress()||!local.isSiteLocalAddress())throw new IOException("Não foi possível localizar o celular na rede.");
             status.report("Preparando o homebrew. Mantenha o Decks aberto.",true);
             file=File.createTempFile("decks-homebrew-", ".pkg",cache);if(input==null)download(url,file,status);else copyLocal(input,file,localSize,status);checkCancelled();
