@@ -1102,10 +1102,9 @@ refresh();
   window.dkApplyHostedLink=function(ticket,raw){
    const p=pending;if(!p||p.ticket!==ticket)return;pending=null;
    if(busy||current()!==p.game||$('kind').value!==p.kind||$('dkManualPackageCusa')?.value!==p.cusa||editing!==p.editing||field.value!==p.previous||field.closest('[data-page]')?.hidden)return status('O formulário mudou. Abra o navegador novamente.');
-   let u;try{u=new URL(raw)}catch(e){return status('Link inválido.')}
-   if(u.protocol!=='https:'||u.hostname!=='mocha.my'||u.username||u.password||u.port||!new RegExp('^/share/[A-Za-z0-9_-]+/?$').test(u.pathname))return status('Selecione um link de compartilhamento do Mocha.');
-   if(field.value&&field.value!==u.href&&!confirm('Substituir o link atual deste arquivo?'))return;
-   field.value=u.href;$('authorized').checked=false;field.dispatchEvent(new Event('input',{bubbles:true}));field.scrollIntoView({block:'center'});status('Link preenchido. Confira o arquivo e confirme a autorização antes de salvar.');
+   const host=dkAdminHost(raw);if(!host)return status('Selecione o link final do Mocha, MediaFire ou 1Fichier.');
+   if(field.value&&field.value!==host.url&&!confirm('Substituir o link atual deste arquivo?'))return;
+   field.value=host.url;$('authorized').checked=false;field.dispatchEvent(new Event('input',{bubbles:true}));field.scrollIntoView({block:'center'});status('Link preenchido. Confira o arquivo e confirme a autorização antes de salvar.');
   };
  }
 })();
