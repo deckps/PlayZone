@@ -2819,5 +2819,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "2ddd92a6-aaa9-4efa-bec2-d0ca67203cc9",
+    "name": "Plugin Manager",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Aplicativo para gerenciar plugins do GoldHEN diretamente no PS4, permitindo configurar plugins por jogo, editar configurações e realizar backups sem precisar de um computador.",
+    "developer": "aidam1980",
+    "developerGithub": "https://github.com/aidam1980",
+    "version": "2.01",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/icon0.png",
+    "titleId": "PLUG00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/homebrew.pkg",
+      "sizeBytes": 7667712,
+      "contentId": "IV0000-PLUG00001_00-PLUGINEDITOR0001",
+      "digest": "8E7DFA9891474206B793F5EA563790598A94492C99783405C0D4A130D9FF8017",
+      "version": "2.01"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
