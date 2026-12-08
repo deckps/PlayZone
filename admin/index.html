@@ -8,6 +8,16 @@ function dkGenrePt(value){
 }
 function dkGenreLabels(raw){return [...new Set((Array.isArray(raw)?raw:[raw]).flatMap(v=>String(v||"").split(/\s*[•·,;|/]\s*/)).map(dkGenrePt).filter(Boolean))]}
 
+function dkPortraitBackgrounds(data,safe){
+ const seen=new Set();
+ return data.filter(item=>{
+  if(!item)return false;
+  const url=safe(item.url),w=Number(item.width),h=Number(item.height);
+  if(!url||!Number.isFinite(w)||!Number.isFinite(h)||w<600||h<900||w>=h||seen.has(url))return false;
+  seen.add(url);return true;
+ }).sort((a,b)=>Math.min(Number(b.width),Number(b.height)*9/16)-Math.min(Number(a.width),Number(a.height)*9/16)||Number(b.width)*Number(b.height)-Number(a.width)*Number(a.height));
+}
+
 function dkSourcePage(raw){
  try{const u=new URL(String(raw||"").trim());if(u.protocol!=="https:"||!["superpsx.com","www.superpsx.com"].includes(u.hostname)||u.username||u.password||u.port||u.search||u.pathname==="/"||/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname))return "";u.hash="";return u.href}catch(e){return ""}
 }
@@ -762,7 +772,7 @@ refresh();
  const more=btn('Ver mais fundos',()=>render(false));more.id='dkBgMore';more.hidden=true;
  const key=()=>$('sgdkKey')?.value.trim()||'';
  const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}};
- panel.append(make('h3','','Fundo automático • SteamGridDB'),make('small','','Fundos em resolução original, com opções verticais e panorâmicas. Confira o recorte no celular e escolha uma arte sem título. Use somente imagens autorizadas.'),make('label','','Nome do jogo'),query,search,btn('Configurar chave SteamGridDB',()=>showTab('settings')),message,gamesBox,results,more);
+ panel.append(make('h3','','Fundo automático • SteamGridDB'),make('small','','Fundos verticais sem título, próprios para celular. As maiores resoluções aparecem primeiro; 600 × 900 continua disponível como alternativa. Use somente imagens autorizadas.'),make('label','','Nome do jogo'),query,search,btn('Configurar chave SteamGridDB',()=>showTab('settings')),message,gamesBox,results,more);
  const manualTitle=make('h3','dkBackgroundManualTitle','Fundo manual');
  preview.before(panel,manualTitle);
  const previewBox=make('div','dkBgPreviewBox'),original=make('div'),mobile=make('div'),phone=make('div','dkBgPhone'),cover=make('img','dkBgPhoneCover'),name=make('strong','dkBgPhoneTitle');
@@ -797,7 +807,7 @@ refresh();
   for(let i=visible;i<end;i++){
    const item=rows[i],url=safe(item.url),thumb=safe(item.thumb)||url;if(!url)continue;
    const tile=make('div');tile.className='dk-bg-result';const img=make('img');img.alt='Arte de fundo';img.loading='lazy';
-   const label=make('small','',[item.width>item.height?'Panorâmica · recorte central':'Vertical',item.width&&item.height?item.width+' × '+item.height:'',item.height>=1080?'Alta resolução':''].filter(Boolean).join(' · '));
+   const label=make('small','',['Vertical',item.width&&item.height?item.width+' × '+item.height:'',item.height>=1080?'Alta resolução':''].filter(Boolean).join(' · '));
    const pick=btn('Usar como fundo',()=>{if(current()?.id!==owner)return say('O jogo selecionado mudou. Faça outra busca.');input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));say('Fundo selecionado. Salve a personalização e publique.');previewBox.scrollIntoView({block:'center',behavior:'smooth'})},false);
    pick.disabled=true;img.onload=()=>{pick.disabled=false};img.onerror=()=>{pick.disabled=true;label.textContent='Imagem indisponível'};
    tile.append(img,label,pick);results.append(tile);img.src=thumb;
@@ -816,9 +826,9 @@ refresh();
    if(exact.length===1){const idx=data.indexOf(exact[0]);gamesBox.children[idx].classList.add('active');art(exact[0].id)}
    else say('Escolha o jogo correto para ver os fundos.');
   }else{
-   rows=data.filter(item=>safe(item.url)&&Number(item.width)>=600&&Number(item.height)>=720).sort((a,b)=>Math.min(b.width,b.height*9/16)-Math.min(a.width,a.height*9/16));
-   if(!rows.length)return say('Nenhum fundo de resolução adequada encontrado. Cole a URL de uma imagem original ou envie uma imagem do celular.');
-   render(true);say(rows.length+' artes encontradas. Escolha o fundo que preferir.');
+   rows=dkPortraitBackgrounds(data,safe);
+   if(!rows.length)return say('Nenhum fundo vertical de pelo menos 600 × 900 encontrado. Cole uma URL de imagem vertical ou envie uma imagem do celular.');
+   render(true);say(rows.length+' fundos verticais encontrados, ordenados por qualidade.');
   }
  };
  query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});

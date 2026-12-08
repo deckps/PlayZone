@@ -751,14 +751,8 @@ public class MainActivity extends Activity {
                     else if("background".equals(kind))path="grids/game/"+id+"?styles=no_logo&types=static&nsfw=false&humor=false";
                     else return "[]";
                     org.json.JSONArray rows=request(key,path),out=new org.json.JSONArray();
-                    if("background".equals(kind)){
-                        try{
-                            org.json.JSONArray heroes=request(key,"heroes/game/"+id+"?types=static&nsfw=false&humor=false");
-                            for(int i=0;i<Math.min(60,heroes.length());i++)rows.put(heroes.get(i));
-                        }catch(Exception ignored){}
-                    }
                     boolean alternative=false;
-                    for(int i=0;i<Math.min("background".equals(kind)?180:40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;if("background".equals(kind)&&(g.optInt("width")<600||g.optInt("height")<720||(g.optInt("width")>g.optInt("height")&&g.optInt("height")<900)))continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
+                    for(int i=0;i<Math.min("background".equals(kind)?180:40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;if("background".equals(kind)&&(g.optInt("width")<600||g.optInt("height")<900||g.optInt("width")>=g.optInt("height")))continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
                     return out.toString();
                 }catch(Exception e){return error(e);}
             }
