@@ -2577,5 +2577,71 @@
     "updates": [],
     "dlcs": [],
     "accentColor": ""
+  },
+  {
+    "id": "b9512506-510f-4ae3-8705-d97bc6f6081a",
+    "name": "PS4-Xplorer 2.0",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Gerenciador de arquivos para PS4 que permite copiar, mover, renomear, excluir e organizar arquivos do armazenamento interno e de dispositivos USB. Possui suporte a FTP, instalação de múltiplos PKGs e visualização de informações dos pacotes. Requer um PS4 desbloqueado e não exige assinatura.",
+    "developer": "Lapy",
+    "developerGithub": "https://github.com/Lapy055",
+    "version": "02.10",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-af62abaa-14fb-4074-9208-7423abb402df/icon0.png",
+    "titleId": "LAPY20009",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-af62abaa-14fb-4074-9208-7423abb402df/homebrew.pkg",
+      "sizeBytes": 63832064,
+      "contentId": "ED1234-LAPY20009_00-PS4XPLORER200000",
+      "digest": "F3F8BE94E8B09FFF2035001AC5C215CB714D5FC5AF6C06A593342E178245DAFE",
+      "version": "02.10"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "4cdf9698-a815-4c51-8cf5-965b7a2968e4",
+    "name": "PKG Installer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de instalação remota de arquivos PKG, integrada ao aplicativo Deck's. Permite receber solicitações de download pelo celular e baixar os arquivos diretamente no PS4, inclusive em segundo plano. Requer GoldHEN ativo e conexão com a mesma rede do celular.",
+    "developer": "",
+    "developerGithub": "",
+    "version": "02.12",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-ab99679d-e545-4822-94e7-68005647a716/icon0.png",
+    "titleId": "RMTC00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-ab99679d-e545-4822-94e7-68005647a716/homebrew.pkg",
+      "sizeBytes": 66977792,
+      "contentId": "IV0001-RMTC00001_00-RMTC000010201200",
+      "digest": "0F808CFBACC5E4015571AEAD0AFA3439DEC0DEDB71C4A14ECEC82CD11814F499",
+      "version": "02.12"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "920640b2-350e-4aed-b1c5-4d6efa49f68e",
+    "name": "Playfin",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente Jellyfin para PS4 que permite assistir a filmes, séries e TV ao vivo, ouvir músicas e baixar conteúdos para reprodução offline. Possui suporte a 1080p, legendas, múltiplas faixas de áudio e personalização de temas. Requer acesso a um servidor Jellyfin.",
+    "developer": "LowganDev",
+    "developerGithub": "https://github.com/LowganDev",
+    "version": "02.04",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-1a241e3c-df89-456d-99ff-0665f5285ff7/icon0.png",
+    "titleId": "PLFN00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-1a241e3c-df89-456d-99ff-0665f5285ff7/homebrew.pkg",
+      "sizeBytes": 57016320,
+      "contentId": "IV0001-PLFN00000_00-PLFN000000100000",
+      "digest": "1DECD0797779712D1CC8D5254D23B4AB9340C3CDE280E780503781C54E099E74",
+      "version": "02.04"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
