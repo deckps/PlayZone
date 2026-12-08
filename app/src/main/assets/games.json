@@ -2467,5 +2467,26 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "ee388bbc-9b68-412d-a7a2-3bee7247ddad",
+    "name": "PlayTube",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente alternativo do YouTube para PS4, que permite assistir a vídeos, transmissões ao vivo e Shorts em até 1080p. Conta com bloqueio de segmentos patrocinados, suporte a legendas, playlists e login na conta do YouTube, com interface adaptada ao controle do console.",
+    "developer": "LowganDev",
+    "version": "v1.4.0",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/icon0.png",
+    "titleId": "PLTB00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/homebrew.pkg",
+      "sizeBytes": 53608448,
+      "contentId": "IV0001-PLTB00000_00-PLTB000000100000",
+      "digest": "B37C7157075C9B06878952BE75AB01E01CED6917F1E859EF18D347FD96ADED4B",
+      "version": "v1.4.0"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
