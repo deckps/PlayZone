@@ -806,7 +806,7 @@ public class MainActivity extends Activity {
                     if(!validIp(host)||!host.equals(consoleIp)||connectedPort!=RPI_PORT)throw new Exception("Conecte ao PKG Installer na porta 8080.");
                     android.net.Uri u=android.net.Uri.parse(raw==null?"":raw.trim());
                     String path=u.getEncodedPath();
-                    if(!"https".equalsIgnoreCase(u.getScheme())||!("www.mediafire.com".equalsIgnoreCase(u.getHost())||"mediafire.com".equalsIgnoreCase(u.getHost()))||u.getUserInfo()!=null||u.getPort()!=-1||path==null||!path.matches("/file/[A-Za-z0-9_-]+/[^/]+(?i:\\.(?:pkg|rar))(?:/file)?/?"))throw new Exception("Link MediaFire inválido. Use um arquivo PKG ou RAR.");
+                    if(!"https".equalsIgnoreCase(u.getScheme())||!("www.mediafire.com".equalsIgnoreCase(u.getHost())||"mediafire.com".equalsIgnoreCase(u.getHost()))||u.getUserInfo()!=null||u.getPort()!=-1||path==null||!path.matches("/file/[A-Za-z0-9_-]+/[^/]+(?i:\\.(?:pkg|rar|zip))(?:/file)?/?"))throw new Exception("Link MediaFire inválido. Use um arquivo PKG, RAR ou ZIP.");
                     path=path.replaceAll("/+$","").replaceFirst("/file$","");
                     String normalized="https://www.mediafire.com"+path+"/file";
                     boolean archive=path.toLowerCase(java.util.Locale.ROOT).endsWith(".rar");
@@ -823,7 +823,7 @@ public class MainActivity extends Activity {
                         JSONObject result=new JSONObject(readStream(c.getInputStream())).getJSONObject("result");
                         if(!result.optBoolean("success"))throw new Exception(result.optString("error","Solicitação recusada"));
                     }finally{c.disconnect();}
-                    final String message=archive?"RAR na fila do PS4. Aguarde a conclusão e confira o arquivo "+destination+" na interface web do PKG Installer. Extração e instalação ainda são manuais.":"Solicitação de PKG aceita. Confira o progresso no PS4.";
+                    final String message=archive?"RAR na fila do PS4. Aguarde a conclusão e confira o arquivo "+destination+" na interface web do PKG Installer. Extração e instalação ainda são manuais.":"Solicitação de instalação aceita. Confira o progresso no PS4.";
                     runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setTitle("MediaFire").setMessage(message).setPositiveButton("OK",null).show());
                 }catch(Exception e){
                     final String message=String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+","[URL omitida]");
