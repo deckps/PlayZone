@@ -167,9 +167,13 @@ public class MainActivity extends Activity {
     private boolean dkHostedShare(String raw){
         try{
             java.net.URI u=new java.net.URI(raw);
-            return "https".equalsIgnoreCase(u.getScheme())&&"mocha.my".equalsIgnoreCase(u.getHost())
-                &&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)
-                &&u.getRawPath()!=null&&u.getRawPath().matches("/share/[A-Za-z0-9_-]+/?");
+            if(!"https".equalsIgnoreCase(u.getScheme())||u.getUserInfo()!=null||u.getPort()!=-1||u.getHost()==null)return false;
+            String h=u.getHost().toLowerCase(java.util.Locale.ROOT),p=u.getRawPath();
+            if(p==null)return false;
+            if(h.equals("mocha.my"))return p.matches("/share/[A-Za-z0-9_-]+/?");
+            if(h.equals("mediafire.com")||h.equals("www.mediafire.com"))return p.matches("(?i)/file/[A-Za-z0-9_-]+/[^/]+\\.(pkg|rar)(/file)?/?");
+            if(h.equals("1fichier.com")||h.equals("www.1fichier.com"))return p.equals("/")&&u.getRawQuery()!=null&&u.getRawQuery().matches("[A-Za-z0-9]+");
+            return false;
         }catch(Exception e){return false;}
     }
 
@@ -245,7 +249,7 @@ public class MainActivity extends Activity {
             root.addView(use,useLp);
             use.setOnClickListener(v->{
                 String selected=page.getUrl();
-                if(!dkHostedShare(selected)){android.widget.Toast.makeText(this,"Abra a página de compartilhamento do Mocha primeiro.",android.widget.Toast.LENGTH_SHORT).show();return;}
+                if(!dkHostedShare(selected)){android.widget.Toast.makeText(this,"Abra o link final do Mocha, MediaFire ou 1Fichier.",android.widget.Toast.LENGTH_SHORT).show();return;}
                 if(adminWeb==null||isFinishing()||isDestroyed())return;
                 String call="window.dkApplyHostedLink&&window.dkApplyHostedLink("+packageTicket+","+org.json.JSONObject.quote(selected)+")";
                 dialog.dismiss();adminWeb.evaluateJavascript(call,null);
