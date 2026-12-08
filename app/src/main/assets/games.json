@@ -2841,5 +2841,27 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "a3d05b4a-8e93-47cb-aed0-6cedb076edd3",
+    "name": "EmuSuNi",
+    "category": "Emuladores",
+    "platform": "PS4",
+    "description": "Emulador multissistema para PS4 que permite jogar clássicos de diversas plataformas, como Super Nintendo, PSP, PS1, Nintendo 64 e Dreamcast, com melhorias gráficas, conquistas e recursos de salvamento.",
+    "developer": "Arturo Fuentes",
+    "developerGithub": "https://github.com/arturofuentes1988",
+    "version": "00.27",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/icon0.png",
+    "titleId": "EMSN00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/homebrew.pkg",
+      "sizeBytes": 219611136,
+      "contentId": "IV0000-EMSN00001_00-EMUSUNI000000000",
+      "digest": "EED4A248CB03FF7A66810C225A64B158898AA391D61482A01D46CE7A1537FBCF",
+      "version": "00.27"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
