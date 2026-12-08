@@ -574,7 +574,8 @@
       "accent": "#00055c",
       "panelOpacity": 75
     },
-    "background": "https://cdn2.steamgriddb.com/grid/94d6187a6afe50b1bd725c7f5e01fa55.png"
+    "background": "https://cdn2.steamgriddb.com/grid/94d6187a6afe50b1bd725c7f5e01fa55.png",
+    "sourcePage": "https://www.superpsx.com/batman-arkham-asylum-ps4-iso/"
   },
   {
     "id": "22f3399d-0ff0-4098-86b6-4e0756b2ba94",
@@ -1323,6 +1324,77 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "783b1fd4-1405-4323-852c-bbdd6bea17ac",
+    "name": "Ghost of Tsushima - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/06rxmt5u5ul0y2r/Ghost%20of%20Tsushima%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.932Z"
+  },
+  {
+    "id": "faa1172f-4a01-436e-8886-f601de2e0911",
+    "name": "Ghost of Tsushima - Jin - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Jin - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mcx9cwkxnhybcbu/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.944Z"
+  },
+  {
+    "id": "120d8d69-20c6-49dd-b1dd-a757dd62ba76",
+    "name": "Ghost of Tsushima - Samurai",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Samurai.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Samurai.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Samurai",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/5fe77rwnutb4ju3/Ghost%20of%20Tsushima%20-%20Samurai.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.944Z"
   },
   {
     "id": "398053b8-cbfe-4e47-93df-ecb292f29e92",
@@ -2916,76 +2988,5 @@
     "base": [],
     "updates": [],
     "dlcs": []
-  },
-  {
-    "id": "783b1fd4-1405-4323-852c-bbdd6bea17ac",
-    "name": "Ghost of Tsushima - Dynamic",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Dynamic.jpg"
-    ],
-    "themeType": "dynamic",
-    "dynamic": true,
-    "themePreviewVideo": "",
-    "base": [
-      {
-        "name": "Ghost of Tsushima - Dynamic",
-        "server": "MediaFire",
-        "directUrl": "https://www.mediafire.com/file/06rxmt5u5ul0y2r/Ghost%20of%20Tsushima%20-%20Dynamic.rar/file",
-        "archiveFormat": "rar"
-      }
-    ],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-08T12:54:06.932Z"
-  },
-  {
-    "id": "faa1172f-4a01-436e-8886-f601de2e0911",
-    "name": "Ghost of Tsushima - Jin - Dynamic",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.jpg"
-    ],
-    "themeType": "dynamic",
-    "dynamic": true,
-    "themePreviewVideo": "",
-    "base": [
-      {
-        "name": "Ghost of Tsushima - Jin - Dynamic",
-        "server": "MediaFire",
-        "directUrl": "https://www.mediafire.com/file/mcx9cwkxnhybcbu/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.rar/file",
-        "archiveFormat": "rar"
-      }
-    ],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-08T12:54:06.944Z"
-  },
-  {
-    "id": "120d8d69-20c6-49dd-b1dd-a757dd62ba76",
-    "name": "Ghost of Tsushima - Samurai",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Samurai.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Samurai.jpg"
-    ],
-    "themeType": "",
-    "themePreviewVideo": "",
-    "base": [
-      {
-        "name": "Ghost of Tsushima - Samurai",
-        "server": "MediaFire",
-        "directUrl": "https://www.mediafire.com/file/5fe77rwnutb4ju3/Ghost%20of%20Tsushima%20-%20Samurai.rar/file",
-        "archiveFormat": "rar"
-      }
-    ],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-08T12:54:06.944Z"
   }
 ]
