@@ -767,6 +767,39 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public String getAppVersion() { try { return getPackageManager().getPackageInfo(getPackageName(),0).versionName; } catch(Exception e) { return ""; } }
+
+        @JavascriptInterface public void sendMediaFire(String raw) {
+            final String host=consoleIp;
+            new Thread(()->{
+                try {
+                    if(!validIp(host)||!host.equals(consoleIp)||connectedPort!=RPI_PORT)throw new Exception("Conecte ao PKG Installer na porta 8080.");
+                    android.net.Uri u=android.net.Uri.parse(raw==null?"":raw.trim());
+                    String path=u.getEncodedPath();
+                    if(!"https".equalsIgnoreCase(u.getScheme())||!("www.mediafire.com".equalsIgnoreCase(u.getHost())||"mediafire.com".equalsIgnoreCase(u.getHost()))||u.getUserInfo()!=null||u.getPort()!=-1||path==null||!path.matches("/file/[A-Za-z0-9_-]+/[^/]+(?i:\\.(?:pkg|rar))(?:/file)?/?"))throw new Exception("Link MediaFire inválido. Use um arquivo PKG ou RAR.");
+                    path=path.replaceAll("/+$","").replaceFirst("/file$","");
+                    String normalized="https://www.mediafire.com"+path+"/file";
+                    boolean archive=path.toLowerCase(java.util.Locale.ROOT).endsWith(".rar");
+                    String destination="/data/decks-"+java.util.UUID.randomUUID().toString()+".rar";
+                    JSONObject payload=new JSONObject().put("url",normalized).put("use_alldebrid",false).put("use_realdebrid",false);
+                    if(archive)payload.put("dest",destination);
+                    else payload.put("enable_rpi",true).put("use_disk_cache",false);
+                    HttpURLConnection c=(HttpURLConnection)new URL("http",host,RPI_PORT,archive?"/__local__/download_url":"/__local__/install_url").openConnection();
+                    try {
+                        c.setConnectTimeout(5000);c.setReadTimeout(60000);c.setInstanceFollowRedirects(false);c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");
+                        try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
+                        int code=c.getResponseCode();
+                        if(code!=200)throw new Exception("HTTP "+code);
+                        JSONObject result=new JSONObject(readStream(c.getInputStream())).getJSONObject("result");
+                        if(!result.optBoolean("success"))throw new Exception(result.optString("error","Solicitação recusada"));
+                    }finally{c.disconnect();}
+                    final String message=archive?"RAR na fila do PS4. Aguarde a conclusão e confira o arquivo "+destination+" na interface web do PKG Installer. Extração e instalação ainda são manuais.":"Solicitação de PKG aceita. Confira o progresso no PS4.";
+                    runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setTitle("MediaFire").setMessage(message).setPositiveButton("OK",null).show());
+                }catch(Exception e){
+                    final String message=String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+","[URL omitida]");
+                    runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setTitle("MediaFire — erro").setMessage(message).setPositiveButton("OK",null).show());
+                }
+            }).start();
+        }
         @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
         @JavascriptInterface public void resolveToolAccent(String raw,int request) {
             if(raw==null||raw.length()>1024)return;
