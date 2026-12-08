@@ -731,11 +731,11 @@ body:has(#gameDetails.visible) #dkShellAudio{display:none}
 
 
 
+<div id="categories" class="categories"></div>
 <input id="gameSearch"
 type="search"
 placeholder="Pesquisar jogos..."
 oninput="renderGames()">
-<div id="categories" class="categories"></div>
 
 <div class="catalog-tools"><h2 class="catalog-heading" id="catalogHeading">Jogos de PS4</h2><span id="catalogCount" hidden></span><select id="catalogOrder" aria-label="Ordenar catálogo" onchange="renderGames()"><option value="recent">Mais recentes</option><option value="az" selected>Ordem alfabética</option><option value="old">Mais antigos</option></select></div><div id="gameGrid" class="game-grid"></div>
 
@@ -1028,10 +1028,10 @@ nav button.active{background:linear-gradient(#6e6e6e,#4a4a4a)!important;border-c
 const svg=(id)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#'+id+'"/></svg>';
 const defs=document.querySelector('svg defs')||document.querySelector('svg:has(symbol)');
 const palette=document.createElementNS('http://www.w3.org/2000/svg','symbol');palette.id='dkPalette';palette.setAttribute('viewBox','0 0 24 24');palette.innerHTML='<path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8Z"/><circle cx="7" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/>';document.querySelector('symbol#gamepad').parentNode.append(palette);
-const home=el('home'),cat=el('catalog'),head=cat.querySelector('.dk-catalog-head'),homeHead=head.cloneNode(true);home.prepend(homeHead);
+const home=el('home'),cat=el('catalog'),head=cat.querySelector('.dk-catalog-head'),homeHead=head.cloneNode(true);home.prepend(homeHead);head.remove();
 const menu=document.createElement('div');menu.id='dkSideMenu';menu.hidden=true;menu.innerHTML='<div class="dk-side-backdrop" aria-hidden="true"></div><aside class="dk-side-panel" role="dialog" aria-modal="true" aria-label="Menu"><div class="dk-side-heading"><strong>Menu</strong><button type="button" id="dkSideClose" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dk-side-actions"><button type="button" data-dk-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/></svg><span>Configurações</span></button><button type="button" data-dk-page="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span></button></div><div id="dkSideVersion" class="dk-side-version"></div></aside>';document.body.append(menu);
 try{const v=PlayZone.getAppVersion();if(v)el('dkSideVersion').textContent='Versão '+v}catch(e){}
-const toggles=[head,homeHead].map(h=>h.querySelector('.dk-menu-toggle'));let opener=null;
+const toggles=[homeHead.querySelector('.dk-menu-toggle')];let opener=null;
 function setSideMenu(open,restoreFocus){menu.hidden=!open;toggles.forEach(b=>b.setAttribute('aria-expanded',String(open)));document.body.classList.toggle('dk-side-open',open);if(open){el('dkSideClose').focus()}else if(restoreFocus&&opener&&opener.isConnected){opener.focus()}}
 window.dkCloseSideMenu=function(){if(menu.hidden)return false;setSideMenu(false,true);return true};
 toggles.forEach(b=>b.onclick=()=>{opener=b;setSideMenu(true,false)});
@@ -1762,4 +1762,12 @@ body.dk-side-open{overflow:hidden!important}
 #more #dkEzGithub,#more #dkCredit{display:flex!important;justify-content:center;align-items:center;gap:10px}
 #more #dkCredit svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor}
 #more #dkEzGithub svg{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
+</style>
+
+<style id="dkCompactCatalogTop">
+body #catalog .dk-catalog-status{padding:14px 14px 0!important;margin:0!important}
+body #catalog section{padding-top:12px!important}
+body #catalog #categories{margin:0 0 12px!important}
+body #catalog #gameSearch{display:block;margin:0!important}
+body #catalog .catalog-tools{margin:12px 0!important}
 </style>
