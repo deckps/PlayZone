@@ -2425,5 +2425,26 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "845f385c-ad90-4db7-8428-2464e97f65bc",
+    "name": "Apollo Save Tool",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de gerenciamento de saves para PS4. Permite editar, importar, exportar e restaurar dados salvos, realizar backups, aplicar cheats e baixar saves de jogos através de uma biblioteca online.",
+    "developer": "Bucanero",
+    "version": "02.4.0",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/icon0.png",
+    "titleId": "APOL00004",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/homebrew.pkg",
+      "sizeBytes": 22806528,
+      "contentId": "IV0000-APOL00004_00-APOLLO0000000PS4",
+      "digest": "94FD75641A6A41DA16809633F845B03BCF3E60CA42887BB71FE9591CBAB3B10C",
+      "version": "02.4.0"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
