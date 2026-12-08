@@ -1644,3 +1644,110 @@ refresh();
  load();
 })();
 </script>
+
+<script>
+(function(){
+ const host=$('dynamicThemeEditor')?.querySelector('[data-admin-group="video"]');if(!host)return;
+ const limit=20*1048576;
+ function parseLink(raw){
+  let u;try{u=new URL(raw.trim())}catch(e){throw Error('Cole um link HTTPS completo.')}
+  if(u.protocol!=='https:'||u.username||u.password)throw Error('Use um link HTTPS sem credenciais.');
+  const mega=['mega.nz','mega.co.nz','www.mega.nz','www.mega.co.nz','mega.io','www.mega.io'].includes(u.hostname);
+  if(mega){
+   const modern=u.pathname.match(/^\/file\/([A-Za-z0-9_-]{8})\/?$/),key=u.hash.match(/^#([A-Za-z0-9_-]{43})$/);
+   const legacy=u.pathname==='/'&&u.hash.match(/^#!([A-Za-z0-9_-]{8})!([A-Za-z0-9_-]{43})$/);
+   if(u.port||u.search||(!legacy&&!(modern&&key)))throw Error('MEGA: use o link público de um único arquivo com a chave completa, não uma pasta.');
+   return {mega:true,url:'https://mega.nz/file/'+(legacy?legacy[1]:modern[1])+'#'+(legacy?legacy[2]:key[1])};
+  }
+  if(u.hash)u.hash='';
+  return {mega:false,url:u.href};
+ }
+ function validSize(n){return Number.isSafeInteger(n)&&n>=12&&n<=limit}
+ function isMp4(bytes){return bytes.length>=12&&String.fromCharCode(...bytes.slice(4,8))==='ftyp'}
+ const node=(tag,txt)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;return n};
+ const box=node('section');box.style.cssText='padding:12px;margin:10px 0';
+ const heading=node('h3','Importar vídeo por link'),note=node('small','MP4 direto ou arquivo público do MEGA com chave. Até 20 MB. Use apenas mídia autorizada para reutilização.');
+ const input=node('input');input.type='url';input.placeholder='https://mega.nz/file/...#... ou MP4';input.autocomplete='off';input.spellcheck=false;
+ const read=node('button','Buscar vídeo e visualizar');read.type='button';
+ const info=node('p');info.setAttribute('role','status');info.style.overflowWrap='anywhere';
+ const preview=node('video');preview.controls=true;preview.muted=true;preview.loop=true;preview.playsInline=true;preview.preload='metadata';preview.hidden=true;preview.style.cssText='width:100%;max-height:340px;object-fit:contain;background:#090909;border-radius:10px';
+ const use=node('button','Importar vídeo autorizado');use.type='button';use.hidden=true;
+ const cancel=node('button','Descartar prévia');cancel.type='button';cancel.className='secondary';cancel.hidden=true;
+ box.append(heading,note,input,read,info,preview,use,cancel);host.append(box);
+ let pending=null,objectUrl='',sdkPromise=null,generation=0;
+ const say=m=>{info.textContent=m;status(m)};
+ function clear(){generation++;pending=null;preview.pause();preview.removeAttribute('src');preview.load();preview.hidden=true;use.hidden=true;cancel.hidden=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=''}}
+ function sdk(){
+  if(window.mega?.File)return Promise.resolve(window.mega);
+  if(!sdkPromise)sdkPromise=new Promise((resolve,reject)=>{const s=node('script');s.src='./vendor/megajs.min.js';s.onload=()=>window.mega?.File?resolve(window.mega):reject(Error('Biblioteca MEGA indisponível nesta versão.'));s.onerror=()=>{s.remove();reject(Error('Biblioteca MEGA não incluída. Use o APK atualizado.'))};document.head.append(s)}).catch(e=>{sdkPromise=null;throw e});
+  return sdkPromise;
+ }
+ async function readDirect(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
+  try{
+   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!r.ok)throw Error('Servidor HTTP '+r.status);
+   if(!r.url.startsWith('https://'))throw Error('Redirecionamento inseguro.');
+   const n=Number(r.headers.get('content-length'));
+   if(n>limit)throw Error('Vídeo acima de 20 MB.');
+   if(/(?:text\/|application\/(?:json|xml))/i.test(r.headers.get('content-type')||''))throw Error('O link abre uma página, não um arquivo MP4.');
+   if(!r.body?.getReader)throw Error('WebView sem suporte à leitura segura. Atualize o Android System WebView.');
+   const reader=r.body.getReader();let total=0;const parts=[];
+   try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>limit){await reader.cancel();throw Error('Vídeo acima de 20 MB.')}parts.push(value);}}finally{reader.releaseLock()}
+   return new Blob(parts,{type:'video/mp4'});
+  }catch(e){if(e.name==='AbortError')throw Error('Tempo limite de download atingido.');if(e instanceof TypeError)throw Error('O servidor não permitiu a importação direta (CORS ou conexão). Tente um link público do MEGA ou outra hospedagem.');throw e}finally{clearTimeout(timer);controller.abort()}
+ }
+ async function readMega(url){
+  const lib=await sdk();
+  if(lib.API?.getGlobalApi)lib.API.getGlobalApi().userAgent=null;
+  const file=lib.File.fromURL(url);await file.loadAttributes();
+  if(file.directory||!file.key)throw Error('Selecione um arquivo público com a chave.');
+  if(!/\.mp4$/i.test(file.name||''))throw Error('O arquivo do MEGA não é MP4.');
+  if(!validSize(file.size))throw Error('Arquivo vazio ou acima de 20 MB.');
+  const data=await file.downloadBuffer({forceHttps:true,maxConnections:2});
+  if(data.length!==file.size||!validSize(data.length))throw Error('Download incompleto ou tamanho inválido.');
+  return new Blob([data],{type:'video/mp4'});
+ }
+ function metadata(url){return new Promise((resolve,reject)=>{
+  const v=node('video');v.preload='metadata';let timer;
+  function done(error){clearTimeout(timer);const result={width:v.videoWidth,height:v.videoHeight};v.onloadedmetadata=v.onerror=null;v.removeAttribute('src');v.load();if(error)reject(error);else resolve(result)}
+  v.onloadedmetadata=()=>v.videoWidth&&v.videoHeight?done():done(Error('Arquivo sem faixa de vídeo.'));
+  v.onerror=()=>done(Error('O celular não conseguiu abrir este MP4.'));
+  timer=setTimeout(()=>done(Error('Não foi possível validar o vídeo.')),15000);v.src=url;
+ })}
+ read.onclick=async()=>{
+  if(busy||!sha||!current())return say('Conecte e selecione um jogo primeiro.');
+  let link;try{link=parseLink(input.value)}catch(e){return say(e.message)}
+  clear();const ticket=generation,g=current();busy=true;read.disabled=true;
+  try{
+   say('Obtendo vídeo... aguarde a transferência.');
+   const blob=await (link.mega?readMega(link.url):readDirect(link.url));
+   if(!validSize(blob.size)||!isMp4(new Uint8Array(await blob.slice(0,16).arrayBuffer())))throw Error('Arquivo inválido ou não é um MP4 compatível.');
+   if(ticket!==generation||current()!==g)return;
+   objectUrl=URL.createObjectURL(blob);
+   const dimensions=await metadata(objectUrl);
+   if(ticket!==generation||current()!==g)return;
+   pending={g,blob};preview.src=objectUrl;preview.hidden=false;use.hidden=false;cancel.hidden=false;
+   say(dimensions.width+' × '+dimensions.height+' · '+(blob.size/1048576).toFixed(2)+' MiB'+(dimensions.width>=dimensions.height?' · Atenção: vídeo não vertical.':' · Vídeo vertical.')+' Confira a prévia antes de importar.');
+  }catch(e){if(ticket===generation){clear();say('Não foi possível obter o vídeo: '+(e.message||'falha de conexão'))}}
+  finally{busy=false;read.disabled=false}
+ };
+ cancel.onclick=()=>{if(!busy){clear();say('Prévia descartada.')}};
+ use.onclick=async()=>{
+  const p=pending;if(!p||busy||!sha||current()!==p.g)return say('Selecione novamente o vídeo para este jogo.');
+  if(!confirm('Enviar este MP4 ao repositório? Confirme que você tem autorização para reutilizar e distribuir a mídia no Decks.'))return;
+  busy=true;use.disabled=true;read.disabled=true;cancel.disabled=true;
+  try{
+   say('Enviando vídeo ao catálogo...');
+   const content=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(p.blob)});
+   const path='game-media/'+crypto.randomUUID()+'.mp4';
+   const response=await fetch(endpoint.replace('app/src/main/assets/games.json',path),{method:'PUT',headers:headers(),body:JSON.stringify({message:'Upload authorized theme video from link',content,branch:'main'})});
+   if(!response.ok)throw Error('GitHub HTTP '+response.status);
+   if(current()===p.g){$('dtVideo').value='https://raw.githubusercontent.com/deckps/PlayZone/main/'+path;$('dtVideo').dispatchEvent(new Event('change'));input.value='';clear();say('Vídeo importado. Ajuste a aparência, salve o tema e publique quando quiser.')}
+   else{clear();say('Vídeo enviado, mas o jogo selecionado mudou. Nenhum tema alterado.')}
+  }catch(e){say('Falha na importação: '+(e.message||'erro de envio')+'. Você pode tentar novamente.')}
+  finally{busy=false;use.disabled=false;read.disabled=false;cancel.disabled=false}
+ };
+ const oldLoad=loadMeta;loadMeta=function(){clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
+})();
+</script>

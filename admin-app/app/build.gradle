@@ -6,6 +6,7 @@ android {
 }
 tasks.register('copyPanel', Copy) {
  from '../../admin/index.html'
+ from('../../admin/vendor') { into 'vendor' }
  into layout.buildDirectory.dir('generated/panel')
 }
 android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/panel'))
