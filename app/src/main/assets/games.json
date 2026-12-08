@@ -511,7 +511,16 @@
     "sourcePage": "https://www.superpsx.com/assetto-corsa-ps4-iso/",
     "audioLanguages": [],
     "subtitleLanguages": [],
-    "screenshots": []
+    "screenshots": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/b9d194b4fcd411b02eea6fe9f66bf427.png",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/611ca42e0947960b9c1fd3a50917d1fa.png",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    }
   },
   {
     "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
