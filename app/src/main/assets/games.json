@@ -2775,5 +2775,49 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "f4de2f95-2874-487b-a96b-09a642706213",
+    "name": "Hyper Neiva",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Aplicativo multifuncional para PS4 que reúne gerenciamento de arquivos, reprodução de músicas e vídeos, downloads, emuladores e diversas ferramentas para o console.",
+    "developer": "Marco Neiva",
+    "developerGithub": "https://github.com/marconeivajp",
+    "version": "4.24",
+    "cover": "",
+    "titleId": "MARC00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d1467e28-c1d6-49f2-9b35-d31e8d2861f7/homebrew.pkg",
+      "sizeBytes": 185466880,
+      "contentId": "UP0001-MARC00001_00-0000000000000000",
+      "digest": "2A44859DFC6F4F9F1A3D233577D4B2104330DD065E1E1FBDD7DF6298B179629A",
+      "version": "4.24"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "5b85242d-e584-4c1f-acd6-811763e59961",
+    "name": "PSBox Cloud Gaming",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Aplicativo que permite jogar títulos do Xbox Cloud Gaming diretamente no PS4 via streaming, sem precisar baixar ou instalar os jogos no console.",
+    "developer": "RafaelNGP",
+    "developerGithub": "https://github.com/RafaelNGP",
+    "version": "01.93",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/icon0.png",
+    "titleId": "PSBX00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/homebrew.pkg",
+      "sizeBytes": 146866176,
+      "contentId": "IV0000-PSBX00001_00-PSBOXCLOUDGAME00",
+      "digest": "1DB6278A9D7A412B5073D45F3377FCAB0AF8999D4D677B5F202FB24E160EF3C2",
+      "version": "01.93"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
