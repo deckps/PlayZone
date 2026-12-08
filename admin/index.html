@@ -1673,8 +1673,10 @@ refresh();
  const preview=node('video');preview.controls=true;preview.muted=true;preview.loop=true;preview.playsInline=true;preview.preload='metadata';preview.hidden=true;preview.style.cssText='width:100%;max-height:340px;object-fit:contain;background:#090909;border-radius:10px';
  const use=node('button','Importar vídeo autorizado');use.type='button';use.hidden=true;
  const cancel=node('button','Descartar prévia');cancel.type='button';cancel.className='secondary';cancel.hidden=true;
- box.append(heading,note,input,read,info,preview,use,cancel);host.append(box);
- let pending=null,objectUrl='',sdkPromise=null,generation=0;
+ const browse=node('button','Buscar tema animado');browse.type='button';browse.className='secondary';
+ const browseNote=node('small','Pesquise pelo jogo, abra a versão 9:16 e escolha Usar este link no MEGA. A opção de colar manualmente continua disponível.');
+ box.append(heading,note,browse,browseNote,input,read,info,preview,use,cancel);host.append(box);
+ let pending=null,objectUrl='',sdkPromise=null,generation=0,browseSerial=0,browseRequest=null;
  const say=m=>{info.textContent=m;status(m)};
  function clear(){generation++;pending=null;preview.pause();preview.removeAttribute('src');preview.load();preview.hidden=true;use.hidden=true;cancel.hidden=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=''}}
  function sdk(){
@@ -1715,6 +1717,22 @@ refresh();
   v.onerror=()=>done(Error('O celular não conseguiu abrir este MP4.'));
   timer=setTimeout(()=>done(Error('Não foi possível validar o vídeo.')),15000);v.src=url;
  })}
+ browse.onclick=()=>{
+  const g=current();if(busy||!sha||!g)return say('Conecte e selecione um jogo primeiro.');
+  if(!window.DKIntegratedBrowser||typeof DKIntegratedBrowser.openTheme!=='function')return say('Atualize o AdminDK para usar o navegador de temas.');
+  if(pending&&!confirm('Descartar a prévia atual e buscar outro tema?'))return;
+  const name=String(g.name||g.title||'').trim().slice(0,200);if(!name)return say('Informe o nome do jogo.');
+  preview.pause();
+  browseRequest={ticket:++browseSerial,g,before:input.value,generation};
+  try{DKIntegratedBrowser.openTheme(name,browseRequest.ticket)}catch(e){browseRequest=null;say('Não foi possível abrir o navegador de temas.')}
+ };
+ window.dkApplyThemeLink=function(ticket,raw){
+  const req=browseRequest;if(!req||req.ticket!==ticket)return;
+  browseRequest=null;
+  if(busy||!sha||current()!==req.g||input.value!==req.before||generation!==req.generation)return say('O jogo ou a prévia mudou. Abra a busca novamente.');
+  let link;try{link=parseLink(String(raw||''));if(!link.mega)throw Error('Selecione o link público de um arquivo do MEGA.')}catch(e){return say(e.message)}
+  input.value=link.url;read.click();
+ };
  read.onclick=async()=>{
   if(busy||!sha||!current())return say('Conecte e selecione um jogo primeiro.');
   let link;try{link=parseLink(input.value)}catch(e){return say(e.message)}
@@ -1749,7 +1767,7 @@ refresh();
   finally{busy=false;use.disabled=false;read.disabled=false;cancel.disabled=false}
  };
  const previousSave=$('dtSave').onclick;$('dtSave').onclick=function(){if(busy)return status('Aguarde a transferência terminar.');if(pending&&pending.g===current())return say('Conclua a importação ou descarte a prévia antes de salvar.');return previousSave.apply(this,arguments)};
- const oldLoad=loadMeta;loadMeta=function(){clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
+ const oldLoad=loadMeta;loadMeta=function(){browseRequest=null;clear();input.value='';info.textContent='';oldLoad.apply(this,arguments)};
 })();
 </script>
 

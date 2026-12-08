@@ -116,7 +116,18 @@ public class MainActivity extends Activity {
     }
     private static final String DK_PS_DESCRIPTION_SCRIPT="(function(){\n const clean=s=>String(s||'').replace(/\\r/g,'').replace(/[ \\t]+/g,' ').replace(/\\n{3,}/g,'\\n\\n').trim();\n const valid=s=>s.length>=30&&s.length<=12000;\n const selected=clean(window.getSelection&&window.getSelection().toString());if(valid(selected))return selected;\n const sels=['[data-qa=\"gameInfo#description\"]','[data-qa$=\"#description\"]','[data-qa*=\"gameInfo#description\"]','[data-testid=\"game-description\"]','[itemprop=\"description\"]'];\n for(const selector of sels){for(const e of document.querySelectorAll(selector)){const text=clean(e.innerText);if(valid(text))return text}}\n for(const h of document.querySelectorAll('h2,h3,h4')){\n  if(!/^informações do jogo e jurídicas$/i.test(clean(h.innerText)))continue;\n  let n=h.nextElementSibling;\n  for(let i=0;n&&i<4;i++,n=n.nextElementSibling){\n   if(n.matches('dl,table,h2,h3,h4')||/^(Plataforma|Lançamento|Distribuidora|Gêneros):/i.test(clean(n.innerText)))break;\n   const candidate=clean(n.innerText);if(valid(candidate)&&!/(?:^|\\n)\\s*(?:Plataforma|Lançamento|Distribuidora|Gêneros):/i.test(candidate))return candidate;\n  }\n }\n return '';\n})()";
     private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket){dkOpenBrowser(initialUrl,artTicket,packageTicket,0);}
-    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket,int descriptionTicket){
+    private boolean dkThemeShare(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);
+            String host=u.getHost(),path=u.getRawPath(),key=u.getRawFragment();
+            if(!"https".equalsIgnoreCase(u.getScheme())||host==null||u.getUserInfo()!=null||(u.getPort()!=-1&&u.getPort()!=443)||u.getRawQuery()!=null||key==null)return false;
+            host=host.toLowerCase(java.util.Locale.ROOT);
+            if(!java.util.Arrays.asList("mega.nz","www.mega.nz","mega.co.nz","www.mega.co.nz","mega.io","www.mega.io").contains(host))return false;
+            return (path!=null&&path.matches("/file/[A-Za-z0-9_-]{8}/?")&&key.matches("[A-Za-z0-9_-]{43}"))||("/".equals(path)&&key.matches("![A-Za-z0-9_-]{8}![A-Za-z0-9_-]{43}"));
+        }catch(Exception e){return false;}
+    }
+    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket,int descriptionTicket){dkOpenBrowser(initialUrl,artTicket,packageTicket,descriptionTicket,0);}
+    private void dkOpenBrowser(String initialUrl,int artTicket,int packageTicket,int descriptionTicket,int themeTicket){
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         android.widget.LinearLayout root=new android.widget.LinearLayout(this);
         root.setOrientation(android.widget.LinearLayout.VERTICAL);root.setBackgroundColor(0xff100d17);
@@ -174,6 +185,20 @@ public class MainActivity extends Activity {
                 dialog.dismiss();adminWeb.evaluateJavascript(call,null);
             });
         }
+        final BrowserNavigate selectTheme=selected->{
+            if(!dkThemeShare(selected)){info.setText("Abra o arquivo público do MEGA (versão MP4 9:16), com a chave completa.");return;}
+            if(!dialog.isShowing()||adminWeb==null||isFinishing()||isDestroyed())return;
+            String call="window.dkApplyThemeLink&&window.dkApplyThemeLink("+themeTicket+","+org.json.JSONObject.quote(selected)+")";
+            dialog.dismiss();adminWeb.evaluateJavascript(call,null);
+        };
+        if(themeTicket>0){
+            title.setText("Buscar tema animado");
+            android.widget.Button useTheme=dkBrowserButton("Usar este link");
+            android.widget.LinearLayout.LayoutParams lp=new android.widget.LinearLayout.LayoutParams(-1,dkBrowserDp(48));
+            lp.setMargins(dkBrowserDp(9),dkBrowserDp(5),dkBrowserDp(9),dkBrowserDp(8));
+            root.addView(useTheme,lp);
+            useTheme.setOnClickListener(v->selectTheme.accept(page.getUrl()));
+        }
         if(descriptionTicket>0){
             title.setText("Descrição · PlayStation Store BR");
             android.widget.Button useDescription=dkBrowserButton("Selecionar descrição");
@@ -213,8 +238,9 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(true);s.setDisplayZoomControls(false);s.setSupportZoom(true);
         s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setSaveFormData(false);
         final String mobileAgent=s.getUserAgentString();
-        final boolean[] desktop={true};
-        dkDesktopSettings(page,true,mobileAgent);
+        final boolean[] desktop={themeTicket<=0};
+        dkDesktopSettings(page,desktop[0],mobileAgent);
+        desktopMode.setText(desktop[0]?"PC":"CEL");
         desktopMode.setOnClickListener(v->{desktop[0]=!desktop[0];dkDesktopSettings(page,desktop[0],mobileAgent);desktopMode.setText(desktop[0]?"PC":"CEL");if(dkBrowserUrl(page.getUrl()))page.reload();});
         if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(page,false);
@@ -304,6 +330,7 @@ public class MainActivity extends Activity {
                         if(!dkBrowserUrl(target)||(block.get()&&(dkAdDomain(Uri.parse(target).getHost())||(packageTicket>0&&dkCommercialRedirect(Uri.parse(target).getHost()))))){
                             info.setText("Nova janela bloqueada: publicidade ou endereço não permitido.");return;
                         }
+                        if(themeTicket>0&&dkThemeShare(target)){navigate.accept(target);return;}
                         if(packageTicket>0&&block.get()&&dkPackageTrustedHost(Uri.parse(target).getHost())){navigate.accept(target);return;}
                         if(packageTicket>0&&block.get()){
                             info.setText("Nova aba externa bloqueada. Desative o filtro apenas se precisar abrir um destino legítimo.");return;
@@ -389,6 +416,12 @@ public class MainActivity extends Activity {
                 page.requestFocusNodeHref(handler.obtainMessage());return true;
             }
             if(type!=WebView.HitTestResult.SRC_ANCHOR_TYPE||!dkBrowserUrl(link))return false;
+            if(themeTicket>0&&dkThemeShare(link)){
+                new android.app.AlertDialog.Builder(this).setTitle("Selecionar link do MEGA")
+                    .setMessage("Confira se este é o vídeo vertical autorizado que deseja usar.")
+                    .setPositiveButton("Usar este link",(d,k)->selectTheme.accept(link))
+                    .setNegativeButton("Cancelar",null).show();return true;
+            }
             new android.app.AlertDialog.Builder(this).setTitle("Link da página (não é uma imagem)").setMessage(link)
                 .setPositiveButton("Copiar link",(d,k)->dkBrowserCopy(link)).setNegativeButton("Cancelar",null).show();return true;
         });
@@ -913,6 +946,11 @@ public class MainActivity extends Activity {
                 String start=source!=null&&source.length()<=2048&&dkSourcePage(source)?source:
                     "https://www.superpsx.com/?s="+Uri.encode(title);
                 runOnUiThread(()->dkOpenBrowser(start,0,ticket));
+            }
+            @JavascriptInterface public void openTheme(String title,int ticket){
+                if(ticket<=0||title==null||title.trim().isEmpty()||title.length()>200)return;
+                final String start="https://www.google.com/search?q="+Uri.encode("site:wallpapers.video "+title.trim()+" live wallpaper");
+                runOnUiThread(()->dkOpenBrowser(start,0,0,0,ticket));
             }
         },"DKIntegratedBrowser");
 
