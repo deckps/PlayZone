@@ -1989,3 +1989,12 @@ body #home.visible{overflow-y:auto!important;overflow-x:hidden!important;touch-a
 body #home.visible>*{flex-shrink:0!important}
 body #home.visible .home-categories{flex-shrink:0!important}
 </style>
+
+<style id="dkCompactFeaturedGlow">
+#home #recentGames .dk-featured-track{--dk-featured-size:min(clamp(83px,34.4vw,141px),var(--dk-home-card-width,141px));height:calc(var(--dk-featured-size) + 24px)}
+#home #recentGames .dk-featured-card{transition:transform .28s cubic-bezier(.22,.8,.28,1),opacity .28s,box-shadow .28s!important}
+#home #recentGames .dk-featured-card.active{box-shadow:0 0 10px 2px #e9bc3238,0 0 22px 5px #e9bc321c!important}
+#home #recentGames .dk-featured-dots button:before{width:4px;height:4px;background:#fff;opacity:.45}
+#home #recentGames .dk-featured-dots button.active:before{width:9px;height:4px;background:#fff;opacity:1}
+@media(prefers-reduced-motion:reduce){#home #recentGames .dk-featured-card{transition:none!important}}
+</style>
