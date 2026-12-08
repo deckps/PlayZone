@@ -66,14 +66,19 @@ final class HomebrewInstall {
         if(!hex(sha.digest()).equalsIgnoreCase(PAYLOAD_BLOB))throw new IOException("A verificação do instalador falhou.");
         return bytes;
     }
+    private static final String OFFICIAL_INSTALLER = "https://github.com/deckps/PKG-Installer-/releases/download/decks-installer-minimal-5/PKG-Installer.pkg";
+    private static boolean officialInstaller(URI uri){
+        return OFFICIAL_INSTALLER.equals(uri.toASCIIString());
+    }
     private static boolean authorized(URI uri){
+        if(officialInstaller(uri))return true;
         return "https".equals(uri.getScheme())&&"github.com".equalsIgnoreCase(uri.getHost())&&uri.getUserInfo()==null&&uri.getPort()==-1&&uri.getRawQuery()==null&&uri.getPath().matches("/deckps/PlayZone/releases/download/homebrew-[0-9a-fA-F-]+/homebrew(?:\\.part01)?\\.pkg");
     }
     private void download(String url,File file,Status status)throws Exception{
         URI uri=new URI(url);if(!authorized(uri))throw new IOException("Arquivo não pertence ao cadastro autorizado do AdminDK.");
         String fragment=uri.getFragment(),base=uri.getScheme()+"://"+uri.getHost()+uri.getPath();int parts=1;long expected=-1;
         if(fragment!=null){if(!uri.getPath().endsWith("homebrew.part01.pkg")||!fragment.matches("dkparts=[2-5]&size=[0-9]{1,10}"))throw new IOException("Partes inválidas.");String[] fields=fragment.split("&");parts=Integer.parseInt(fields[0].substring(8));expected=Long.parseLong(fields[1].substring(5));if(expected>LIMIT||expected<=PART_SIZE||(expected+PART_SIZE-1)/PART_SIZE!=parts)throw new IOException("Tamanho das partes inválido.");}
-        else if(!uri.getPath().endsWith("/homebrew.pkg"))throw new IOException("Cadastro de partes incompleto.");
+        else if(!officialInstaller(uri)&&!uri.getPath().endsWith("/homebrew.pkg"))throw new IOException("Cadastro de partes incompleto.");
         long space=file.getUsableSpace()-16777216L;if(expected>space)throw new IOException("Espaço insuficiente no celular para preparar o PKG.");
         long total=0,last=0;
         try(OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){
