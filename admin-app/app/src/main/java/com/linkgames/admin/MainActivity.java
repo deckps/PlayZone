@@ -10,6 +10,71 @@ import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
 
+
+    // Credentials remain in app-private preferences encrypted by Android Keystore.
+    private static final String DK_KEY_ALIAS = "admindk.credentials.v1";
+    private javax.crypto.SecretKey dkCredentialKey() throws Exception {
+        java.security.KeyStore store = java.security.KeyStore.getInstance("AndroidKeyStore");
+        store.load(null);
+        java.security.Key key = store.getKey(DK_KEY_ALIAS, null);
+        if (key instanceof javax.crypto.SecretKey) return (javax.crypto.SecretKey) key;
+        javax.crypto.KeyGenerator generator = javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore");
+        generator.init(new android.security.keystore.KeyGenParameterSpec.Builder(DK_KEY_ALIAS,
+            android.security.keystore.KeyProperties.PURPOSE_ENCRYPT | android.security.keystore.KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE).build());
+        return generator.generateKey();
+    }
+    private String dkReadCredential(String name) throws Exception {
+        String raw = getSharedPreferences("dk_credentials", MODE_PRIVATE).getString(name, "");
+        if (raw.isEmpty()) return "";
+        String[] parts = raw.split(":", -1);
+        if (parts.length != 2) throw new java.io.IOException("Invalid credential");
+        javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(javax.crypto.Cipher.DECRYPT_MODE, dkCredentialKey(),
+            new javax.crypto.spec.GCMParameterSpec(128, android.util.Base64.decode(parts[0], android.util.Base64.NO_WRAP)));
+        cipher.updateAAD(name.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return new String(cipher.doFinal(android.util.Base64.decode(parts[1], android.util.Base64.NO_WRAP)),
+            java.nio.charset.StandardCharsets.UTF_8);
+    }
+    private void dkWriteCredential(String name, String value) throws Exception {
+        android.content.SharedPreferences.Editor editor = getSharedPreferences("dk_credentials", MODE_PRIVATE).edit();
+        if (value.isEmpty()) editor.remove(name);
+        else {
+            if (value.length() > 4096) throw new java.io.IOException("Invalid credential length");
+            javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(javax.crypto.Cipher.ENCRYPT_MODE, dkCredentialKey());
+            cipher.updateAAD(name.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            byte[] encrypted = cipher.doFinal(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            editor.putString(name, android.util.Base64.encodeToString(cipher.getIV(), android.util.Base64.NO_WRAP)
+                + ":" + android.util.Base64.encodeToString(encrypted, android.util.Base64.NO_WRAP));
+        }
+        if (!editor.commit()) throw new java.io.IOException("Credential storage failed");
+    }
+    private void dkInstallCredentials(WebView w) {
+        if (!androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.WEB_MESSAGE_LISTENER)) return;
+        androidx.webkit.WebViewCompat.addWebMessageListener(w, "DKCredentials",
+            java.util.Collections.singleton("https://appassets.androidplatform.net"),
+            (view, message, origin, isMainFrame, reply) -> {
+                if (!isMainFrame || !"https".equals(origin.getScheme())
+                    || !"appassets.androidplatform.net".equals(origin.getHost())) return;
+                org.json.JSONObject response = new org.json.JSONObject();
+                try {
+                    org.json.JSONObject request = new org.json.JSONObject(message.getData());
+                    response.put("id", request.optInt("id"));
+                    String name = request.optString("name");
+                    if (!"github".equals(name) && !"steamgrid".equals(name)) throw new IllegalArgumentException();
+                    String op = request.optString("op");
+                    if ("read".equals(op)) response.put("value", dkReadCredential(name));
+                    else if ("write".equals(op)) dkWriteCredential(name, request.getString("value"));
+                    else throw new IllegalArgumentException();
+                    response.put("ok", true);
+                } catch (Exception e) {
+                    try { response.put("ok", false); } catch (Exception ignored) {}
+                }
+                reply.postMessage(response.toString());
+            });
+    }
     private ValueCallback<Uri[]> picker;
     private WebView adminWeb;
     @Override public void onBackPressed() {
@@ -497,6 +562,7 @@ public class MainActivity extends Activity {
 
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true); // Catalog drafts use localStorage.
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
         s.setSaveFormData(false);
@@ -960,6 +1026,7 @@ public class MainActivity extends Activity {
 
         w.addJavascriptInterface(new HomebrewUpload(this,w),"DKHomebrewUpload");
 
+        dkInstallCredentials(w);
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
