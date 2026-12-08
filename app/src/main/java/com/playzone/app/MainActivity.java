@@ -768,6 +768,37 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public String getAppVersion() { try { return getPackageManager().getPackageInfo(getPackageName(),0).versionName; } catch(Exception e) { return ""; } }
 
+
+        @JavascriptInterface public void copyRemoteLink(String raw) {
+            if(raw==null||raw.length()>2048)return;
+            android.net.Uri u=android.net.Uri.parse(raw);
+            String host=u.getHost();
+            if(!"https".equalsIgnoreCase(u.getScheme())||u.getUserInfo()!=null||u.getPort()!=-1||host==null||!(host.equalsIgnoreCase("mocha.my")||host.equalsIgnoreCase("www.mocha.my")||host.equalsIgnoreCase("mediafire.com")||host.equalsIgnoreCase("www.mediafire.com")||host.equalsIgnoreCase("1fichier.com")))return;
+            runOnUiThread(()->{android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(android.content.Context.CLIPBOARD_SERVICE);if(clipboard!=null){clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Decks",raw));android.widget.Toast.makeText(MainActivity.this,"Link copiado",android.widget.Toast.LENGTH_SHORT).show();}});
+        }
+        @JavascriptInterface public void sendFichier(String raw,boolean archive) {
+            final String host=consoleIp;
+            new Thread(()->{
+                try {
+                    if(!validIp(host)||!host.equals(consoleIp)||connectedPort!=RPI_PORT)throw new Exception("Conecte ao PKG Installer na porta 8080.");
+                    if(raw==null||!raw.matches("https://1fichier\\.com/\\?[A-Za-z0-9_-]+"))throw new Exception("Link 1Fichier inválido.");
+                    String destination="/data/decks-"+java.util.UUID.randomUUID().toString()+".rar";
+                    JSONObject payload=new JSONObject().put("url",raw).put("use_alldebrid",false).put("use_realdebrid",false);
+                    if(archive)payload.put("dest",destination);
+                    else payload.put("enable_rpi",true).put("use_disk_cache",false);
+                    HttpURLConnection c=(HttpURLConnection)new URL("http",host,RPI_PORT,archive?"/__local__/download_url":"/__local__/install_url").openConnection();
+                    try {
+                        c.setConnectTimeout(5000);c.setReadTimeout(90000);c.setInstanceFollowRedirects(false);c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");
+                        try(OutputStream out=c.getOutputStream()){out.write(payload.toString().getBytes("UTF-8"));}
+                        int code=c.getResponseCode();if(code!=200)throw new Exception("HTTP "+code);
+                        JSONObject result=new JSONObject(readStream(c.getInputStream())).getJSONObject("result");
+                        if(!result.optBoolean("success"))throw new Exception(result.optString("error","Solicitação recusada"));
+                    }finally{c.disconnect();}
+                    final String message=archive?"RAR na fila do PS4. Confira "+destination+" na interface web do PKG Installer após concluir. Extração e instalação manuais.":"Solicitação aceita. Confira o progresso no PS4.";
+                    runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setTitle("1Fichier — experimental").setMessage(message).setPositiveButton("OK",null).show());
+                }catch(Exception e){final String message=String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+","[URL omitida]");runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this).setTitle("1Fichier — erro").setMessage(message).setPositiveButton("OK",null).show());}
+            }).start();
+        }
         @JavascriptInterface public void sendMediaFire(String raw) {
             final String host=consoleIp;
             new Thread(()->{
