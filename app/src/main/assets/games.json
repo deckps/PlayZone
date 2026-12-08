@@ -350,20 +350,64 @@
   {
     "id": "dbf00924-3557-4921-99ea-3ff535123b22",
     "name": "Assassins Creed Unity",
-    "cusa": "",
+    "cusa": "CUSA00605",
     "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/Assassins-Creed-Unity-PS4-PKG.webp",
     "category": "Action-adventure, stealth",
-    "region": "",
-    "description": "Assassin’s Creed Unity introduces a revamped gameplay system, allowing players to customize their characters’ abilities through an expansive skill tree. This feature enhances gameplay by allowing players to improve skills in stealth, melee, and ranged combat. Additionally, players can modify their weapons, armor, and gear to suit their playstyle.",
-    "size": "37 GB",
+    "region": "Europa",
+    "description": "Paris, 1789. Nesse jogo de ação e aventura, viva a Revolução Francesa pelos olhos de Arno Dorian. Torne-se um assassino e exponha os verdadeiros poderes por trás da Revolução pelo destino de uma nação.",
+    "size": "38.11 GB",
     "version": "",
     "platform": "PS4",
     "dubPtBr": null,
     "subPtBr": null,
-    "editions": [],
-    "base": [],
+    "editions": [
+      {
+        "cusa": "CUSA00605",
+        "region": "Europa",
+        "size": "38.11 GB",
+        "dubPtBr": null,
+        "subPtBr": null,
+        "audioLanguages": [],
+        "subtitleLanguages": [],
+        "baseVersion": "",
+        "updateVersion": "",
+        "firmware": ""
+      }
+    ],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "v1.05",
+        "firmware": "",
+        "size": "38.11 GB",
+        "cusa": "CUSA00605",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/NAMczOesjYfNHi-iCGFmOwFkT79M4GKd"
+      }
+    ],
     "updates": [],
-    "dlcs": []
+    "dlcs": [
+      {
+        "name": "DLC",
+        "version": "",
+        "firmware": "",
+        "size": "7.49 GB",
+        "cusa": "CUSA00605",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/-oI023m0QtK4V-aUitUb4_mOYXBgHxle"
+      }
+    ],
+    "sourcePage": "https://www.superpsx.com/assassins-creed-unity-ps4-iso/",
+    "audioLanguages": [],
+    "subtitleLanguages": [],
+    "screenshots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_19c1c8d52d714fe8d0a0277c36832b4e0ad5def3.1920x1080.jpg?t=1786632648",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_d825c8fd7c5472d17732bf3480760dd88924e551.1920x1080.jpg?t=1786632648",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_42c6e1765549541d5576ec5bdb01cbc45f376444.1920x1080.jpg?t=1786632648",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_facd76eb6789402e9caea63d0d0b18b84abdabae.1920x1080.jpg?t=1786632648",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_adc858ddceb956fa7e653e6190957a4712f6c05e.1920x1080.jpg?t=1786632648",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289650/ss_74122312de60a4f3e951e25f41dcd8f5f779a523.1920x1080.jpg?t=1786632648"
+    ]
   },
   {
     "id": "610ab75b-4727-4728-810b-6ca559ed495d",
