@@ -2446,5 +2446,26 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
+    "name": "Avatar Changer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Personalize seu perfil no PS4 com avatares exclusivos e imagens personalizadas. Altere sua foto de perfil e nome de usuário de forma simples e rápida, diretamente pelo console, sem precisar acessar a PSN.",
+    "developer": "Lapy",
+    "version": "v1.02",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/icon0.png",
+    "titleId": "LAPY20015",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/homebrew.pkg",
+      "sizeBytes": 54788096,
+      "contentId": "ED1234-LAPY20015_00-0000000000000000",
+      "digest": "088FAEEE5AD262DEDE74145409A78C339B45E281C098F75F16889DFC89AF7816",
+      "version": "v1.02"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
