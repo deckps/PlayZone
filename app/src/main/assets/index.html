@@ -1427,61 +1427,42 @@ body:not(.dk-static).dk-storm-reflect #home .dk-welcome-panel::before{animation:
 #home .recent-games .game-card .cover-box{width:100%!important;box-sizing:border-box!important;aspect-ratio:2/3!important;border-radius:8px!important;overflow:hidden!important;box-shadow:none!important}
 #home .recent-games .game-card .game-name,#home .recent-games .game-card::after{display:none!important;content:none!important}
 #home .recent-games .game-card:active,#home .home-categories button:active{transform:translateY(2px)}
-</style><script id="dkPS2LegacyClean">
+</style><script id="dkPS5Ambient">
 (function(){
-const c=document.getElementById('dkPS2LegacyCanvas'),device=document.getElementById('dkShellTheme'),detail=document.getElementById('gameDetails');if(!c||!device||!detail)return;
-const g=c.getContext('2d');if(!g)return;let W,H,S,D=1;
-function resize(){let r=device.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;S=Math.min(W,H);D=Math.min(devicePixelRatio||1,1.75);c.width=Math.round(W*D);c.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);draw(elapsed/1000)}
-function glow(x,y,r,stops){let a=g.createRadialGradient(x,y,0,x,y,r);for(let [p,color] of stops)a.addColorStop(p,color);g.fillStyle=a;g.fillRect(x-r,y-r,2*r,2*r)}
-function poly(pts,fill,stroke){g.beginPath();g.moveTo(...pts[0]);for(let p of pts.slice(1))g.lineTo(...p);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.7;g.stroke()}}
-function rng(n){return (Math.sin(n*127.1+311.7)*43758.5453%1+1)%1}
-function drawPS2(t){if(!W||!H)return;g.fillStyle='#07050d';g.fillRect(0,0,W,H);let x=W*.5,y=H*.47;glow(x,y,H*.65,[[0,'#200b36'],[.65,'#10071f'],[1,'#07050d00']]);
-for(let i=0;i<16;i++){let px=W*(rng(i+11)*1.2-.1),py=H*(.22+rng(i+100)*.67),h=H*(.12+rng(i+90)*.22),w=S*(.04+rng(i+55)*.095),d=w*.36,dy=Math.sin(t*.35+i)*14;py+=dy;let a=.22+rng(i+9)*.40;poly([[px,py],[px+w,py],[px+w,py-h],[px,py-h]],`rgba(46,21,81,${a})`,'#9d70d65c');poly([[px+w,py],[px+w+d,py-d],[px+w+d,py-h-d],[px+w,py-h]],'#1e113a99','#7751ac56');poly([[px,py-h],[px+w,py-h],[px+w+d,py-h-d],[px+d,py-h-d]],'#7e49be7a','#bc8bff66')}for(let i=0;i<3;i++){let px=W*(.23+.27*i+.05*Math.sin(t*.4+i)),py=H*(.22+.55*((t*.08+i/3)%1));glow(px,py,S*.07,[[0,'#e0c6ff'],[.18,'#b462ffbb'],[1,'#a455ff00']])}
-let v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'#05030a38');v.addColorStop(.5,'#05030a00');v.addColorStop(1,'#05030a64');g.fillStyle=v;g.fillRect(0,0,W,H)}
-function drawBluePS2(t){if(!W||!H)return;g.fillStyle='#070c11';g.fillRect(0,0,W,H);let x=W*.5,y=H*.47;glow(x,y,H*.65,[[0,'#142b3b'],[.65,'#0c1923'],[1,'#070c1100']]);
-for(let i=0;i<16;i++){let px=W*(rng(i+11)*1.2-.1),py=H*(.22+rng(i+100)*.67),h=H*(.12+rng(i+90)*.22),w=S*(.04+rng(i+55)*.095),d=w*.36,dy=Math.sin(t*.35+i)*14;py+=dy;let a=.22+rng(i+9)*.40;poly([[px,py],[px+w,py],[px+w,py-h],[px,py-h]],`rgba(36,65,83,${a})`,'#739eb65c');poly([[px+w,py],[px+w+d,py-d],[px+w+d,py-h-d],[px+w,py-h]],'#14293699','#527b9556');poly([[px,py-h],[px+w,py-h],[px+w+d,py-h-d],[px+d,py-h-d]],'#456f897a','#a1c6de66')}for(let i=0;i<3;i++){let px=W*(.23+.27*i+.05*Math.sin(t*.4+i)),py=H*(.22+.55*((t*.08+i/3)%1));glow(px,py,S*.07,[[0,'#d0e9f5'],[.18,'#739fb8bb'],[1,'#739fb800']])}
-let v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'#04090e38');v.addColorStop(.5,'#04090e00');v.addColorStop(1,'#04090e64');g.fillStyle=v;g.fillRect(0,0,W,H)}
-
-let fogTextures=null;
-function createFog(seed){
- const w=192,h=192,cv=document.createElement('canvas');cv.width=w;cv.height=h;
- const ctx=cv.getContext('2d');if(!ctx)return null;
- const img=ctx.createImageData(w,h),smooth=v=>v*v*(3-2*v);
- const hash=(x,y,k)=>{const n=Math.sin(x*127.1+y*311.7+k*74.7+seed*19.31)*43758.5453123;return n-Math.floor(n)};
- function noise(x,y,k){let ix=Math.floor(x),iy=Math.floor(y),u=smooth(x-ix),v=smooth(y-iy);let a=hash(ix,iy,k),b=hash(ix+1,iy,k),c=hash(ix,iy+1,k),d=hash(ix+1,iy+1,k);return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v}
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const u=x/(w-1),v=y/(h-1);let a=0,amp=.58,f=3.2;
-  for(let k=0;k<5;k++){a+=amp*noise(u*f,v*f,k);f*=2;amp*=.51}
-  const edge=Math.pow(Math.max(0,Math.sin(Math.PI*u)*Math.sin(Math.PI*v)),.55);
-  const density=Math.pow(Math.max(0,Math.min(1,(a-.22)/.62)),1.25)*edge;
-  const i=(y*w+x)*4;img.data[i]=7;img.data[i+1]=52+Math.round(a*38);img.data[i+2]=78+Math.round(a*48);img.data[i+3]=Math.round(235*density);
- }
- ctx.putImageData(img,0,0);return cv;
-}
-function drawNeonFog(t){
+const c=document.getElementById('dkPS2LegacyCanvas'),device=document.getElementById('dkShellTheme');if(!c||!device)return;
+const g=c.getContext('2d',{alpha:false});if(!g)return;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let W=0,H=0,D=1,frame=null,last=null,elapsed=0,lastPaint=-50;
+const rng=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+function sprite(color){const cv=document.createElement('canvas');cv.width=cv.height=64;const ctx=cv.getContext('2d');const a=ctx.createRadialGradient(32,32,0,32,32,32);a.addColorStop(0,'rgba('+color+',.92)');a.addColorStop(.18,'rgba('+color+',.65)');a.addColorStop(.48,'rgba('+color+',.17)');a.addColorStop(1,'rgba('+color+',0)');ctx.fillStyle=a;ctx.fillRect(0,0,64,64);return cv}
+const gold=sprite('236,204,133'),white=sprite('224,220,205');
+const particles=Array.from({length:44},(_,i)=>({x:rng(i+12),y:rng(i+100),r:.9+rng(i+190)*4.0,speed:2+rng(i+240)*5,phase:rng(i+310)*Math.PI*2,depth:rng(i+420),warm:rng(i+520)>.22}));
+function draw(t){
  if(!W||!H)return;
- const bg=g.createLinearGradient(0,0,0,H);
- [[0,'#0b0b0b'],[.32,'#101010'],[.70,'#131313'],[1,'#101010']].forEach(([p,c])=>bg.addColorStop(p,c));
- g.fillStyle=bg;g.fillRect(0,0,W,H);
- g.save();g.globalCompositeOperation='screen';
- for(let i=0;i<3;i++){
- const y=H*(.48+i*.18+.045*Math.sin(t*.22+i*1.8));
- const x=W*(.5+.18*Math.sin(t*.16+i*2));
- const beam=g.createLinearGradient(0,y-H*.10,0,y+H*.10);
- beam.addColorStop(0,'#b38a3900');beam.addColorStop(.48,'#b38a3912');beam.addColorStop(.53,'#d4af371c');beam.addColorStop(1,'#b38a3900');
- g.fillStyle=beam;g.beginPath();g.moveTo(-W*.2,y-H*.09);g.bezierCurveTo(x,y-H*.20,x,y+H*.10,W*1.2,y-H*.04);g.lineTo(W*1.2,y+H*.09);g.bezierCurveTo(x,y+H*.20,x,y-H*.04,-W*.2,y+H*.06);g.closePath();g.fill();
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#0b0b0b';g.fillRect(0,0,W,H);
+ const radius=Math.max(W,H)*.60,glow=g.createRadialGradient(W*.69,H*.24,0,W*.69,H*.24,radius);
+ glow.addColorStop(0,'#282116');glow.addColorStop(.38,'#171610');glow.addColorStop(1,'#0b0b0b');g.fillStyle=glow;g.fillRect(0,0,W,H);
+ const top=H*.035,span=H*.70;
+ for(const p of particles){
+  const x=((p.x*W+Math.sin(t*.075+p.phase)*W*.08+W)%W);
+  const progress=((p.y-t*p.speed/Math.max(1,span))%1+1)%1,y=top+progress*span;
+  const fade=Math.min(1,progress*8,(1-progress)*4),twinkle=.74+.26*Math.sin(t*.42+p.phase);
+  const r=p.r*(.8+p.depth*.65);g.globalAlpha=(.18+p.depth*.38)*fade*twinkle;
+  g.drawImage(p.warm?gold:white,x-r*2.2,y-r*2.2,r*4.4,r*4.4);
  }
- g.restore();
+ g.globalAlpha=1;
+ const shade=g.createLinearGradient(0,0,0,H);shade.addColorStop(0,'#0b0b0b00');shade.addColorStop(.54,'#0b0b0b00');shade.addColorStop(.76,'#0b0b0bd9');shade.addColorStop(.84,'#0b0b0b');shade.addColorStop(1,'#0b0b0b');g.fillStyle=shade;g.fillRect(0,0,W,H);
 }
-function draw(t){drawNeonFog(t)}
-
-
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let frame=null,last=null,elapsed=0,lastPaint=-32;
-const enabled=()=>!document.hidden&&!reduced.matches&&localStorage.getItem('dkMotion')!=='off'&&!detail.classList.contains('visible')&&!device.classList.contains('dk-remote-background');
-function loop(t){frame=null;if(!enabled()){last=null;return}if(last!==null)elapsed+=t-last;last=t;if(elapsed-lastPaint>=32){lastPaint=elapsed;draw(elapsed/1000)}frame=requestAnimationFrame(loop)}
+function resize(){const r=device.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;D=Math.min(window.devicePixelRatio||1,1.5);c.width=Math.round(W*D);c.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);draw(elapsed/1000)}
+const detailVisible=()=>!!document.querySelector('#gameDetails.visible,#dkToolDetail.visible,#themeDetail.visible');
+const enabled=()=>!document.hidden&&!reduced.matches&&localStorage.getItem('dkMotion')!=='off'&&!detailVisible()&&!device.classList.contains('dk-remote-background');
+function loop(t){frame=null;if(!enabled()){last=null;return}if(last!==null)elapsed+=Math.min(t-last,100);last=t;if(elapsed-lastPaint>=40){lastPaint=elapsed;draw(elapsed/1000)}frame=requestAnimationFrame(loop)}
 function sync(){if(enabled()){if(frame===null){last=null;frame=requestAnimationFrame(loop)}}else{if(frame!==null)cancelAnimationFrame(frame);frame=null;last=null}}
 resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(device);
-document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',()=>{resize();sync()});new MutationObserver(()=>{if(!detail.classList.contains('visible'))resize();sync()}).observe(detail,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{draw(elapsed/1000);sync()}).observe(device,{attributes:true,attributeFilter:['class']});if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);sync();
+document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',()=>{resize();sync()});
+const oldShow=showPage;showPage=function(){const result=oldShow.apply(this,arguments);sync();return result};
+new MutationObserver(sync).observe(device,{attributes:true,attributeFilter:['class']});
+if(reduced.addEventListener)reduced.addEventListener('change',()=>{draw(elapsed/1000);sync()});else if(reduced.addListener)reduced.addListener(sync);sync();
 })();
 </script><style id="dkFinalDarkGlass">
 /* Approved dark glass finish: tint the background, never the text or cover art. */
@@ -1827,3 +1808,18 @@ body #catalog .catalog-tools{margin:12px 0!important}
 <script>
 (function(){const old=window.dkToolInstallStatus;window.dkToolInstallStatus=function(id,message,busy){if(id>2000000){window.dkThemeInstallStatus?.(id,message,busy);return}if(typeof old==='function')old.apply(this,arguments)};const prev=showPage;showPage=function(page){if(page!=='themeDetail')document.querySelectorAll('#themeDetail video').forEach(v=>v.pause());return prev.apply(this,arguments)};})();
 </script>
+
+<style id="dkPS5AmbientFinal">
+html,body,body.dk-static{background:#0b0b0b!important}
+#dkShellTheme{background:#0b0b0b!important}
+#dkShellTheme:not(.dk-remote-background) #dkPS2LegacyCanvas{filter:none!important}
+#dkShellTheme .dk-legacy-shade{background:linear-gradient(180deg,transparent 48%,transparent 59%,#0b0b0b 84%,#0b0b0b 100%)!important}
+#dkShellTheme .wave,#dkShellTheme .dk-fog-layer,#dkShellTheme .dk-storm-light,#dkShellTheme .dk-storm-bolt{display:none!important;animation:none!important}
+#dkShellTheme:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,#0b0b0b 86%);z-index:2}
+body:has(#gameDetails.visible) #dkShellTheme,body:has(#dkToolDetail.visible) #dkShellTheme,body:has(#themeDetail.visible) #dkShellTheme{visibility:hidden!important}
+body nav,body.dk-remote-nav nav,body:not(.dk-remote-nav) nav,body:not(.dk-remote-nav):has(#catalog.visible):not(:has(#gameDetails.visible)) nav{background:#101010!important;background-image:none!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;isolation:isolate}
+body nav::before,body nav::after{content:none!important;display:none!important}
+body #dkToolDetail.visible{min-height:100vh;background:linear-gradient(180deg,rgba(var(--tool-rgb),.24),#101010 70%,#101010 100%)!important}
+body #dkToolDetail .dk-tool-ambient{max-height:78vh;mask-image:linear-gradient(#000 18%,transparent 100%)!important;-webkit-mask-image:linear-gradient(#000 18%,transparent 100%)!important}
+@media(prefers-reduced-motion:reduce){#dkShellTheme .wave,#dkShellTheme .dk-fog-layer{animation:none!important}}
+</style>
