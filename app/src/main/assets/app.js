@@ -158,7 +158,6 @@ function appendCatalogBatch(){
 
         card.appendChild(box);
         card.appendChild(name);
-        if(currentCategory==="Temas"){const type=document.createElement("small");type.className="dk-theme-card-kind";type.textContent=dkThemeKind(game)==="dynamic"?"Dinâmico":dkThemeKind(game)==="static"?"Estático":"Tipo não informado";card.append(type);}
 
         card.onclick = function() {
             openGame(game);
