@@ -1916,7 +1916,16 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "theme": {
+      "videoUrl": "",
+      "volume": 15,
+      "darkness": 35,
+      "blur": 0,
+      "logoShadow": 5,
+      "panelOpacity": 75
+    },
+    "musicUrl": ""
   },
   {
     "id": "917a450b-6cb5-4340-818d-487cdb778466",
