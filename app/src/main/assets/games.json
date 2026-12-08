@@ -559,7 +559,22 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/cfd3daca5a47693a232babc7d7dbb539.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/4c9c150813ffc3fe80df71797896fd98.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/84f0f20482cde7e5eacaf7364a643d33.png",
+    "logoTransform": {
+      "zoom": 118,
+      "x": -9,
+      "y": 12
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/94d6187a6afe50b1bd725c7f5e01fa55.png",
+      "accent": "#00055c",
+      "panelOpacity": 75
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/94d6187a6afe50b1bd725c7f5e01fa55.png"
   },
   {
     "id": "22f3399d-0ff0-4098-86b6-4e0756b2ba94",
