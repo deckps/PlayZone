@@ -10,7 +10,7 @@
     "size": "",
     "version": "",
     "platform": "PS4",
-    "sourcePage": "",
+    "sourcePage": "https://superpsx.com/dll-13sarps4/",
     "dubPtBr": null,
     "subPtBr": null,
     "editions": [
@@ -1747,5 +1747,6138 @@
         "archiveFormat": "pkg"
       }
     ]
+  },
+  {
+    "id": "250e2a90-6215-4338-b485-a00841ca8020",
+    "name": "3D Dont Die Mr Robot",
+    "cusa": "CUSA51872",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/04/3D-Dont-Die-Mr-Robot-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-3dddmrtps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA51872",
+        "region": "USA",
+        "updateVersion": "1.01",
+        "firmware": "11.00"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (11.00)",
+        "cusa": "CUSA51872",
+        "version": "",
+        "size": "",
+        "firmware": "11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (11.00)",
+        "cusa": "CUSA51872",
+        "version": "",
+        "size": "",
+        "firmware": "11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (11.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (11.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 6.72/7.xx/9.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "6.72/7.xx/9.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 6.72/7.xx/9.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "6.72/7.xx/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "b2c90be2-8080-4122-8c51-af1a873c1b21",
+    "name": "5 Star Wrestling ReGenesis",
+    "cusa": "CUSA03486",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/06/5-Star-Wrestling-ReGenesis-PS4-PKG.jpg",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-5swrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03486",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA03486",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "1a21bef8-a58b-42cb-8dae-da17f07a8279",
+    "name": "7th Sector",
+    "cusa": "CUSA15841",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/03/7th-Sector-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-7thstrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA15841",
+        "region": "EUR",
+        "updateVersion": "1.02",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA15841",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (6.72)",
+        "cusa": "CUSA15841",
+        "version": "1.02",
+        "size": "",
+        "firmware": "6.72",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05)",
+        "cusa": "CUSA15841",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "71be340e-3145-44ab-9f81-877c567a356e",
+    "name": "8 Bit Armies",
+    "cusa": "CUSA01990",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/05/8-Bit-Armies-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ba/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA01990",
+        "region": "USA",
+        "updateVersion": "1.01",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA01990",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (5.05+)",
+        "cusa": "CUSA01990",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "568af098-640c-473b-9642-04cb8d58b69f",
+    "name": "8 Bit Invaders",
+    "cusa": "CUSA07965",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/8-Bit-Invaders_-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-8bips4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA07965",
+        "region": "EUR",
+        "updateVersion": "1.02",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA07965",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (5.05+)",
+        "cusa": "CUSA07965",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "1bca4633-177f-4d27-b0ef-bd2909310161",
+    "name": "9 Years of Shadows",
+    "cusa": "CUSA53761",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/12/9-Years-of-Shadows-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-9yosdps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA53761",
+        "region": "USA",
+        "updateVersion": "1.02",
+        "firmware": "12.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (12.00+)",
+        "cusa": "CUSA53761",
+        "version": "",
+        "size": "",
+        "firmware": "12.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (Fix 6.72/7.xx/9.00/11.00/12.00)",
+        "cusa": "CUSA53761",
+        "version": "1.02",
+        "size": "",
+        "firmware": "6.72/7.xx/9.00/11.00/12.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05)",
+        "cusa": "CUSA53761",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "ce90ec86-9e0d-4052-b557-593939bc4ea9",
+    "name": "99Vidas",
+    "cusa": "CUSA05187",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/99Vidas-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps499v/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA05187",
+        "region": "USA",
+        "updateVersion": "1.06",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA05187",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.06 (7.55+)",
+        "cusa": "CUSA05187",
+        "version": "1.06",
+        "size": "",
+        "firmware": "7.55+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA05187",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "902aee51-6880-4a07-8def-b97fccc0ec62",
+    "name": "9th Dawn 3 Shadow of Erthil",
+    "cusa": "CUSA17787",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/9th-Dawn-III-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-9thd3soeps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA17787",
+        "region": "USA",
+        "updateVersion": "1.70",
+        "firmware": "7.50+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (7.50+)",
+        "cusa": "CUSA17787",
+        "version": "",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.70 (7.50+)",
+        "cusa": "CUSA17787",
+        "version": "1.70",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "6a2b7459-1ca6-4ede-b392-235d5ef10d84",
+    "name": "A Monsters Expedition Through Puzzling Exhibitions",
+    "cusa": "CUSA29979",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/02/A-Monsters-Expedition-Through-Puzzling-Exhibitions-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ametpeps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA29979",
+        "region": "EUR",
+        "updateVersion": "1.03",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA29979",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.03 (9.00+)",
+        "cusa": "CUSA29979",
+        "version": "1.03",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA29979",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "3b6a2b7e-a0a3-423b-8527-b8a9b0260672",
+    "name": "A Short Hike",
+    "cusa": "CUSA30277",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/06/A-Short-Hike-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ashps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA30277",
+        "region": "EUR",
+        "updateVersion": "1.01"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA30277",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01",
+        "cusa": "CUSA30277",
+        "version": "1.01",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "eb128442-f821-4bde-b105-f68e072001d2",
+    "name": "A Space for the Unbound",
+    "cusa": "CUSA39156",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/A-Space-for-the-Unbound-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-asftups4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA39156",
+        "region": "USA",
+        "updateVersion": "1.04"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA39156",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.04",
+        "cusa": "CUSA39156",
+        "version": "1.04",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "8c03ed44-95f1-4815-8b7c-6695af03a9ef",
+    "name": "Absolum",
+    "cusa": "CUSA53342",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/11/Absolum-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ablmps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA53342",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "12.02"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (12.02)",
+        "cusa": "CUSA53342",
+        "version": "",
+        "size": "",
+        "firmware": "12.02",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx/9.00/11.00/12.02)",
+        "cusa": "CUSA53342",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00/12.02",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "5d3041ca-38d4-4371-a5f4-2e5338f91c49",
+    "name": "Absolute Tactics Daughters of Mercy",
+    "cusa": "CUSA33252",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/09/Absolute-Tactics-Daughters-of-Mercy-PS4-PKG.jpg",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://www.superpsx.com/dll-atdomps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA33252",
+        "region": "EUR",
+        "updateVersion": "2.00"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA33252",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA33252",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 2.00 (Fix 5.05/6.72/7.xx/9.00/11.00+)",
+        "cusa": "CUSA33252",
+        "version": "2.00",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 2.00 (Fix 5.05/6.72/7.xx/9.00/11.00+)",
+        "cusa": "CUSA33252",
+        "version": "2.00",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "7b1dc1bb-80aa-4b8b-8b7e-28218dbd7900",
+    "name": "Absolver",
+    "cusa": "CUSA06391",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Absolver_-Downfall-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-arps4-2/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA06391",
+        "region": "EUR",
+        "updateVersion": "1.32",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA06391",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.32 (5.05+)",
+        "cusa": "CUSA06391",
+        "version": "1.32",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.32 (5.05+)",
+        "cusa": "CUSA06391",
+        "version": "1.32",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "The Adalian Forest Pack DLC",
+        "cusa": "CUSA06391",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "The Adalian Forest Pack DLC",
+        "cusa": "CUSA06391",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "fd09be40-d1c7-4cc5-a1c0-4320cb88e578",
+    "name": "ACA NeoGeo SpinMaster",
+    "cusa": "CUSA07540",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/ACA-NEOGEO-SPIN-MASTER-PS4-PKG.webp",
+    "category": "",
+    "region": "",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ansmps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA07540"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA07540",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "2c1de801-9546-423a-b3a6-c2adcc6c6650",
+    "name": "Ace Attorney Investigations Collection",
+    "cusa": "CUSA45443",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Ace-Attorney-Investigations-Collection-PS4-PKG.webp",
+    "category": "",
+    "region": "JPN",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aaicps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA45443",
+        "region": "JPN",
+        "updateVersion": "1.01"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA45443",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.01 (11.00+)",
+        "cusa": "CUSA45443",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.01 (Fix 6.72+)",
+        "cusa": "CUSA45443",
+        "version": "1.01",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.01 (Fix 5.05)",
+        "cusa": "CUSA45443",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA45443",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "03c32e23-05b2-47a2-85c2-5e5be6066022",
+    "name": "Aces of the Luftwaffe",
+    "cusa": "CUSA01182",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/01/Aces-of-the-Luftwaffe-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aotlwps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA01182",
+        "region": "EUR"
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "540aab96-afec-4a95-ba32-14f262b9ac65",
+    "name": "Achilles Legends Untold",
+    "cusa": "CUSA43394",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/07/Achilles-Legends-Untold-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-alups4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA43394",
+        "region": "USA",
+        "firmware": "11.50"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (11.50)",
+        "cusa": "CUSA43394",
+        "version": "",
+        "size": "",
+        "firmware": "11.50",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (11.50)",
+        "cusa": "CUSA43394",
+        "version": "",
+        "size": "",
+        "firmware": "11.50",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "6d1b766a-c471-4d66-a8ea-ecc72c9fb167",
+    "name": "Active Soccer 2 DX",
+    "cusa": "CUSA08196",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Active-Soccer-2-DX-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-as2dxps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA08196",
+        "region": "USA"
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "3677a9b5-51fb-4010-85ac-00e65e351db9",
+    "name": "Actraiser Renaissance",
+    "cusa": "CUSA25035",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Actraiser-Renaissance-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-arps4-3/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA25035",
+        "region": "USA",
+        "updateVersion": "1.10"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA25035",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.10",
+        "cusa": "CUSA25035",
+        "version": "1.10",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "db3ad9f1-b81c-4d47-b33b-e34baa557ac9",
+    "name": "ADORE",
+    "cusa": "CUSA43357",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Adore-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-arps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA43357",
+        "region": "USA",
+        "updateVersion": "1.05"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA43357",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.05",
+        "cusa": "CUSA43357",
+        "version": "1.05",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "b8ff4a3b-223d-4687-9b4c-c99c628db085",
+    "name": "ADR1FT",
+    "cusa": "CUSA02572",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/02/ADR1FT-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-a1tps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA02572",
+        "region": "USA",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA02572",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA02572",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "10aa33e0-87bd-4468-b122-c4c445b46c0e",
+    "name": "Adventure Time Finn and Jake Investigations",
+    "cusa": "CUSA01871",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/11/Adventure-Time-Finn-and-Jake-Investigations-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4atfaji/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA01871",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "5.05+"
+      },
+      {
+        "cusa": "CUSA01746",
+        "region": "USA",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA01871",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA01871",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA01746",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (5.05+)",
+        "cusa": "CUSA01871",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (5.05+)",
+        "cusa": "CUSA01871",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "f17b4472-8c60-4831-b584-cfbe96e200aa",
+    "name": "Adventure Time Pirates of the Enchiridion",
+    "cusa": "CUSA11071",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/03/Adventure-Time-Pirates-of-the-Enchiridion-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-atpoteps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA11071",
+        "region": "USA",
+        "updateVersion": "1.05"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA11071",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA11071",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.05 (5.05+)",
+        "cusa": "CUSA11071",
+        "version": "1.05",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (5.05+)",
+        "cusa": "CUSA11071",
+        "version": "1.05",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "8625584b-8117-4f42-baa2-f8a154e5a7b8",
+    "name": "Adventures of Chris",
+    "cusa": "CUSA33315",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/07/Adventures-of-Chris-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aocps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA33315",
+        "region": "USA",
+        "updateVersion": "1.01",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA33315",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA33315",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (9.00+)",
+        "cusa": "CUSA33315",
+        "version": "1.01",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA33315",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "4b10d679-5d1e-4446-b5a9-9365376ac25a",
+    "name": "Aerial Knights Never Yield",
+    "cusa": "CUSA26278",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/07/Aerial-Knights-Never-Yield-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aknyps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA26278",
+        "region": "USA",
+        "updateVersion": "1.05",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA26278",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.05 (9.00+)",
+        "cusa": "CUSA26278",
+        "version": "1.05",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA26278",
+        "version": "1.05",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "6d4172d1-5052-4ce6-9f41-550f8c20aa0a",
+    "name": "Aeterna Noctis",
+    "cusa": "CUSA32236",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/05/Aeterna-Noctis-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-anps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA32236",
+        "region": "USA",
+        "updateVersion": "1.08",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA32236",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.08 (9.00+)",
+        "cusa": "CUSA32236",
+        "version": "1.08",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "Virtuoso DLC",
+        "cusa": "CUSA32236",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "22a4afc7-5196-4715-8869-06a33b226fe9",
+    "name": "AeternoBlade 2",
+    "cusa": "CUSA16444",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/05/AeternoBlade-2-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ab2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA16444",
+        "region": "USA",
+        "updateVersion": "2.20",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA16444",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v2.20 (9.00+)",
+        "cusa": "CUSA16444",
+        "version": "2.20",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 2.20 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA16444",
+        "version": "2.20",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 2.20 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA16444",
+        "version": "2.20",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "f62419d5-d1fa-400c-8cdd-d2afcbda9290",
+    "name": "AEW Fight Forever",
+    "cusa": "CUSA35640",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/AEW_-Fight-Forever-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aewffps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA35640",
+        "region": "USA",
+        "updateVersion": "1.09"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA35640",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.09 (Fix 5.05/6.72/7.02/7.55/9.00)",
+        "cusa": "CUSA35640",
+        "version": "1.09",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC V2",
+        "cusa": "CUSA35640",
+        "version": "2",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "0a4ae04a-1abb-4ffe-931f-519013013e1e",
+    "name": "After The Fall",
+    "cusa": "CUSA17131",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/02/After-The-Fall-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-attfps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA17131",
+        "region": "EUR",
+        "updateVersion": "1.02",
+        "firmware": "8.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA17131",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA17131",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (8.00+)",
+        "cusa": "CUSA17131",
+        "version": "1.02",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (8.00+)",
+        "cusa": "CUSA17131",
+        "version": "1.02",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "434d0fd7-52f5-4be3-b1bb-38e9a12a0589",
+    "name": "Afterimage",
+    "cusa": "CUSA41097",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Afterimage-PS4-_-PS5-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aigps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA41097",
+        "region": "EUR"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (11.00+)",
+        "cusa": "CUSA41097",
+        "version": "",
+        "size": "",
+        "firmware": "11.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (11.00+)",
+        "cusa": "CUSA41097",
+        "version": "",
+        "size": "",
+        "firmware": "11.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.05) (10.00)",
+        "cusa": "CUSA41097",
+        "version": "1.05",
+        "size": "",
+        "firmware": "10.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.21 OptionalFix",
+        "cusa": "CUSA41097",
+        "version": "1.21",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.21 OptionalFix",
+        "cusa": "CUSA41097",
+        "version": "1.21",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.21 (Fix 5.05/6.72/7.xx/9.00)",
+        "cusa": "CUSA41097",
+        "version": "1.21",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.21 (Fix 5.05/6.72/7.xx/9.00)",
+        "cusa": "CUSA41097",
+        "version": "1.21",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (Fix 5.05/6.72/7.02/7.55/9.00)",
+        "cusa": "CUSA41097",
+        "version": "1.05",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "63236a8a-e7f1-4ada-8427-0a25c22842c3",
+    "name": "Agatha Christie Hercule Poirot The First Cases",
+    "cusa": "CUSA23753",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Agatha-Christie-Hercule-Poirot_-The-First-Cases-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-achptfcps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA23753",
+        "region": "EUR",
+        "updateVersion": "1.02"
+      }
+    ],
+    "base": [],
+    "updates": [
+      {
+        "name": "Update 1.02 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA23753",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "71b07d4d-c2a9-411b-9983-57e84e03fcdd",
+    "name": "Agatha Christie The ABC Murders",
+    "cusa": "CUSA03265",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Agatha-Christie-The-ABC-Murders-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-actabcmps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03265",
+        "region": "USA",
+        "updateVersion": "1.04",
+        "firmware": "5.05+"
+      },
+      {
+        "cusa": "CUSA03252",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA03265",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA03265",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game v1.02 (5.05+)",
+        "cusa": "CUSA03252",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.04 (6.50+)",
+        "cusa": "CUSA03265",
+        "version": "1.04",
+        "size": "",
+        "firmware": "6.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "13d425b7-c03e-4e55-b0a0-1ea388043fc3",
+    "name": "AI The Somnium Files Nirvana Initiative",
+    "cusa": "CUSA31380",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/AI_-THE-SOMNIUM-FILES-nirvanA-Initiative-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-atsfnips4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA31380",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA31380",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA31380",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (9.00+)",
+        "cusa": "CUSA31380",
+        "version": "1.01",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx/8.xx)",
+        "cusa": "CUSA31380",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/8.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx/8.xx)",
+        "cusa": "CUSA31380",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/8.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "c52718d4-3f88-474c-812c-f8acef474b68",
+    "name": "Aleste Collection",
+    "cusa": "CUSA23518",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/07/Aleste-Collection-PS4-cover.webp",
+    "category": "",
+    "region": "JPN",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acps4-2/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA23518",
+        "region": "JPN",
+        "updateVersion": "1.02",
+        "firmware": "8.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA23518",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.02 (8.03+)",
+        "cusa": "CUSA23518",
+        "version": "1.02",
+        "size": "",
+        "firmware": "8.03+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "9b4eed6c-4b8a-4871-9dac-8ce73c9cc897",
+    "name": "Alex Kidd in Miracle World DX",
+    "cusa": "CUSA20239",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alex-Kidd-in-Miracle-World-DX-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-akimwdxps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA20239",
+        "region": "USA",
+        "updateVersion": "1.04"
+      }
+    ],
+    "base": [],
+    "updates": [
+      {
+        "name": "Update 1.04 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA20239",
+        "version": "1.04",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "4a4247cd-1bc3-4044-bb3e-272ea127c4d7",
+    "name": "Alfred Hitchcock Vertigo",
+    "cusa": "CUSA26459",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/07/Alfred-Hitchcock-Vertigo-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-alhcvtgps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA26459",
+        "region": "EUR",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (v1.02)(9.00+)",
+        "cusa": "CUSA26459",
+        "version": "1.02",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.02)(9.00+)",
+        "cusa": "CUSA26459",
+        "version": "1.02",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dc29a92b-2f01-4d02-8811-caeee419a504",
+    "name": "Alice Gear Aegis CS Concerto of Simulatrix",
+    "cusa": "CUSA34417",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/01/Alice-Gear-Aegis-CS-Concerto-of-Simulatrix-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-agacsps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA34417",
+        "region": "EUR",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game+Upv1.02 (9.00+)",
+        "cusa": "CUSA34417",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "771c5620-5002-417d-a654-3ceaf6c87a59",
+    "name": "Alienation",
+    "cusa": "CUSA00062",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/09/Alienation-PS4-PKG-copy-1.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4an/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00062",
+        "region": "EUR",
+        "updateVersion": "1.06",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA00062",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA00062",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.06 (5.05+)",
+        "cusa": "CUSA00062",
+        "version": "1.06",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06 (5.05+)",
+        "cusa": "CUSA00062",
+        "version": "1.06",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLCs",
+        "cusa": "CUSA00062",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLCs",
+        "cusa": "CUSA00062",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "5bf9ec77-c856-49c9-8287-cfc587cc010e",
+    "name": "Aliens Dark Descent",
+    "cusa": "CUSA34370",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Aliens_-Dark-Descent-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-addps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA34370",
+        "region": "EUR",
+        "updateVersion": "1.08",
+        "firmware": "11.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (v1.08) (11.00+)",
+        "cusa": "CUSA34370",
+        "version": "1.08",
+        "size": "",
+        "firmware": "11.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.08 (5.05/6.72/7.02/7.55/9.00/11.00)",
+        "cusa": "CUSA34370",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00/11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA34370",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "e3dfd740-e629-457b-8ecc-fbb24f7e80c3",
+    "name": "Aliens Fireteam Elite",
+    "cusa": "CUSA27462",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2021/12/Aliens-Fireteam-Elite-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-afeps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA27462",
+        "region": "USA",
+        "updateVersion": "1.34"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (v1.34)",
+        "cusa": "CUSA27462",
+        "version": "1.34",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.34)",
+        "cusa": "CUSA27462",
+        "version": "1.34",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.34 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA27462",
+        "version": "1.34",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.34 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA27462",
+        "version": "1.34",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA27462",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA27462",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "ab6124e7-1698-4d84-8ffb-a60f84bcfbe9",
+    "name": "Alisa Developers Cut",
+    "cusa": "CUSA41744",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alisa-Developer_s-Cut-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-adcps4-2/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA41744",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA41744",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA41744",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (9.00+)",
+        "cusa": "CUSA41744",
+        "version": "1.01",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (9.00+)",
+        "cusa": "CUSA41744",
+        "version": "1.01",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05-6.72-7.02-7.55)",
+        "cusa": "CUSA41744",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05-6.72-7.02-7.55)",
+        "cusa": "CUSA41744",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "5db01adf-4420-49a1-bdf8-03d8cef93215",
+    "name": "All Star Fruit Racing",
+    "cusa": "CUSA08249",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/All-Star-Fruit-Racing-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-asfrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA08249",
+        "region": "EUR",
+        "updateVersion": "1.03",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA08249",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA08249",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.03 (5.05+)",
+        "cusa": "CUSA08249",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (5.05+)",
+        "cusa": "CUSA08249",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "4adfd5dd-3943-4e54-ba8d-07dc266a6986",
+    "name": "All-In-One Sports VR",
+    "cusa": "CUSA36289",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/03/All-In-One-Sports-VR-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aiosvrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA36289",
+        "region": "USA",
+        "updateVersion": "1.02"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA36289",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA36289",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA36289",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA36289",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "110a6e9b-ecf7-4a5e-bdb1-4205b94f7c3d",
+    "name": "Alone In The Dark 2",
+    "cusa": "CUSA49956",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/02/Alone-In-The-Dark-2-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aitd2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA49956",
+        "region": "EUR",
+        "updateVersion": "1.01"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (v1.01)(11.50+)",
+        "cusa": "CUSA49956",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.50+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.01)(11.50+)",
+        "cusa": "CUSA49956",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.01) (Fix 9.00+)",
+        "cusa": "CUSA49956",
+        "version": "1.01",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA49956",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA49956",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "0367228b-796a-4f28-ab62-5544ca3fa946",
+    "name": "Alphadia Genesis",
+    "cusa": "CUSA20382",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alphadia-Genesis-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-apgsps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA20382",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA20382",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "e0567f94-7acc-443b-81f5-0af47df27876",
+    "name": "Alpine The Simulation Game",
+    "cusa": "CUSA30253",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alpine-The-Simulation-Game-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-atsgps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA30253",
+        "region": "EUR",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA30253",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA30253",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.06 (9.00+)",
+        "cusa": "CUSA30253",
+        "version": "1.06",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06 (9.00+)",
+        "cusa": "CUSA30253",
+        "version": "1.06",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA30253",
+        "version": "1.06",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA30253",
+        "version": "1.06",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.04 (Fix 5.05/6.72/7.xx/8.0x)",
+        "cusa": "CUSA30253",
+        "version": "1.04",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "aa6761e4-7feb-417e-9f33-711d8d75f57c",
+    "name": "Alwas Legacy",
+    "cusa": "CUSA27022",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alwa_s-Legacy-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aslyps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA27022",
+        "region": "USA",
+        "updateVersion": "1.03",
+        "firmware": "8.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA27022",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.03 (8.00+)",
+        "cusa": "CUSA27022",
+        "version": "1.03",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "465f39df-9b0e-4cac-aed8-0eaef1b58a29",
+    "name": "Always Sometimes Monsters",
+    "cusa": "CUSA08909",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Always-Sometimes-Monsters-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-asmps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA08909",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA08909",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "3229c4e4-0c96-4553-86e6-5f6417c9c284",
+    "name": "Amazing Princess Sarah",
+    "cusa": "CUSA32341",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Amazing-Princess-Sarah-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-apsps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA32341",
+        "region": "EUR"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA32341",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "ea859a26-9acf-423d-a593-fba93a09bb73",
+    "name": "American Fugitive",
+    "cusa": "CUSA13958",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2022/10/American-Fugitive-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acftps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA13958",
+        "region": "EUR",
+        "updateVersion": "1.08",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA13958",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA13958",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.08 (6.72+)",
+        "cusa": "CUSA13958",
+        "version": "1.08",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (6.72+)",
+        "cusa": "CUSA13958",
+        "version": "1.08",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (Fix 5.05)",
+        "cusa": "CUSA13958",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (Fix 5.05)",
+        "cusa": "CUSA13958",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "9afb6e76-1a7d-4646-b404-7111fd2fc323",
+    "name": "Amnesia The Bunker",
+    "cusa": "CUSA40994",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Amnesia_-The-Bunker-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-atbps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA40994",
+        "region": "USA",
+        "updateVersion": "1.81"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA40994",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA40994",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.81",
+        "cusa": "CUSA40994",
+        "version": "1.81",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.81",
+        "cusa": "CUSA40994",
+        "version": "1.81",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.81 (Fix 5.05 / 6.72 / 7.02 / 7.55 / 9.00)",
+        "cusa": "CUSA40994",
+        "version": "1.81",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "49bd5546-1c8f-4a97-baee-aad20ec53bbc",
+    "name": "Among The Sleep",
+    "cusa": "CUSA03519",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Among-the-Sleep-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ats/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03519",
+        "region": "EUR",
+        "updateVersion": "3.10",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [],
+    "updates": [
+      {
+        "name": "Update v3.10 (Fix 5.05)",
+        "cusa": "CUSA03519",
+        "version": "3.10",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "cb997768-0fab-4955-a697-1ab66cc1ae6a",
+    "name": "Amplitude",
+    "cusa": "CUSA02480",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/03/Amplitude-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-apps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA02480",
+        "region": "USA",
+        "updateVersion": "1.01",
+        "firmware": "5.05"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05)",
+        "cusa": "CUSA02480",
+        "version": "",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (5.05)",
+        "cusa": "CUSA02480",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA02480",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA02480",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "3f30a1e1-0302-4887-8da9-39695af14e4c",
+    "name": "Ancestors Legacy",
+    "cusa": "CUSA14954",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Ancestors-Legacy-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-alps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA14954",
+        "region": "EUR",
+        "updateVersion": "1.05",
+        "firmware": "6.50+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.50+)",
+        "cusa": "CUSA14954",
+        "version": "",
+        "size": "",
+        "firmware": "6.50+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (6.50+)",
+        "cusa": "CUSA14954",
+        "version": "",
+        "size": "",
+        "firmware": "6.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.05 (6.00+)",
+        "cusa": "CUSA14954",
+        "version": "1.05",
+        "size": "",
+        "firmware": "6.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "924ae2ef-e9a5-4dde-a20c-424415524afd",
+    "name": "Ancestors The Humankind Odyssey",
+    "cusa": "CUSA13248",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/08/Ancestors-The-Humankind-Odyssey-PS4-PKG.jpg",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://www.superpsx.com/dll-athops5/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA13248",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA13248",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.01 (6.72+)",
+        "cusa": "CUSA13248",
+        "version": "1.01",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.01 (Fix 5.05) (By Opoisso893)",
+        "cusa": "CUSA13248",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "22aa6909-1216-4b63-8e64-ae502643e266",
+    "name": "Andro Dunos 2",
+    "cusa": "CUSA32058",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Andro-Dunos-II-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ad2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA32058",
+        "region": "EUR",
+        "updateVersion": "1.03"
+      }
+    ],
+    "base": [],
+    "updates": [
+      {
+        "name": "Update v1.03 (Fix 5.05/6.72/7.xx/8.xx/9.xx)",
+        "cusa": "CUSA32058",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/8.xx/9.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "d44673e4-db6a-4295-ab8a-d99b4c78fab5",
+    "name": "Angry Birds Star Wars",
+    "cusa": "CUSA00184",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/02/Angry-Birds-Star-Wars-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-abswps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00184",
+        "region": "EUR"
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "e378b313-9d33-47d1-9ba9-dc5e920e1256",
+    "name": "Animal Hospital",
+    "cusa": "CUSA40634",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Animal-Hospital-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ahps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA40634",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA40634",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01",
+        "cusa": "CUSA40634",
+        "version": "1.01",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 [Fix 5.05-9.00]",
+        "cusa": "CUSA40634",
+        "version": "1.01",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "82efb6a7-0d24-408b-8cf3-a6200a9ee025",
+    "name": "Animus Revenant",
+    "cusa": "CUSA29677",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Animus_-Revenant-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-artps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA29677",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA29677",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "2ace3cf1-ea08-4e96-936a-0a55ed031f2c",
+    "name": "ANNO Mutationem Collectors Edition",
+    "cusa": "CUSA23853",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/ANNO_-Mutationem-Collector_s-Edition-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-amps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA23853",
+        "region": "EUR",
+        "updateVersion": "12.10",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA23853",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA23853",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v12.10 (9.00+)",
+        "cusa": "CUSA23853",
+        "version": "12.10",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v12.10 (9.00+)",
+        "cusa": "CUSA23853",
+        "version": "12.10",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v12.10 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA23853",
+        "version": "12.10",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v12.10 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA23853",
+        "version": "12.10",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC (5)",
+        "cusa": "CUSA23853",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC (5)",
+        "cusa": "CUSA23853",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "122e4ffa-4b8d-48b0-a45d-c9b813cb16f3",
+    "name": "Anomaly 2",
+    "cusa": "CUSA00082",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Anomaly-2-PS4-PKG-copy.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-amy2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00082",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA00082",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "696a2082-ee93-44d3-bd10-c736325b5aa6",
+    "name": "AO Tennis 2",
+    "cusa": "CUSA17267",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/AO-Tennis-2-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aot2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA17267",
+        "region": "EUR",
+        "updateVersion": "1.06"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA17267",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA17267",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.06 (7.02+)",
+        "cusa": "CUSA17267",
+        "version": "1.06",
+        "size": "",
+        "firmware": "7.02+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06 (7.02+)",
+        "cusa": "CUSA17267",
+        "version": "1.06",
+        "size": "",
+        "firmware": "7.02+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06-(Fix 6.72)",
+        "cusa": "CUSA17267",
+        "version": "1.06",
+        "size": "",
+        "firmware": "6.72",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06-(Fix 6.72)",
+        "cusa": "CUSA17267",
+        "version": "1.06",
+        "size": "",
+        "firmware": "6.72",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.06-(Fix 5.05)",
+        "cusa": "CUSA17267",
+        "version": "1.06",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "c474dfba-1d7e-4fef-8107-4d49d493c6e2",
+    "name": "Apex Construct",
+    "cusa": "CUSA08702",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/05/Apex-Construct-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-axctps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA08702",
+        "region": "EUR",
+        "updateVersion": "2.02",
+        "firmware": "5.05"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05)",
+        "cusa": "CUSA08702",
+        "version": "",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05)",
+        "cusa": "CUSA08702",
+        "version": "",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v2.02 (6.72+)",
+        "cusa": "CUSA08702",
+        "version": "2.02",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v2.02 (6.72+)",
+        "cusa": "CUSA08702",
+        "version": "2.02",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v2.02 (Fix 5.05)",
+        "cusa": "CUSA08702",
+        "version": "2.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v2.02 (Fix 5.05)",
+        "cusa": "CUSA08702",
+        "version": "2.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "68904ea0-0620-4a28-9323-ad81aedc5538",
+    "name": "Apollo Justice Ace Attorney Trilogy",
+    "cusa": "CUSA37736",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Apollo-Justice_-Ace-Attorney-Trilogy-PS4-PKG.webp",
+    "category": "",
+    "region": "JPN",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ajaatps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA37736",
+        "region": "JPN",
+        "firmware": "11.00"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (11.00)",
+        "cusa": "CUSA37736",
+        "version": "",
+        "size": "",
+        "firmware": "11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (11.00)",
+        "cusa": "CUSA37736",
+        "version": "",
+        "size": "",
+        "firmware": "11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "f1ab2bbf-8d92-466f-938c-d447086a3bf1",
+    "name": "Apotheon",
+    "cusa": "CUSA01237",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Apotheon-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4apth/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA01237",
+        "region": "USA",
+        "updateVersion": "1.02",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA01237",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (5.05+)",
+        "cusa": "CUSA01237",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "4661fa71-eee6-49bd-a107-222516b5d25c",
+    "name": "Apsulov End of Gods",
+    "cusa": "CUSA18474",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Apsulov_-End-of-Gods-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aeogps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA18474",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA18474",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "27b26eb4-dd17-4bad-b1d3-c21353808d55",
+    "name": "Aragami 2",
+    "cusa": "CUSA23443",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Aragami-2-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-arg2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA23443",
+        "region": "EUR",
+        "updateVersion": "1.10",
+        "firmware": "8.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.10 (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "1.10",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.10 (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "1.10",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.10 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA23443",
+        "version": "1.10",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "18c19670-2d22-40e6-9432-d11c7be5a129",
+    "name": "Aragami",
+    "cusa": "CUSA06168",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Aragami-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4arag/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA06168",
+        "region": "USA",
+        "updateVersion": "1.11",
+        "firmware": "5.50+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.50+)",
+        "cusa": "CUSA06168",
+        "version": "",
+        "size": "",
+        "firmware": "5.50+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.50+)",
+        "cusa": "CUSA06168",
+        "version": "",
+        "size": "",
+        "firmware": "5.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.11 (5.50+)",
+        "cusa": "CUSA06168",
+        "version": "1.11",
+        "size": "",
+        "firmware": "5.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA06168",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA06168",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "46bbb772-2016-46aa-93db-5ae17700980b",
+    "name": "Arashi Castles of Sin",
+    "cusa": "CUSA28959",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Arashi_-Castles-of-Sin-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acosps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA28959",
+        "region": "EUR",
+        "updateVersion": "1.04",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA28959",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA28959",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.04 (9.00+)",
+        "cusa": "CUSA28959",
+        "version": "1.04",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.04 (9.00+)",
+        "cusa": "CUSA28959",
+        "version": "1.04",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.04 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA28959",
+        "version": "1.04",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.04 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA28959",
+        "version": "1.04",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "a0fe1a31-a907-4dfb-83a7-b14950552e10",
+    "name": "Arcade Game Series Galaga",
+    "cusa": "CUSA03865",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/01/Arcade-Game-Series-Galaga-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-agsgps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03865",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA03865",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA03865",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "693f82b6-31ca-4768-841e-eb8e9fc0cfd9",
+    "name": "Arcade Paradise",
+    "cusa": "CUSA27386",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Arcade-Paradise-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-apdps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA27386",
+        "region": "EUR",
+        "updateVersion": "1.11",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA27386",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA27386",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.11 (9.00+)",
+        "cusa": "CUSA27386",
+        "version": "1.11",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.11 (9.00+)",
+        "cusa": "CUSA27386",
+        "version": "1.11",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.11 (Fix 5.05/6.72/7.xx/8.xx)",
+        "cusa": "CUSA27386",
+        "version": "1.11",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/8.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.11 (Fix 5.05/6.72/7.xx/8.xx)",
+        "cusa": "CUSA27386",
+        "version": "1.11",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/8.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA27386",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA27386",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "65862f07-8289-4e94-b680-bc9a05a6c985",
+    "name": "Arcade Spirits The New Challengers",
+    "cusa": "CUSA32097",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/11/Arcade-Spirits-The-New-Challengers-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-astncps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA32097",
+        "region": "EUR",
+        "updateVersion": "1.05"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA32097",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.05 (9.50+)",
+        "cusa": "CUSA32097",
+        "version": "1.05",
+        "size": "",
+        "firmware": "9.50+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (9.50+)",
+        "cusa": "CUSA32097",
+        "version": "1.05",
+        "size": "",
+        "firmware": "9.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (Fix 9.00xx) (@Oxeres)",
+        "cusa": "CUSA32097",
+        "version": "1.05",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "738e6fd0-510f-4c75-8ad6-4f5f4fc940a1",
+    "name": "Arcadegeddon",
+    "cusa": "CUSA29785",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/06/Arcadegeddon-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-adps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA29785",
+        "region": "EUR",
+        "updateVersion": "1.21",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA29785",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.21 (9.00+)",
+        "cusa": "CUSA29785",
+        "version": "1.21",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.21 (Fix 5.05-6.72-7.02-7.55)",
+        "cusa": "CUSA29785",
+        "version": "1.21",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "32a66584-2ee8-42dd-891f-b5c5b4dbd9bd",
+    "name": "Archangel",
+    "cusa": "CUSA09220",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Archangel_-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acnlps4-2/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA09220",
+        "region": "EUR",
+        "updateVersion": "1.02"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA09220",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.02",
+        "cusa": "CUSA09220",
+        "version": "1.02",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "676cd495-33ee-4988-8a75-6d70ed33fa09",
+    "name": "Area 51 PS2-PS4 Ported",
+    "cusa": "",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/06/Area-51-PS2-PS4-Ported.jpg",
+    "category": "",
+    "region": "",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "f804f515-17e9-4958-8ea2-e5eaed85e87e",
+    "name": "Ariana and the Elder Codex",
+    "cusa": "CUSA56817",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/06/Ariana-and-the-Elder-Codex-PS4-PKG.jpg",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aatecps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA56817",
+        "region": "EUR",
+        "updateVersion": "1.01"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA56817",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.xx/9.00/11.00/12.00)",
+        "cusa": "CUSA56817",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00/12.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA56817",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "48a4cdfa-7e6a-451f-becf-962f6eb78443",
+    "name": "Arise A Simple Story",
+    "cusa": "CUSA12772",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Arise_-A-simple-story-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aassps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA12772",
+        "region": "EUR"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA12772",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.02",
+        "cusa": "CUSA12772",
+        "version": "1.02",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.02 (Fix 5.05)",
+        "cusa": "CUSA12772",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.03",
+        "cusa": "CUSA12772",
+        "version": "1.03",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.03 (Fix 5.05)",
+        "cusa": "CUSA12772",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "7499bb29-af06-4cf9-8fd7-3b7e5cce558f",
+    "name": "Arizona Sunshine",
+    "cusa": "CUSA07980",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Arizona-Sunshine_-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4as/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA07980",
+        "region": "EUR",
+        "updateVersion": "1.08",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA07980",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA07980",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.08 (5.05+)",
+        "cusa": "CUSA07980",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (5.05+)",
+        "cusa": "CUSA07980",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA07980",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "f4b1dfb7-50b1-4ab0-b205-680f5b9ec79f",
+    "name": "ARK Survivor Edition",
+    "cusa": "CUSA06782",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/ARK_-Ultimate-Survivor-Edition-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-arkuseps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA06782",
+        "region": "EUR",
+        "updateVersion": "2.99"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA06782",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA06782",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v2.99 (5.05+)",
+        "cusa": "CUSA06782",
+        "version": "2.99",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v2.99 (5.05+)",
+        "cusa": "CUSA06782",
+        "version": "2.99",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC (12)",
+        "cusa": "CUSA06782",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC (12)",
+        "cusa": "CUSA06782",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA06782",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "MediaFire",
+        "directUrl": "",
+        "archiveFormat": "rar"
+      }
+    ]
+  },
+  {
+    "id": "d4c7a62a-1d5d-4f9b-951d-7e58effa1fb5",
+    "name": "Armello",
+    "cusa": "CUSA03287",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/10/Armello-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4armello/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03287",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game v1.13 (5.05+)",
+        "cusa": "CUSA03287",
+        "version": "1.13",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "7acd0ae9-fa02-4974-8b7e-ec8bbc592c8a",
+    "name": "Armikrog",
+    "cusa": "CUSA04559",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Armikrog-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-akgps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA04559",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA04559",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "83b7ee79-f5ef-4864-8691-0b76c46cbb2b",
+    "name": "Armored Core VI Fires of Rubicon",
+    "cusa": "CUSA32599",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Armored-Core-VI-Fires-of-Rubicon-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acviforps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA32599",
+        "region": "EUR",
+        "updateVersion": "1.08",
+        "firmware": "9.00+"
+      },
+      {
+        "cusa": "CUSA32598",
+        "updateVersion": "1.01"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA32599",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA32599",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA32598",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.08 (9.00+)",
+        "cusa": "CUSA32599",
+        "version": "1.08",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (9.00+)",
+        "cusa": "CUSA32599",
+        "version": "1.08",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA32599",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.08 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA32599",
+        "version": "1.08",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.02/7.55/9.00)(US)",
+        "cusa": "CUSA32598",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72/7.02/7.55/9.00)(EU)",
+        "cusa": "CUSA32598",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "a373be31-6d81-43ca-b894-a44fb5573d36",
+    "name": "Art of Balance",
+    "cusa": "CUSA01464",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Art-of-Balance-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aobps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA01464",
+        "region": "EUR"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA01464",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "a094f7fe-e795-4e5f-b718-6c0c8a282ae5",
+    "name": "Art of Rally",
+    "cusa": "CUSA27915",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/01/Art-of-Rally-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-atorps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA27915",
+        "region": "EUR",
+        "updateVersion": "1.07"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA27915",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.07 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA27915",
+        "version": "1.07",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "Australia DLC",
+        "cusa": "CUSA27915",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Australia DLC",
+        "cusa": "CUSA27915",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "4d5b7427-46af-4d8d-ab82-4f86f4c95886",
+    "name": "As Dusk Falls",
+    "cusa": "CUSA44527",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/03/As-Dusk-Falls-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-adfps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA44527",
+        "region": "EUR",
+        "updateVersion": "1.02"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA44527",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA44527",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA44527",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05/6.72/7.xx/9.00/11.00)",
+        "cusa": "CUSA44527",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx/9.00/11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "6479dd08-2a69-46dd-9ced-13d4c86aa64b",
+    "name": "Ash of Gods Redemption",
+    "cusa": "CUSA16018",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Ash-of-Gods_-Redemption-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-aogrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA16018",
+        "region": "EUR",
+        "updateVersion": "1.02",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA16018",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (6.72+)",
+        "cusa": "CUSA16018",
+        "version": "1.02",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05)",
+        "cusa": "CUSA16018",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "09847b26-a182-4bb2-8692-48e56a0c740a",
+    "name": "Ashen",
+    "cusa": "CUSA14332",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Ashen-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-asnps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA14332",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA14332",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA14332",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "b6904dbd-5ea1-432f-b530-5e68f6580b0e",
+    "name": "Assassins Creed 3 Remastered",
+    "cusa": "CUSA11711",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2020/09/assassins-creed-iii-remastered-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ac3rps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA11711",
+        "region": "USA",
+        "updateVersion": "1.03"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA11711",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA11711",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.03 (6.72+)",
+        "cusa": "CUSA11711",
+        "version": "1.03",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (6.72+)",
+        "cusa": "CUSA11711",
+        "version": "1.03",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (Fix 5.05)",
+        "cusa": "CUSA11711",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (Fix 5.05)",
+        "cusa": "CUSA11711",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "597d4e6e-65df-4487-a060-58aa2cecbf68",
+    "name": "Assassins Creed Mirage",
+    "cusa": "CUSA33151",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Assassin_s-Creed-Mirage-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acmps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA33151",
+        "region": "EUR",
+        "updateVersion": "1.11"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA33151",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA33151",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.11 (Fix 5.05/6.72/7.02/7.55/9.00)",
+        "cusa": "CUSA33151",
+        "version": "1.11",
+        "size": "",
+        "firmware": "5.05/6.72/7.02/7.55/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC V2",
+        "cusa": "CUSA33151",
+        "version": "2",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "4fc9f476-acf7-439a-9be0-a5452638ab28",
+    "name": "Assassins Creed Odyssey Gold Edition",
+    "cusa": "CUSA09303",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2020/09/Assassins-Creed-Odyssey.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acogeps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA09303",
+        "region": "EUR",
+        "updateVersion": "1.56",
+        "firmware": "5.50"
+      },
+      {
+        "cusa": "CUSA09311",
+        "region": "USA",
+        "updateVersion": "1.56",
+        "firmware": "5.50"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.50)",
+        "cusa": "CUSA09303",
+        "version": "",
+        "size": "",
+        "firmware": "5.50",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.50)",
+        "cusa": "CUSA09303",
+        "version": "",
+        "size": "",
+        "firmware": "5.50",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.50)",
+        "cusa": "CUSA09311",
+        "version": "",
+        "size": "",
+        "firmware": "5.50",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.56 (8.00)",
+        "cusa": "CUSA09303",
+        "version": "1.56",
+        "size": "",
+        "firmware": "8.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.56 (8.00)",
+        "cusa": "CUSA09303",
+        "version": "1.56",
+        "size": "",
+        "firmware": "8.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.56 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA09303",
+        "version": "1.56",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.56 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA09303",
+        "version": "1.56",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.56 (8.00)",
+        "cusa": "CUSA09311",
+        "version": "1.56",
+        "size": "",
+        "firmware": "8.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC (@DUPLEX)",
+        "cusa": "CUSA09303",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Greece DLC",
+        "cusa": "CUSA09311",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "b34af3a8-b992-4597-bdfe-ec85f33e59e7",
+    "name": "Assassins Creed Origins",
+    "cusa": "CUSA05855",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Assassin_s-Creed_-Origins-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acorips4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA05855",
+        "region": "USA",
+        "updateVersion": "1.60",
+        "firmware": "5.05+"
+      },
+      {
+        "cusa": "CUSA05625",
+        "region": "EUR",
+        "updateVersion": "1.44",
+        "firmware": "5.05"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA05855",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA05855",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game [5.05]",
+        "cusa": "CUSA05625",
+        "version": "",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game [5.05]",
+        "cusa": "CUSA05625",
+        "version": "",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.60 (7.50+)",
+        "cusa": "CUSA05855",
+        "version": "1.60",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.60 (7.50+)",
+        "cusa": "CUSA05855",
+        "version": "1.60",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.44 [5.05]",
+        "cusa": "CUSA05625",
+        "version": "1.44",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.44 [5.05]",
+        "cusa": "CUSA05625",
+        "version": "1.44",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC + Language Pack",
+        "cusa": "CUSA05625",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "cb0b71bb-e166-4d56-bab6-27c7e1224d0b",
+    "name": "Assassins Creed Rogue Remastered",
+    "cusa": "CUSA10123",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Assassin_s-Creed-Rogue-Remastered-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-acrrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA10123",
+        "region": "EUR",
+        "updateVersion": "1.01",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA10123",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA10123",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01",
+        "cusa": "CUSA10123",
+        "version": "1.01",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01",
+        "cusa": "CUSA10123",
+        "version": "1.01",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "1f52bc23-36cd-48a3-9a55-5bb5a59eb973",
+    "name": "Assassins Creed Syndicate",
+    "cusa": "CUSA02389",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/Assassins-Creed-Syndicate-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-asncsps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA02389",
+        "region": "USA",
+        "updateVersion": "1.54"
+      },
+      {
+        "cusa": "CUSA02376",
+        "region": "EUR",
+        "updateVersion": "1.52",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA02389",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA02389",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA02376",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA02376",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.54 (5.05+)",
+        "cusa": "CUSA02389",
+        "version": "1.54",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.54 (5.05+)",
+        "cusa": "CUSA02389",
+        "version": "1.54",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.52 (5.05+)",
+        "cusa": "CUSA02376",
+        "version": "1.52",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.52 (5.05+)",
+        "cusa": "CUSA02376",
+        "version": "1.52",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA02389",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA02389",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA02376",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA02376",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "679978c8-8551-4249-8f8a-0e3685b256ad",
+    "name": "Assassins Creed The Ezio Collection",
+    "cusa": "CUSA04893",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/02/Assassins-Creed-The-Ezio-Collection-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-actecps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA04893",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (v1.02) (5.05+)",
+        "cusa": "CUSA04893",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.02) (5.05+)",
+        "cusa": "CUSA04893",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "f428b37e-e7d2-4346-810d-544897a958c8",
+    "name": "Assassins Creed Unity",
+    "cusa": "CUSA00605",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/Assassins-Creed-Unity-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4acu/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00605",
+        "region": "EUR"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (v1.05)",
+        "cusa": "CUSA00605",
+        "version": "1.05",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (v1.05)",
+        "cusa": "CUSA00605",
+        "version": "1.05",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA00605",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA00605",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "3513d1ab-c068-4fc0-81aa-9831b412ecbe",
+    "name": "Assetto Corsa Competizione",
+    "cusa": "CUSA17266",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Assetto-Corsa-Competizione-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-accps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA17266",
+        "region": "EUR",
+        "updateVersion": "1.12"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA17266",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA17266",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.12",
+        "cusa": "CUSA17266",
+        "version": "1.12",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.12",
+        "cusa": "CUSA17266",
+        "version": "1.12",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.12 (Fix 5.05 / 6.72)",
+        "cusa": "CUSA17266",
+        "version": "1.12",
+        "size": "",
+        "firmware": "5.05/6.72",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update 1.12 (Fix 5.05 / 6.72)",
+        "cusa": "CUSA17266",
+        "version": "1.12",
+        "size": "",
+        "firmware": "5.05/6.72",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
   }
 ]
