@@ -866,5 +866,176 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "ae49c507-022e-4043-8704-6eef2b30551f",
+    "name": "1971 Project Helios",
+    "cusa": "CUSA14861",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/1971-Project-Helios-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-19phps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA14861",
+        "region": "EUR",
+        "updateVersion": "1.10",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA14861",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.10 (9.00+)",
+        "cusa": "CUSA14861",
+        "version": "1.10",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.10 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA14861",
+        "version": "1.10",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "17a62c57-5245-4d33-a57e-f0387ea9c64d",
+    "name": "35MM",
+    "cusa": "CUSA26882",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/05/35MM-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-35mmps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA26882",
+        "region": "EUR",
+        "updateVersion": "1.03",
+        "firmware": "7.50+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (7.50+)",
+        "cusa": "CUSA26882",
+        "version": "",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (7.50+)",
+        "cusa": "CUSA26882",
+        "version": "",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.03 (7.50+)",
+        "cusa": "CUSA26882",
+        "version": "1.03",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (Fix 5.05/6.72/7.02)",
+        "cusa": "CUSA26882",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05/6.72/7.02",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "c9cc06d9-cee1-4d3b-99dd-aafc823f192e",
+    "name": "Assassins Creed 4 Black Flag Freedom Cry",
+    "cusa": "CUSA00416",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/10/Assassins-Creed-4-Black-Flag-Freedom-Cry-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ac4bffc/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00416",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA00416",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA00416",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
   }
 ]
