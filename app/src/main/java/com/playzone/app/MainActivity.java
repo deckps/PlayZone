@@ -223,6 +223,83 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    private interface BrowserDownloadAction {
+        void handle(WebView source, android.view.Window window, String url, String agent,
+                    String disposition, String mime, long length);
+    }
+
+    private boolean openBrowserChild(android.os.Message resultMsg, BrowserDownloadAction action,
+                                     android.app.Dialog[] activeChild) {
+        if (isFinishing() || activeChild[0] != null || resultMsg == null
+                || !(resultMsg.obj instanceof WebView.WebViewTransport)) return false;
+        final android.app.Dialog childDialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
+        final WebView child = new WebView(this);
+        child.getSettings().setJavaScriptEnabled(true);
+        child.getSettings().setDomStorageEnabled(true);
+        child.getSettings().setUseWideViewPort(true);
+        child.getSettings().setLoadWithOverviewMode(true);
+        child.getSettings().setAllowFileAccess(false);
+        child.getSettings().setAllowContentAccess(false);
+        child.getSettings().setMixedContentMode(android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        child.getSettings().setSupportMultipleWindows(true);
+        child.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
+        if (android.os.Build.VERSION.SDK_INT >= 26) child.getSettings().setSafeBrowsingEnabled(true);
+
+        android.widget.LinearLayout panel = new android.widget.LinearLayout(this);
+        panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+        panel.setPadding(browserDp(10),browserDp(8),browserDp(10),browserDp(8));
+        panel.setBackgroundColor(Color.parseColor("#090909"));
+        android.widget.TextView label = new android.widget.TextView(this);
+        label.setText("Nova janela"); label.setTextColor(Color.WHITE); label.setTextSize(16);
+        label.setSingleLine(true); label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        panel.addView(label);
+        android.widget.Button close = new android.widget.Button(this);
+        styleBrowserButton(close,"×  Fechar janela e voltar",false);
+        panel.addView(close,new android.widget.LinearLayout.LayoutParams(-1,browserDp(48)));
+        panel.addView(child,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+
+        child.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest req) {
+                return req.isForMainFrame() && !"https".equalsIgnoreCase(req.getUrl().getScheme());
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v,String url) {
+                return !"https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme());
+            }
+            @Override public void onPageCommitVisible(WebView v,String url) {
+                String host = android.net.Uri.parse(url).getHost();
+                label.setText(host == null ? "Nova janela" : "Nova janela · " + host);
+            }
+            @Override public void onReceivedError(WebView v,android.webkit.WebResourceRequest req,android.webkit.WebResourceError error) {
+                super.onReceivedError(v,req,error);
+                if (req.isForMainFrame()) label.setText("Falha ao carregar a nova janela");
+            }
+        });
+        child.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onCreateWindow(WebView v,boolean isDialog,boolean gesture,android.os.Message msg) {
+                return false;
+            }
+            @Override public void onCloseWindow(WebView v) { childDialog.dismiss(); }
+        });
+        child.setDownloadListener((url,agent,disposition,mime,length) ->
+            action.handle(child,childDialog.getWindow(),url,agent,disposition,mime,length));
+        close.setOnClickListener(v -> childDialog.dismiss());
+        childDialog.setContentView(panel);
+        childDialog.setOnDismissListener(v -> {
+            activeChild[0]=null;
+            child.stopLoading();
+            child.setDownloadListener(null);
+            panel.removeView(child);
+            child.destroy();
+        });
+        activeChild[0]=childDialog;
+        childDialog.show();
+        childDialog.getWindow().setLayout(-1,-1);
+        WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+        transport.setWebView(child);
+        resultMsg.sendToTarget();
+        return true;
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
                 final boolean navigationOnly = "https".equalsIgnoreCase(uri.getScheme()) && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost()));
                 final android.widget.TextView domain = new android.widget.TextView(this);
@@ -243,15 +320,10 @@ public class MainActivity extends Activity {
                 browser.getSettings().setMixedContentMode(android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW);
                 if (android.os.Build.VERSION.SDK_INT >= 26) browser.getSettings().setSafeBrowsingEnabled(true);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
-                // In the navigation-only test, user-selected target=_blank links stay in this WebView.
-                // Automatic JavaScript popups remain disabled.
-                browser.getSettings().setSupportMultipleWindows(!navigationOnly);
+                // Separate user-initiated windows from the main page.
+                browser.getSettings().setSupportMultipleWindows(true);
                 browser.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
-                browser.setWebChromeClient(new WebChromeClient() {
-                    @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
-                        return false;
-                    }
-                });
+                final android.app.Dialog[] activeChild = {null};
                 browser.setWebViewClient(new WebViewClient() {
                     private void updatePresentation(WebView view, String url) {
                         if (url == null || !url.equals(view.getUrl())) return;
@@ -349,9 +421,9 @@ public class MainActivity extends Activity {
                 toolbar.setElevation(browserDp(12));
                 browser.setElevation(0);
                 android.widget.TextView hint = new android.widget.TextView(this); hint.setText(navigationOnly ? "Teste experimental: confirme o envio de um PKG autorizado ao PS4. A hospedagem pode recusar o acesso." : "Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
-                browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
+                BrowserDownloadAction downloadAction = (source,window,url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     // Use the actual page shown in the browser, without forging origin or session headers.
-                    android.net.Uri sharePage = navigationOnly ? android.net.Uri.parse(browser.getUrl() == null ? "" : browser.getUrl()) : uri;
+                    android.net.Uri sharePage = navigationOnly ? android.net.Uri.parse(source.getUrl() == null ? "" : source.getUrl()) : uri;
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
                     boolean approvedShare = "https".equalsIgnoreCase(sharePage.getScheme()) && "mocha.my".equalsIgnoreCase(sharePage.getHost()) && sharePage.getUserInfo()==null && sharePage.getPort()==-1 && sharePage.getPath()!=null && sharePage.getPath().matches("/share/[A-Za-z0-9_-]+/?");
@@ -398,7 +470,7 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: " + server + ". A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,newDelivery ? server : null,()->{
+                    showDownloadConfirmation(window,navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: " + server + ". A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,newDelivery ? server : null,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
@@ -446,16 +518,26 @@ public class MainActivity extends Activity {
                                     } else {
                                         throw new Exception("Reconecte o PS4 primeiro.");
                                     }
-                                    runOnUiThread(() -> decksNotice(dialog.getWindow(),"Comando aceito","Confira as notificações e o progresso no PS4.",false));
+                                    runOnUiThread(() -> decksNotice(window,"Comando aceito","Confira as notificações e o progresso no PS4.",false));
                                 } catch (Exception e) {
                                     final String failure = "Etapa: " + stage + "\nPorta: " + connectedPort + "\nErro: " + String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+", "[URL omitida]") + "\nServidor do arquivo: " + server;
-                                    runOnUiThread(() -> decksNotice(dialog.getWindow(),"Falha ao enviar ao PS4",failure,true));
+                                    runOnUiThread(() -> decksNotice(window,"Falha ao enviar ao PS4",failure,true));
                                 }
                             }).start();
                     });
-                }));
+                });
+                browser.setDownloadListener((url,agent,disposition,mime,length) ->
+                    downloadAction.handle(browser,dialog.getWindow(),url,agent,disposition,mime,length));
+                browser.setWebChromeClient(new WebChromeClient() {
+                    @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
+                        return isUserGesture && openBrowserChild(resultMsg,downloadAction,activeChild);
+                    }
+                });
                 dialog.setContentView(layout);
-                dialog.setOnDismissListener(v -> { browser.stopLoading(); browser.destroy(); });
+                dialog.setOnDismissListener(v -> {
+                    if (activeChild[0] != null) activeChild[0].dismiss();
+                    browser.stopLoading(); browser.destroy();
+                });
                 dialog.show();
                 dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#090909")));
                 dialog.getWindow().setLayout(-1,-1);
