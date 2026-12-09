@@ -7,11 +7,11 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.playzone.app"
+        applicationId "com.playzone.browserlab"
         minSdk 23
         targetSdk 34
         versionCode 1
-        versionName "0.1"
+        versionName "1.0-lab"
     }
 
     compileOptions {
