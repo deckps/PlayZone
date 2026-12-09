@@ -301,7 +301,28 @@ public class MainActivity extends Activity {
     }
 
     private void openHostingBrowser(android.net.Uri uri) {
-                final boolean navigationOnly = "https".equalsIgnoreCase(uri.getScheme()) && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost()));
+        openHostingBrowser(uri, false);
+    }
+
+    // Only normal, user-entered HTTPS pages on the explicitly supported services.
+    private android.net.Uri hostingTestPage(String raw) {
+        try {
+            java.net.URI page = new java.net.URI(raw == null ? "" : raw.trim());
+            String host = page.getHost();
+            if (!"https".equalsIgnoreCase(page.getScheme()) || host == null
+                    || page.getUserInfo() != null || page.getPort() != -1 || page.getFragment() != null) return null;
+            host = host.toLowerCase(java.util.Locale.ROOT);
+            String path = page.getPath();
+            boolean mocha = ("mocha.my".equals(host)) && path != null && path.matches("/share/[A-Za-z0-9_-]+/?");
+            boolean akira = ("akirabox.to".equals(host) || "www.akirabox.to".equals(host))
+                    && path != null && path.length() > 1 && !path.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
+            boolean origin = "superpsx.com".equals(host) || "www.superpsx.com".equals(host);
+            return mocha || akira || origin ? android.net.Uri.parse(page.toASCIIString()) : null;
+        } catch (Exception e) { return null; }
+    }
+
+    private void openHostingBrowser(android.net.Uri uri, boolean explicitHostingTest) {
+                final boolean navigationOnly = explicitHostingTest || ("https".equalsIgnoreCase(uri.getScheme()) && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost())));
                 final android.widget.TextView domain = new android.widget.TextView(this);
                 WebView browser = new WebView(this);
                 final java.util.Map<String, Boolean> wideModes = new java.util.HashMap<>();
@@ -1068,6 +1089,19 @@ public class MainActivity extends Activity {
             }).start();
         }
         @JavascriptInterface public void testMochaNavigation() { runOnUiThread(() -> openHostingBrowser(android.net.Uri.parse("https://superpsx.com/"))); }
+        @JavascriptInterface public void testHostingNavigation(String raw) {
+            runOnUiThread(() -> {
+                android.net.Uri page = hostingTestPage(raw);
+                if (page == null) {
+                    new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Endereço não aceito")
+                        .setMessage("Cole uma página HTTPS de compartilhamento da Mocha, do AkiraBox ou uma página de origem suportada. Não cole o endereço de um PKG.")
+                        .setPositiveButton("OK",null).show();
+                    return;
+                }
+                openHostingBrowser(page, true);
+            });
+        }
         @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
         @JavascriptInterface public void resolveToolAccent(String raw,int request) {
             if(raw==null||raw.length()>1024)return;
