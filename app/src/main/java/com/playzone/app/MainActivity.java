@@ -177,13 +177,17 @@ public class MainActivity extends Activity {
     }
 
     private void openHostingBrowser(android.net.Uri uri) {
+                final boolean navigationOnly = "https".equalsIgnoreCase(uri.getScheme()) && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost()));
+                final android.widget.TextView domain = new android.widget.TextView(this);
                 WebView browser = new WebView(this);
                 browser.getSettings().setJavaScriptEnabled(true);
                 browser.getSettings().setDomStorageEnabled(true);
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
-                browser.getSettings().setSupportMultipleWindows(true);
+                // In the navigation-only test, user-selected target=_blank links stay in this WebView.
+                // Automatic JavaScript popups remain disabled.
+                browser.getSettings().setSupportMultipleWindows(!navigationOnly);
                 browser.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
                 browser.setWebChromeClient(new WebChromeClient() {
                     @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
@@ -191,6 +195,13 @@ public class MainActivity extends Activity {
                     }
                 });
                 browser.setWebViewClient(new WebViewClient() {
+                    @Override public void onPageFinished(WebView view, String url) {
+                        super.onPageFinished(view, url);
+                        if (navigationOnly) {
+                            String currentHost = android.net.Uri.parse(url).getHost();
+                            domain.setText(currentHost == null ? "Navegação" : "🔒  " + currentHost);
+                        }
+                    }
                     @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
                             if (isAdvertisingHost(request.getUrl().toString()))
                                 return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
@@ -221,7 +232,6 @@ public class MainActivity extends Activity {
                 connection.setPadding(browserDp(10),browserDp(8),browserDp(10),browserDp(8));
                 connection.setBackground(browserShape("#191919","#121212","#2b2b2b",12));
                 header.addView(connection); layout.addView(header);
-                android.widget.TextView domain = new android.widget.TextView(this);
                 domain.setText("🔒  " + uri.getHost()); domain.setTextColor(Color.WHITE); domain.setTextSize(14);
                 domain.setSingleLine(true); domain.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 domain.setPadding(browserDp(14),browserDp(9),browserDp(14),browserDp(9));
@@ -248,8 +258,14 @@ public class MainActivity extends Activity {
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                 toolbar.setElevation(browserDp(12));
                 browser.setElevation(0);
-                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
+                android.widget.TextView hint = new android.widget.TextView(this); hint.setText(navigationOnly ? "Teste de navegação: não baixa arquivos nem envia ao PS4." : "Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
+                    if (navigationOnly) {
+                        new android.app.AlertDialog.Builder(this).setTitle("Navegação concluída")
+                            .setMessage("O navegador identificou uma solicitação de download. Nenhum arquivo foi baixado ou enviado ao PS4 neste teste.")
+                            .setPositiveButton("OK", null).show();
+                        return;
+                    }
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
                     boolean approvedShare = "https".equalsIgnoreCase(uri.getScheme()) && "mocha.my".equalsIgnoreCase(uri.getHost()) && uri.getPath()!=null && uri.getPath().matches("/share/[A-Za-z0-9_-]+/?");
@@ -831,6 +847,7 @@ public class MainActivity extends Activity {
                 }
             }).start();
         }
+        @JavascriptInterface public void testMochaNavigation() { runOnUiThread(() -> openHostingBrowser(android.net.Uri.parse("https://superpsx.com/"))); }
         @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
         @JavascriptInterface public void resolveToolAccent(String raw,int request) {
             if(raw==null||raw.length()>1024)return;
