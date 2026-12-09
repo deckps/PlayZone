@@ -2,7 +2,7 @@ name: Build Decks APK
 
 on:
   push:
-    branches: [decks-v2]
+    branches: [mocha-navigation-test]
     paths:
       - 'app/**'
       - '*.gradle*'
@@ -77,9 +77,3 @@ jobs:
           path: Decks.apk
           if-no-files-found: error
 
-      - name: Publish direct APK download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="decks-test-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" Decks.apk --target "$GITHUB_SHA" --title "Decks - Build ${GITHUB_RUN_NUMBER}" --notes "APK Android assinado." --prerelease --latest=false
