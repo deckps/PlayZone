@@ -1371,12 +1371,58 @@ loadMeta();
 (function(){
 const anchor=$('bulkJson');if(!anchor)return;
 const panel=document.createElement('div');
-panel.innerHTML='<h3>Importar metadados externos</h3><p>Aceita JSON FPKGi (DATA) ou publicações WordPress. Importa metadados, sem links de download.</p><label>Arquivo JSON de metadados</label><input id="dkExternalMetadata" type="file" accept=".json,application/json"><button type="button" class="secondary" id="dkConvertMetadata">Converter e verificar JSON</button>';
+panel.innerHTML='<h3>Importar metadados externos</h3><p>Aceita JSON FPKGi (DATA), OptiStore (records) ou publicações WordPress. Importa metadados, sem links de download.</p><label>Arquivo JSON de metadados</label><input id="dkExternalMetadata" type="file" accept=".json,application/json"><button type="button" class="secondary" id="dkConvertMetadata">Converter e verificar JSON</button>';
 anchor.before(panel);
+const batches=document.createElement('div');batches.hidden=true;
+batches.innerHTML='<p id="dkRecordsCount"></p><label for="dkRecordsBatch">Lote de até 100 títulos</label><select id="dkRecordsBatch"></select><button type="button" class="secondary" id="dkRecordsReview">Revisar lote selecionado</button>';
+panel.append(batches);
+let recordRows=[];
+function metadataRows(records){
+ const rows=[];
+ for(const g of records){
+  if(!g||typeof g.name!=='string'||!g.name.trim())continue;
+  const name=g.name.trim().replace(/\s+PS4$/i,'').slice(0,240);if(!name)continue;
+  const editions=new Map();
+  for(const p of Array.isArray(g.release_links)?g.release_links:[]){
+   if(!p||typeof p!=='object')continue;
+   const cusa=dkFileCusa(p.title_id);if(!cusa)continue;
+   if(!editions.has(cusa))editions.set(cusa,{regions:new Set(),firmwares:new Set(),versions:new Set()});
+   const e=editions.get(cusa),region=String(p.region||'').trim().slice(0,60);
+   if(region)e.regions.add(region);
+   if(p.kind==='base'&&p.firmware)e.firmwares.add(String(p.firmware).slice(0,100));
+   if(p.kind==='update'&&p.version)e.versions.add(String(p.version).slice(0,100));
+  }
+  const one=set=>set.size===1?[...set][0]:'';
+  const ed=[...editions].map(([cusa,e])=>({cusa,region:one(e.regions),firmware:one(e.firmwares),updateVersion:one(e.versions)}));
+  let cover='';try{const u=new URL(g.cover_image);if(u.protocol==='https:'&&!u.username&&!u.password)cover=u.href}catch(e){}
+  rows.push({name,cover,cusa:ed[0]?.cusa||'',region:ed[0]?.region||'',editions:ed});
+ }
+ return rows;
+}
+function reviewRecordBatch(){
+ if(!sha)return status('Carregue o catálogo primeiro.');
+ if(!recordRows.length)return status('Selecione um JSON de metadados.');
+ const i=Number($('dkRecordsBatch').value)||0;
+ if($('bulkResults').children.length&&$('bulkAdd').disabled===false&&!confirm('Substituir a revisão atual pelo lote selecionado?'))return;
+ anchor.value=JSON.stringify(recordRows.slice(i*100,i*100+100),null,2);
+ anchor.dispatchEvent(new Event('input'));$('bulkPreview').click();
+}
+$('dkRecordsReview').onclick=reviewRecordBatch;
+$('dkExternalMetadata').addEventListener('change',()=>{recordRows=[];batches.hidden=true;});
 $('dkConvertMetadata').onclick=async()=>{try{
 const f=$('dkExternalMetadata').files[0];if(!f)throw Error('Selecione um arquivo JSON.');
 if(f.size>10485760)throw Error('Arquivo muito grande.');
-const raw=JSON.parse(await f.text());if(raw&&raw.DATA&&typeof raw.DATA==='object'&&!Array.isArray(raw.DATA)){
+const raw=JSON.parse(await f.text());recordRows=[];batches.hidden=true;
+if(raw&&Array.isArray(raw.records)){
+ if(raw.records.length>20000)throw Error('Limite de 20.000 títulos.');
+ recordRows=metadataRows(raw.records);
+ if(!recordRows.length)throw Error('Nenhum título válido encontrado.');
+ const select=$('dkRecordsBatch');select.replaceChildren();
+ for(let i=0;i<Math.ceil(recordRows.length/100);i++){const o=document.createElement('option');o.value=String(i);o.textContent='Lote '+(i+1)+' • '+(i*100+1)+'–'+Math.min((i+1)*100,recordRows.length);select.append(o);}
+ $('dkRecordsCount').textContent=recordRows.length+' títulos • '+select.options.length+' lotes. Firmware e versões informados pela fonte, não verificados. Os links de download não serão importados.';
+ batches.hidden=false;reviewRecordBatch();return;
+}
+if(raw&&raw.DATA&&typeof raw.DATA==='object'&&!Array.isArray(raw.DATA)){
 const seen=new Set(),rows=[];
 for(const p of Object.values(raw.DATA)){if(!p||typeof p.name!=='string'||!p.name.trim())continue;const cusa=String(p.title_id||'').toUpperCase();if(!/^CUSA\d{5}$/.test(cusa)||seen.has(cusa))continue;seen.add(cusa);const region=String(p.region||'').slice(0,60);const bytes=Number(p.size);const size=Number.isFinite(bytes)&&bytes>0?(bytes/1073741824).toFixed(2)+' GiB':'';rows.push({name:p.name.trim().slice(0,240),cusa,region,size,version:String(p.version||'').slice(0,30),editions:[{cusa,region,size}]});}
 if(!rows.length)throw Error('Nenhum registro FPKGi válido.');
