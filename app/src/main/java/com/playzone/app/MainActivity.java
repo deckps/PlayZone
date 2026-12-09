@@ -258,19 +258,15 @@ public class MainActivity extends Activity {
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                 toolbar.setElevation(browserDp(12));
                 browser.setElevation(0);
-                android.widget.TextView hint = new android.widget.TextView(this); hint.setText(navigationOnly ? "Teste de navegação: não baixa arquivos nem envia ao PS4." : "Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
+                android.widget.TextView hint = new android.widget.TextView(this); hint.setText(navigationOnly ? "Teste experimental: confirme o envio de um PKG autorizado ao PS4. A hospedagem pode recusar o acesso." : "Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
-                    if (navigationOnly) {
-                        new android.app.AlertDialog.Builder(this).setTitle("Navegação concluída")
-                            .setMessage("O navegador identificou uma solicitação de download. Nenhum arquivo foi baixado ou enviado ao PS4 neste teste.")
-                            .setPositiveButton("OK", null).show();
-                        return;
-                    }
+                    // Use the actual page shown in the browser, without forging origin or session headers.
+                    android.net.Uri sharePage = navigationOnly ? android.net.Uri.parse(browser.getUrl() == null ? "" : browser.getUrl()) : uri;
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
-                    boolean approvedShare = "https".equalsIgnoreCase(uri.getScheme()) && "mocha.my".equalsIgnoreCase(uri.getHost()) && uri.getPath()!=null && uri.getPath().matches("/share/[A-Za-z0-9_-]+/?");
+                    boolean approvedShare = "https".equalsIgnoreCase(sharePage.getScheme()) && "mocha.my".equalsIgnoreCase(sharePage.getHost()) && sharePage.getUserInfo()==null && sharePage.getPort()==-1 && sharePage.getPath()!=null && sharePage.getPath().matches("/share/[A-Za-z0-9_-]+/?");
                     String fileName = android.webkit.URLUtil.guessFileName(url, disposition, mime);
-                    String diagnostics = "\n\nDiagnóstico:\nDomínio do compartilhamento: " + String.valueOf(uri.getHost()) + "\nDomínio do download: " + String.valueOf(server) + "\nProtocolo: " + String.valueOf(download.getScheme()) + "\nArquivo: " + fileName + "\nTamanho (bytes): " + length;
+                    String diagnostics = "\n\nDiagnóstico:\nDomínio do compartilhamento: " + String.valueOf(sharePage.getHost()) + "\nDomínio do download: " + String.valueOf(server) + "\nProtocolo: " + String.valueOf(download.getScheme()) + "\nArquivo: " + fileName + "\nTamanho (bytes): " + length;
                     boolean ownTestShare = "https".equalsIgnoreCase(uri.getScheme())
                         && ("vikingfile.com".equalsIgnoreCase(uri.getHost()) || "vik1ngf1le.online".equalsIgnoreCase(uri.getHost()))
                         && "/f/fUtG2I3SKg".equals(uri.getPath())
@@ -285,7 +281,13 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    showDownloadConfirmation(dialog.getWindow(),fileName,length,()->{
+                    if (navigationOnly && (!fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg") || download.getUserInfo()!=null || download.getPort()!=-1 || !validIp(consoleIp) || connectedPort==0)) {
+                        new android.app.AlertDialog.Builder(this).setTitle("Envio experimental")
+                            .setMessage("Conecte o PS4 e selecione um PKG autorizado com endereço HTTPS válido.")
+                            .setPositiveButton("OK",null).show();
+                        return;
+                    }
+                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." : fileName,length,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
