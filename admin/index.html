@@ -279,7 +279,7 @@ function openCusaEditor(g,row,edit){
  panel._save=save.onclick;panel._gameId=g.id;panel.append(title,hint,rows,add,error,save,cancel);row.append(panel);for(const e of g.editions.length?g.editions:[{}])append(e);panel.scrollIntoView({block:'nearest'});
 }
 let dkHideReviewed=true;
-function renderReview(){$('bulkAuthorized').checked=false;const root=$('bulkResults');root.replaceChildren();root.append(node('h3','Revisar jogos'),node('p','Marque os jogos desejados. Dados e arquivos já cadastrados não serão substituídos.'));
+function renderReview(){$('bulkAuthorized').checked=false;const root=$('bulkResults');root.replaceChildren();root.append(node('h3','Revisar jogos'),node('p','Os jogos elegíveis já estão selecionados. Desmarque os que não deseja adicionar. Dados cadastrados não serão substituídos.'));
 const bar=node('div'),all=node('button','Selecionar todos'),none=node('button','Desmarcar todos'),summary=node('p');bar.style.cssText='display:flex;gap:8px';for(const b of [all,none]){b.type='button';b.className='secondary';bar.append(b)}root.append(bar,summary);
 const localFilter=node('label'),hide=node('input');hide.type='checkbox';hide.style.width='auto';hide.checked=dkHideReviewed;localFilter.append(hide,document.createTextNode(' Ocultar já cadastrados'));root.append(localFilter);hide.onchange=()=>{dkHideReviewed=hide.checked;for(const x of pending){if(x.row)x.row.hidden=dkHideReviewed&&x.kind==='duplicate'}};
 function update(){const count=pending.filter(x=>x.selected).length;summary.textContent=count+' selecionados • '+pending.filter(x=>x.kind==='new').length+' novos • '+pending.filter(x=>x.kind==='merge').length+' com edições ou arquivos novos • '+pending.filter(x=>x.kind==='duplicate').length+' já cadastrados • '+pending.filter(x=>x.kind==='blocked').length+' para revisão';$('bulkAdd').disabled=!count;$('bulkAdd').textContent='Adicionar selecionados ('+count+')';const quick=$('dkQuickAdd');if(quick){quick.disabled=!count;quick.textContent='Adicionar selecionados ('+count+')';const a=$('dkQuickAuth');if(a)a.checked=$('bulkAuthorized').checked;}}
@@ -296,7 +296,7 @@ for(const [i,g] of data.entries()){if(!g||typeof g.name!=='string'||!g.name.trim
 const item={id:crypto.randomUUID(),name,cusa:ed[0]?.cusa||'',cover,category:String(g.category||''),region:ed[0]?.region||'',description:String(g.description||''),size:String(g.size||''),version:String(g.version||''),platform:'PS4',sourcePage:dkSourcePage(g.sourcePage),originMain:dkSourcePage(g.originMain),dubPtBr:typeof g.dubPtBr==='boolean'?g.dubPtBr:null,subPtBr:typeof g.subPtBr==='boolean'?g.subPtBr:null,editions:ed,base:packages(g,'base'),updates:packages(g,'updates'),dlcs:packages(g,'dlcs')};
 // Primary region and language remain in the original game fields.
 const key=norm(name),prev=grouped.get(key);if(prev){if(keys.some(k=>prev[k].length||item[k].length)){conflicts.add(key);continue}for(const e of ed){const old=prev.editions.find(x=>x.cusa===e.cusa);if(!old)prev.editions.push(e);else if(old.region!==e.region)old.region=''}if(!prev.sourcePage&&item.sourcePage)prev.sourcePage=item.sourcePage;if(!prev.cusa&&prev.editions.length){prev.cusa=prev.editions[0].cusa;prev.region=prev.editions[0].region}continue}grouped.set(key,item)}
-const rows=[...grouped.values()];for(const g of rows){const saved=manualEdits.get(norm(g.name));if(saved&&(!keys.some(k=>g[k].length)||manualPackages.has(norm(g.name)))){g.editions=saved.map(e=>({...e}));g.cusa=g.editions[0]?.cusa||'';g.region=g.editions[0]?.region||'';const files=manualPackages.get(norm(g.name));if(files)for(const k of keys)g[k]=JSON.parse(JSON.stringify(files[k]));}}reviewConflicts=conflicts;pending=reviewStates(rows,conflicts);
+const rows=[...grouped.values()];for(const g of rows){const saved=manualEdits.get(norm(g.name));if(saved&&(!keys.some(k=>g[k].length)||manualPackages.has(norm(g.name)))){g.editions=saved.map(e=>({...e}));g.cusa=g.editions[0]?.cusa||'';g.region=g.editions[0]?.region||'';const files=manualPackages.get(norm(g.name));if(files)for(const k of keys)g[k]=JSON.parse(JSON.stringify(files[k]));}}reviewConflicts=conflicts;pending=reviewStates(rows,conflicts);for(const x of pending)x.selected=['new','merge'].includes(x.kind);
 snapshot=sha+'\n'+JSON.stringify(games);renderReview();status('Revise '+pending.length+' registros antes de adicionar.');
 }catch(e){clear();status(e.message)}};
 function dkApplyReviewed(id=null){
@@ -1714,7 +1714,7 @@ function drawFeatured(){
 }
 search.oninput=drawFeatured;
 const oldShow=showTab;
-const names={home:'Painel',games:'Catálogo',new:'Cadastrar',availability:'Disponibilidade',packages:'Arquivos',import:'Importação',logo:'Capas e logo',visual:'Fundo e cores',dynamic:'Temas dinâmicos',featured:'Em destaque',publish:'Publicar',settings:'Configurações',links:'Links oficiais',tools:'Homebrews e aplicativos',toolEditor:'Editar aplicativos'};
+const names={home:'Painel',games:'Catálogo',new:'Cadastrar',availability:'Disponibilidade',deleteGames:'Excluir jogos',packages:'Arquivos',import:'Importação',logo:'Capas e logo',visual:'Fundo e cores',dynamic:'Temas dinâmicos',featured:'Em destaque',publish:'Publicar',settings:'Configurações',links:'Links oficiais',tools:'Homebrews e aplicativos',toolEditor:'Editar aplicativos'};
 let selected='home';
 function enforce(tab){
  const connected=!!sha&&login.hidden;
@@ -1722,7 +1722,7 @@ function enforce(tab){
  login.hidden=connected;
  if(!connected)return;
  selected=tab;const title=$('dkPageName');if(title)title.textContent=names[tab]||'Painel';
- const back=$('adminBack');if(back){back.hidden=tab==='home';back.textContent=tab==='home'||!['logo','visual','dynamic','captures','new','availability','links'].includes(tab)?'‹ Painel':'‹ Voltar'}
+ const back=$('adminBack');if(back){back.hidden=tab==='home';back.textContent=tab==='home'||!['logo','visual','dynamic','captures','new','availability','deleteGames','links'].includes(tab)?'‹ Painel':'‹ Voltar'}
  if(tab==='featured'){search.value='';drawFeatured()}
 }
 showTab=function(tab){
@@ -1732,7 +1732,7 @@ showTab=function(tab){
  enforce(tab);window.scrollTo(0,0);
 };
 const priorLoad=$('load').onclick;$('load').onclick=async function(){await priorLoad.apply(this,arguments);if(sha&&login.hidden)enforce('home')};
-const parentPage=tab=>['logo','visual','dynamic','captures'].includes(tab)?'personalHub':['new','availability'].includes(tab)?'games':tab==='links'?'settings':'home';
+const parentPage=tab=>['logo','visual','dynamic','captures'].includes(tab)?'personalHub':['new','availability','deleteGames'].includes(tab)?'games':tab==='links'?'settings':'home';
 const back=$('adminBack');if(back)back.onclick=()=>showTab(parentPage(selected));
 window.dkAdminBack=function(){if(!sha||!login.hidden||selected==='home')return false;showTab(parentPage(selected));return true};
 const hub=mk('section');hub.className='page';hub.dataset.page='personalHub';hub.hidden=true;
@@ -1741,7 +1741,39 @@ const hubOptions=[['logo','Capas e logo'],['visual','Fundo e cores'],['dynamic',
 for(const [key,title] of hubOptions)hub.append(button(title,()=>showTab(key)));
 hub.append(button('Capturas',()=>showTab('captures')));main.append(hub);names.personalHub='Personalização';
 const catalogTools=mk('div');catalogTools.className='dk-simple-tools';
-catalogTools.append(button('Cadastrar jogo manualmente',()=>showTab('new')),button('Disponibilidade dos jogos',()=>showTab('availability')));
+catalogTools.append(button('Cadastrar jogo manualmente',()=>showTab('new')),button('Disponibilidade dos jogos',()=>showTab('availability')),button('Excluir jogos',()=>showTab('deleteGames')));
+const deletePage=mk('section');deletePage.className='page';deletePage.dataset.page='deleteGames';deletePage.hidden=true;
+const deleteQuery=mk('input');deleteQuery.type='search';deleteQuery.placeholder='Pesquisar pelo nome do jogo';deleteQuery.autocomplete='off';
+const deleteCount=mk('p'),deleteList=mk('div');
+deleteList.style.cssText='max-height:55vh;overflow:auto;overscroll-behavior:contain';
+const deleteNorm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function drawDeleteGames(){
+ const query=deleteNorm(deleteQuery.value);
+ const found=games.filter(g=>dkContentType(g)==='games'&&deleteNorm(g.name||g.title).includes(query)).sort((a,b)=>String(a.name||a.title).localeCompare(String(b.name||b.title),'pt-BR',{sensitivity:'base'}));
+ deleteList.replaceChildren();
+ deleteCount.textContent=found.length+' jogo(s) encontrado(s)';
+ if(!query){deleteCount.textContent='Digite o nome do jogo para pesquisar.';return;}
+ for(const g of found.slice(0,100)){
+  const row=mk('div');row.style.cssText='display:flex;align-items:center;gap:10px;border-bottom:1px solid #34343b;padding:10px 0';
+  const label=mk('span',(g.name||g.title||'Sem título')+(g.catalogHidden===true?' • Oculto':''));label.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';
+  const remove=button('Excluir',()=>{
+   if(busy||!sha||!games.includes(g))return;
+   if(!confirm('Excluir '+(g.name||g.title)+' e seus dados do catálogo? A alteração só será publicada manualmente.'))return;
+   const prior=games;games=games.filter(x=>x!==g);
+   if(!dkSaveCatalogDraft()){games=prior;status('Não foi possível salvar a exclusão. O jogo foi preservado.');return;}
+   filter();drawDeleteGames();document.dispatchEvent(new Event('dkImportDraftChanged'));
+   status('Jogo excluído do rascunho. Publique quando terminar.');
+  });
+  remove.className='secondary';remove.style.cssText='width:auto;flex:none;margin:0;padding:8px 12px;color:#fca5a5';
+  remove.setAttribute('aria-label','Excluir '+(g.name||g.title||'jogo'));row.append(label,remove);deleteList.append(row);
+ }
+ if(found.length>100)deleteList.append(mk('p','Refine a pesquisa para localizar outros resultados.'));
+}
+deleteQuery.oninput=drawDeleteGames;
+deletePage.append(mk('h2','Excluir jogos'),mk('p','Pesquise pelo nome e confirme a exclusão. Publique para atualizar o Deck’s.'),deleteQuery,deleteCount,deleteList);
+main.append(deletePage);
+const previousDeleteShow=showTab;
+showTab=function(tab){previousDeleteShow.apply(this,arguments);if(tab==='deleteGames'){deleteQuery.value='';drawDeleteGames();}};
 const gamePage=pageFor('games');if(gamePage)gamePage.querySelector('h2')?.after(catalogTools);
 const menus=[['games','Catálogo','Jogos, CUSAs e idiomas'],['import','Importação','Importar catálogo JSON'],['packages','Arquivos','Game Base, updates e DLCs'],['personalHub','Personalização','Capas, logos, fundos e temas'],['featured','Em destaque','Escolher os jogos em destaque'],['publish','Publicar','Atualizar o Decks'],['settings','Configurações','Tokens, ferramentas e links']];
 const previousTiles=[...tiles.querySelectorAll('button')];const browser=previousTiles.find(b=>b.textContent.includes('Navegador'));tiles.replaceChildren();
