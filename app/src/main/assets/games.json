@@ -2988,5 +2988,208 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "45b1a299-77bb-4d49-bf6b-dbd1f7078268",
+    "name": "13 Sentinels Aegis Rim",
+    "cusa": "CUSA19610",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/13-Sentinels_-Aegis-Rim-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA19610",
+        "region": "USA",
+        "size": "",
+        "updateVersion": "1.02",
+        "firmware": "7.50+"
+      },
+      {
+        "cusa": "CUSA19620",
+        "region": "EUR",
+        "size": "",
+        "updateVersion": "1.01",
+        "firmware": "7.02+"
+      },
+      {
+        "cusa": "CUSA10602",
+        "region": "JPN",
+        "size": "",
+        "updateVersion": "",
+        "firmware": ""
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (7.50+)",
+        "cusa": "CUSA19610",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/YO7NOgsmdGdkC2ld8vfBOFCoOy_dqNBd",
+        "archiveFormat": "pkg",
+        "version": "",
+        "size": "",
+        "firmware": "7.50+"
+      },
+      {
+        "name": "Game (7.50+)",
+        "cusa": "CUSA19610",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?iozj43hd97lfgzbclm08",
+        "archiveFormat": "pkg",
+        "version": "",
+        "size": "",
+        "firmware": "7.50+"
+      },
+      {
+        "name": "Game (7.02+)",
+        "cusa": "CUSA19620",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/Jz92NnpgcUkysrya-EUsCA0FrKHvq_By",
+        "archiveFormat": "pkg",
+        "version": "",
+        "size": "",
+        "firmware": "7.02+"
+      },
+      {
+        "name": "Game (7.02+)",
+        "cusa": "CUSA19620",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?9le2pubnef28ifgtq6no",
+        "archiveFormat": "pkg",
+        "version": "",
+        "size": "",
+        "firmware": "7.02+"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA10602",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/lpRfzfNRpNsrXKKiaL6sq8BfNbnGA9o_",
+        "archiveFormat": "pkg",
+        "version": "",
+        "size": "",
+        "firmware": ""
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA10602",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?saireremxhxbyjvakyqg",
+        "archiveFormat": "pkg",
+        "version": "",
+        "size": "",
+        "firmware": ""
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (9.50+)",
+        "cusa": "CUSA19610",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/16OoEEPg3iz6Zin3jqdtfZbnXZA3q5gU",
+        "archiveFormat": "pkg",
+        "version": "1.02",
+        "size": "",
+        "firmware": "9.50+"
+      },
+      {
+        "name": "Update v1.02 (9.50+)",
+        "cusa": "CUSA19610",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?xlbn3hoq8csa587f7o7t",
+        "archiveFormat": "pkg",
+        "version": "1.02",
+        "size": "",
+        "firmware": "9.50+"
+      },
+      {
+        "name": "Update v1.01 (7.02+)",
+        "cusa": "CUSA19620",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/bZmjQ169RpmMNLrqUim9_gIoQAfxjhNG",
+        "archiveFormat": "pkg",
+        "version": "1.01",
+        "size": "",
+        "firmware": "7.02+"
+      },
+      {
+        "name": "Update v1.01 (7.02+)",
+        "cusa": "CUSA19620",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?bevbp36sd6qoo9tyl4r3",
+        "archiveFormat": "pkg",
+        "version": "1.01",
+        "size": "",
+        "firmware": "7.02+"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72)",
+        "cusa": "CUSA19620",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/aGaba84Y9kssjnLPq9Xu78Dk2KQpV0b6",
+        "archiveFormat": "pkg",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05/6.72)",
+        "cusa": "CUSA19620",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?mg4075pbtiiuhhnc3f4f",
+        "archiveFormat": "pkg",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05/6.72"
+      },
+      {
+        "name": "Update v1.03",
+        "cusa": "CUSA10602",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/qteN-Y1zCTalK17TZvZ8ij_neGnF_Vng",
+        "archiveFormat": "pkg",
+        "version": "1.03",
+        "size": "",
+        "firmware": ""
+      },
+      {
+        "name": "Update v1.03",
+        "cusa": "CUSA10602",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?p61p6nfcgagecrq4nkbb",
+        "archiveFormat": "pkg",
+        "version": "1.03",
+        "size": "",
+        "firmware": ""
+      },
+      {
+        "name": "Update v1.04",
+        "cusa": "CUSA10602",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/XMOrRgz8Ll6yivRjsiFF9ztNQXY1SEnr",
+        "archiveFormat": "pkg",
+        "version": "1.04",
+        "size": "",
+        "firmware": ""
+      },
+      {
+        "name": "Update v1.04",
+        "cusa": "CUSA10602",
+        "server": "1Fichier",
+        "directUrl": "https://1fichier.com/?j969ne7w8padxogs9grh",
+        "archiveFormat": "pkg",
+        "version": "1.04",
+        "size": "",
+        "firmware": ""
+      }
+    ],
+    "dlcs": []
   }
 ]
