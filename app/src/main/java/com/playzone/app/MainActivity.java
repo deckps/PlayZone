@@ -194,6 +194,35 @@ public class MainActivity extends Activity {
         browser.evaluateJavascript(script, null);
     }
 
+    private boolean isExternalDeliveryName(String host) {
+        if (host == null || host.length() > 253) return false;
+        String h = host.toLowerCase(java.util.Locale.ROOT);
+        if (!h.matches("(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{1,62}")) return false;
+        return !h.endsWith(".local") && !h.endsWith(".localhost") && !h.endsWith(".internal")
+            && !h.endsWith(".lan") && !h.endsWith(".home") && !h.endsWith(".onion")
+            && !h.endsWith(".test") && !h.endsWith(".invalid") && !h.endsWith(".example")
+            && !h.endsWith(".arpa");
+    }
+
+    // This is a local DNS safety check, not proof of ownership or the remote console's DNS result.
+    private boolean resolvesToPublicAddresses(String host) throws java.net.UnknownHostException {
+        java.net.InetAddress[] addresses = java.net.InetAddress.getAllByName(host);
+        if (addresses.length == 0) return false;
+        for (java.net.InetAddress address : addresses) {
+            if (address.isAnyLocalAddress() || address.isLoopbackAddress() || address.isLinkLocalAddress()
+                    || address.isSiteLocalAddress() || address.isMulticastAddress()) return false;
+            byte[] bytes = address.getAddress();
+            int a = bytes[0] & 255, b = bytes[1] & 255;
+            if (bytes.length == 4) {
+                if (a == 0 || a == 10 || a == 127 || a >= 224
+                    || (a == 100 && b >= 64 && b <= 127)
+                    || (a == 169 && b == 254) || (a == 172 && b >= 16 && b <= 31)
+                    || (a == 192 && (b == 168 || b == 0)) || (a == 198 && (b == 18 || b == 19))) return false;
+            } else if (bytes.length != 16 || (a & 0xe0) != 0x20) return false;
+        }
+        return true;
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
                 final boolean navigationOnly = "https".equalsIgnoreCase(uri.getScheme()) && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost()));
                 final android.widget.TextView domain = new android.widget.TextView(this);
@@ -343,7 +372,14 @@ public class MainActivity extends Activity {
                         && ("stor3.zeppla.online".equalsIgnoreCase(server) || "stor12.zeppla.online".equalsIgnoreCase(server))
                         && download.getUserInfo()==null && download.getPort()==-1
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
-                    if (!approvedMocha && !ownTestShare && !experimentalDelivery) {
+                    // Unknown delivery hosts are only considered from the actual Mocha share page.
+                    // No automatic trust, persistent approval, referrer spoofing, or bypass of site checks.
+                    boolean newDelivery = navigationOnly && approvedShare && !approvedMocha && !experimentalDelivery
+                        && "https".equalsIgnoreCase(download.getScheme())
+                        && download.getUserInfo()==null && download.getPort()==-1
+                        && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")
+                        && isExternalDeliveryName(server) && !isAdvertisingHost(url);
+                    if (!approvedMocha && !ownTestShare && !experimentalDelivery && !newDelivery) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
                             .setMessage("Servidor de entrega não verificado. Por segurança, este arquivo não foi enviado ao PS4." + diagnostics)
                             .setPositiveButton("OK",null).show();
@@ -355,12 +391,16 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: " + server + ". A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,()->{
+                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: " + server + ". A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,newDelivery ? server : null,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
                                 try {
                                     if (!validIp(host) || !host.equals(consoleIp)) throw new Exception("Conecte seu PS4 primeiro.");
+                                    if (newDelivery) {
+                                        stage = "Verificação de endereço público";
+                                        if (!resolvesToPublicAddresses(server)) throw new Exception("O servidor não possui apenas endereços públicos válidos.");
+                                    }
                                     if (connectedPort == ORIGINAL_RPI_PORT) {
                                         JSONObject request = new JSONObject();
                                         request.put("type", "direct");
@@ -424,16 +464,26 @@ public class MainActivity extends Activity {
         button.setPadding(browserDp(8),0,browserDp(8),0);
     }
 
-    private void showDownloadConfirmation(android.view.Window window,String name,long length,Runnable send) {
+    private void showDownloadConfirmation(android.view.Window window,String name,long length,String newServer,Runnable send) {
         android.widget.LinearLayout card=new android.widget.LinearLayout(this);
         card.setOrientation(android.widget.LinearLayout.VERTICAL);
         card.setPadding(browserDp(20),browserDp(20),browserDp(20),browserDp(16));
         card.setBackground(browserShape("#202020","#161616","#686868",18));
         android.widget.TextView title=new android.widget.TextView(this);
-        title.setText("Download identificado");title.setTextColor(Color.parseColor("#b2b2b2"));title.setTextSize(20);title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(title);
+        title.setText(newServer == null ? "Download identificado" : "Novo servidor identificado");title.setTextColor(Color.parseColor(newServer == null ? "#b2b2b2" : "#f2c65b"));title.setTextSize(20);title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);card.addView(title);
         android.widget.TextView body=new android.widget.TextView(this);
-        body.setText(name+"\n"+(length>0?android.text.format.Formatter.formatFileSize(this,length)+"\n":"")+"\nDeseja enviar o download ao PS4?");
+        body.setText(name+"\n"+(length>0?android.text.format.Formatter.formatFileSize(this,length)+"\n":"")+
+            (newServer == null ? "\nDeseja enviar o download ao PS4?" :
+                "\nServidor: " + newServer + "\nA vinculação deste servidor com a hospedagem não foi verificada. Confira o arquivo antes de prosseguir."));
         body.setTextColor(Color.WHITE);body.setTextSize(14);body.setPadding(0,browserDp(14),0,browserDp(14));card.addView(body);
+        final android.widget.CheckBox acceptRisk = new android.widget.CheckBox(this);
+        if (newServer != null) {
+            acceptRisk.setText("Entendo os riscos e desejo continuar por minha conta e risco.");
+            acceptRisk.setTextColor(Color.WHITE);
+            acceptRisk.setTextSize(14);
+            acceptRisk.setChecked(false);
+            card.addView(acceptRisk);
+        }
         android.widget.PopupWindow popup=new android.widget.PopupWindow(card,getResources().getDisplayMetrics().widthPixels-browserDp(32),-2,true);
         popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));popup.setElevation(browserDp(12));popup.setOutsideTouchable(false);
         android.widget.LinearLayout buttons=new android.widget.LinearLayout(this);
@@ -441,7 +491,18 @@ public class MainActivity extends Activity {
         styleNoticeButton(cancel,"Cancelar","#353535");styleNoticeButton(confirm,"Enviar ao PS4","#515151");
         android.widget.LinearLayout.LayoutParams left=new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1);left.rightMargin=browserDp(8);
         buttons.addView(cancel,left);buttons.addView(confirm,new android.widget.LinearLayout.LayoutParams(0,browserDp(48),1));card.addView(buttons);
-        cancel.setOnClickListener(v->popup.dismiss());confirm.setOnClickListener(v->{confirm.setEnabled(false);popup.dismiss();send.run();});
+        if (newServer != null) {
+            confirm.setEnabled(false);
+            confirm.setAlpha(0.45f);
+            acceptRisk.setOnCheckedChangeListener((button,checked)->{
+                confirm.setEnabled(checked);
+                confirm.setAlpha(checked ? 1f : 0.45f);
+            });
+        }
+        cancel.setOnClickListener(v->popup.dismiss());confirm.setOnClickListener(v->{
+            if (newServer != null && !acceptRisk.isChecked()) return;
+            confirm.setEnabled(false);popup.dismiss();send.run();
+        });
         android.view.View anchor=window.getDecorView();if(anchor.isAttachedToWindow())popup.showAtLocation(anchor,android.view.Gravity.CENTER,0,0);
     }
 
