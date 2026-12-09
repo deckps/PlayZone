@@ -1501,14 +1501,92 @@ const batches=document.createElement('div');batches.hidden=true;
 batches.innerHTML='<p id="dkRecordsCount"></p><label>Pesquisar em todo o arquivo</label><input id="dkRecordsSearch" type="search" placeholder="Nome ou CUSA"><label><input id="dkRecordsOnlyNew" type="checkbox" style="width:auto" checked> Ocultar jogos já cadastrados sem novidades</label><p id="dkRecordsFiltered"></p><label for="dkRecordsBatch">Lote de até 100 títulos</label><select id="dkRecordsBatch"></select><button type="button" class="secondary" id="dkRecordsReview">Revisar lote selecionado</button>';
 panel.append(batches);
 let recordRows=[],filteredRows=[];
+const mode=document.createElement('select');mode.id='dkRecordsImportMode';
+for(const [value,label] of [['single','Importar jogo individualmente'],['batch','Importar em massa']]){const o=document.createElement('option');o.value=value;o.textContent=label;mode.append(o)}
+const modeLabel=document.createElement('label');modeLabel.textContent='Modo de importação';modeLabel.htmlFor=mode.id;
+batches.prepend(modeLabel,mode);
+const single=document.createElement('div');single.id='dkRecordsSingle';
+const singleLabel=document.createElement('label');singleLabel.textContent='Escolha um título';singleLabel.htmlFor='dkRecordsOne';
+const one=document.createElement('select');one.id='dkRecordsOne';
+const oneInfo=document.createElement('p');
+const reviewOne=document.createElement('button');reviewOne.type='button';reviewOne.className='secondary';reviewOne.textContent='Revisar somente este jogo';
+const existingLabel=document.createElement('label');existingLabel.textContent='Completar cadastro existente';existingLabel.htmlFor='dkRecordsExisting';
+const existing=document.createElement('select');existing.id='dkRecordsExisting';
+const fillOne=document.createElement('button');fillOne.type='button';fillOne.className='secondary';fillOne.textContent='Preencher informações ausentes';
+const help=document.createElement('small');help.textContent='Preserva nome, capas, logo, fundo e arquivos existentes. Apenas preenche campos vazios e metadados de edições; nenhum link direto é importado.';
+single.append(singleLabel,one,oneInfo,reviewOne,existingLabel,existing,fillOne,help);batches.append(single);
+const normRecord=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
+const codesOf=g=>new Set([g?.cusa,...(Array.isArray(g?.editions)?g.editions:[]).map(e=>e.cusa)].map(dkFileCusa).filter(Boolean));
+const chosenRow=()=>filteredRows[Number(one.value)]||null;
+function matchingExisting(row){if(!row)return [];const codes=codesOf(row);return games.filter(dkPs4Game).filter(g=>normRecord(g.name||g.title)===normRecord(row.name)||[...codesOf(g)].some(c=>codes.has(c)))}
+function updateSingleDetails(){
+ const row=chosenRow(),prior=existing.value;existing.replaceChildren();
+ oneInfo.textContent=row?[(row.editions||[]).map(e=>e.cusa).join(' / '),row.sourcePage?'Página de origem identificada':'Sem página de origem identificada'].filter(Boolean).join(' • '):'Nenhum título selecionado.';
+ const candidates=matchingExisting(row),empty=document.createElement('option');empty.value='';empty.textContent=candidates.length?'Selecione o cadastro a completar':'Nenhum cadastro correspondente';existing.append(empty);
+ for(const g of candidates){const o=document.createElement('option');o.value=String(g.id);o.textContent=(g.name||g.title)+' • '+[...codesOf(g)].join(' / ');existing.append(o)}
+ existing.value=candidates.some(g=>String(g.id)===prior)?prior:candidates.length===1?String(candidates[0].id):'';
+ reviewOne.disabled=!row;fillOne.disabled=!row||!existing.value;
+}
+function updateSingleList(){
+ const prev=one.selectedOptions[0]?.dataset.key;one.replaceChildren();
+ const empty=document.createElement('option');empty.value='-1';empty.textContent='Selecione um jogo';one.append(empty);
+ for(let i=0;i<filteredRows.length;i++){const g=filteredRows[i],o=document.createElement('option');o.value=String(i);o.dataset.key=normRecord(g.name)+'|'+[...codesOf(g)].join(',');o.textContent=g.name+([...codesOf(g)].length?' • '+[...codesOf(g)].join(' / '):'');one.append(o)}
+ const same=[...one.options].find(o=>o.dataset.key&&o.dataset.key===prev);
+ one.value=same?same.value:filteredRows.length===1?'0':'-1';updateSingleDetails();
+}
+function applyImportMode(){
+ const individual=mode.value==='single';
+ single.hidden=!individual;
+ $('dkRecordsBatch').hidden=individual;const l=batches.querySelector('label[for="dkRecordsBatch"]');if(l)l.hidden=individual;
+ $('dkRecordsReview').hidden=individual;$('dkRecordsOnlyNew').closest('label').hidden=individual;
+}
+mode.onchange=()=>{applyImportMode();refreshRecordBatches(true)};
+one.onchange=updateSingleDetails;existing.onchange=()=>{fillOne.disabled=!chosenRow()||!existing.value};
+reviewOne.onclick=()=>{
+ const row=chosenRow();if(!sha||!row||busy)return status('Carregue o catálogo e escolha um jogo.');
+ if($('bulkResults').children.length&&!$('bulkAdd').disabled&&!confirm('Substituir a revisão atual pelo jogo selecionado?'))return;
+ anchor.value=JSON.stringify([row],null,2);anchor.dispatchEvent(new Event('input'));$('bulkPreview').click();
+};
+fillOne.onclick=()=>{
+ const row=chosenRow(),g=matchingExisting(row).find(x=>String(x.id)===existing.value);
+ if(!sha||busy||!row||!g)return status('Escolha o jogo e o cadastro correspondente.');
+ const page=dkSourcePage(row.sourcePage),oldPage=String(g.sourcePage||'').trim(),changes=[];
+ const incoming=Array.isArray(row.editions)?row.editions:[],known=dkEditionRecords(g);
+ const fields=['region','size','updateVersion','firmware','baseVersion'];
+ const edits=[];
+ for(const e of incoming){const code=dkFileCusa(e.cusa);if(!code)continue;
+  const before=known.find(x=>x.cusa===code);
+  if(!before){if(games.some(other=>other!==g&&codesOf(other).has(code)))continue;edits.push({cusa:code,...Object.fromEntries(fields.filter(k=>String(e[k]||'').trim()).map(k=>[k,e[k]]))});changes.push('Adicionar CUSA '+code);continue}
+  const missing=Object.fromEntries(fields.filter(k=>!String(before[k]||'').trim()&&String(e[k]||'').trim()).map(k=>[k,e[k]]));
+  if(Object.keys(missing).length){edits.push({cusa:code,...missing});changes.push('Completar dados de '+code)}
+ }
+ const top=Object.fromEntries(['region','size','version','description','category'].filter(k=>!String(g[k]||'').trim()&&String(row[k]||'').trim()).map(k=>[k,row[k]]));
+ if(Object.keys(top).length)changes.push('Preencher campos vazios do jogo');
+ if(page&&!oldPage)changes.push('Preencher página de origem');
+ if(!changes.length)return status('Nenhuma informação ausente encontrada. Dados existentes preservados.');
+ if(!confirm('Completar '+(g.name||g.title)+' usando '+row.name+'?\n\n'+changes.join('\n')+'\n\nSomente campos vazios serão preenchidos. Nenhum arquivo será baixado ou alterado.'))return;
+ if(page&&!oldPage&&!confirm('Confirme que possui autorização para disponibilizar a página de origem.'))return;
+ if(!Array.isArray(g.editions))g.editions=[];
+ for(const edit of edits){const target=g.editions.find(e=>dkFileCusa(e.cusa)===edit.cusa);
+  if(target){for(const [k,v] of Object.entries(edit))if(k!=='cusa'&&!String(target[k]||'').trim())target[k]=v}
+  else g.editions.push(edit);
+ }
+ if(!dkFileCusa(g.cusa)&&g.editions.length)g.cusa=g.editions[0].cusa;
+ Object.assign(g,top);if(page&&!oldPage)g.sourcePage=page;
+ $('search').value='';$('availability').value='all';filter();
+ $('game').value=String(g.id);resetPackageForm();render();loadMeta();
+ document.dispatchEvent(new Event('dkImportDraftChanged'));
+ status('Cadastro existente completado no rascunho. Publique quando terminar.');
+};
+applyImportMode();
 function refreshRecordBatches(reset=false){
  const normalize=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
  const existing=new Map();for(const g of games){const n=normalize(g.name||g.title);if(!existing.has(n))existing.set(n,[]);existing.get(n).push(g)}
  const keys=['base','updates','dlcs'];
  const known=g=>{const candidates=existing.get(normalize(g.name))||[];if(candidates.length!==1)return false;const old=candidates[0];const codes=new Set(dkEditionRecords(old).map(e=>e.cusa));if((g.editions||[]).some(e=>!codes.has(e.cusa)))return false;if(g.sourcePage&&(!dkSourcePage(old.sourcePage)||dkSourcePage(old.sourcePage)===dkSourcePage(g.originMain))&&dkSourcePage(old.sourcePage)!==g.sourcePage)return false;return keys.every(k=>!(g[k]||[]).some(p=>!(old[k]||[]).some(q=>(p.directUrl?dkFileKey(q.directUrl)===dkFileKey(p.directUrl)&&dkFileCusa(q.cusa)===dkFileCusa(p.cusa):dkPackageInfoKey(q)===dkPackageInfoKey(p)))));};
- const q=normalize($('dkRecordsSearch').value),only=$('dkRecordsOnlyNew').checked;
- filteredRows=recordRows.filter(g=>(!q||normalize([g.name,...(g.editions||[]).map(e=>e.cusa)].join(' ')).includes(q))&&(!only||!known(g)));
- const select=$('dkRecordsBatch'),previous=reset?0:Number(select.value)||0;select.replaceChildren();for(let i=0;i<Math.ceil(filteredRows.length/100);i++){const o=document.createElement('option');o.value=String(i);o.textContent='Lote '+(i+1)+' • '+(i*100+1)+'–'+Math.min((i+1)*100,filteredRows.length);select.append(o)}select.value=String(Math.max(0,Math.min(previous,select.options.length-1)));$('dkRecordsReview').disabled=!filteredRows.length;$('dkRecordsFiltered').textContent=filteredRows.length+' de '+recordRows.length+' títulos no filtro.';
+ const q=normalize($('dkRecordsSearch').value),only=mode.value==='batch'&&$('dkRecordsOnlyNew').checked;
+ filteredRows=recordRows.filter(g=>(!q||q.split(' ').every(word=>normalize([g.name,g.cusa,...(g.editions||[]).map(e=>e.cusa)].join(' ')).includes(word)))&&(!only||!known(g)));
+ const select=$('dkRecordsBatch'),previous=reset?0:Number(select.value)||0;select.replaceChildren();for(let i=0;i<Math.ceil(filteredRows.length/100);i++){const o=document.createElement('option');o.value=String(i);o.textContent='Lote '+(i+1)+' • '+(i*100+1)+'–'+Math.min((i+1)*100,filteredRows.length);select.append(o)}select.value=String(Math.max(0,Math.min(previous,select.options.length-1)));$('dkRecordsReview').disabled=!filteredRows.length;$('dkRecordsFiltered').textContent=filteredRows.length+' de '+recordRows.length+' títulos no filtro.';updateSingleList();applyImportMode();
 }
 $('dkRecordsSearch').oninput=()=>refreshRecordBatches(true);$('dkRecordsOnlyNew').onchange=()=>refreshRecordBatches(true);document.addEventListener('dkImportDraftChanged',()=>{if(recordRows.length)refreshRecordBatches()});
 function metadataRows(records){
@@ -1562,20 +1640,21 @@ if(raw&&Array.isArray(raw.records)){
  if(!recordRows.length)throw Error('Nenhum título válido encontrado.');
  $('dkRecordsSearch').value='';refreshRecordBatches(true);
  $('dkRecordsCount').textContent=recordRows.length+' títulos • '+recordRows.filter(g=>g.sourcePage).length+' com página identificada • '+converted.accepted+' informações de pacotes • nenhum link hospedado importado. Confira os direitos antes de salvar.';
- batches.hidden=false;if(filteredRows.length)reviewRecordBatch();return;
+ batches.hidden=false;applyImportMode();if(mode.value==='batch'&&filteredRows.length)reviewRecordBatch();return;
 }
 if(raw&&raw.DATA&&typeof raw.DATA==='object'&&!Array.isArray(raw.DATA)){
 const seen=new Set(),rows=[];
 for(const p of Object.values(raw.DATA)){if(!p||typeof p.name!=='string'||!p.name.trim())continue;const cusa=String(p.title_id||'').toUpperCase();if(!/^CUSA\d{5}$/.test(cusa)||seen.has(cusa))continue;seen.add(cusa);const region=String(p.region||'').slice(0,60);const bytes=Number(p.size);const size=Number.isFinite(bytes)&&bytes>0?(bytes/1073741824).toFixed(2)+' GiB':'';rows.push({name:p.name.trim().slice(0,240),cusa,region,size,version:String(p.version||'').slice(0,30),editions:[{cusa,region,size}]});}
 if(!rows.length)throw Error('Nenhum registro FPKGi válido.');
 if(rows.length>2000)throw Error('Limite de 2.000 registros.');
-anchor.value=JSON.stringify(rows,null,2);anchor.dispatchEvent(new Event('input'));$('bulkPreview').click();return;
+recordRows=rows;$('dkRecordsSearch').value='';$('dkRecordsCount').textContent=rows.length+' títulos FPKGi • somente metadados.';batches.hidden=false;refreshRecordBatches(true);if(mode.value==='batch'&&filteredRows.length)reviewRecordBatch();return;
 }
 if(!Array.isArray(raw))throw Error('Esperada uma lista de publicações ou JSON FPKGi DATA.');
 const decode=s=>{const d=new DOMParser().parseFromString(String(s||''),'text/html');return d.body.textContent.trim()};
-const rows=raw.slice(0,100).map(p=>{const name=decode(p.title?.rendered||p.name||'');let cover=p.yoast_head_json?.og_image?.[0]?.url||p.cover||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch(e){cover=''}return {name,cover,sourcePage:dkSourcePage(p.link||p.sourcePage)}}).filter(p=>p.name);
+if(raw.length>20000)throw Error('Limite de 20.000 títulos.');
+const rows=raw.map(p=>{const name=decode(p.title?.rendered||p.name||'');let cover=p.yoast_head_json?.og_image?.[0]?.url||p.cover||'';try{if(new URL(cover).protocol!=='https:')cover=''}catch(e){cover=''}return {name,cover,sourcePage:dkSourcePage(p.link||p.sourcePage)}}).filter(p=>p.name);
 if(!rows.length)throw Error('Nenhum nome encontrado.');
-anchor.value=JSON.stringify(rows,null,2);anchor.dispatchEvent(new Event('input'));$('bulkPreview').click();
+recordRows=rows;$('dkRecordsSearch').value='';$('dkRecordsCount').textContent=rows.length+' títulos • revise antes de salvar.';batches.hidden=false;refreshRecordBatches(true);if(mode.value==='batch'&&filteredRows.length)reviewRecordBatch();
 }catch(e){status(e.message)}};
 })();
 </script>
