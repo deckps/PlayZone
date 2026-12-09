@@ -15,8 +15,17 @@ function dkSaveCatalogDraft(){
 function dkRecoverDraft(remote){
  if(!window.localStorage)throw Error('Armazenamento local indisponível. Atualize o AdminDK antes de carregar o catálogo.');const raw=localStorage.getItem(dkDraftKey);if(!raw)return {items:remote,count:0};
  const draft=JSON.parse(raw);if(draft.version!==1||!Array.isArray(draft.changes))throw Error('Rascunho inválido. Os dados foram preservados.');
- const fresh=dkRecords(remote),changes=draft.changes;
+ const fresh=dkRecords(remote);let changes=draft.changes;
  for(const p of changes){if(typeof p.id!=='string'||(p.before!==null&&typeof p.before!=='string')||(p.after!==null&&typeof p.after!=='string'))throw Error('Rascunho inválido. Os dados foram preservados.');if(p.after!==null&&String(JSON.parse(p.after).id)!==p.id)throw Error('Identificador inválido no rascunho.');}
+ // Deleted published records must not be silently resurrected by an older local edit.
+ const removed=changes.filter(p=>p.before!==null&&p.after!==null&&!fresh.has(p.id));
+ if(removed.length){
+  const names=removed.slice(0,5).map(p=>{const g=JSON.parse(p.after);return g.name||g.title||p.id}).join(', ');
+  if(!confirm('O catálogo oficial excluiu '+removed.length+' jogo(s) que possuem alterações neste celular: '+names+'.\nOK: respeitar as exclusões oficiais e manter as demais alterações locais. Cancelar: não sincronizar, preservar o rascunho atual.'))throw Error('Sincronização cancelada. Rascunho preservado.');
+  // Keep a recovery copy before dropping only edits to the deleted records.
+  try{localStorage.setItem('dk.catalog.removed.backup.v1',JSON.stringify({version:1,sha:draft.sha,changes:removed}));}catch(e){throw Error('Não foi possível guardar uma cópia das alterações excluídas. Rascunho preservado.');}
+  const removedIds=new Set(removed.map(p=>p.id));changes=changes.filter(p=>!removedIds.has(p.id));
+ }
  const conflicts=changes.filter(p=>{const now=fresh.get(p.id)||null;return now!==p.before&&now!==p.after});
  if(conflicts.length){const names=conflicts.slice(0,5).map(p=>{const g=JSON.parse(p.after||p.before||'{}');return g.name||g.title||p.id}).join(', ');if(!confirm('O catálogo publicado também mudou em '+conflicts.length+' item(ns): '+names+'.\nOK: recuperar sua versão local desses itens. Cancelar: preservar o rascunho e não carregar agora. Nenhuma publicação será feita.'))throw Error('Recuperação cancelada. Seu rascunho continua salvo neste celular.');}
  for(const p of changes){if(p.after===null)fresh.delete(p.id);else fresh.set(p.id,p.after);}
@@ -2364,5 +2373,28 @@ main button.dk-gallery-first{background:#49346c!important;border-color:#7857ad!i
  }
  // The existing key input remains in Settings; no duplicate key shortcut on artwork panels.
  for(const b of document.querySelectorAll('button'))if(b.textContent.trim()==='Configurar chave SteamGridDB')b.hidden=true;
+})();
+</script>
+
+<style id="dkCatalogSyncStyle">
+#dkCatalogSync{margin:8px 0 12px!important}
+#dkCatalogSyncStatus{display:block;line-height:1.4;color:#bdb4cb;font-size:12px;margin:0 0 8px}
+</style>
+<script id="dkCatalogSyncUI">
+(function(){
+ const home=document.querySelector('section[data-page="home"]');
+ if(!home||!$('load'))return;
+ const button=document.createElement('button');button.id='dkCatalogSync';button.type='button';button.className='secondary';button.textContent='Sincronizar catálogo';
+ const note=document.createElement('small');note.id='dkCatalogSyncStatus';note.setAttribute('role','status');note.textContent='Carrega a versão oficial e mantém as alterações locais compatíveis.';
+ const anchor=$('dkDraftHome');if(anchor&&home.contains(anchor))anchor.before(button,note);else home.append(button,note);
+ button.onclick=async()=>{
+  if(busy)return status('Aguarde a operação atual terminar.');
+  if(!sha||!$('token').value.trim())return status('Conecte ao GitHub primeiro.');
+  if(!confirm('Sincronizar com o catálogo oficial? As alterações de formulários ainda não salvas não serão incluídas. As alterações já salvas no rascunho serão conferidas.'))return;
+  button.disabled=true;button.textContent='Sincronizando…';
+  try{await $('load').onclick();note.textContent=$('status').textContent||'Confira os totais do catálogo.';}
+  catch(e){note.textContent='Falha ao sincronizar: '+(e.message||e);}
+  finally{button.disabled=false;button.textContent='Sincronizar catálogo';}
+ };
 })();
 </script>
