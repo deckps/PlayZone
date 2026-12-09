@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
         host = host.toLowerCase(java.util.Locale.ROOT);
         String[] domains = {"doubleclick.net", "googlesyndication.com", "googleadservices.com",
             "adnxs.com", "adform.net", "popads.net", "popcash.net", "propellerads.com",
-            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com", "adservice.google.com.br", "adroll.com", "adsrvr.org", "criteo.com", "criteo.net", "taboola.com", "outbrain.com", "rubiconproject.com", "pubmatic.com", "openx.net", "smartadserver.com", "hilltopads.net", "onclickads.net", "ad-maven.com", "ad-maven.net", "monetag.com"};
+            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com", "adservice.google.com.br", "adroll.com", "adsrvr.org", "criteo.com", "criteo.net", "taboola.com", "outbrain.com", "rubiconproject.com", "pubmatic.com", "openx.net", "smartadserver.com", "hilltopads.net", "onclickads.net", "ad-maven.com", "ad-maven.net", "monetag.com", "adnxs-simple.com", "adservice.google.co.uk", "amazon-adsystem.com", "adcolony.com", "admarvel.com", "adzerk.net", "adkernel.com", "adnium.com", "adpushup.com", "adclick.g.doubleclick.net", "adtrafficquality.google", "pushground.com", "push.house", "richpush.com", "rollerads.com", "evadav.com", "clickadu.com", "adcash.com", "popunder.net", "popmyads.com", "realsrv.com", "juicyads.com", "trafficstars.com", "bidvertiser.com", "mgid.com", "revcontent.com", "infolinks.com", "adblade.com", "adskeeper.com", "admixer.net", "yieldmo.com", "adthrive.com"};
         for (String domain : domains) {
             if (host.equals(domain) || host.endsWith("." + domain)) return true;
         }
@@ -176,22 +176,46 @@ public class MainActivity extends Activity {
         button.setEnabled(true); button.setClickable(true); button.setFocusable(true);
     }
 
+    // Cosmetic rules are limited to explicitly identified advertising elements.
+    // Do not hide site dialogs, CAPTCHA, verification screens or access controls.
+    private void applyBrowserPresentation(WebView browser, boolean wide) {
+        int width = browser.getWidth();
+        if (width <= 0) width = getResources().getDisplayMetrics().widthPixels - browserDp(20);
+        float cssWidth = width / getResources().getDisplayMetrics().density;
+        String scale = String.format(java.util.Locale.ROOT, "%.4f", Math.min(1.0f, cssWidth / 980.0f));
+        String viewport = wide
+            ? "var m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';(document.head||document.documentElement).appendChild(m);}m.content='width=980, initial-scale=" + scale + "';"
+            : "";
+        String script = "(function(){try{" + viewport +
+            "if(!document.getElementById('dk-ad-cosmetic')){" +
+            "var s=document.createElement('style');s.id='dk-ad-cosmetic';" +
+            "s.textContent='ins.adsbygoogle,[data-ad-slot],[data-ad-client],iframe[src*=doubleclick],iframe[src*=googlesyndication],[id^=google_ads_iframe],.ad-container,.ad-banner,.ad-overlay,.ad-popup,.ad-interstitial,.ad-notification,.ad-toast,.advertisement,.advertisement-container,[data-testid=advertisement],[aria-label=Advertisement],[aria-label=Publicidade]{display:none!important}';" +
+            "(document.head||document.documentElement).appendChild(s);" +
+            "}" +
+            "}catch(e){}})();";
+        browser.evaluateJavascript(script, null);
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
                 final boolean navigationOnly = "https".equalsIgnoreCase(uri.getScheme()) && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost()));
                 final android.widget.TextView domain = new android.widget.TextView(this);
                 WebView browser = new WebView(this);
+                final boolean[] desktopMode = {true};
                 browser.getSettings().setJavaScriptEnabled(true);
                 browser.getSettings().setDomStorageEnabled(true);
                 // Wide desktop-style layout, with overview fitting the page to the screen.
                 browser.getSettings().setUseWideViewPort(true);
                 browser.getSettings().setLoadWithOverviewMode(true);
                 browser.getSettings().setTextZoom(100);
+                browser.getSettings().setLayoutAlgorithm(android.webkit.WebSettings.LayoutAlgorithm.NORMAL);
                 final String mobileAgent = browser.getSettings().getUserAgentString();
                 final String desktopAgent = mobileAgent.replaceFirst("\\([^)]*\\)", "(X11; Linux x86_64)")
                     .replace(" Version/4.0", "").replace(" Mobile Safari/", " Safari/");
                 browser.getSettings().setUserAgentString(desktopAgent);
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
+                browser.getSettings().setMixedContentMode(android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                if (android.os.Build.VERSION.SDK_INT >= 26) browser.getSettings().setSafeBrowsingEnabled(true);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
                 // In the navigation-only test, user-selected target=_blank links stay in this WebView.
                 // Automatic JavaScript popups remain disabled.
@@ -214,6 +238,11 @@ public class MainActivity extends Activity {
                     @Override public void onPageFinished(WebView view, String url) {
                         super.onPageFinished(view, url);
                         showHost(url);
+                        if ("https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme())) applyBrowserPresentation(view, desktopMode[0]);
+                    }
+                    @Override public void onPageCommitVisible(WebView view, String url) {
+                        super.onPageCommitVisible(view, url);
+                        if ("https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme())) applyBrowserPresentation(view, desktopMode[0]);
                     }
                     @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
                             if (isAdvertisingHost(request.getUrl().toString()))
@@ -223,7 +252,20 @@ public class MainActivity extends Activity {
                     @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest request) {
                         String u = request.getUrl().toString();
                         if (isAdvertisingHost(u)) return true;
-                        return request.isForMainFrame() && !"https".equalsIgnoreCase(request.getUrl().getScheme());
+                        if (!request.isForMainFrame()) return false;
+                        if (!"https".equalsIgnoreCase(request.getUrl().getScheme())) return true;
+                        // Block unsolicited cross-site navigations, not user clicks or HTTP redirects.
+                        String current = v.getUrl();
+                        if (current != null && !request.hasGesture() && android.os.Build.VERSION.SDK_INT >= 24 && !request.isRedirect()) {
+                            String from = android.net.Uri.parse(current).getHost();
+                            String to = request.getUrl().getHost();
+                            if (from != null && to != null && !from.equalsIgnoreCase(to)) {
+                                String a = from.toLowerCase(java.util.Locale.ROOT).replaceFirst("^www\\.", "");
+                                String b = to.toLowerCase(java.util.Locale.ROOT).replaceFirst("^www\\.", "");
+                                if (!a.equals(b) && !a.endsWith("." + b) && !b.endsWith("." + a)) return true;
+                            }
+                        }
+                        return false;
                     }
                     @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
                         return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme()) || isAdvertisingHost(u);
@@ -267,7 +309,6 @@ public class MainActivity extends Activity {
                 android.widget.Button viewMode = new android.widget.Button(this);
                 styleBrowserButton(viewMode,"Amplo",false);
                 viewMode.setContentDescription("Alternar entre a visualização ampla e móvel");
-                final boolean[] desktopMode = {true};
                 viewMode.setOnClickListener(v -> {
                     new android.app.AlertDialog.Builder(this)
                         .setTitle("Visualização da página")
@@ -276,6 +317,7 @@ public class MainActivity extends Activity {
                         .setPositiveButton("Alternar",(d,w) -> {
                             desktopMode[0] = !desktopMode[0];
                             browser.getSettings().setUserAgentString(desktopMode[0] ? desktopAgent : mobileAgent);
+                            browser.setInitialScale(0);
                             viewMode.setText(desktopMode[0] ? "Amplo" : "Móvel");
                             browser.reload();
                         }).show();
@@ -319,7 +361,7 @@ public class MainActivity extends Activity {
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
                     if (!approvedMocha && !ownTestShare && !experimentalDelivery) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
-                            .setMessage("Origem não aprovada para envio." + diagnostics)
+                            .setMessage("Servidor de entrega não verificado. Por segurança, este arquivo não foi enviado ao PS4." + diagnostics)
                             .setPositiveButton("OK",null).show();
                         return;
                     }
