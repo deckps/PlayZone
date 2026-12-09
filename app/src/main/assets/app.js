@@ -56,7 +56,7 @@ function normalizeText(value) {
 function loadCatalog() {
     try {
         var data = JSON.parse(PlayZone.getGames());
-        games = Array.isArray(data) ? data : [];
+        games = Array.isArray(data) ? data.filter(g=>g&&g.catalogHidden!==true) : [];
     } catch (error) {
         games = [];
         catalogError = "Erro ao carregar catálogo.";
@@ -1743,7 +1743,7 @@ function onCatalogSynced(data){
  if(data&&data.unchanged===true){catalogSyncStatus(catalogLastMessage==="Consultando catálogo…"?"Catálogo sincronizado":catalogLastMessage);if(catalogManualQueued){catalogManualQueued=false;refreshOnlineCatalog(true);}return;}
  if(!data||!Array.isArray(data.games)){catalogSyncStatus("Falha na atualização. Catálogo anterior mantido.");}
  else{
-  var next=data.games.sort(function(a,b){return (a.name||"").localeCompare(b.name||"","pt-BR",{sensitivity:"base",numeric:true});});
+  var next=data.games.filter(g=>g&&g.catalogHidden!==true).sort(function(a,b){return (a.name||"").localeCompare(b.name||"","pt-BR",{sensitivity:"base",numeric:true});});
   var changed=JSON.stringify(next)!==JSON.stringify(games);
   if(changed){
    var oldCount=catalogLoaded,oldY=window.scrollY;
@@ -1951,13 +1951,27 @@ function dkEditionRecords(g){
  for(const p of (g?.base||[]))if(p)add(p.cusa,p,false);
  for(const k of ['updates','dlcs'])for(const p of (g?.[k]||[]))if(p)add(p.cusa,{},false);
  for(const e of (g?.editions||[]))if(e)add(e.cusa,e,true);
- return [...map.values()];
+ const result=[...map.values()];
+ const variants=new Map();
+ const variantKey=v=>String(v||"").trim().toLowerCase();
+ function addVariant(c,name,src){c=dkCusa(c);name=String(name||"").trim();if(!c||!name)return;const key=c+"|"+variantKey(name),e={...(map.get(c)||{cusa:c}),...(variants.get(key)||{}),...src,cusa:c,variant:name};variants.set(key,e)}
+ for(const e of (g?.editionVariants||[]))if(e)addVariant(e.cusa,e.name||e.variant,e);
+ for(const k of ["base","updates","dlcs"])for(const p of (g?.[k]||[]))if(p?.variant)addVariant(p.cusa,p.variant,{});
+ return result.concat([...variants.values()]);
 }
 
 function dkBaseSizes(){return [...new Set(packages("base").map(p=>String(p.size??"").trim()).filter(s=>s&&!/^(?:não informado|nao informado|n\/a|—|-)$/i.test(s)))]}
 function dkEditionSize(){const sizes=dkBaseSizes(),e=edition||game;return sizes.length?sizes.join(" / "):String(e.size||"").trim()||((!edition||edition.cusa===norm(game.cusa))?String(game.size||"").trim():"")||"Não informado"}
 function rows(){let e=edition||game,root=el("detailLanguage");root.replaceChildren();[["category","Categoria",game.category||"Não informado"],["region","Região",dkRegion(e.region)],["dub","Dublagem",e.dubPtBr],["sub","Legendas",e.subPtBr],["size","Tamanho",dkEditionSize()]].forEach(([k,label,v])=>{let row=node("div","dk-row");row.append(svg(paths[k]));let caption=node("span","dk-info-label",label);if(k==="dub"||k==="sub"){caption.append(document.createTextNode(" "),node("b","","PT-BR"));row.append(caption,status(v))}else if((k==="size"||k==="region")&&dkMissingInfo(v))row.append(caption,status(null));else row.append(caption,node("b","dk-value",v));root.append(row)})}
-function packages(k){return (Array.isArray(game[k])?game[k]:[]).filter(p=>p&&(!edition||norm(p.cusa)===edition.cusa||(!p.cusa&&editions.length===1&&norm(game.cusa)===edition.cusa)))}
+function dkVariantKey(v){return String(v||"").trim().toLowerCase()}
+function dkEditionPackages(g,k,e){return (Array.isArray(g[k])?g[k]:[]).filter(p=>p&&(!e||(norm(p.cusa)===e.cusa||(!p.cusa&&norm(g.cusa)===e.cusa))&&dkVariantKey(p.variant)===dkVariantKey(e.variant)))}
+function packages(k){return dkEditionPackages(game,k,edition)}
+function dkCompatibility(p){return ["compatible","incompatible"].includes(p?.compatibility)?p.compatibility:"unknown"}
+function dkCompatLabel(v){return v==="compatible"?"Compatível":v==="incompatible"?"Incompatível nos testes":"Não confirmado"}
+function dkCompatSummary(items){const values=items.map(dkCompatibility);return values.includes("compatible")?"compatible":values.length&&values.every(v=>v==="incompatible")?"incompatible":"unknown"}
+function dkCompatDot(v){const dot=node("span","dk-compat-dot dk-compat-"+v,"●");dot.setAttribute("aria-label",dkCompatLabel(v));dot.title=dkCompatLabel(v);return dot}
+function dkServerName(p){return String(p.server||dkRemoteServer(p.directUrl)||"").trim()}
+function dkCompatLine(v){const line=node("small","dk-compat-line");line.append(dkCompatDot(v),document.createTextNode(" "+dkCompatLabel(v)));return line}
 
 const dkLanguageNames=[["pt-br","Português brasileiro","Português (Brasil)","Português do Brasil","Brazilian Portuguese","Portuguese (Brazil)","Portuguese - Brazil","Portuguese Brazilian","Português BR"],["pt-pt","Português de Portugal","Português (Portugal)","Portuguese (Portugal)","European Portuguese","Português europeu"],["pt","Português (variante não informada)","Português","Portuguese"],["en","Inglês","English"],["en-us","Inglês americano","English (United States)","English (US)"],["en-gb","Inglês britânico","English (United Kingdom)","English (UK)"],["es","Espanhol","Spanish","Castelhano","Español"],["es-es","Espanhol da Espanha","Spanish (Spain)","Espanhol (Espanha)","Castilian Spanish"],["es-419","Espanhol latino-americano","Spanish (Latin America)","Latin American Spanish","Espanhol (América Latina)"],["es-mx","Espanhol mexicano","Spanish (Mexico)"],["fr","Francês","French","Français"],["fr-ca","Francês canadense","French (Canada)"],["de","Alemão","German","Deutsch"],["it","Italiano","Italian"],["ja","Japonês","Japanese"],["ko","Coreano","Korean"],["zh","Chinês","Chinese"],["zh-hans","Chinês simplificado","Simplified Chinese","Chinese (Simplified)"],["zh-hant","Chinês tradicional","Traditional Chinese","Chinese (Traditional)"],["ru","Russo","Russian"],["pl","Polonês","Polish"],["nl","Holandês","Dutch","Neerlandês"],["tr","Turco","Turkish"],["ar","Árabe","Arabic"],["cs","Tcheco","Czech","Checo"],["hu","Húngaro","Hungarian"],["sv","Sueco","Swedish"],["no","Norueguês","Norwegian"],["da","Dinamarquês","Danish"],["fi","Finlandês","Finnish"],["uk","Ucraniano","Ukrainian"],["el","Grego","Greek"],["th","Tailandês","Thai"],["id","Indonésio","Indonesian"],["vi","Vietnamita","Vietnamese"],["ro","Romeno","Romanian"],["he","Hebraico","Hebrew"],["hi","Hindi"],["bg","Búlgaro","Bulgarian"],["hr","Croata","Croatian"],["sk","Eslovaco","Slovak"],["sl","Esloveno","Slovenian"],["ms","Malaio","Malay"],["ca","Catalão","Catalan"]];
 function dkLanguageKey(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
@@ -2036,6 +2050,12 @@ dkCompactDetailStyle.textContent=`
 #gameDetails#gameDetails #gamePackages .dk-server .dk-icon{width:14px!important;height:14px!important;flex:none!important}
 #gameDetails#gameDetails #gamePackages .dk-server span{min-width:0;overflow-wrap:anywhere}
 #gameDetails#gameDetails #gamePackages button.full.red{margin-top:16px!important}
+#gameDetails .dk-compat-dot{font-size:11px!important;flex:none;line-height:1}
+#gameDetails .dk-compat-compatible{color:#4ade80!important}
+#gameDetails .dk-compat-unknown{color:#facc15!important}
+#gameDetails .dk-compat-incompatible{color:#f87171!important}
+#gameDetails .dk-compat-line{display:flex!important;align-items:center;justify-content:center;gap:3px;font-size:10px!important;white-space:normal;text-align:center}
+#gameDetails .dk-compat-note{font-size:11px;line-height:1.5;color:#c1c1c1;margin-top:8px;display:block}
 `;
 document.head.append(dkCompactDetailStyle);
 // Group matching package variants for display only; never merge distinct files from the same host.
@@ -2045,32 +2065,34 @@ function dkGroupServerOptions(items,index){
  const languages=v=>Array.isArray(v)?[...new Set(v.map(normalize))].sort():null;
  const hostRank={Mocha:0,MediaFire:1,"1Fichier":2};
  for(const p of items){
-  const host=dkRemoteServer(p.directUrl),label=normalize(p.name),version=normalize(p.version),firmware=normalize(p.firmware);
+  const host=dkServerName(p),label=normalize(p.name),version=normalize(p.version),firmware=normalize(p.firmware);
   // A generic DLC name is not sufficient to identify the same add-on.
   const ambiguous=index===2&&(!label||/^(?:dlc(?:s)?|conteúdo adicional|add-?on)(?:\s*\(?\d+\)?)?$/.test(label));
-  if(!host||!url(p.directUrl)||ambiguous){groups.push([p]);continue;}
+  if(!host||ambiguous){groups.push([p]);continue;}
   const key=JSON.stringify([normalize(p.cusa),label,version,firmware,normalize(p.size),normalize(p.archiveFormat||"pkg"),normalize(p.variant),normalize(p.contentId||p.content_id),normalize(p.packageId||p.package_id),p.dubPtBr??null,p.subPtBr??null,p.interfacePtBr??null,languages(p.audioLanguages),languages(p.subtitleLanguages)]);
   if(!buckets.has(key)){const bucket=[];buckets.set(key,bucket);groups.push(bucket);}
   buckets.get(key).push(p);
  }
  return groups.flatMap(bucket=>{
-  const hosts=bucket.map(p=>dkRemoteServer(p.directUrl));
+  const hosts=bucket.map(p=>normalize(dkServerName(p)));
   if(new Set(hosts).size!==hosts.length)return bucket.map(p=>[p]);
-  return [bucket.slice().sort((a,b)=>(hostRank[dkRemoteServer(a.directUrl)]??9)-(hostRank[dkRemoteServer(b.directUrl)]??9))];
+  return [bucket.slice().sort((a,b)=>(hostRank[dkServerName(a)]??9)-(hostRank[dkServerName(b)]??9))];
  });
 }
-function draw(index){dkActivePackageTab=index;dkCloseLanguageHint();rows();let tabs=el("packageTabs"),root=el("gamePackages");tabs.replaceChildren();root.replaceChildren();let keys=["base","updates","dlcs"];["Game Base","Update","DLC"].forEach((t,i)=>{let b=node("button",i===index?"selected":"",t);b.setAttribute("aria-pressed",String(i===index));b.onclick=()=>draw(i);tabs.append(b)});let items=packages(keys[index]);const groups=dkGroupServerOptions(items,index);groups.forEach(options=>{let p=options[0];let card=node("div","package-card");const label=String(p.name||"").trim();const generic=/^(?:game\s*base|jogo\s*base|base\s*game|base|update(?:s)?|atualizaç(?:ão|ões)|dlc(?:s)?)$/i.test(label);if(label&&!generic&&label!==(game.name||game.title||"")&&groups.length>1)card.append(node("strong","dk-package-name",label));let meta=node("div","package-meta dk-package-meta");function field(icon,label,value){if(dkMissingInfo(value))return;let line=node("div","dk-package-line");line.append(svg(icon),node("span","",label),node("b","",String(value)));meta.append(line)}const info=dkPackageMetadata(p,index,edition||game,(!edition||edition.cusa===norm(game.cusa))?game.version:"",groups.length===1),displayVersion=info.version;if(index!==2&&displayVersion)field('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h6"/>',"Versão",displayVersion);if(index!==2)field('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>',info.firmwareFromEdition?"Firmware do CUSA":"Firmware",info.firmware);field(paths.size,"Tamanho",p.size);if(meta.children.length)card.append(meta);if(meta.children.length||card.children.length)root.append(card);
- const names=[...new Set(options.map(item=>dkRemoteServer(item.directUrl)||String(item.server||"").trim()).filter(name=>!dkMissingInfo(name)))];
+function draw(index){dkActivePackageTab=index;dkCloseLanguageHint();rows();let tabs=el("packageTabs"),root=el("gamePackages");tabs.replaceChildren();root.replaceChildren();let keys=["base","updates","dlcs"];["Game Base","Update","DLC"].forEach((t,i)=>{let b=node("button",i===index?"selected":"",t);b.setAttribute("aria-pressed",String(i===index));b.onclick=()=>draw(i);tabs.append(b)});let items=packages(keys[index]);if(!items.length)root.append(node("div","package-empty","Nenhuma informação cadastrada para esta edição."));const groups=dkGroupServerOptions(items,index);groups.forEach(options=>{let p=options[0];let card=node("div","package-card");const label=String(p.name||"").trim();const generic=/^(?:game\s*base|jogo\s*base|base\s*game|base|update(?:s)?|atualizaç(?:ão|ões)|dlc(?:s)?)$/i.test(label);if(label&&!generic&&label!==(game.name||game.title||"")&&groups.length>1)card.append(node("strong","dk-package-name",label));let meta=node("div","package-meta dk-package-meta");function field(icon,label,value){if(dkMissingInfo(value))return;let line=node("div","dk-package-line");line.append(svg(icon),node("span","",label),node("b","",String(value)));meta.append(line)}const info=dkPackageMetadata(p,index,edition||game,(!edition||edition.cusa===norm(game.cusa))?game.version:"",groups.length===1),displayVersion=info.version;if(index!==2&&displayVersion)field('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h6"/>',"Versão",displayVersion);if(index!==2)field('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>',info.firmwareFromEdition?"Firmware do CUSA":"Firmware",info.firmware);field(paths.size,"Tamanho",p.size);if(meta.children.length)card.append(meta);if(meta.children.length||card.children.length)root.append(card);
+ const names=[...new Set(options.map(dkServerName).filter(name=>!dkMissingInfo(name)))];
  if(names.length){
-  const h=node("h3","","Servidores disponíveis"),grid=node("div","dk-server-grid");
+  const h=node("h3","","Servidores cadastrados"),grid=node("div","dk-server-grid");
   for(const name of names){
    const server=node("div","dk-server");
-   server.append(svg('<rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h2m-2 10h2"/>'),node("span","",name));
+   const v=dkCompatSummary(options.filter(p=>dkServerName(p)===name));
+   server.append(dkCompatDot(v),node("span","",name));server.title=dkCompatLabel(v);server.setAttribute("aria-label",name+" — "+dkCompatLabel(v));
    grid.append(server);
   }
   root.append(h,grid);
  }
  });
+ if(groups.length) {const note=node("small","dk-compat-note");note.append(dkCompatDot("compatible"),document.createTextNode(" Compatível · "),dkCompatDot("unknown"),document.createTextNode(" Não confirmado · "),dkCompatDot("incompatible"),document.createTextNode(" Incompatível nos testes. A disponibilidade real pode mudar."));root.append(note)}
  const action=node("button","full red","Acessar downloads");
  action.type="button";
  let source="";
@@ -2101,7 +2123,7 @@ function media(){
   });
  }
 }
-function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(editions.length){root.append(node("h3","","Informações"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)));b.setAttribute("aria-pressed",String(e===edition));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",String(x===b))});draw(dkActivePackageTab)};grid.append(b)});root.append(grid)}}
+function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(editions.length){root.append(node("h3","","Informações"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)+(e.variant?" · "+e.variant:"")),dkCompatLine(dkCompatSummary(dkEditionPackages(game,"base",e))));b.setAttribute("aria-pressed",String(e===edition));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",String(x===b))});draw(dkActivePackageTab)};grid.append(b)});root.append(grid)}}
 openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
 function dkDetailVisualSignature(g){return JSON.stringify([g.name,g.title,g.platform,g.category,g.categories,g.cover,g.homeCover,g.catalogCover,g.detailCover,g.titleLogo,g.logoTransform,g.background,g.theme,g.musicUrl])}
 window.dkRefreshOpenEdition=function(){
@@ -2110,7 +2132,7 @@ window.dkRefreshOpenEdition=function(){
  const fresh=games.find(g=>String(g.id)===String(game.id));
  if(!fresh){closeGame();return}
  if(JSON.stringify(game)===JSON.stringify(fresh))return;
- const code=edition?.cusa,tab=dkActivePackageTab,scroll=detail.scrollTop,pageY=window.scrollY,aboutOpen=!!detail.querySelector(".dk-about[open]");
+ const code=edition?.cusa,variant=dkVariantKey(edition?.variant),tab=dkActivePackageTab,scroll=detail.scrollTop,pageY=window.scrollY,aboutOpen=!!detail.querySelector(".dk-about[open]");
  const visualChanged=dkDetailVisualSignature(game)!==dkDetailVisualSignature(fresh);
  const oldMedia=JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]);
  if(visualChanged){
@@ -2118,7 +2140,7 @@ window.dkRefreshOpenEdition=function(){
  }else{
   game=fresh;editions=dkEditionRecords(fresh);
  }
- edition=editions.find(e=>e.cusa===code)||editions[0]||null;
+ edition=editions.find(e=>e.cusa===code&&dkVariantKey(e.variant)===variant)||editions[0]||null;
  dkRenderEditionChoices();draw(tab);
  if(!visualChanged&&oldMedia!==JSON.stringify([game.screenshots,game.description,game.trailer,game.trailers,game.gameplay]))media();
  if(aboutOpen){const about=detail.querySelector(".dk-about");if(about)about.open=true}
