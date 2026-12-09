@@ -1037,5 +1037,92 @@
     ],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "little-nightmares",
+    "name": "Little Nightmares",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d4ae35",
+      "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg"
+    },
+    "editions": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "5.05+",
+        "size": "2.38 GB",
+        "server": "Mocha",
+        "directUrl": ""
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.07",
+        "size": "1.44 GB",
+        "server": "Mocha",
+        "directUrl": ""
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "version": "",
+        "size": "",
+        "server": "Mocha",
+        "directUrl": ""
+      }
+    ],
+    "cusa": "CUSA05929",
+    "region": "USA",
+    "dubPtBr": false,
+    "subPtBr": true,
+    "dlcCollections": [
+      {
+        "name": "Coleção de DLCs",
+        "size": "8 MB",
+        "files": [
+          {
+            "name": "Little.Nightmares_CUSA05929_Fox.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Scarecrow.Sack_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Secrets.of.The.Maw.Expansion.Pass_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Tengu.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Depths_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Hideaway_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Residence_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Upside-down.teapot_OPOISSO893.pkg"
+          }
+        ]
+      }
+    ],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/84f3de9e750715e01c666a131fa0798f.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/3bd5b9e85c558562abd6d4ad8e426895.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/bb997292e2545f3c79efb7eecdf5dece.png",
+    "logoTransform": {
+      "zoom": 144,
+      "x": -5,
+      "y": 0
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg",
+    "sourcePage": "https://www.superpsx.com/dll-lnps4/"
   }
 ]
