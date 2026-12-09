@@ -280,11 +280,11 @@
     "homeCover": "",
     "catalogCover": "https://cdn2.steamgriddb.com/grid/7df92912104c9d0a44b3dab209766fe0.jpg",
     "detailCover": "https://raw.githubusercontent.com/deckps/PlayZone/main/game-art/56f73990-6b7c-4b26-9c1c-55f30e6170d4.jpg",
-    "titleLogo": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/6bc75205ee3cfb0e614f66ad87bc8cb7.png",
     "logoTransform": {
-      "zoom": 100,
-      "x": 0,
-      "y": 0
+      "zoom": 160,
+      "x": -8,
+      "y": 3
     },
     "theme": {
       "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/e07ee601-393b-4328-b4ec-5121eec2d1f0.jpg",
