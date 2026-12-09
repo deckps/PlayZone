@@ -19,15 +19,43 @@ public final class BrowserLabActivity extends Activity {
         catch(Exception e){return false;}
     }
     private Button button(String label){Button b=new Button(this);b.setText(label);b.setAllCaps(false);return b;}
+    private void openBrave(boolean customTab) {
+        String raw=address.getText().toString().trim();
+        if(!valid(raw)){status.setText("Informe um endereço HTTPS válido.");return;}
+        android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_VIEW,Uri.parse(raw));
+        intent.setPackage("com.brave.browser");
+        if(customTab){
+            Bundle options=new Bundle();
+            options.putBinder("android.support.customtabs.extra.SESSION",null);
+            options.putInt("android.support.customtabs.extra.TOOLBAR_COLOR",0xff141414);
+            options.putInt("androidx.browser.customtabs.extra.COLOR_SCHEME",2);
+            intent.putExtras(options);
+            intent.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY",1);
+        }
+        try{
+            startActivity(intent);
+            status.setText(customTab?"Solicitada aba personalizada do Brave. Feche a aba para retornar ao laboratório.":"Solicitada abertura no aplicativo Brave.");
+        }catch(android.content.ActivityNotFoundException e){
+            status.setText("Brave não encontrado. Instale o Brave estável (com.brave.browser).");
+        }catch(SecurityException e){
+            status.setText("O Android não permitiu abrir o Brave.");
+        }
+    }
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff111111);root.setPadding(dp(12),dp(8),dp(12),dp(8));
         TextView title=new TextView(this);title.setText("DECK’S · Browser Lab");title.setTextColor(0xffe9c12e);title.setTextSize(21);root.addView(title);
-        TextView guide=new TextView(this);guide.setText("Teste de navegação em páginas e arquivos próprios ou autorizados. Abra a origem visível e siga os links reais, ou compare com uma abertura direta em sessão limpa.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
+        TextView guide=new TextView(this);guide.setText("Compare o mesmo endereço no navegador interno e no Brave. A aba personalizada usa o Brave instalado; o laboratório não controla seus cookies, verificações ou downloads.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
         address=new EditText(this);address.setSingleLine(true);address.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);address.setHint("https://…");address.setTextColor(Color.WHITE);root.addView(address);
         LinearLayout buttons=new LinearLayout(this);
         Button open=button("Abrir endereço"),back=button("Voltar"),reset=button("Limpar sessão");
         for(Button b:new Button[]{open,back,reset})buttons.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));root.addView(buttons);
+        LinearLayout braveButtons=new LinearLayout(this);
+        Button braveTab=button("Brave integrado"),braveApp=button("Brave externo");
+        for(Button b:new Button[]{braveTab,braveApp})braveButtons.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));
+        root.addView(braveButtons);
+        braveTab.setOnClickListener(v->openBrave(true));
+        braveApp.setOnClickListener(v->openBrave(false));
         status=new TextView(this);status.setText("Nenhum endereço aberto.");status.setTextColor(0xffcccccc);status.setTextSize(12);root.addView(status);
         web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(false);
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
@@ -45,7 +73,7 @@ public final class BrowserLabActivity extends Activity {
         root.addView(web,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1));
         open.setOnClickListener(v->{String value=address.getText().toString().trim();if(!valid(value)){status.setText("Informe um endereço HTTPS válido.");return;}status.setText("Abrindo endereço…");web.loadUrl(value);});
         back.setOnClickListener(v->{if(web.canGoBack())web.goBack();});
-        reset.setOnClickListener(v->{web.stopLoading();web.loadUrl("about:blank");web.clearCache(true);web.clearHistory();WebStorage.getInstance().deleteAllData();open.setEnabled(false);CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();web.clearHistory();status.setText("Sessão limpa. Abra o endereço para novo teste.");open.setEnabled(true);});});
+        reset.setOnClickListener(v->{web.stopLoading();web.loadUrl("about:blank");web.clearCache(true);web.clearHistory();WebStorage.getInstance().deleteAllData();open.setEnabled(false);CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();web.clearHistory();status.setText("Sessão da WebView limpa. A sessão do Brave não foi alterada.");open.setEnabled(true);});});
         setContentView(root);
     }
     @Override public void onDestroy(){if(web!=null)web.destroy();super.onDestroy();}
