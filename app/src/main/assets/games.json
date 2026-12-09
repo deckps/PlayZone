@@ -639,7 +639,7 @@
   },
   {
     "id": "resident-evil-4",
-    "name": "Resident Evil 4",
+    "name": "Resident Evil 4 Remake",
     "category": "Terror",
     "platform": "PS4",
     "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
@@ -776,7 +776,8 @@
       "es",
       "fr"
     ],
-    "featured": true
+    "featured": true,
+    "catalogHidden": false
   },
   {
     "id": "726e86f0-3bdf-4131-a73a-f3051c6db93d",
