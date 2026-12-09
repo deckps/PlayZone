@@ -2320,8 +2320,8 @@ main button.dk-gallery-first{background:#49346c!important;border-color:#7857ad!i
    const action=$(id),input=$(field);if(!action||!input)continue;
    const send=action.onclick;
    action.type='button';action.textContent='Escolher do celular';action.classList.add('dk-gallery-first');
-   if(id!=='dkUploadLogo')input.before(action);
    optionalURL(field);
+   if(id!=='dkUploadLogo')input.closest('details').before(action);
    action.onclick=()=>{
     if(busy)return status('Aguarde o envio terminar.');
     if(!sha||!current())return status('Conecte e selecione um jogo.');
