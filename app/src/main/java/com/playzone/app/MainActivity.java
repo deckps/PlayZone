@@ -275,7 +275,14 @@ public class MainActivity extends Activity {
                         && "UP9000-ORBT00003_00-PKGINSTALLER0001.pkg".equalsIgnoreCase(fileName)
                         && length == 110690304L;
                     boolean approvedMocha = approvedShare && "https".equalsIgnoreCase(download.getScheme()) && server != null && server.toLowerCase(java.util.Locale.ROOT).endsWith(".mochaprox.li");
-                    if (!approvedMocha && !ownTestShare) {
+                    // Experimental delivery host: exact HTTPS host, only from a valid Mocha share.
+                    // Ownership is not verified; require explicit user confirmation before sending.
+                    boolean experimentalDelivery = navigationOnly && approvedShare
+                        && "https".equalsIgnoreCase(download.getScheme())
+                        && "stor3.zeppla.online".equalsIgnoreCase(server)
+                        && download.getUserInfo()==null && download.getPort()==-1
+                        && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
+                    if (!approvedMocha && !ownTestShare && !experimentalDelivery) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
                             .setMessage("Origem não aprovada para envio." + diagnostics)
                             .setPositiveButton("OK",null).show();
@@ -287,7 +294,7 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." : fileName,length,()->{
+                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: stor3.zeppla.online. A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
