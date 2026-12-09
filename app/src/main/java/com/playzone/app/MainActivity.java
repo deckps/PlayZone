@@ -470,7 +470,7 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    showDownloadConfirmation(window,navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: " + server + ". A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,newDelivery ? server : null,()->{
+                    showDownloadConfirmation(window,navigationOnly ? fileName + "\nApenas arquivos autorizados." + (experimentalDelivery ? "\nEntrega não verificada: " + server + "." : "") : fileName,length,newDelivery ? server : null,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
@@ -563,7 +563,7 @@ public class MainActivity extends Activity {
         android.widget.TextView body=new android.widget.TextView(this);
         body.setText(name+"\n"+(length>0?android.text.format.Formatter.formatFileSize(this,length)+"\n":"")+
             (newServer == null ? "\nDeseja enviar o download ao PS4?" :
-                "\nServidor: " + newServer + "\nA vinculação deste servidor com a hospedagem não foi verificada. Confira o arquivo antes de prosseguir."));
+                "\nServidor: " + newServer + "\nEntrega não verificada. Confira a origem."));
         body.setTextColor(Color.WHITE);body.setTextSize(14);body.setPadding(0,browserDp(14),0,browserDp(14));card.addView(body);
         final android.widget.CheckBox acceptRisk = new android.widget.CheckBox(this);
         if (newServer != null) {

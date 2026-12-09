@@ -1973,6 +1973,47 @@ function dkCompatDot(v){const dot=node("span","dk-compat-dot dk-compat-"+v,"●"
 function dkServerName(p){return String(p.server||dkRemoteServer(p.directUrl)||"").trim()}
 function dkCompatLine(v,cusa){const line=node("span","dk-compat-line");line.append(dkCompatDot(v),document.createTextNode(cusa));return line}
 function dkSimplePs4(g){return platformCategory(g)==="PS4"}
+// Display catalog metadata only. An existing server label is not a live availability check.
+function dkMochaRecord(p){return String(dkServerName(p)).trim().toLowerCase()==="mocha"}
+function dkMochaRows(g,e){return ["base","updates","dlcs"].flatMap((key,index)=>dkEditionPackages(g,key,e).filter(dkMochaRecord).map(p=>({p,index,e})))}
+function dkVisibleEditions(g){const all=dkEditionRecords(g);return dkSimplePs4(g)?all.filter(e=>dkMochaRows(g,e).length>0):all}
+function dkRenderMochaInfo(root){
+ const groups=new Map();
+ for(const e of editions){if(!groups.has(e.cusa))groups.set(e.cusa,[]);groups.get(e.cusa).push(e)}
+ if(!groups.size){root.append(node("div","dk-mocha-panel dk-mocha-empty","Nenhum CUSA com Mocha informado no catálogo."));return}
+ const panel=node("div","dk-mocha-panel");
+ const doc='<path d="M6 3h8l4 4v14H6zM14 3v5h4"/>';
+ const update='<path d="M6 3h8l4 4v5M14 3v5h4M6 3v18h5"/><path d="M21 16a4 4 0 1 0-1 4m1-8v4h-4"/>';
+ const dlc='<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>';
+ const known=v=>!dkMissingInfo(v)?String(v).trim():"";
+ for(const [cusa,records] of groups){
+  const section=node("section","dk-mocha-section"),header=node("div","dk-mocha-header");
+  header.append(node("strong","",cusa),node("span","dk-mocha-region",known(records[0].region)?dkRegion(records[0].region,true):""));
+  section.append(header);
+  for(const e of records){
+   if(e.variant)section.append(node("div","dk-mocha-variant",e.variant));
+   const items=dkMochaRows(game,e);
+   for(const {p,index} of items){
+    const info=dkPackageMetadata(p,index,e,e.cusa===norm(game.cusa)?game.version:"",items.filter(x=>x.index===index).length===1);
+    const name=known(p.name),version=known(info.version),generic=/^(?:game\s*base|jogo\s*base|base\s*game|base|game|update(?:s)?|atualizaç(?:ão|ões)|dlc(?:s)?)$/i.test(name);
+    let title=index===0?"Jogo base":index===1?"Update":"DLC";
+    if(name&&!generic&&name!==(game.name||game.title||"")){
+     if(index===2)title=name;
+     else if(/^(?:update|atualiza)/i.test(name)&&index===1)title=name;
+     else if(/^(?:fix|backport)/i.test(name))title+=" ("+name+")";
+     else if(index===0&&!/^(?:game|jogo|base)/i.test(name))title+=" · "+name;
+    }
+    if(version&&!title.toLowerCase().includes(version.toLowerCase()))title+=" "+(version.toLowerCase().startsWith("v")?version:"v"+version);
+    const row=node("div","dk-mocha-row"),left=node("div","dk-mocha-row-main");
+    left.append(svg(index===0?doc:index===1?update:dlc),node("span","",title));
+    const meta=[known(p.size),known(info.firmware)? "FW "+info.firmware:""].filter(Boolean).join(" · ");
+    row.append(left);if(meta)row.append(node("span","dk-mocha-meta",meta));section.append(row);
+   }
+  }
+  panel.append(section);
+ }
+ root.append(panel);
+}
 function dkDubLabel(v){return v===true?"Dublagem PT-BR confirmada":v===false?"Sem dublagem PT-BR":"Dublagem PT-BR não informada"}
 function dkDubIndicator(v){const state=v===true?"yes":v===false?"no":"unknown";const n=node("span","dk-cusa-dub dk-dub-"+state,"PT-BR "+(v===true?"✓":v===false?"✕":"?"));n.title=dkDubLabel(v);n.setAttribute("aria-label",dkDubLabel(v));return n}
 
@@ -2066,6 +2107,16 @@ dkCompactDetailStyle.textContent=`
 #gameDetails #decksEditions .dk-dub-yes{color:#4ade80!important}
 #gameDetails #decksEditions .dk-dub-no{color:#f87171!important}
 #gameDetails #decksEditions .dk-dub-unknown{color:#b8b8bd!important}
+#gameDetails#gameDetails #decksEditions .dk-mocha-panel{background:rgba(15,15,18,var(--dk-panel-opacity,.75))!important;border:1px solid #ffffff20!important;border-radius:12px;padding:5px 14px;box-shadow:0 3px 0 #07070980,0 7px 13px #0005;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#f4f4f5;text-align:left}
+#gameDetails #decksEditions .dk-mocha-section+.dk-mocha-section{border-top:1px solid #ffffff3b}
+#gameDetails #decksEditions .dk-mocha-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px}
+#gameDetails #decksEditions .dk-mocha-region{font-size:12px;font-weight:400;color:#d2d2d7}
+#gameDetails #decksEditions .dk-mocha-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #ffffff1e;font-size:12px;line-height:1.35}
+#gameDetails #decksEditions .dk-mocha-row-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1;overflow-wrap:anywhere}
+#gameDetails #decksEditions .dk-mocha-row-main .dk-icon{width:17px;height:17px;flex:none;color:#ddd}
+#gameDetails #decksEditions .dk-mocha-meta{font-size:10px;max-width:43%;text-align:right;flex:none;color:#d0d0d4;overflow-wrap:anywhere}
+#gameDetails #decksEditions .dk-mocha-variant{font-size:11px;color:#d0d0d4;padding:5px 0}
+#gameDetails #decksEditions .dk-mocha-empty{font-size:12px;padding:12px 14px;color:#d0d0d4}
 `;
 document.head.append(dkCompactDetailStyle);
 // Group matching package variants for display only; never merge distinct files from the same host.
@@ -2136,8 +2187,8 @@ function media(){
   });
  }
 }
-function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(editions.length){root.append(node("h3","","Informações"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"");const v=dkCompatSummary(dkEditionPackages(game,"base",e));const region=dkRegion(e.region,true)+(e.variant?" · "+e.variant:"");if(dkSimplePs4(game)){b.append(document.createTextNode(e.cusa),node("small","",region),dkDubIndicator(e.dubPtBr));b.setAttribute("aria-label",e.cusa+" — "+region+" — "+dkDubLabel(e.dubPtBr))}else{b.append(dkCompatLine(v,e.cusa),node("small","",region));b.setAttribute("aria-label",e.cusa+" — "+region+" — "+dkCompatLabel(v))}b.setAttribute("aria-pressed",String(e===edition));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",String(x===b))});draw(dkActivePackageTab)};grid.append(b)});root.append(grid)}}
-openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
+function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(dkSimplePs4(game)){root.append(node("h3","","Informações"));dkRenderMochaInfo(root);return}if(editions.length){root.append(node("h3","","Informações"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"");const v=dkCompatSummary(dkEditionPackages(game,"base",e));const region=dkRegion(e.region,true)+(e.variant?" · "+e.variant:"");if(dkSimplePs4(game)){b.append(document.createTextNode(e.cusa),node("small","",region),dkDubIndicator(e.dubPtBr));b.setAttribute("aria-label",e.cusa+" — "+region+" — "+dkDubLabel(e.dubPtBr))}else{b.append(dkCompatLine(v,e.cusa),node("small","",region));b.setAttribute("aria-label",e.cusa+" — "+region+" — "+dkCompatLabel(v))}b.setAttribute("aria-pressed",String(e===edition));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",String(x===b))});draw(dkActivePackageTab)};grid.append(b)});root.append(grid)}}
+openGame=function(g){stop();game=g;editions=dkVisibleEditions(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
 function dkDetailVisualSignature(g){return JSON.stringify([g.name,g.title,g.platform,g.category,g.categories,g.cover,g.homeCover,g.catalogCover,g.detailCover,g.titleLogo,g.logoTransform,g.background,g.theme,g.musicUrl])}
 window.dkRefreshOpenEdition=function(){
  const detail=el("gameDetails");
@@ -2151,7 +2202,7 @@ window.dkRefreshOpenEdition=function(){
  if(visualChanged){
   openGame(fresh);
  }else{
-  game=fresh;editions=dkEditionRecords(fresh);
+  game=fresh;editions=dkVisibleEditions(fresh);
  }
  edition=editions.find(e=>e.cusa===code&&dkVariantKey(e.variant)===variant)||editions[0]||null;
  dkRenderEditionChoices();draw(tab);
