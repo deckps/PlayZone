@@ -132,11 +132,20 @@ function items(){const g=current();if(!g)throw Error('Selecione um jogo.');retur
   card.append(make('strong',dkFileType(kind)+(p.version?' • '+p.version:'')),make('small',[dkFileCusa(p.cusa)||'Sem CUSA',p.size,p.firmware?'Firmware '+p.firmware:''].filter(Boolean).join(' • ')));
   if(name&&!generic)card.append(make('small',name));
   for(const {p,i,host} of group){
-  const row=make('div');row.className='dk-file-server-row';const labelBox=make('div');labelBox.append(make('strong',host),make('small',String(p.archiveFormat||'pkg').toUpperCase()));row.append(labelBox);
+  const row=make('div');row.className='dk-file-server-row';const labelBox=make('div');labelBox.append(make('strong',host),make('small',String(p.archiveFormat||'pkg').toUpperCase()));
+  if(dkPs4Game(g)){
+   const v=['compatible','incompatible'].includes(p.compatibility)?p.compatibility:'unknown';
+   const info=make('small',(v==='compatible'?'● Compatível':v==='incompatible'?'● Incompatível nos testes':'● Não confirmado')+(p.variant?' • '+p.variant:''));
+   info.style.color=v==='compatible'?'#4ade80':v==='incompatible'?'#f87171':'#facc15';labelBox.append(info);
+  }
+  row.append(labelBox);
   if(dkDuplicateFile(list,p.cusa,p.directUrl,i)){const warning=make('small','Link duplicado neste CUSA');warning.className='dk-file-warning';row.append(warning)}
   const actions=make('div');actions.className='dk-file-actions';
   const edit=make('button','Editar'),del=make('button','Excluir');edit.type=del.type='button';edit.className='secondary';del.className='dk-file-delete';
-  edit.onclick=()=>{if(current()!==g||$('kind').value!==kind)return;editing=i;for(const k of ['name','version','size'])$(k).value=p[k]||'';const c=$('dkManualPackageCusa');if(c)c.value=dkFileCusa(p.cusa);if($('dkManualFirmware'))$('dkManualFirmware').value=p.firmware||'';$('url').value=p.directUrl||'';$('dkManualArchive').value=p.archiveFormat==='zip'?'zip':p.archiveFormat==='rar'?'rar':'pkg';$('authorized').checked=false;if($('dkFileFormTitle'))$('dkFileFormTitle').textContent='Editando '+dkFileType(kind)+' • '+(dkFileCusa(p.cusa)||'Sem CUSA');$('form').hidden=false;$('form').scrollIntoView({block:'start'});status('Edite os campos e salve o arquivo.')};
+  edit.onclick=()=>{if(current()!==g||$('kind').value!==kind)return;editing=i;for(const k of ['name','version','size'])$(k).value=p[k]||'';const c=$('dkManualPackageCusa');if(c)c.value=dkFileCusa(p.cusa);if($('dkManualFirmware'))$('dkManualFirmware').value=p.firmware||'';$('url').value=p.directUrl||'';$('dkManualArchive').value=p.archiveFormat==='zip'?'zip':p.archiveFormat==='rar'?'rar':'pkg';$('authorized').checked=false;if($('dkPackageServerName'))$('dkPackageServerName').value=p.server||dkAdminHost(p.directUrl)?.server||'';
+  if($('dkPackageCompatibility'))$('dkPackageCompatibility').value=['compatible','incompatible'].includes(p.compatibility)?p.compatibility:'unknown';
+  if($('dkPackageVariant'))$('dkPackageVariant').value=p.variant||'';
+  if($('dkFileFormTitle'))$('dkFileFormTitle').textContent='Editando '+dkFileType(kind)+' • '+(dkFileCusa(p.cusa)||'Sem CUSA');$('form').hidden=false;$('form').scrollIntoView({block:'start'});status('Edite os campos e salve o arquivo.')};
   del.onclick=()=>{if(current()!==g||$('kind').value!==kind||list[i]!==p||busy)return;if(confirm('Excluir este '+dkFileType(kind)+' de '+(g.name||g.title)+' ('+(dkFileCusa(p.cusa)||'sem CUSA')+')?')){list.splice(i,1);resetPackageForm();render();drawList();status('Arquivo excluído localmente. Clique em Publicar para confirmar no catálogo.')}};
   actions.append(edit,del);row.append(actions);card.append(row)
   }root.append(card);
@@ -2494,9 +2503,102 @@ main button.dk-gallery-first{background:#49346c!important;border-color:#7857ad!i
  }
  save.onclick=()=>{const g=current();if(!sha||busy||!dkPs4Game(g))return status('Selecione um jogo PS4.');const raw=input.value.trim(),page=dkSourcePage(raw);if(raw&&!page)return status('Página HTTPS inválida ou não suportada.');if(page&&!check.checked)return status('Confirme os direitos da página antes de salvar.');if(g.sourcePage&&g.sourcePage!==page&&!confirm('Alterar a página de origem deste jogo?'))return;g.sourcePage=page;input.value=page;check.checked=false;drawList();status('Página de origem salva no rascunho. Publique quando terminar.');};
  const prev=form.onsubmit;
- form.onsubmit=function(e){if(!dkPs4Game(current()))return prev.call(this,e);e.preventDefault();if(busy||!sha)return;try{const c=dkFileCusa($('dkManualPackageCusa').value);if(!c&&dkEditionRecords(current()).length)throw Error('Escolha o CUSA.');const a=items(),old=editing>=0?a[editing]:{};const p={...old,name:$('name').value.trim()||dkFileType($('kind').value),version:$('version').value.trim(),firmware:$('dkManualFirmware').value.trim(),size:$('size').value.trim(),cusa:c};if(editing>=0)a[editing]=p;else a.push(p);resetPackageForm();render();drawList();status('Informações do pacote salvas. Nenhum link hospedado foi alterado.');}catch(err){status(err.message)}};
+ form.onsubmit=function(e){if(!dkPs4Game(current()))return prev.call(this,e);e.preventDefault();if(busy||!sha)return;try{const c=dkFileCusa($('dkManualPackageCusa').value);if(!c&&dkEditionRecords(current()).length)throw Error('Escolha o CUSA.');const a=items(),old=editing>=0?a[editing]:{};const p={...old,name:$('name').value.trim()||dkFileType($('kind').value),version:$('version').value.trim(),firmware:$('dkManualFirmware').value.trim(),size:$('size').value.trim(),cusa:c,server:$('dkPackageServerName')?.value.trim()||'',compatibility:$('dkPackageCompatibility')?.value||'unknown',variant:$('dkPackageVariant')?.value.trim()||''};if(editing>=0)a[editing]=p;else a.push(p);resetPackageForm();render();drawList();status('Informações do pacote salvas. Nenhum link hospedado foi alterado.');}catch(err){status(err.message)}};
  const beforeRender=render;render=function(){beforeRender.apply(this,arguments);refresh()};
  const beforeLoad=loadMeta;loadMeta=function(){beforeLoad.apply(this,arguments);refresh()};
  refresh();
+})();
+</script>
+
+<style id="dkCatalogManagementStyle">
+#dkCatalogManage{margin:12px 0;padding:10px;border:1px solid #414149;border-radius:10px}
+#dkCatalogManage summary{cursor:pointer;font-weight:600}
+#dkCatalogManage .dk-bulk-list{max-height:320px;overflow:auto;margin:8px 0}
+#dkCatalogManage .dk-bulk-list label{display:flex;align-items:center;gap:10px;padding:8px 0;margin:0;border-bottom:1px solid #303039}
+#dkCatalogManage .dk-bulk-list input{width:auto;margin:0}
+#dkCatalogManage .dk-bulk-list span{color:inherit}
+#dkCatalogManage .dk-bulk-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#dkCatalogManage .dk-bulk-actions button{margin:0}
+#dkPkgMetadataStatus{margin:8px 0}
+</style>
+<script id="dkCatalogManagement">
+(function(){
+ const mk=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
+ const btn=(label,fn)=>{const b=mk('button',label);b.type='button';b.className='secondary';b.onclick=fn;return b};
+ const opt=(select,value,label)=>{const o=mk('option',label);o.value=value;select.append(o)};
+ const statuses=[['unknown','Não confirmado'],['compatible','Compatível'],['incompatible','Incompatível nos testes']];
+ const form=$('form'),kind=$('kind'),serverInput=mk('input'),compat=mk('select'),variant=mk('input');
+ serverInput.id='dkPackageServerName';serverInput.placeholder='Nome do servidor';serverInput.maxLength=80;
+ compat.id='dkPackageCompatibility';statuses.forEach(([v,t])=>opt(compat,v,t));
+ variant.id='dkPackageVariant';variant.placeholder='Ex.: Mirror (opcional)';variant.maxLength=80;
+ const meta=mk('div');meta.id='dkPkgMetadataStatus';meta.append(mk('label','Servidor cadastrado'),serverInput,mk('label','Compatibilidade com o instalador'),compat,mk('label','Variante desta edição (opcional)'),variant,mk('small','Compatibilidade não confirma a disponibilidade do arquivo. Variantes com o mesmo CUSA podem ter metadados separados.'));
+ $('clearPackage').before(meta);
+ function syncMeta(){meta.hidden=!dkPs4Game(current());}
+ const baseRender=render;render=function(){baseRender.apply(this,arguments);syncMeta()};
+ const page=document.querySelector('[data-page="games"]'),remove=$('removeGame');
+ if(!page||!remove)return;
+ const hide=btn('Ocultar jogo',()=>{
+   const g=current();if(!sha||!g||busy)return;
+   const next=g.catalogHidden!==true;
+   if(!confirm((next?'Ocultar ':'Reexibir ')+(g.name||g.title)+' no Decks?'))return;
+   g.catalogHidden=next;refreshLabels();drawList();status('Visibilidade alterada no rascunho. Publique para atualizar.');
+ });
+ remove.before(hide);
+ remove.textContent='Excluir jogo do catálogo';
+ const cusaRemove=btn('Excluir CUSA selecionado',()=>{
+   const g=current(),c=dkFileCusa($('dkUnifiedEdition')?.value);
+   if(!g||!sha||busy||!c)return status('Selecione um CUSA já cadastrado.');
+   const count=['base','updates','dlcs'].reduce((n,k)=>n+(g[k]||[]).filter(p=>dkFileCusa(p.cusa||g.cusa)===c).length,0);
+   if(!confirm('Excluir '+c+' e suas variantes de '+(g.name||g.title)+'? '+count+' registro(s) de pacote serão removidos.'))return;
+   for(const k of ['base','updates','dlcs'])if(Array.isArray(g[k]))g[k]=g[k].filter(p=>dkFileCusa(p.cusa||g.cusa)!==c);
+   for(const k of ['editions','editionVariants'])if(Array.isArray(g[k]))g[k]=g[k].filter(e=>dkFileCusa(e.cusa)!==c);
+   if(dkFileCusa(g.cusa)===c){
+    g.cusa='';const next=dkEditionRecords(g)[0];
+    for(const k of ['region','size','dubPtBr','subPtBr','interfacePtBr','audioLanguages','subtitleLanguages','version'])delete g[k];
+    if(next){g.cusa=next.cusa;for(const k of ['region','size','dubPtBr','subPtBr','interfacePtBr','audioLanguages','subtitleLanguages'])if(k in next)g[k]=next[k]}
+   }
+   filter();status('CUSA excluído do rascunho. Publique para confirmar.');
+ });
+ $('dkUnifiedCusa')?.append(cusaRemove);
+ const panel=mk('details');panel.id='dkCatalogManage';panel.append(mk('summary','Gerenciar catálogo em lote'));
+ const q=mk('input');q.type='search';q.placeholder='Pesquisar título ou CUSA';
+ const view=mk('select');[['all','Todos'],['visible','Visíveis'],['hidden','Ocultos']].forEach(([v,t])=>opt(view,v,t));
+ const info=mk('small'),list=mk('div');list.className='dk-bulk-list';const selected=new Set();let shown=[];
+ const more=btn('Ver mais',()=>{limit+=50;draw()});let limit=50;
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ function matching(){return games.filter(g=>dkContentType(g)==='games').filter(g=>(view.value==='all'||(view.value==='hidden')===(g.catalogHidden===true))&&norm([g.name||g.title,g.cusa,...(g.editions||[]).map(e=>e.cusa)].join(' ')).includes(norm(q.value)))}
+ function draw(){const found=matching();const ids=new Set(games.map(g=>String(g.id)));for(const id of selected)if(!ids.has(id))selected.delete(id);
+  shown=found.slice(0,limit);list.replaceChildren();
+  for(const g of shown){const l=mk('label'),c=mk('input');c.type='checkbox';c.checked=selected.has(String(g.id));c.onchange=()=>{if(c.checked)selected.add(String(g.id));else selected.delete(String(g.id));selectionInfo()};l.append(c,mk('span',(g.name||g.title)+(g.catalogHidden===true?' • Oculto':'')));list.append(l)}
+  more.hidden=shown.length>=found.length;selectionInfo();
+ }
+ function selectionInfo(){info.textContent=selected.size+' selecionado(s) · '+matching().length+' no filtro';}
+ function apply(mode){if(!sha||busy||!selected.size)return status('Selecione os jogos.');
+  const targets=games.filter(g=>selected.has(String(g.id))&&dkContentType(g)==='games');if(!targets.length)return;
+  const message=mode==='delete'?'Excluir definitivamente':mode==='hide'?'Ocultar':'Reexibir';
+  if(!confirm(message+' '+targets.length+' jogo(s)? A alteração só entra no catálogo após publicar.'))return;
+  if(mode==='delete'){const ids=new Set(targets.map(g=>String(g.id)));games=games.filter(g=>!ids.has(String(g.id)))}
+  else targets.forEach(g=>{g.catalogHidden=mode==='hide'});
+  selected.clear();filter();draw();status(message+' — alteração salva no rascunho. Publique quando terminar.');
+ }
+ const actions=mk('div');actions.className='dk-bulk-actions';actions.append(btn('Selecionar exibidos',()=>{shown.forEach(g=>selected.add(String(g.id)));draw()}),btn('Limpar seleção',()=>{selected.clear();draw()}),btn('Ocultar',()=>apply('hide')),btn('Reexibir',()=>apply('show')),btn('Excluir selecionados',()=>apply('delete')));
+ panel.append(q,view,info,list,more,actions);
+ const global=mk('details');global.append(mk('summary','Editar compatibilidade em lote'));
+ const host=mk('input');host.placeholder='Nome exato do servidor cadastrado';host.maxLength=80;
+ const result=mk('select');statuses.forEach(([v,t])=>opt(result,v,t));
+ global.append(mk('p','Altera apenas os indicadores dos registros já cadastrados que correspondem ao nome informado. Não verifica arquivos nem servidores.'),host,result,btn('Aplicar indicador',()=>{
+   if(!sha||busy||!host.value.trim())return status('Informe o servidor.');
+   const matches=games.filter(dkPs4Game).flatMap(g=>['base','updates','dlcs'].flatMap(k=>(g[k]||[]).filter(p=>norm(p.server||dkAdminHost(p.directUrl)?.server)===norm(host.value))));
+   if(!matches.length)return status('Nenhum registro cadastrado encontrado para este nome.');
+   if(!confirm('Alterar o indicador de '+matches.length+' registro(s)? Use apenas resultados de testes confirmados.'))return;
+   matches.forEach(p=>p.compatibility=result.value);render();drawList();status('Indicadores atualizados no rascunho. Publique para confirmar.');
+ }));
+ panel.append(global);
+ page.querySelector('h2')?.after(panel);
+ q.oninput=view.onchange=()=>{limit=50;draw()};panel.ontoggle=()=>{if(panel.open)draw()};
+ function refreshLabels(){const g=current();hide.disabled=!g;hide.textContent=g?.catalogHidden===true?'Reexibir jogo':'Ocultar jogo';if(panel.open)draw();syncMeta()}
+ const oldList=drawList;drawList=function(){oldList.apply(this,arguments);const options=[...$('game').options];[...$('gameList').children].forEach((b,i)=>{const g=games.find(x=>String(x.id)===options[i]?.value);if(g?.catalogHidden===true)b.textContent+=' • Oculto'});refreshLabels()};
+ const oldLoad=loadMeta;loadMeta=function(){oldLoad.apply(this,arguments);refreshLabels()};
+ refreshLabels();
 })();
 </script>
