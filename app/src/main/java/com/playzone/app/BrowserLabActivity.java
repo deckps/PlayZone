@@ -38,6 +38,114 @@ public final class BrowserLabActivity extends Activity {
             +"},true);})()",null);
     }
     private EditText address;
+    private boolean sending=false;
+    private String lastConsoleIp="";
+    private boolean rootzShare(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);
+            return "https".equalsIgnoreCase(u.getScheme()) && u.getUserInfo()==null && u.getPort()==-1
+                && ("rootz.so".equalsIgnoreCase(u.getHost())||"www.rootz.so".equalsIgnoreCase(u.getHost()))
+                && u.getPath()!=null && u.getPath().matches("/d/[A-Za-z0-9_-]+/?");
+        }catch(Exception e){return false;}
+    }
+    private boolean privateConsoleIp(String raw){
+        if(raw==null||!raw.matches("(?:[0-9]{1,3}\\.){3}[0-9]{1,3}"))return false;
+        String[] parts=raw.split("\\.");int[] n=new int[4];
+        for(int i=0;i<4;i++){n[i]=Integer.parseInt(parts[i]);if(n[i]>255||!parts[i].equals(Integer.toString(n[i])))return false;}
+        return (n[0]==10||n[0]==172&&n[1]>=16&&n[1]<=31||n[0]==192&&n[1]==168)&&n[3]!=0&&n[3]!=255;
+    }
+    private String deliveryHost(String raw){
+        try{
+            java.net.URI u=new java.net.URI(raw);
+            String host=u.getHost();
+            if(!"https".equalsIgnoreCase(u.getScheme())||u.getUserInfo()!=null||u.getPort()!=-1||u.getFragment()!=null||host==null||!host.matches("(?i)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\\.[a-z]{2,63}")||host.contains(".."))return "";
+            return host.toLowerCase(java.util.Locale.ROOT);
+        }catch(Exception e){return "";}
+    }
+    private void checkPublicDns(String host)throws Exception{
+        java.net.InetAddress[] answers=java.net.InetAddress.getAllByName(host);
+        if(answers.length==0)throw new Exception("Servidor sem endereço público.");
+        for(java.net.InetAddress ip:answers){
+            byte[] b=ip.getAddress();
+            boolean unsafe=ip.isAnyLocalAddress()||ip.isLoopbackAddress()||ip.isLinkLocalAddress()||ip.isSiteLocalAddress()||ip.isMulticastAddress();
+            if(b.length==4){
+                int x=b[0]&255,y=b[1]&255,z=b[2]&255;
+                unsafe|=x==0||x==100&&y>=64&&y<=127||x==169&&y==254||x==192&&y==0||x==192&&y==168||x==198&&(y==18||y==19||y==51&&z==100)||x==203&&y==0&&z==113||x>=224;
+            }else if(b.length==16){
+                unsafe|=(b[0]&0xe0)!=0x20||((b[0]&255)==0x20&&(b[1]&255)==0x01&&(b[2]&255)==0x0d&&(b[3]&255)==0xb8);
+            }else unsafe=true;
+            if(unsafe)throw new Exception("Servidor resolveu para endereço não público.");
+        }
+    }
+    private void rootzDownload(String source,String raw,String disposition,String mime,long length,TextView label){
+        runOnUiThread(()->{
+            if(isFinishing()||isDestroyed())return;
+            final String host=deliveryHost(raw);
+            final String file=android.webkit.URLUtil.guessFileName(raw,disposition,mime);
+            final String size=length>0?android.text.format.Formatter.formatFileSize(this,length):"não informado";
+            trace("Solicitação de arquivo detectada · "+(host.isEmpty()?"endereço recusado":host)+" · "+size);
+            label.setText("Arquivo detectado · "+(host.isEmpty()?"endereço inválido":host));
+            if(!rootzShare(source)||host.isEmpty()||!file.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")||length<=0){
+                new AlertDialog.Builder(this).setTitle("Download identificado")
+                    .setMessage("Arquivo: "+file+"\nServidor: "+host+"\nTamanho: "+size+"\n\nEnvio não habilitado: use um compartilhamento Rootz HTTPS com PKG autorizado e tamanho informado.")
+                    .setPositiveButton("OK",null).show();return;
+            }
+            if(sending){label.setText("Já existe um comando em andamento.");return;}
+            LinearLayout form=new LinearLayout(this);form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(20),dp(8),dp(20),dp(8));
+            TextView details=new TextView(this);
+            details.setText("Arquivo: "+file+"\nTamanho: "+size+"\nEntrega: "+host+"\n\nServidor experimental. A vinculação do servidor de entrega e a integridade do arquivo não foram verificadas. Não enviaremos cookies ou credenciais. Use somente arquivos de origem conhecida e autorizada.");
+            form.addView(details);
+            EditText ip=new EditText(this);ip.setSingleLine(true);ip.setHint("IP local do PS4");ip.setInputType(android.text.InputType.TYPE_CLASS_PHONE);ip.setText(lastConsoleIp);form.addView(ip);
+            CheckBox consent=new CheckBox(this);consent.setText("Confirmei a origem e tenho autorização para baixar e instalar este PKG.");form.addView(consent);
+            AlertDialog confirm=new AlertDialog.Builder(this).setTitle("Testar Rootz no PS4").setView(form).setNegativeButton("Cancelar",null).setPositiveButton("Enviar ao PS4",null).create();
+            confirm.setOnShowListener(d->{
+                Button send=confirm.getButton(AlertDialog.BUTTON_POSITIVE);send.setEnabled(false);
+                consent.setOnCheckedChangeListener((v,checked)->send.setEnabled(checked));
+                send.setOnClickListener(v->{
+                    String console=ip.getText().toString().trim();
+                    if(!privateConsoleIp(console)){ip.setError("Informe um IPv4 privado válido do PS4.");return;}
+                    if(!consent.isChecked()||sending)return;
+                    lastConsoleIp=console;sending=true;confirm.dismiss();
+                    label.setText("Validando servidor e enviando ao PS4:8080…");
+                    new Thread(()->{
+                        String stage="Validação DNS";String result;boolean ok=false;
+                        java.net.HttpURLConnection c=null;
+                        try{
+                            checkPublicDns(host);
+                            stage="EZ Remote · porta 8080";
+                            c=(java.net.HttpURLConnection)new java.net.URL("http",console,8080,"/__local__/install_url").openConnection(java.net.Proxy.NO_PROXY);
+                            c.setConnectTimeout(5000);c.setReadTimeout(60000);c.setInstanceFollowRedirects(false);c.setRequestMethod("POST");c.setDoOutput(true);
+                            c.setRequestProperty("Content-Type","application/json; charset=UTF-8");
+                            org.json.JSONObject payload=new org.json.JSONObject();
+                            payload.put("url",raw);payload.put("enable_rpi",true);payload.put("use_disk_cache",false);payload.put("use_alldebrid",false);payload.put("use_realdebrid",false);
+                            byte[] bytes=payload.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                            c.setFixedLengthStreamingMode(bytes.length);
+                            try(java.io.OutputStream out=c.getOutputStream()){out.write(bytes);}
+                            int code=c.getResponseCode();stage+=" · HTTP "+code;
+                            if(code!=200)throw new Exception("Resposta HTTP diferente de 200.");
+                            try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){
+                                byte[] buf=new byte[4096];int n;
+                                while((n=in.read(buf))!=-1){if(out.size()+n>65536)throw new Exception("Resposta acima do limite.");out.write(buf,0,n);}
+                                org.json.JSONObject response=new org.json.JSONObject(out.toString("UTF-8")).optJSONObject("result");
+                                if(response==null||!response.optBoolean("success"))throw new Exception("Comando recusado pelo instalador.");
+                            }
+                            ok=true;result="Comando aceito pelo PS4. Confira o progresso nas notificações do console e se continua após fechar o Lab. Aceitação não confirma download concluído.";
+                        }catch(Exception e){result=stage+"\n"+String.valueOf(e.getMessage()).replaceAll("https?://[^\\s]+","[URL omitida]");}
+                        finally{if(c!=null)c.disconnect();}
+                        final boolean accepted=ok;final String message=result;
+                        runOnUiThread(()->{
+                            sending=false;if(isFinishing()||isDestroyed())return;
+                            trace(accepted?"PS4 aceitou o comando.":"Falha no envio · "+message);
+                            status.setText(accepted?"Comando aceito. Confira o PS4.":"Falha no envio ao PS4.");
+                            if(label!=status)label.setText(status.getText());
+                            new AlertDialog.Builder(this).setTitle(accepted?"Comando aceito":"Falha no teste").setMessage(message).setPositiveButton("OK",null).show();
+                        });
+                    },"rootz-lab-transfer").start();
+                });
+            });
+            confirm.show();
+        });
+    }
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private boolean valid(String raw){
         try { Uri u=Uri.parse(raw); return "https".equalsIgnoreCase(u.getScheme()) && u.getHost()!=null && u.getUserInfo()==null && u.getPort()==-1; }
@@ -80,6 +188,7 @@ public final class BrowserLabActivity extends Activity {
     // referrer policy, URL, cookies or request headers.
     private void pageLinksMenu(){
         final String page=web.getUrl();
+        if(rootzShare(page)){status.setText("Para testar o Rootz, use o botão oficial diretamente na página.");return;}
         if(!valid(page)){status.setText("Abra uma página HTTPS primeiro.");return;}
         final String scan="(function(){return Array.from(document.querySelectorAll('a[href]')).map(function(a,i){"
             +"var s=getComputedStyle(a);if(!a.getClientRects().length||s.visibility!=='visible'||s.display==='none'||!a.href.startsWith('https:')||a.hasAttribute('download'))return null;"
@@ -146,6 +255,7 @@ public final class BrowserLabActivity extends Activity {
     }
     private boolean showChildWindow(android.os.Message message){
         if(isFinishing()||childWindow!=null||message==null||!(message.obj instanceof WebView.WebViewTransport))return false;
+        final String parentPage=web.getUrl();
         final android.app.Dialog popup=new android.app.Dialog(this,android.R.style.Theme_Material_NoActionBar);
         final WebView child=new WebView(this);
         child.getSettings().setJavaScriptEnabled(true);
@@ -182,7 +292,7 @@ public final class BrowserLabActivity extends Activity {
             }
             @Override public void onCloseWindow(WebView v){popup.dismiss();}
         });
-        child.setDownloadListener((url,ua,disposition,mime,length)->info.setText("Solicitação de arquivo detectada. Nenhum download iniciado."));
+        child.setDownloadListener((url,ua,disposition,mime,length)->{String page=child.getUrl();rootzDownload(rootzShare(page)?page:parentPage,url,disposition,mime,length,info);});
         close.setOnClickListener(v->popup.dismiss());
         popup.setContentView(panel);
         popup.setOnDismissListener(v->{childWindow=null;child.stopLoading();panel.removeView(child);child.destroy();});
@@ -218,14 +328,15 @@ public final class BrowserLabActivity extends Activity {
         super.onCreate(saved);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff111111);root.setPadding(dp(12),dp(8),dp(12),dp(8));
         TextView title=new TextView(this);title.setText("DECK’S · Browser Lab");title.setTextColor(0xffe9c12e);title.setTextSize(21);root.addView(title);
-        TextView guide=new TextView(this);guide.setText("Compare o mesmo endereço no navegador interno e no Brave. A aba personalizada usa o Brave instalado; o laboratório não controla seus cookies, verificações ou downloads.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
+        TextView guide=new TextView(this);guide.setText("Teste de Rootz: abra um PKG autorizado, toque no botão original, confirme o arquivo e informe o IP do PS4. Compare também no Brave ou Firefox. Nenhuma sessão é compartilhada.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
         address=new EditText(this);address.setSingleLine(true);address.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);address.setHint("https://…");address.setTextColor(Color.WHITE);root.addView(address);
         LinearLayout buttons=new LinearLayout(this);
         Button open=button("Abrir endereço"),back=button("Voltar"),reset=button("Limpar sessão");
         for(Button b:new Button[]{open,back,reset})buttons.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));root.addView(buttons);
         LinearLayout braveButtons=new LinearLayout(this);
-        Button braveTab=button("Brave integrado"),braveApp=button("Brave externo");
-        for(Button b:new Button[]{braveTab,braveApp})braveButtons.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));
+        Button braveTab=button("Brave integrado"),braveApp=button("Brave externo"),firefox=button("Firefox");
+        firefox.setOnClickListener(v->{String raw=address.getText().toString().trim();if(!valid(raw)){status.setText("Informe um endereço HTTPS válido.");return;}try{android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_VIEW,Uri.parse(raw));intent.setPackage("org.mozilla.firefox");startActivity(intent);}catch(Exception e){status.setText("Firefox não encontrado ou abertura indisponível.");}});
+        for(Button b:new Button[]{braveTab,braveApp,firefox})braveButtons.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));
         root.addView(braveButtons);
         braveTab.setOnClickListener(v->openBrave(true));
         braveApp.setOnClickListener(v->openBrave(false));
@@ -300,11 +411,7 @@ public final class BrowserLabActivity extends Activity {
             @Override public void onReceivedHttpError(WebView view,WebResourceRequest req,WebResourceResponse resp){if(req.isForMainFrame()){trace("Resposta HTTP "+resp.getStatusCode());status.setText("HTTP "+resp.getStatusCode()+" · "+req.getUrl().getHost());}}
             @Override public void onReceivedError(WebView view,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame()){trace("Erro de navegação: código "+error.getErrorCode());status.setText("Erro: "+error.getDescription());}}
         });
-        web.setDownloadListener((url,ua,disposition,mime,length)->{
-            String host=valid(url)?Uri.parse(url).getHost():"endereço não HTTPS";
-            status.setText("Solicitação de arquivo detectada · "+host);
-            new AlertDialog.Builder(this).setTitle("Solicitação detectada").setMessage("Origem: "+host+"\nTamanho informado: "+(length>=0?length+" bytes":"desconhecido")+"\n\nEste laboratório não baixa arquivos nem envia ao PS4.").setPositiveButton("OK",null).show();
-        });
+        web.setDownloadListener((url,ua,disposition,mime,length)->rootzDownload(web.getUrl(),url,disposition,mime,length,status));
         root.addView(web,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1));
         open.setOnClickListener(v->{String value=address.getText().toString().trim();if(!valid(value)){status.setText("Informe um endereço HTTPS válido.");return;}status.setText("Abrindo endereço…");web.loadUrl(value);});
         back.setOnClickListener(v->{if(web.canGoBack())web.goBack();});
