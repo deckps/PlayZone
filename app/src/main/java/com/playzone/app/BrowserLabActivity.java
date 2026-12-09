@@ -15,6 +15,8 @@ public final class BrowserLabActivity extends Activity {
     private WebView web;
     private volatile String testRequestReferrer="";
     private TextView status;
+    private android.app.Dialog childWindow;
+    private int navigationEvents=0;
     private EditText address;
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private boolean valid(String raw){
@@ -92,11 +94,80 @@ public final class BrowserLabActivity extends Activity {
                                     +"var a=document.querySelectorAll('a[href]')["+index+"];"
                                     +"if(!a||a.href!=="+org.json.JSONObject.quote(href)+"||a.hasAttribute('download')||!a.getClientRects().length||getComputedStyle(a).visibility!=='visible')return false;"
                                     +"a.click();return true;})()";
-                                web.evaluateJavascript(script,value->{if("false".equals(value))status.setText("O link mudou ou deixou de estar visível.");});
+                                final int before=navigationEvents;
+                                status.setText("Solicitando navegação pelo link original...");
+                                web.evaluateJavascript(script,value->{
+                                    if("false".equals(value)){status.setText("O link mudou ou deixou de estar visível.");return;}
+                                    if(!"true".equals(value)){status.setText("Não foi possível confirmar a ação na página.");return;}
+                                    web.postDelayed(()->{
+                                        if(!isFinishing()&&navigationEvents==before&&page.equals(web.getUrl()))
+                                            status.setText("Nenhuma navegação observada. O site pode exigir um toque direto no link.");
+                                    },2500);
+                                });
                             }).show();
                     }).setNegativeButton("Fechar",null).show();
             }catch(Exception e){status.setText("Não foi possível listar os links da página.");}
         });
+    }
+    private void describePage(WebView view,TextView label,String url){
+        if(!valid(url))return;
+        label.setText("Página aberta: "+Uri.parse(url).getHost());
+        view.evaluateJavascript("document.referrer",value->{
+            if(!url.equals(view.getUrl())||isFinishing())return;
+            try{
+                Object parsed=new org.json.JSONTokener(value).nextValue();
+                String origin=parsed instanceof String?Uri.parse((String)parsed).getHost():null;
+                label.setText("Página aberta: "+Uri.parse(url).getHost()+"\nOrigem do documento: "+(origin==null?"nenhuma informada":origin));
+            }catch(Exception ignored){}
+        });
+    }
+    private boolean showChildWindow(android.os.Message message){
+        if(isFinishing()||childWindow!=null||message==null||!(message.obj instanceof WebView.WebViewTransport))return false;
+        final android.app.Dialog popup=new android.app.Dialog(this,android.R.style.Theme_Material_NoActionBar);
+        final WebView child=new WebView(this);
+        child.getSettings().setJavaScriptEnabled(true);
+        child.getSettings().setDomStorageEnabled(true);
+        child.getSettings().setAllowFileAccess(false);
+        child.getSettings().setAllowContentAccess(false);
+        child.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        child.getSettings().setSupportMultipleWindows(true);
+        child.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(child,false);
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setBackgroundColor(0xff111111);
+        TextView info=new TextView(this);
+        info.setText("Nova janela solicitada pelo site");
+        info.setTextColor(Color.WHITE);info.setPadding(dp(12),dp(8),dp(12),dp(8));
+        panel.addView(info);
+        Button close=button("Fechar janela e voltar");
+        panel.addView(close,new LinearLayout.LayoutParams(-1,dp(48)));
+        panel.addView(child,new LinearLayout.LayoutParams(-1,0,1));
+        child.setWebViewClient(new WebViewClient(){
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){return !valid(req.getUrl().toString());}
+            @Override public void onPageFinished(WebView v,String url){describePage(v,info,url);}
+            @Override public void onReceivedError(WebView v,WebResourceRequest req,WebResourceError error){
+                if(req.isForMainFrame())info.setText("Falha: "+error.getDescription());
+            }
+            @Override public void onReceivedHttpError(WebView v,WebResourceRequest req,WebResourceResponse response){
+                if(req.isForMainFrame())info.setText("HTTP "+response.getStatusCode());
+            }
+        });
+        child.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onCreateWindow(WebView v,boolean dialog,boolean gesture,android.os.Message msg){
+                info.setText("Outra janela solicitada; feche a atual primeiro.");return false;
+            }
+            @Override public void onCloseWindow(WebView v){popup.dismiss();}
+        });
+        child.setDownloadListener((url,ua,disposition,mime,length)->info.setText("Solicitação de arquivo detectada. Nenhum download iniciado."));
+        close.setOnClickListener(v->popup.dismiss());
+        popup.setContentView(panel);
+        popup.setOnDismissListener(v->{childWindow=null;child.stopLoading();panel.removeView(child);child.destroy();});
+        childWindow=popup;
+        popup.show();popup.getWindow().setLayout(-1,-1);
+        ((WebView.WebViewTransport)message.obj).setWebView(child);
+        message.sendToTarget();
+        return true;
     }
     private void openBrave(boolean customTab) {
         String raw=address.getText().toString().trim();
@@ -142,9 +213,25 @@ public final class BrowserLabActivity extends Activity {
         root.addView(pageLinks,new LinearLayout.LayoutParams(-1,dp(44)));
         pageLinks.setOnClickListener(v->pageLinksMenu());
         status=new TextView(this);status.setText("Nenhum endereço aberto.");status.setTextColor(0xffcccccc);status.setTextSize(12);root.addView(status);
-        web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(false);
+        web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(true);web.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
+        web.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onCreateWindow(WebView v,boolean dialog,boolean gesture,android.os.Message message){
+                navigationEvents++;
+                if(!gesture){
+                    status.setText("Nova janela sem toque direto: não aberta. Use o link na própria página.");
+                    return false;
+                }
+                boolean opened=showChildWindow(message);
+                status.setText(opened?"Nova janela aberta. A página original foi preservada.":"Não foi possível abrir a nova janela.");
+                return opened;
+            }
+        });
         web.setWebViewClient(new WebViewClient(){
+            @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
+                navigationEvents++;
+                status.setText("Navegando: "+Uri.parse(url).getHost());
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){return !valid(req.getUrl().toString());}
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){return localOriginTest(req);}
             @Override public void onPageFinished(WebView view,String url){
@@ -179,5 +266,5 @@ public final class BrowserLabActivity extends Activity {
         reset.setOnClickListener(v->{web.stopLoading();web.loadUrl("about:blank");web.clearCache(true);web.clearHistory();WebStorage.getInstance().deleteAllData();open.setEnabled(false);CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();web.clearHistory();status.setText("Sessão da WebView limpa. A sessão do Brave não foi alterada.");open.setEnabled(true);});});
         setContentView(root);
     }
-    @Override public void onDestroy(){if(web!=null)web.destroy();super.onDestroy();}
+    @Override public void onDestroy(){if(childWindow!=null)childWindow.dismiss();if(web!=null)web.destroy();super.onDestroy();}
 }
