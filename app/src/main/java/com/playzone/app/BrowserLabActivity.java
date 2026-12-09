@@ -37,6 +37,36 @@ public final class BrowserLabActivity extends Activity {
             +"var trusted=e.isTrusted;setTimeout(function(){console.info('DECKLAB_CLICK:'+ (trusted?'real':'programatico')+':'+(e.defaultPrevented?'cancelado':'nao_cancelado'));},0);"
             +"},true);})()",null);
     }
+    // Block observed unwanted gambling destinations, without altering hosting checks.
+    private boolean unwantedHost(String host){
+        if(host==null)return false;
+        String h=host.toLowerCase(java.util.Locale.ROOT);
+        if(h.endsWith("."))h=h.substring(0,h.length()-1);
+        return h.matches("(?:[a-z0-9-]+\\.)*win126\\.[a-z0-9-]+");
+    }
+    private boolean unwantedUrl(String raw){
+        try{return unwantedHost(Uri.parse(raw).getHost());}catch(Exception e){return false;}
+    }
+    private WebResourceResponse blockedResource(){
+        return new WebResourceResponse("text/plain","UTF-8",403,"Blocked",java.util.Collections.emptyMap(),new java.io.ByteArrayInputStream(new byte[0]));
+    }
+    private boolean rejectNavigation(String raw,TextView label){
+        if(!unwantedUrl(raw))return !valid(raw);
+        String h=Uri.parse(raw).getHost();
+        trace("Redirecionamento indesejado bloqueado: "+h);
+        label.setText("Publicidade bloqueada · "+h);
+        return true;
+    }
+    private void recoverBlockedPage(WebView view,TextView label,String url){
+        if(!unwantedUrl(url))return;
+        view.stopLoading();
+        rejectNavigation(url,label);
+        view.post(()->{
+            if(isFinishing()||isDestroyed()||!unwantedUrl(view.getUrl()))return;
+            if(view.canGoBack())view.goBack();
+            else view.loadUrl("about:blank");
+        });
+    }
     private EditText address;
     private boolean sending=false;
     private String lastConsoleIp="";
@@ -85,7 +115,7 @@ public final class BrowserLabActivity extends Activity {
             final String size=length>0?android.text.format.Formatter.formatFileSize(this,length):"não informado";
             trace("Solicitação de arquivo detectada · "+(host.isEmpty()?"endereço recusado":host)+" · "+size);
             label.setText("Arquivo detectado · "+(host.isEmpty()?"endereço inválido":host));
-            if(!rootzShare(source)||host.isEmpty()||!file.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")||length<=0){
+            if(!rootzShare(source)||unwantedUrl(source)||host.isEmpty()||unwantedHost(host)||!file.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")||length<=0){
                 new AlertDialog.Builder(this).setTitle("Download identificado")
                     .setMessage("Arquivo: "+file+"\nServidor: "+host+"\nTamanho: "+size+"\n\nEnvio não habilitado: use um compartilhamento Rootz HTTPS com PKG autorizado e tamanho informado.")
                     .setPositiveButton("OK",null).show();return;
@@ -265,6 +295,7 @@ public final class BrowserLabActivity extends Activity {
         child.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         child.getSettings().setSupportMultipleWindows(true);
         child.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
+        if(android.os.Build.VERSION.SDK_INT>=26)child.getSettings().setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(child,false);
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -277,8 +308,11 @@ public final class BrowserLabActivity extends Activity {
         panel.addView(close,new LinearLayout.LayoutParams(-1,dp(48)));
         panel.addView(child,new LinearLayout.LayoutParams(-1,0,1));
         child.setWebViewClient(new WebViewClient(){
-            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){return !valid(req.getUrl().toString());}
-            @Override public void onPageFinished(WebView v,String url){describePage(v,info,url);}
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){return rejectNavigation(req.getUrl().toString(),info);}
+            @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return rejectNavigation(url,info);}
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest req){return unwantedHost(req.getUrl().getHost())?blockedResource():null;}
+            @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){recoverBlockedPage(v,info,url);}
+            @Override public void onPageFinished(WebView v,String url){if(!unwantedUrl(url))describePage(v,info,url);else recoverBlockedPage(v,info,url);}
             @Override public void onReceivedError(WebView v,WebResourceRequest req,WebResourceError error){
                 if(req.isForMainFrame())info.setText("Falha: "+error.getDescription());
             }
@@ -292,7 +326,7 @@ public final class BrowserLabActivity extends Activity {
             }
             @Override public void onCloseWindow(WebView v){popup.dismiss();}
         });
-        child.setDownloadListener((url,ua,disposition,mime,length)->{String page=child.getUrl();rootzDownload(rootzShare(page)?page:parentPage,url,disposition,mime,length,info);});
+        child.setDownloadListener((url,ua,disposition,mime,length)->{String page=child.getUrl();rootzDownload(rootzShare(page)?page:((page==null||"about:blank".equals(page))?parentPage:page),url,disposition,mime,length,info);});
         close.setOnClickListener(v->popup.dismiss());
         popup.setContentView(panel);
         popup.setOnDismissListener(v->{childWindow=null;child.stopLoading();panel.removeView(child);child.destroy();});
@@ -328,7 +362,7 @@ public final class BrowserLabActivity extends Activity {
         super.onCreate(saved);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff111111);root.setPadding(dp(12),dp(8),dp(12),dp(8));
         TextView title=new TextView(this);title.setText("DECK’S · Browser Lab");title.setTextColor(0xffe9c12e);title.setTextSize(21);root.addView(title);
-        TextView guide=new TextView(this);guide.setText("Teste de Rootz: abra um PKG autorizado, toque no botão original, confirme o arquivo e informe o IP do PS4. Compare também no Brave ou Firefox. Nenhuma sessão é compartilhada.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
+        TextView guide=new TextView(this);guide.setText("Teste de Rootz: abra um PKG autorizado, toque no botão original, confirme o arquivo e informe o IP do PS4. Compare também no Brave ou Firefox. Nenhuma sessão é compartilhada. Proteção contra redirecionamentos conhecidos ativa.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
         address=new EditText(this);address.setSingleLine(true);address.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);address.setHint("https://…");address.setTextColor(Color.WHITE);root.addView(address);
         LinearLayout buttons=new LinearLayout(this);
         Button open=button("Abrir endereço"),back=button("Voltar"),reset=button("Limpar sessão");
@@ -351,6 +385,7 @@ public final class BrowserLabActivity extends Activity {
         diagnostic.setOnClickListener(v->showDiagnosticReport());
         status=new TextView(this);status.setText("Nenhum endereço aberto.");status.setTextColor(0xffcccccc);status.setTextSize(12);root.addView(status);
         web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(true);web.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
+        if(android.os.Build.VERSION.SDK_INT>=26)web.getSettings().setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         web.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onConsoleMessage(ConsoleMessage msg){
@@ -379,17 +414,20 @@ public final class BrowserLabActivity extends Activity {
         });
         web.setWebViewClient(new WebViewClient(){
             @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
+                if(unwantedUrl(url)){recoverBlockedPage(v,status,url);return;}
                 navigationEvents++;
                 trace("Navegação iniciada.");
                 status.setText("Navegando: "+Uri.parse(url).getHost());
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){
-                boolean blocked=!valid(req.getUrl().toString());
-                if(req.isForMainFrame())trace(blocked?"Endereço recusado pela regra HTTPS.":"Navegação principal permitida.");
+                boolean blocked=rejectNavigation(req.getUrl().toString(),status);
+                if(req.isForMainFrame()&&!unwantedHost(req.getUrl().getHost()))trace(blocked?"Endereço recusado pela regra HTTPS.":"Navegação principal permitida.");
                 return blocked;
             }
-            @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){return localOriginTest(req);}
+            @Override public boolean shouldOverrideUrlLoading(WebView view,String url){return rejectNavigation(url,status);}
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){return unwantedHost(req.getUrl().getHost())?blockedResource():localOriginTest(req);}
             @Override public void onPageFinished(WebView view,String url){
+                if(unwantedUrl(url)){recoverBlockedPage(view,status,url);return;}
                 if(valid(url)){trace("Página carregada.");observePageClicks(view);}
                 if(TEST_DEST.equals(url)){
                     String header=testRequestReferrer;
@@ -413,7 +451,7 @@ public final class BrowserLabActivity extends Activity {
         });
         web.setDownloadListener((url,ua,disposition,mime,length)->rootzDownload(web.getUrl(),url,disposition,mime,length,status));
         root.addView(web,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1));
-        open.setOnClickListener(v->{String value=address.getText().toString().trim();if(!valid(value)){status.setText("Informe um endereço HTTPS válido.");return;}status.setText("Abrindo endereço…");web.loadUrl(value);});
+        open.setOnClickListener(v->{String value=address.getText().toString().trim();if(!valid(value)){status.setText("Informe um endereço HTTPS válido.");return;}if(rejectNavigation(value,status))return;status.setText("Abrindo endereço…");web.loadUrl(value);});
         back.setOnClickListener(v->{if(web.canGoBack())web.goBack();});
         reset.setOnClickListener(v->{web.stopLoading();web.loadUrl("about:blank");web.clearCache(true);web.clearHistory();WebStorage.getInstance().deleteAllData();open.setEnabled(false);CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();web.clearHistory();status.setText("Sessão da WebView limpa. A sessão do Brave não foi alterada.");open.setEnabled(true);});});
         setContentView(root);
