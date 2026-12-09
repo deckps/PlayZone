@@ -356,7 +356,7 @@ public class MainActivity extends Activity {
                     // Ownership is not verified; require explicit user confirmation before sending.
                     boolean experimentalDelivery = navigationOnly && approvedShare
                         && "https".equalsIgnoreCase(download.getScheme())
-                        && "stor3.zeppla.online".equalsIgnoreCase(server)
+                        && ("stor3.zeppla.online".equalsIgnoreCase(server) || "stor12.zeppla.online".equalsIgnoreCase(server))
                         && download.getUserInfo()==null && download.getPort()==-1
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
                     if (!approvedMocha && !ownTestShare && !experimentalDelivery) {
@@ -371,7 +371,7 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: stor3.zeppla.online. A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,()->{
+                    showDownloadConfirmation(dialog.getWindow(),navigationOnly ? fileName + "\nConfirme que você possui autorização para baixar e instalar este arquivo." + (experimentalDelivery ? "\nServidor experimental: " + server + ". A vinculação com a Mocha ainda não foi verificada." : "") : fileName,length,()->{
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
