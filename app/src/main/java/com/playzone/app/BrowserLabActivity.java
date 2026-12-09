@@ -17,6 +17,26 @@ public final class BrowserLabActivity extends Activity {
     private TextView status;
     private android.app.Dialog childWindow;
     private int navigationEvents=0;
+    private final java.util.ArrayDeque<String> diagnosticEvents=new java.util.ArrayDeque<>();
+    private void trace(String event){
+        while(diagnosticEvents.size()>=30)diagnosticEvents.removeFirst();
+        diagnosticEvents.addLast(event);
+    }
+    private void showDiagnosticReport(){
+        String report=diagnosticEvents.isEmpty()?"Nenhum evento registrado. Toque no link original e consulte novamente.":android.text.TextUtils.join("\n",diagnosticEvents);
+        new AlertDialog.Builder(this).setTitle("Diagnóstico de navegação")
+            .setMessage(report)
+            .setNeutralButton("Limpar",(d,w)->diagnosticEvents.clear())
+            .setPositiveButton("Fechar",null).show();
+    }
+    // Observe normal browser events without changing page handlers or link behavior.
+    private void observePageClicks(WebView view){
+        if(!valid(view.getUrl()))return;
+        view.evaluateJavascript("(function(){if(window.__deckLabObserver)return;window.__deckLabObserver=true;"
+            +"document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;"
+            +"var trusted=e.isTrusted;setTimeout(function(){console.info('DECKLAB_CLICK:'+ (trusted?'real':'programatico')+':'+(e.defaultPrevented?'cancelado':'nao_cancelado'));},0);"
+            +"},true);})()",null);
+    }
     private EditText address;
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private boolean valid(String raw){
@@ -94,14 +114,17 @@ public final class BrowserLabActivity extends Activity {
                                     +"var a=document.querySelectorAll('a[href]')["+index+"];"
                                     +"if(!a||a.href!=="+org.json.JSONObject.quote(href)+"||a.hasAttribute('download')||!a.getClientRects().length||getComputedStyle(a).visibility!=='visible')return false;"
                                     +"a.click();return true;})()";
+                                trace("Botão do laboratório: ação solicitada.");
                                 final int before=navigationEvents;
                                 status.setText("Solicitando navegação pelo link original...");
                                 web.evaluateJavascript(script,value->{
-                                    if("false".equals(value)){status.setText("O link mudou ou deixou de estar visível.");return;}
+                                    if("false".equals(value)){trace("Link mudou ou não está visível.");status.setText("O link mudou ou deixou de estar visível.");return;}
                                     if(!"true".equals(value)){status.setText("Não foi possível confirmar a ação na página.");return;}
                                     web.postDelayed(()->{
-                                        if(!isFinishing()&&navigationEvents==before&&page.equals(web.getUrl()))
-                                            status.setText("Nenhuma navegação observada. O site pode exigir um toque direto no link.");
+                                        if(!isFinishing()&&navigationEvents==before&&page.equals(web.getUrl())){
+                                            trace("Nenhuma navegação observada após a ação.");
+                                            status.setText("Nenhuma navegação observada. Consulte Diagnóstico.");
+                                        }
                                     },2500);
                                 });
                             }).show();
@@ -212,17 +235,33 @@ public final class BrowserLabActivity extends Activity {
         Button pageLinks=button("Links da página");
         root.addView(pageLinks,new LinearLayout.LayoutParams(-1,dp(44)));
         pageLinks.setOnClickListener(v->pageLinksMenu());
+        Button diagnostic=button("Diagnóstico");
+        root.addView(diagnostic,new LinearLayout.LayoutParams(-1,dp(44)));
+        diagnostic.setOnClickListener(v->showDiagnosticReport());
         status=new TextView(this);status.setText("Nenhum endereço aberto.");status.setTextColor(0xffcccccc);status.setTextSize(12);root.addView(status);
         web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(true);web.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         web.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onConsoleMessage(ConsoleMessage msg){
+                String m=msg.message();
+                if(m!=null&&m.matches("DECKLAB_CLICK:(real|programatico):(cancelado|nao_cancelado)")){
+                    trace("Evento DOM: "+(m.contains(":real:")?"toque real":"clique programático")
+                        + (m.endsWith(":cancelado")?" · ação padrão cancelada pelo código da página":" · ação padrão não cancelada"));
+                    return true;
+                }
+                if(msg.messageLevel()==ConsoleMessage.MessageLevel.ERROR)trace("A página registrou um erro JavaScript.");
+                return super.onConsoleMessage(msg);
+            }
             @Override public boolean onCreateWindow(WebView v,boolean dialog,boolean gesture,android.os.Message message){
                 navigationEvents++;
+                trace("Nova janela solicitada · "+(gesture?"com gesto do usuário":"sem gesto do usuário"));
                 if(!gesture){
+                    trace("Janela sem gesto recusada pela política do navegador.");
                     status.setText("Nova janela sem toque direto: não aberta. Use o link na própria página.");
                     return false;
                 }
                 boolean opened=showChildWindow(message);
+                trace(opened?"Nova janela aberta.":"Nova janela não aberta.");
                 status.setText(opened?"Nova janela aberta. A página original foi preservada.":"Não foi possível abrir a nova janela.");
                 return opened;
             }
@@ -230,11 +269,17 @@ public final class BrowserLabActivity extends Activity {
         web.setWebViewClient(new WebViewClient(){
             @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
                 navigationEvents++;
+                trace("Navegação iniciada.");
                 status.setText("Navegando: "+Uri.parse(url).getHost());
             }
-            @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){return !valid(req.getUrl().toString());}
+            @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){
+                boolean blocked=!valid(req.getUrl().toString());
+                if(req.isForMainFrame())trace(blocked?"Endereço recusado pela regra HTTPS.":"Navegação principal permitida.");
+                return blocked;
+            }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){return localOriginTest(req);}
             @Override public void onPageFinished(WebView view,String url){
+                if(valid(url)){trace("Página carregada.");observePageClicks(view);}
                 if(TEST_DEST.equals(url)){
                     String header=testRequestReferrer;
                     view.evaluateJavascript("document.referrer",value->{
@@ -252,8 +297,8 @@ public final class BrowserLabActivity extends Activity {
                     });
                 }
             }
-            @Override public void onReceivedHttpError(WebView view,WebResourceRequest req,WebResourceResponse resp){if(req.isForMainFrame())status.setText("HTTP "+resp.getStatusCode()+" · "+req.getUrl().getHost());}
-            @Override public void onReceivedError(WebView view,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame())status.setText("Erro: "+error.getDescription());}
+            @Override public void onReceivedHttpError(WebView view,WebResourceRequest req,WebResourceResponse resp){if(req.isForMainFrame()){trace("Resposta HTTP "+resp.getStatusCode());status.setText("HTTP "+resp.getStatusCode()+" · "+req.getUrl().getHost());}}
+            @Override public void onReceivedError(WebView view,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame()){trace("Erro de navegação: código "+error.getErrorCode());status.setText("Erro: "+error.getDescription());}}
         });
         web.setDownloadListener((url,ua,disposition,mime,length)->{
             String host=valid(url)?Uri.parse(url).getHost():"endereço não HTTPS";
