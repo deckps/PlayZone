@@ -68,6 +68,26 @@ public final class BrowserLabActivity extends Activity {
         });
     }
     private EditText address;
+    // Remember the address explicitly opened by the user, not redirect destinations.
+    private String originalAddress="";
+    private void returnToOriginal(){
+        if(isFinishing()||isDestroyed()||web==null)return;
+        if(childWindow!=null)childWindow.dismiss();
+        String target=originalAddress;
+        if(!valid(target)||unwantedUrl(target)){
+            if(web.canGoBack()){
+                web.stopLoading();web.goBack();
+                status.setText("Voltando pelo histórico.");
+            }else status.setText("Nenhum endereço original salvo. Use Abrir endereço.");
+            return;
+        }
+        web.stopLoading();
+        trace("Usuário solicitou retorno ao endereço original.");
+        status.setText("Retornando à página original.");
+        // Navigate normally, even if the advertisement replaced history or used an overlay.
+        // Do not modify headers, cookies, site scripts or any hosting access controls.
+        web.loadUrl(target);
+    }
     private boolean sending=false;
     private String lastConsoleIp="";
     private boolean rootzShare(String raw){
@@ -306,6 +326,9 @@ public final class BrowserLabActivity extends Activity {
         panel.addView(info);
         Button close=button("Fechar janela e voltar");
         panel.addView(close,new LinearLayout.LayoutParams(-1,dp(48)));
+        Button restore=button("Voltar à página original");
+        panel.addView(restore,new LinearLayout.LayoutParams(-1,dp(48)));
+        restore.setOnClickListener(v->returnToOriginal());
         panel.addView(child,new LinearLayout.LayoutParams(-1,0,1));
         child.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){return rejectNavigation(req.getUrl().toString(),info);}
@@ -365,7 +388,7 @@ public final class BrowserLabActivity extends Activity {
         TextView guide=new TextView(this);guide.setText("Teste de Rootz: abra um PKG autorizado, toque no botão original, confirme o arquivo e informe o IP do PS4. Compare também no Brave ou Firefox. Nenhuma sessão é compartilhada. Proteção contra redirecionamentos conhecidos ativa.");guide.setTextColor(0xffcccccc);guide.setTextSize(12);root.addView(guide);
         address=new EditText(this);address.setSingleLine(true);address.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);address.setHint("https://…");address.setTextColor(Color.WHITE);root.addView(address);
         LinearLayout buttons=new LinearLayout(this);
-        Button open=button("Abrir endereço"),back=button("Voltar"),reset=button("Limpar sessão");
+        Button open=button("Abrir endereço"),back=button("Voltar à origem"),reset=button("Limpar sessão");
         for(Button b:new Button[]{open,back,reset})buttons.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));root.addView(buttons);
         LinearLayout braveButtons=new LinearLayout(this);
         Button braveTab=button("Brave integrado"),braveApp=button("Brave externo"),firefox=button("Firefox");
@@ -451,10 +474,11 @@ public final class BrowserLabActivity extends Activity {
         });
         web.setDownloadListener((url,ua,disposition,mime,length)->rootzDownload(web.getUrl(),url,disposition,mime,length,status));
         root.addView(web,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1));
-        open.setOnClickListener(v->{String value=address.getText().toString().trim();if(!valid(value)){status.setText("Informe um endereço HTTPS válido.");return;}if(rejectNavigation(value,status))return;status.setText("Abrindo endereço…");web.loadUrl(value);});
-        back.setOnClickListener(v->{if(web.canGoBack())web.goBack();});
-        reset.setOnClickListener(v->{web.stopLoading();web.loadUrl("about:blank");web.clearCache(true);web.clearHistory();WebStorage.getInstance().deleteAllData();open.setEnabled(false);CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();web.clearHistory();status.setText("Sessão da WebView limpa. A sessão do Brave não foi alterada.");open.setEnabled(true);});});
+        open.setOnClickListener(v->{String value=address.getText().toString().trim();if(!valid(value)){status.setText("Informe um endereço HTTPS válido.");return;}if(rejectNavigation(value,status))return;originalAddress=value;status.setText("Abrindo endereço…");web.loadUrl(value);});
+        back.setOnClickListener(v->returnToOriginal());
+        reset.setOnClickListener(v->{originalAddress="";web.stopLoading();web.loadUrl("about:blank");web.clearCache(true);web.clearHistory();WebStorage.getInstance().deleteAllData();open.setEnabled(false);CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();web.clearHistory();status.setText("Sessão da WebView limpa. A sessão do Brave não foi alterada.");open.setEnabled(true);});});
         setContentView(root);
     }
+    @Override public void onBackPressed(){if(childWindow!=null){childWindow.dismiss();return;}if(valid(originalAddress)&&!originalAddress.equals(web.getUrl())){returnToOriginal();return;}super.onBackPressed();}
     @Override public void onDestroy(){if(childWindow!=null)childWindow.dismiss();if(web!=null)web.destroy();super.onDestroy();}
 }
