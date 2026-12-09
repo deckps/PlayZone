@@ -2291,3 +2291,78 @@ refresh();
 </script>
 
 <style id="dkScopedToolForms">#dkToolType[hidden],#dkEditCategory[hidden],#dkEditFilter[hidden],label[for="dkToolType"][hidden],label[for="dkEditCategory"][hidden],label[for="dkEditFilter"][hidden],#dkMediaFireThemeImportPanel[hidden]{display:none!important}</style>
+
+<style id="dkGalleryFirstStyle">
+#dkLogoFile,#themeFile{display:none!important}
+.dk-image-url{border:0!important;padding:0!important;margin:5px 0 7px!important;background:transparent!important}
+.dk-image-url summary{color:#c5b5df;font-size:12px;cursor:pointer;padding:6px 0}
+.dk-image-url input{margin:6px 0 0!important}
+main button.dk-gallery-first{background:#49346c!important;border-color:#7857ad!important;color:#fff!important}
+.dk-gallery-first:disabled{opacity:.55}
+.dk-gallery-note{display:block;font-size:11px;color:#b9b1c8;margin:4px 0}
+</style>
+<script id="dkGalleryFirstUI">
+(function(){
+ const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+ function optionalURL(id){
+  const input=$(id);if(!input)return;
+  const label=input.previousElementSibling,details=make('details'),summary=make('summary','Colar URL (opcional)');
+  details.className='dk-image-url';input.before(details);details.append(summary,input);
+  if(label&&label.tagName==='LABEL')label.hidden=true;
+  input.setAttribute('aria-label','URL HTTPS da imagem');
+ }
+ const file=$('dkLogoFile');
+ if(file){
+  const box=file.parentElement;if(box&&box.classList.contains('dk-art-file'))box.hidden=true;
+  let request=null;
+  const arts=[['dkUploadHome','dkHomeArt','dkHomePreview'],['dkUploadSquare','dkSquareArt','dkSquarePreview'],['dkUploadArt','dkArtUrl','dkArtPreview'],['dkUploadLogo','dkLogoUrl','dkLogoPreview']];
+  for(const [id,field,preview] of arts){
+   const action=$(id),input=$(field);if(!action||!input)continue;
+   const send=action.onclick;
+   action.type='button';action.textContent='Escolher do celular';action.classList.add('dk-gallery-first');
+   if(id!=='dkUploadLogo')input.before(action);
+   optionalURL(field);
+   action.onclick=()=>{
+    if(busy)return status('Aguarde o envio terminar.');
+    if(!sha||!current())return status('Conecte e selecione um jogo.');
+    request={action,send,owner:current(),field,preview};file.value='';file.click();
+   };
+  }
+  file.addEventListener('change',async()=>{
+   const req=request;request=null;const f=file.files[0];
+   if(!req||!f)return;
+   if(current()!==req.owner||busy){file.value='';return status('O jogo mudou ou há outro envio. Escolha a imagem novamente.')}
+   if(!['image/jpeg','image/png','image/webp'].includes(f.type)||!f.size||f.size>5242880){file.value='';return status('Escolha JPG, PNG ou WebP de até 5 MB.')}
+   const img=$(req.preview),input=$(req.field),before=input.value,previous=img?.getAttribute('src'),hidden=img?.hidden;
+   const local=URL.createObjectURL(f);if(img){img.src=local;img.hidden=false;}
+   req.action.disabled=true;req.action.textContent='Enviando imagem…';
+   try{await req.send.call(req.action);}
+   catch(e){status('Falha ao enviar imagem: '+(e.message||e));}
+   finally{
+    if(current()===req.owner&&input.value===before&&img){if(previous)img.src=previous;else img.removeAttribute('src');img.hidden=!!hidden;}
+    URL.revokeObjectURL(local);file.value='';req.action.disabled=false;req.action.textContent='Escolher do celular';
+   }
+  });
+ }
+ const bgFile=$('themeFile'),bgAction=$('themeUpload'),bgInput=$('themeBackground');
+ if(bgFile&&bgAction&&bgInput){
+  const label=bgFile.previousElementSibling;if(label?.tagName==='LABEL')label.hidden=true;
+  const send=bgAction.onclick;let owner=null;
+  bgAction.textContent='Escolher do celular';bgAction.classList.add('dk-gallery-first');optionalURL('themeBackground');
+  bgAction.onclick=()=>{if(busy)return status('Aguarde o envio terminar.');if(!sha||!current())return status('Conecte e selecione um jogo.');owner=current();bgFile.value='';bgFile.click();};
+  bgFile.addEventListener('change',async()=>{
+   const f=bgFile.files[0];if(!f)return;
+   if(current()!==owner||busy){bgFile.value='';return status('O jogo mudou. Escolha a imagem novamente.')}
+   if(!['image/jpeg','image/png','image/webp'].includes(f.type)||!f.size||f.size>5242880){bgFile.value='';return status('Escolha JPG, PNG ou WebP de até 5 MB.')}
+   bgAction.textContent='Enviando imagem…';
+   try{await send.call(bgAction);}
+   catch(e){status('Falha ao enviar imagem: '+(e.message||e));}
+   finally{bgFile.value='';bgAction.textContent='Escolher do celular';}
+  });
+  const title=$('dkBackgroundManualTitle');if(title)title.textContent='Fundo do jogo';
+  const search=$('dkBackgroundSearch');if(search&&title){const wrap=make('div');title.after(wrap);wrap.append(bgAction);const details=bgInput.closest('details');if(details)wrap.append(details);wrap.append(search);}
+ }
+ // The existing key input remains in Settings; no duplicate key shortcut on artwork panels.
+ for(const b of document.querySelectorAll('button'))if(b.textContent.trim()==='Configurar chave SteamGridDB')b.hidden=true;
+})();
+</script>
