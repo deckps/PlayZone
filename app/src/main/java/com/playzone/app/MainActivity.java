@@ -182,6 +182,14 @@ public class MainActivity extends Activity {
                 WebView browser = new WebView(this);
                 browser.getSettings().setJavaScriptEnabled(true);
                 browser.getSettings().setDomStorageEnabled(true);
+                // Wide desktop-style layout, with overview fitting the page to the screen.
+                browser.getSettings().setUseWideViewPort(true);
+                browser.getSettings().setLoadWithOverviewMode(true);
+                browser.getSettings().setTextZoom(100);
+                final String mobileAgent = browser.getSettings().getUserAgentString();
+                final String desktopAgent = mobileAgent.replaceFirst("\\([^)]*\\)", "(X11; Linux x86_64)")
+                    .replace(" Version/4.0", "").replace(" Mobile Safari/", " Safari/");
+                browser.getSettings().setUserAgentString(desktopAgent);
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
@@ -195,21 +203,30 @@ public class MainActivity extends Activity {
                     }
                 });
                 browser.setWebViewClient(new WebViewClient() {
+                    private void showHost(String url) {
+                        String currentHost = android.net.Uri.parse(url).getHost();
+                        domain.setText(currentHost == null ? "Navegação" : "🔒  " + currentHost);
+                    }
+                    @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+                        super.onPageStarted(view, url, icon);
+                        showHost(url);
+                    }
                     @Override public void onPageFinished(WebView view, String url) {
                         super.onPageFinished(view, url);
-                        if (navigationOnly) {
-                            String currentHost = android.net.Uri.parse(url).getHost();
-                            domain.setText(currentHost == null ? "Navegação" : "🔒  " + currentHost);
-                        }
+                        showHost(url);
                     }
                     @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
                             if (isAdvertisingHost(request.getUrl().toString()))
                                 return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
                             return super.shouldInterceptRequest(v, request);
                         }
-                        @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme())
-                                    || (isAdvertisingHost(u));
+                    @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest request) {
+                        String u = request.getUrl().toString();
+                        if (isAdvertisingHost(u)) return true;
+                        return request.isForMainFrame() && !"https".equalsIgnoreCase(request.getUrl().getScheme());
+                    }
+                    @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme()) || isAdvertisingHost(u);
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
@@ -247,6 +264,24 @@ public class MainActivity extends Activity {
                 android.widget.Button close = new android.widget.Button(this);
                 styleBrowserButton(close,"×  Fechar",true);
                 close.setOnClickListener(v -> { browser.stopLoading(); dialog.dismiss(); });
+                android.widget.Button viewMode = new android.widget.Button(this);
+                styleBrowserButton(viewMode,"Amplo",false);
+                viewMode.setContentDescription("Alternar entre a visualização ampla e móvel");
+                final boolean[] desktopMode = {true};
+                viewMode.setOnClickListener(v -> {
+                    new android.app.AlertDialog.Builder(this)
+                        .setTitle("Visualização da página")
+                        .setMessage("Alternar a visualização recarrega a página atual.")
+                        .setNegativeButton("Cancelar",null)
+                        .setPositiveButton("Alternar",(d,w) -> {
+                            desktopMode[0] = !desktopMode[0];
+                            browser.getSettings().setUserAgentString(desktopMode[0] ? desktopAgent : mobileAgent);
+                            viewMode.setText(desktopMode[0] ? "Amplo" : "Móvel");
+                            browser.reload();
+                        }).show();
+                });
+                android.widget.LinearLayout.LayoutParams modeParams = new android.widget.LinearLayout.LayoutParams(0,browserDp(44),0.8f);
+                modeParams.setMargins(0,0,browserDp(8),0); toolbar.addView(viewMode,modeParams);
                 toolbar.addView(close,new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1));
                 android.widget.LinearLayout.LayoutParams toolbarParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
                 toolbarParams.bottomMargin=browserDp(10); layout.addView(toolbar,toolbarParams);
