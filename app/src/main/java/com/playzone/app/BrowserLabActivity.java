@@ -53,6 +53,51 @@ public final class BrowserLabActivity extends Activity {
             }else{testRequestReferrer="";web.loadUrl(TEST_DEST);}
         }).setNegativeButton("Fechar",null).show();
     }
+    // General-purpose page navigation: list only rendered HTTPS anchors.
+    // Follow the original anchor as authored; do not change its target, rel,
+    // referrer policy, URL, cookies or request headers.
+    private void pageLinksMenu(){
+        final String page=web.getUrl();
+        if(!valid(page)){status.setText("Abra uma página HTTPS primeiro.");return;}
+        final String scan="(function(){return Array.from(document.querySelectorAll('a[href]')).map(function(a,i){"
+            +"var s=getComputedStyle(a);if(!a.getClientRects().length||s.visibility!=='visible'||s.display==='none'||!a.href.startsWith('https:')||a.hasAttribute('download'))return null;"
+            +"var label=(a.innerText||a.getAttribute('aria-label')||a.title||'Link').trim().slice(0,100);"
+            +"return {index:i,label:label,href:a.href};}).filter(Boolean).slice(0,200);})()";
+        web.evaluateJavascript(scan,result->{
+            if(!page.equals(web.getUrl())||isFinishing())return;
+            try{
+                org.json.JSONArray links=new org.json.JSONArray(result);
+                java.util.ArrayList<org.json.JSONObject> items=new java.util.ArrayList<>();
+                java.util.ArrayList<String> labels=new java.util.ArrayList<>();
+                for(int i=0;i<links.length();i++){
+                    org.json.JSONObject item=links.getJSONObject(i);
+                    String href=item.getString("href");
+                    if(!valid(href))continue;
+                    items.add(item);
+                    labels.add(item.optString("label","Link")+" · "+Uri.parse(href).getHost());
+                }
+                if(items.isEmpty()){status.setText("Nenhum link HTTPS visível encontrado. Use os controles da própria página.");return;}
+                new AlertDialog.Builder(this).setTitle("Links visíveis da página")
+                    .setItems(labels.toArray(new String[0]),(d,which)->{
+                        if(!page.equals(web.getUrl())){status.setText("A página mudou. Abra a lista novamente.");return;}
+                        org.json.JSONObject item=items.get(which);
+                        final String href=item.optString("href");
+                        final int index=item.optInt("index",-1);
+                        new AlertDialog.Builder(this).setTitle("Seguir link original?")
+                            .setMessage(item.optString("label","Link")+"\nDestino: "+Uri.parse(href).getHost()+"\nO laboratório não baixa arquivos.")
+                            .setNegativeButton("Cancelar",null)
+                            .setPositiveButton("Abrir",(confirm,w)->{
+                                if(!page.equals(web.getUrl())){status.setText("A página mudou. Abra a lista novamente.");return;}
+                                String script="(function(){if(location.href!=="+org.json.JSONObject.quote(page)+")return false;"
+                                    +"var a=document.querySelectorAll('a[href]')["+index+"];"
+                                    +"if(!a||a.href!=="+org.json.JSONObject.quote(href)+"||a.hasAttribute('download')||!a.getClientRects().length||getComputedStyle(a).visibility!=='visible')return false;"
+                                    +"a.click();return true;})()";
+                                web.evaluateJavascript(script,value->{if("false".equals(value))status.setText("O link mudou ou deixou de estar visível.");});
+                            }).show();
+                    }).setNegativeButton("Fechar",null).show();
+            }catch(Exception e){status.setText("Não foi possível listar os links da página.");}
+        });
+    }
     private void openBrave(boolean customTab) {
         String raw=address.getText().toString().trim();
         if(!valid(raw)){status.setText("Informe um endereço HTTPS válido.");return;}
@@ -93,6 +138,9 @@ public final class BrowserLabActivity extends Activity {
         Button testOrigin=button("Teste local de origem");
         root.addView(testOrigin,new LinearLayout.LayoutParams(-1,dp(44)));
         testOrigin.setOnClickListener(v->originTestMenu());
+        Button pageLinks=button("Links da página");
+        root.addView(pageLinks,new LinearLayout.LayoutParams(-1,dp(44)));
+        pageLinks.setOnClickListener(v->pageLinksMenu());
         status=new TextView(this);status.setText("Nenhum endereço aberto.");status.setTextColor(0xffcccccc);status.setTextSize(12);root.addView(status);
         web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(false);
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
@@ -105,7 +153,17 @@ public final class BrowserLabActivity extends Activity {
                     view.evaluateJavascript("document.referrer",value->{
                         if(TEST_DEST.equals(view.getUrl())) status.setText("Origem do documento: "+value+"\\nReferer observado na WebView: "+(header.isEmpty()?"não exposto":header));
                     });
-                }else if(valid(url))status.setText("Página aberta: "+Uri.parse(url).getHost());
+                }else if(valid(url)){
+                    status.setText("Página aberta: "+Uri.parse(url).getHost());
+                    view.evaluateJavascript("document.referrer",value->{
+                        if(!url.equals(view.getUrl()))return;
+                        try{
+                            Object parsed=new org.json.JSONTokener(value).nextValue();
+                            String origin=parsed instanceof String?Uri.parse((String)parsed).getHost():null;
+                            status.setText("Página aberta: "+Uri.parse(url).getHost()+"\nOrigem do documento: "+(origin==null?"nenhuma informada":origin));
+                        }catch(Exception ignored){}
+                    });
+                }
             }
             @Override public void onReceivedHttpError(WebView view,WebResourceRequest req,WebResourceResponse resp){if(req.isForMainFrame())status.setText("HTTP "+resp.getStatusCode()+" · "+req.getUrl().getHost());}
             @Override public void onReceivedError(WebView view,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame())status.setText("Erro: "+error.getDescription());}
