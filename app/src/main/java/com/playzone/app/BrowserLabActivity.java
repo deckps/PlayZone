@@ -10,7 +10,10 @@ import android.widget.*;
 import android.view.ViewGroup;
 
 public final class BrowserLabActivity extends Activity {
+    private static final String TEST_ORIGIN="https://origin.browserlab.test/";
+    private static final String TEST_DEST="https://destination.browserlab.test/";
     private WebView web;
+    private volatile String testRequestReferrer="";
     private TextView status;
     private EditText address;
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
@@ -19,6 +22,37 @@ public final class BrowserLabActivity extends Activity {
         catch(Exception e){return false;}
     }
     private Button button(String label){Button b=new Button(this);b.setText(label);b.setAllCaps(false);return b;}
+    // Local synthetic pages, no external request or custom HTTP headers.
+    private WebResourceResponse localOriginTest(WebResourceRequest request) {
+        Uri u=request.getUrl();
+        String host=u.getHost();
+        if(!"origin.browserlab.test".equals(host) && !"destination.browserlab.test".equals(host)) return null;
+        String html;
+        if(TEST_ORIGIN.equals(u.toString())){
+            html="<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
+                +"<body><h2>Origem de teste</h2><p>Esta página é simulada localmente pelo laboratório.</p>"
+                +"<p><a id='test-link' href='"+TEST_DEST+"'>Abrir destino pelo link real</a></p></body></html>";
+        }else if(TEST_DEST.equals(u.toString())){
+            String ref="";
+            for(java.util.Map.Entry<String,String> h:request.getRequestHeaders().entrySet())
+                if("Referer".equalsIgnoreCase(h.getKey())) ref=h.getValue();
+            testRequestReferrer=ref;
+            html="<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
+                +"<body><h2>Destino de teste</h2><p>Origem informada pelo documento:</p><pre id='ref'></pre>"
+                +"<script>document.getElementById('ref').textContent=document.referrer||'(nenhuma)';</script></body></html>";
+        }else html="<!doctype html><html><body>Recurso de teste indisponível.</body></html>";
+        return new WebResourceResponse("text/html","UTF-8",new java.io.ByteArrayInputStream(html.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+    }
+    private void originTestMenu(){
+        String[] choices={"Abrir página de origem","Seguir link da página pelo botão","Abrir destino diretamente"};
+        new AlertDialog.Builder(this).setTitle("Teste local de origem").setItems(choices,(d,which)->{
+            if(which==0){testRequestReferrer="";web.loadUrl(TEST_ORIGIN);}
+            else if(which==1){
+                if(!TEST_ORIGIN.equals(web.getUrl())){status.setText("Abra primeiro a página de origem do teste.");return;}
+                web.evaluateJavascript("(function(){var a=document.getElementById('test-link');if(a)a.click();})()",null);
+            }else{testRequestReferrer="";web.loadUrl(TEST_DEST);}
+        }).setNegativeButton("Fechar",null).show();
+    }
     private void openBrave(boolean customTab) {
         String raw=address.getText().toString().trim();
         if(!valid(raw)){status.setText("Informe um endereço HTTPS válido.");return;}
@@ -56,12 +90,23 @@ public final class BrowserLabActivity extends Activity {
         root.addView(braveButtons);
         braveTab.setOnClickListener(v->openBrave(true));
         braveApp.setOnClickListener(v->openBrave(false));
+        Button testOrigin=button("Teste local de origem");
+        root.addView(testOrigin,new LinearLayout.LayoutParams(-1,dp(44)));
+        testOrigin.setOnClickListener(v->originTestMenu());
         status=new TextView(this);status.setText("Nenhum endereço aberto.");status.setTextColor(0xffcccccc);status.setTextSize(12);root.addView(status);
         web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.getSettings().setSupportMultipleWindows(false);
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){return !valid(req.getUrl().toString());}
-            @Override public void onPageFinished(WebView view,String url){if(valid(url))status.setText("Página aberta: "+Uri.parse(url).getHost());}
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){return localOriginTest(req);}
+            @Override public void onPageFinished(WebView view,String url){
+                if(TEST_DEST.equals(url)){
+                    String header=testRequestReferrer;
+                    view.evaluateJavascript("document.referrer",value->{
+                        if(TEST_DEST.equals(view.getUrl())) status.setText("Origem do documento: "+value+"\\nReferer observado na WebView: "+(header.isEmpty()?"não exposto":header));
+                    });
+                }else if(valid(url))status.setText("Página aberta: "+Uri.parse(url).getHost());
+            }
             @Override public void onReceivedHttpError(WebView view,WebResourceRequest req,WebResourceResponse resp){if(req.isForMainFrame())status.setText("HTTP "+resp.getStatusCode()+" · "+req.getUrl().getHost());}
             @Override public void onReceivedError(WebView view,WebResourceRequest req,WebResourceError error){if(req.isForMainFrame())status.setText("Erro: "+error.getDescription());}
         });
