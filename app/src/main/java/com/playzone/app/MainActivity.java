@@ -372,9 +372,16 @@ public class MainActivity extends Activity {
                         && ("stor3.zeppla.online".equalsIgnoreCase(server) || "stor12.zeppla.online".equalsIgnoreCase(server))
                         && download.getUserInfo()==null && download.getPort()==-1
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
-                    // Unknown delivery hosts are only considered from the actual Mocha share page.
+                    // AkiraBox compatibility: require an actual HTTPS sharing page and the observed
+                    // delivery domain family. Treat delivery as unverified and request consent.
+                    boolean akiraShare = "https".equalsIgnoreCase(sharePage.getScheme())
+                        && ("akirabox.to".equalsIgnoreCase(sharePage.getHost()) || "www.akirabox.to".equalsIgnoreCase(sharePage.getHost()))
+                        && sharePage.getUserInfo()==null && sharePage.getPort()==-1
+                        && sharePage.getPath()!=null && sharePage.getPath().length()>1;
+                    boolean akiraDelivery = akiraShare && server != null
+                        && server.toLowerCase(java.util.Locale.ROOT).endsWith(".akirabox.com");
                     // No automatic trust, persistent approval, referrer spoofing, or bypass of site checks.
-                    boolean newDelivery = navigationOnly && approvedShare && !approvedMocha && !experimentalDelivery
+                    boolean newDelivery = navigationOnly && (approvedShare || akiraDelivery) && !approvedMocha && !experimentalDelivery
                         && "https".equalsIgnoreCase(download.getScheme())
                         && download.getUserInfo()==null && download.getPort()==-1
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")
