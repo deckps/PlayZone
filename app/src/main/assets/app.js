@@ -125,7 +125,15 @@ function dkThemeComposite(g,url){
  if(g?.themePreviewLayout==="paired")return true;
  try{const u=new URL(url);return u.hostname==="raw.githubusercontent.com"&&/^\/kizeo404\/PS4-THM-KZ\/[^/]+\/(?:compressed|full preview)\//i.test(decodeURIComponent(u.pathname));}catch(e){return false}
 }
-function dkThemeHomeArt(g){const explicit=Array.isArray(g.themeImages)?g.themeImages[0]:g.themeHomePreview;return [explicit,...dkArtwork(g,"home"),...(Array.isArray(g.screenshots)?g.screenshots:[])].filter((u,i,a)=>typeof u==="string"&&/^https:\/\//i.test(u)&&a.indexOf(u)===i)}
+function dkThemePreviewArt(g){
+ const explicit=[...(Array.isArray(g.themeImages)?g.themeImages:[]),g.themeHomePreview,g.themeSettingsPreview];
+ const all=[...explicit,...(Array.isArray(g.screenshots)?g.screenshots:[]),...dkArtwork(g,"home")].filter((u,i,a)=>typeof u==="string"&&/^https:\/\//i.test(u)&&a.indexOf(u)===i);
+ const separate=all.filter(u=>!dkThemeComposite(g,u));
+ const full=all.filter(u=>dkThemeComposite(g,u)&&/\/full(?:%20| )preview\//i.test(u));
+ const compressed=all.filter(u=>dkThemeComposite(g,u)&&!full.includes(u));
+ return {separate,full,compressed};
+}
+function dkThemeHomeArt(g){const a=dkThemePreviewArt(g);return [...a.separate,...a.full,...a.compressed]}
 function dkArtwork(g,kind){
  const keys=kind==="home"?["homeCover","cover","catalogCover"]:kind==="detail"?["detailCover","cover","homeCover","catalogCover"]:["catalogCover","cover","homeCover"];
  return [...new Set(keys.map(k=>g?.[k]).filter(v=>typeof v==="string"&&/^https:\/\//i.test(v.trim())).map(v=>v.trim()))];
