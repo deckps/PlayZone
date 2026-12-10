@@ -9749,7 +9749,7 @@
     "subPtBr": true,
     "size": "",
     "version": "",
-    "sourcePage": "https://www.superpsx.com/last-of-us-part-2-fake-pkg/",
+    "sourcePage": "https://www.superpsx.com/dll-tlou2ps4/",
     "editions": [
       {
         "cusa": "CUSA07820",
@@ -9767,6 +9767,16 @@
         "cusa": "CUSA07820",
         "server": "Mocha",
         "compatibility": "compatible",
+        "variant": ""
+      },
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "",
+        "size": "",
+        "cusa": "CUSA07820",
+        "server": "",
+        "compatibility": "unknown",
         "variant": ""
       }
     ],
