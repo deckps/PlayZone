@@ -115,7 +115,7 @@ function renderGames() {
     }
     sentinel.hidden=catalogLoaded>=catalogItems.length;
     sentinel.style.display=sentinel.hidden?"none":"block";
-    if("IntersectionObserver" in window){catalogObserver=new IntersectionObserver(function(entries){if(entries.some(e=>e.isIntersecting)&&el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible"))appendCatalogBatch();},{rootMargin:"250px"});catalogObserver.observe(sentinel);}
+    if("IntersectionObserver" in window){catalogObserver=new IntersectionObserver(function(entries){if(entries.some(e=>e.isIntersecting)&&el("catalog").classList.contains("visible")&&!el("gameDetails").classList.contains("visible"))appendCatalogBatch();},{rootMargin:"400px"});catalogObserver.observe(sentinel);}
     // Floating back-to-top button removed.
     updateCatalogTop();
 }
@@ -130,8 +130,10 @@ function dkSetArtwork(img,urls,onFailure){
 }
 function appendCatalogBatch(){
     var grid=el("gameGrid");
-    catalogItems.slice(catalogLoaded,catalogLoaded+30).forEach(function(game,index) {
-        if(currentCategory==="Homebrews"){const group=platformCategory(game),prev=catalogItems[catalogLoaded+index-1];if(!prev||platformCategory(prev)!==group){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";grid.appendChild(h);}}
+    var fragment=document.createDocumentFragment();
+    var batchSize=12;
+    catalogItems.slice(catalogLoaded,catalogLoaded+batchSize).forEach(function(game,index) {
+        if(currentCategory==="Homebrews"){const group=platformCategory(game),prev=catalogItems[catalogLoaded+index-1];if(!prev||platformCategory(prev)!==group){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";fragment.appendChild(h);}}
         var card = document.createElement("button");
         card.className = "game-card";
         card.dataset.dkGameId=String(game.id);
@@ -163,9 +165,10 @@ function appendCatalogBatch(){
             openGame(game);
         };
 
-        grid.appendChild(card);
+        fragment.appendChild(card);
     });
-    catalogLoaded=Math.min(catalogLoaded+30,catalogItems.length);
+    grid.appendChild(fragment);
+    catalogLoaded=Math.min(catalogLoaded+batchSize,catalogItems.length);
     if(currentCategory==="Homebrews" && catalogLoaded===catalogItems.length){["Aplicativos"].forEach(function(group){if(!catalogItems.some(g=>platformCategory(g)===group)){const h=document.createElement("h3");h.textContent=group;h.style.cssText="grid-column:1/-1;margin:16px 0 4px";const e=document.createElement("div");e.textContent="Ainda indisponível";e.style.cssText="grid-column:1/-1;color:#aaa";if(group==="Aplicativos"){const next=Array.from(grid.querySelectorAll("h3")).find(n=>n.textContent==="Temas");if(next){grid.insertBefore(h,next);grid.insertBefore(e,next);return;}}grid.append(h,e);}});}
     var sentinel=el('catalogSentinel');if(sentinel){sentinel.hidden=catalogLoaded>=catalogItems.length;sentinel.style.display=sentinel.hidden?'none':'block';}
     var count=el('catalogCount');if(count)count.textContent=catalogItems.length+(currentCategory==='Temas'?' temas disponíveis':' jogos');
@@ -2165,7 +2168,7 @@ const safe=v=>{try{const u=new URL(v);return u.protocol==="https:"?u.href:""}cat
 const clamp=(v,d,a,b)=>Number.isFinite(Number(v))&&v!=null?Math.max(a,Math.min(b,Number(v))):d;
 const css=document.createElement("style");css.textContent="#dkThemeVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden!important;opacity:0!important}#dkThemeVideo.dk-frame-ready{visibility:visible!important;opacity:1!important}#dkThemeVideo::-webkit-media-controls,#dkThemeVideo::-webkit-media-controls-start-playback-button,#dkThemeVideo::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none!important}#detailBackground.dk-video-loading{background-image:none!important;background-color:#080808!important}#dkThemeShade{position:absolute;inset:0;pointer-events:none}";document.head.append(css);
 function stop(){el("detailBackground").classList.remove("dk-video-loading");if(video){const old=video;video=null;if(old.dkCleanup)old.dkCleanup();old.pause();old.removeAttribute("src");old.load();old.remove()}document.getElementById("dkThemeShade")?.remove()}
-openGame=function(g){stop();open.apply(this,arguments);const t=g.theme||{},bg=el("detailBackground"),root=el("gameDetails");const darkness=clamp(t.darkness,35,0,85)/100,blur=clamp(t.blur,0,0,12),opacity=clamp(t.panelOpacity,75,20,100)/100,shadow=clamp(t.logoShadow,5,0,20);root.style.setProperty("--dk-theme-bottom",dkDarkThemeColor(root.style.getPropertyValue("--accent").trim()));root.style.setProperty("--dk-panel-opacity",String(opacity));const shade=document.createElement("div");shade.id="dkThemeShade";shade.style.background="rgba(0,0,0,"+darkness+")";const source=safe(t.videoUrl);if(source){
+openGame=function(g){stop();open.apply(this,arguments);const t=g.theme||{},bg=el("detailBackground"),root=el("gameDetails");const darkness=clamp(t.darkness,35,0,85)/100,blur=clamp(t.blur,0,0,12),opacity=clamp(t.panelOpacity,75,20,100)/100,shadow=clamp(t.logoShadow,5,0,20);root.style.setProperty("--dk-theme-bottom",dkDarkThemeColor(root.style.getPropertyValue("--accent").trim()));root.style.setProperty("--dk-panel-opacity",String(opacity));const shade=document.createElement("div");shade.id="dkThemeShade";shade.style.background="rgba(0,0,0,"+darkness+")";const source="";if(source){
  const v=document.createElement("video");video=v;v.id="dkThemeVideo";v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.setAttribute("muted","");v.controls=false;v.removeAttribute("controls");v.disablePictureInPicture=true;v.disableRemotePlayback=true;v.setAttribute("aria-hidden","true");v.tabIndex=-1;v.autoplay=localStorage.getItem("dkMotion")!=="off";v.preload="auto";v.style.filter="blur("+blur+"px)";
  let frameId=null,pending=false,loadingTimer=null;
  const current=()=>video===v&&v.isConnected;
