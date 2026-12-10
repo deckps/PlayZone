@@ -119,13 +119,211 @@
     "themeType": "dynamic",
     "dynamic": true,
     "themePreviewVideo": "",
-    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
-    "themeSourceKey": "4K - Abstract Waves - Dynamic",
-    "base": [],
+    "base": [
+      {
+        "name": "4K - Abstract Waves - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/v5rzv0luspmw6ra/4K%20-%20Abstract%20Waves%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
     "addedAt": "2026-12-10T15:00:00.000Z",
-    "themePreviewLayout": "paired"
+    "themePreviewLayout": "paired",
+    "themeArchiveAuthorized": true
+  },
+  {
+    "id": "dk-theme-kz-0017",
+    "name": "4K - Autumn Forest - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Autumn%20Forest%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Autumn%20Forest%20-%20Dynamic.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Autumn Forest - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/80z7b559wlnr9g9/4K%20-%20Autumn%20Forest%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
+  },
+  {
+    "id": "dk-theme-kz-0018",
+    "name": "4K - Beautiful Eyes Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Beautiful%20Eyes%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Beautiful%20Eyes%20Dynamic.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Beautiful Eyes Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/re2wywdcv9hynd8/4K%20-%20Beautiful%20Eyes%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
+  },
+  {
+    "id": "dk-theme-kz-0019",
+    "name": "4K - Brain Breaker - Horror Dark Jungle - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Brain%20Breaker%20-%20Horror%20Dark%20Jungle%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Brain%20Breaker%20-%20Horror%20Dark%20Jungle%20-%20Dynamic.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Brain Breaker - Horror Dark Jungle - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kjyd6wo34d28lmx/4K%20-%20Brain%20Breaker%20-%20Horror%20Dark%20Jungle%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
+  },
+  {
+    "id": "dk-theme-kz-0020",
+    "name": "4K - Valentine Date",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Date.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Date.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Valentine Date",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/oey0by4fdukz473/4K%20-%20Valentine%20Date.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
+  },
+  {
+    "id": "dk-theme-kz-0021",
+    "name": "4K - Valentine Mystery",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Mystery.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Mystery.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Valentine Mystery",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/njj4cred72xhdkw/4K%20-%20Valentine%20Mystery.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
+  },
+  {
+    "id": "dk-theme-kz-0022",
+    "name": "4K - Valentine Stars",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Stars.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Stars.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Valentine Stars",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ir9iz7v2ia6bwt5/4K%20-%20Valentine%20Stars.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
+  },
+  {
+    "id": "dk-theme-kz-0023",
+    "name": "4K - Valentine Tree",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Tree.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Tree.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "4K - Valentine Tree",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/k81f3n9jilmfw91/4K%20-%20Valentine%20Tree.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.384Z"
   },
   {
     "id": "b2c90be2-8080-4122-8c51-af1a873c1b21",
@@ -6238,6 +6436,115 @@
     ]
   },
   {
+    "id": "dk-theme-kz-0058",
+    "name": "Assassin's Creed - Odyssey",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Odyssey.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Odyssey.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Assassin's Creed - Odyssey",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1j9wno2lviaeq4f/Assassin's%20Creed%20-%20Odyssey.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.391Z"
+  },
+  {
+    "id": "dk-theme-kz-0059",
+    "name": "Assassin's Creed - Odyssey - Vista",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Odyssey%20-%20Vista.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Odyssey%20-%20Vista.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Assassin's Creed - Odyssey - Vista",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/xydez94657pja68/Assassin's%20Creed%20-%20Odyssey%20-%20Vista.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.391Z"
+  },
+  {
+    "id": "dk-theme-kz-0061",
+    "name": "Assassin's Creed - Origins - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Origins%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Origins%20-%20Dynamic.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Assassin's Creed - Origins - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/v03u591qm63pack/Assassin's%20Creed%20-%20Origins%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.391Z"
+  },
+  {
+    "id": "dk-theme-kz-0060",
+    "name": "Assassin's Creed - Origins (Japanese)",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Origins%20(Japanese).webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Origins%20(Japanese).jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Assassin's Creed - Origins (Japanese)",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/sc2tc6ho96eet0d/Assassin's%20Creed%20-%20Origins%20(Japanese).rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.391Z"
+  },
+  {
     "id": "b6904dbd-5ea1-432f-b530-5e68f6580b0e",
     "name": "Assassins Creed 3 Remastered",
     "cusa": "CUSA11711",
@@ -7228,6 +7535,115 @@
     "dlcs": []
   },
   {
+    "id": "dk-theme-kz-0065",
+    "name": "Azure Earth Orbital Remastered - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Azure%20Earth%20Orbital%20Remastered%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Azure%20Earth%20Orbital%20Remastered%20-%20Dynamic.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Azure Earth Orbital Remastered - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/w50eoq48kqs39lm/Azure%20Earth%20Orbital%20Remastered%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.391Z"
+  },
+  {
+    "id": "dk-theme-kz-0076",
+    "name": "Bloodborne - City of Yharnam",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20City%20of%20Yharnam.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20City%20of%20Yharnam.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Bloodborne - City of Yharnam",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/a2mdnozc6u1mln1/Bloodborne%20-%20City%20of%20Yharnam.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
+    "id": "dk-theme-kz-0077",
+    "name": "Bloodborne - Nightmares",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20Nightmares.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20Nightmares.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Bloodborne - Nightmares",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1a17h3izmxepyx7/Bloodborne%20-%20Nightmares.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
+    "id": "dk-theme-kz-0078",
+    "name": "Bloodborne - Platinum",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20Platinum.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20Platinum.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Bloodborne - Platinum",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kq6o187plmvam48/Bloodborne%20-%20Platinum.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265307",
     "name": "Bloodborne - The Hunter's Dream",
     "category": "Temas",
@@ -7238,13 +7654,377 @@
     ],
     "themeType": "",
     "themePreviewVideo": "",
-    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
-    "themeSourceKey": "Bloodborne - The Hunter's Dream",
-    "base": [],
+    "base": [
+      {
+        "name": "Bloodborne - The Hunter's Dream",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/plbsrsxea970d6c/Bloodborne%20-%20The%20Hunter's%20Dream.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
     "addedAt": "2026-12-10T15:00:00.000Z",
+    "themePreviewLayout": "paired",
+    "themeArchiveAuthorized": true
+  },
+  {
+    "id": "dk-theme-kz-0080",
+    "name": "Bloodborne - The Old Hunters",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20The%20Old%20Hunters.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20The%20Old%20Hunters.jpg"
+    ],
+    "cusa": "",
+    "region": "",
+    "base": [
+      {
+        "name": "Bloodborne - The Old Hunters",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/9n8zy8vizagn66x/Bloodborne%20-%20The%20Old%20Hunters.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "themePreviewLayout": "paired",
+    "themeType": "",
+    "themePreviewVideo": "",
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "dk-theme-kz-0138",
+    "name": "Dark Souls - Remastered",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20-%20Remastered.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20-%20Remastered.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls - Remastered",
     "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0139",
+    "name": "Dark Souls - Remastered - A Game of Chess",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20-%20Remastered%20-%20A%20Game%20of%20Chess.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20-%20Remastered%20-%20A%20Game%20of%20Chess.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls - Remastered - A Game of Chess",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0140",
+    "name": "Dark Souls II - Scholar of the First Sin",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20II%20-%20Scholar%20of%20the%20First%20Sin.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20II%20-%20Scholar%20of%20the%20First%20Sin.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls II - Scholar of the First Sin",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0141",
+    "name": "Dark Souls III",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls III",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0142",
+    "name": "Dark Souls III - Inventory",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20Inventory.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20Inventory.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls III - Inventory",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0143",
+    "name": "Dark Souls III - Only Embers Remain Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20Only%20Embers%20Remain%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20Only%20Embers%20Remain%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls III - Only Embers Remain Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0144",
+    "name": "Dark Souls III - The Ringed City",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20The%20Ringed%20City.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20The%20Ringed%20City.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls III - The Ringed City",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0145",
+    "name": "Dark Souls III - Transitory Lands",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20Transitory%20Lands.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20Transitory%20Lands.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Dark Souls III - Transitory Lands",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0146",
+    "name": "Days Gone - Broken Road - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Broken%20Road%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Broken%20Road%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Days Gone - Broken Road - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0147",
+    "name": "Days Gone - Deacon vs The Horde - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Deacon%20vs%20The%20Horde%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Deacon%20vs%20The%20Horde%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Days Gone - Deacon vs The Horde - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0148",
+    "name": "Days Gone - Pre-Order - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Pre-Order%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Pre-Order%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Days Gone - Pre-Order - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0149",
+    "name": "Days Gone - Proposal - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Proposal%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Proposal%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Days Gone - Proposal - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0158",
+    "name": "Death Stranding - Character Vignette - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Death%20Stranding%20-%20Character%20Vignette%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Death%20Stranding%20-%20Character%20Vignette%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Death Stranding - Character Vignette - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0167",
+    "name": "Detroit - Become Human - Character",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Become%20Human%20-%20Character.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Become%20Human%20-%20Character.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Detroit - Become Human - Character",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0168",
+    "name": "Detroit - Become Human - CyberLife",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Become%20Human%20-%20CyberLife.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Become%20Human%20-%20CyberLife.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Detroit - Become Human - CyberLife",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0169",
+    "name": "Detroit - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Detroit - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0170",
+    "name": "Detroit - Pre-Order - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Pre-Order%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Pre-Order%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Detroit - Pre-Order - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
   },
   {
     "id": "a3d05b4a-8e93-47cb-aed0-6cedb076edd3",
@@ -7267,6 +8047,294 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "dk-theme-kz-0222",
+    "name": "Final Fantasy - Dissidia NT - Special",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20-%20Dissidia%20NT%20-%20Special.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20-%20Dissidia%20NT%20-%20Special.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy - Dissidia NT - Special",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0223",
+    "name": "Final Fantasy IX - Special",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20IX%20-%20Special.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20IX%20-%20Special.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy IX - Special",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0224",
+    "name": "Final Fantasy VII – Midgar Custom",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20%E2%80%93%20Midgar%20Custom.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20%E2%80%93%20Midgar%20Custom.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy VII – Midgar Custom",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0225",
+    "name": "Final Fantasy VII REMAKE",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy VII REMAKE",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0226",
+    "name": "Final Fantasy VII REMAKE - Cloud",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy VII REMAKE - Cloud",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0227",
+    "name": "Final Fantasy VII REMAKE - Cloud & Sephiroth - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud%20%26%20Sephiroth%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud%20%26%20Sephiroth%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy VII REMAKE - Cloud & Sephiroth - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0228",
+    "name": "Final Fantasy VII REMAKE - Tifa - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE%20-%20Tifa%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE%20-%20Tifa%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy VII REMAKE - Tifa - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0229",
+    "name": "Final Fantasy X X-2 HD Remaster - To Zanarkand Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20X%20X-2%20HD%20Remaster%20-%20To%20Zanarkand%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20X%20X-2%20HD%20Remaster%20-%20To%20Zanarkand%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy X X-2 HD Remaster - To Zanarkand Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0230",
+    "name": "Final Fantasy XII - The Zodiac Age",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XII - The Zodiac Age",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0231",
+    "name": "Final Fantasy XII - The Zodiac Age - Eruyt Village",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age%20-%20Eruyt%20Village.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age%20-%20Eruyt%20Village.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XII - The Zodiac Age - Eruyt Village",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0232",
+    "name": "Final Fantasy XIV - A Realm Reborn Eorzea",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XIV%20-%20A%20Realm%20Reborn%20Eorzea.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XIV%20-%20A%20Realm%20Reborn%20Eorzea.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XIV - A Realm Reborn Eorzea",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0233",
+    "name": "Final Fantasy XIV - Heavensward",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XIV%20-%20Heavensward.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XIV%20-%20Heavensward.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XIV - Heavensward",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0234",
+    "name": "Final Fantasy XIV - Heavensward - Pre-Order",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XIV%20-%20Heavensward%20-%20Pre-Order.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XIV%20-%20Heavensward%20-%20Pre-Order.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XIV - Heavensward - Pre-Order",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0235",
+    "name": "Final Fantasy XV - Big Bang",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XV%20-%20Big%20Bang.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XV%20-%20Big%20Bang.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XV - Big Bang",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0236",
+    "name": "Final Fantasy XV - Digital Premium Edition",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XV%20-%20Digital%20Premium%20Edition.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XV%20-%20Digital%20Premium%20Edition.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Final Fantasy XV - Digital Premium Edition",
+    "themePreviewLayout": "paired"
   },
   {
     "id": "783b1fd4-1405-4323-852c-bbdd6bea17ac",
@@ -7346,6 +8414,25 @@
     "themePreviewLayout": "paired"
   },
   {
+    "id": "dk-theme-kz-0267",
+    "name": "God of War - 10th Anniversary",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/God%20of%20War%20-%2010th%20Anniversary.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/God%20of%20War%20-%2010th%20Anniversary.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "God of War - 10th Anniversary",
+    "themePreviewLayout": "paired"
+  },
+  {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265302",
     "name": "God of War - Dynamic",
     "category": "Temas",
@@ -7366,6 +8453,84 @@
     "themePreviewLayout": "paired"
   },
   {
+    "id": "dk-theme-kz-0269",
+    "name": "God of War - Your Journey Awaits - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/God%20of%20War%20-%20Your%20Journey%20Awaits%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/God%20of%20War%20-%20Your%20Journey%20Awaits%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "God of War - Your Journey Awaits - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0270",
+    "name": "God of War III - Fall of Olympus - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/God%20of%20War%20III%20-%20Fall%20of%20Olympus%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/God%20of%20War%20III%20-%20Fall%20of%20Olympus%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "God of War III - Fall of Olympus - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0304",
+    "name": "Horizon Zero Dawn - 1st Anniversary",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%201st%20Anniversary.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%201st%20Anniversary.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Horizon Zero Dawn - 1st Anniversary",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0305",
+    "name": "Horizon Zero Dawn - Digital Deluxe",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%20Digital%20Deluxe.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%20Digital%20Deluxe.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Horizon Zero Dawn - Digital Deluxe",
+    "themePreviewLayout": "paired"
+  },
+  {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265303",
     "name": "Horizon Zero Dawn - Dynamic",
     "category": "Temas",
@@ -7383,6 +8548,44 @@
     "updates": [],
     "dlcs": [],
     "addedAt": "2026-12-10T15:00:00.000Z",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0307",
+    "name": "Horizon Zero Dawn - Exclusive",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%20Exclusive.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%20Exclusive.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Horizon Zero Dawn - Exclusive",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0308",
+    "name": "Horizon Zero Dawn - Platinum",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%20Platinum.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%20Platinum.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Horizon Zero Dawn - Platinum",
     "themePreviewLayout": "paired"
   },
   {
@@ -7447,6 +8650,178 @@
     "updates": [],
     "dlcs": [],
     "addedAt": "2026-12-10T15:00:00.000Z",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0321",
+    "name": "Journey - Static",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Journey%20-%20Static.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Journey%20-%20Static.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Journey - Static",
+    "themePreviewLayout": "paired",
+    "themeType": "static"
+  },
+  {
+    "id": "dk-theme-kz-0345",
+    "name": "Kingdom Hearts - Back Cover",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Back%20Cover.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Back%20Cover.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts - Back Cover",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0346",
+    "name": "Kingdom Hearts - Birth by Sleep - Final Mix",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Birth%20by%20Sleep%20-%20Final%20Mix.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Birth%20by%20Sleep%20-%20Final%20Mix.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts - Birth by Sleep - Final Mix",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0347",
+    "name": "Kingdom Hearts - Dream Drop Distance HD",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Dream%20Drop%20Distance%20HD.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Dream%20Drop%20Distance%20HD.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts - Dream Drop Distance HD",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0348",
+    "name": "Kingdom Hearts - Final Mix",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Final%20Mix.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Final%20Mix.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts - Final Mix",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0349",
+    "name": "Kingdom Hearts 0.2 - Birth by Sleep - A Fragmentary Passage",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%200.2%20-%20Birth%20by%20Sleep%20-%20A%20Fragmentary%20Passage.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%200.2%20-%20Birth%20by%20Sleep%20-%20A%20Fragmentary%20Passage.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts 0.2 - Birth by Sleep - A Fragmentary Passage",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0350",
+    "name": "Kingdom Hearts 2.8 - Pre-Order",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%202.8%20-%20Pre-Order.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%202.8%20-%20Pre-Order.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts 2.8 - Pre-Order",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0351",
+    "name": "Kingdom Hearts HD 1.5 2.5 ReMIX - Pre-Order",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20HD%201.5%202.5%20ReMIX%20-%20Pre-Order.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20HD%201.5%202.5%20ReMIX%20-%20Pre-Order.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts HD 1.5 2.5 ReMIX - Pre-Order",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0352",
+    "name": "Kingdom Hearts II - Final Mix",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20II%20-%20Final%20Mix.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20II%20-%20Final%20Mix.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Kingdom Hearts II - Final Mix",
     "themePreviewLayout": "paired"
   },
   {
@@ -7537,6 +8912,44 @@
     "sourcePage": "https://www.superpsx.com/dll-lnps4/"
   },
   {
+    "id": "dk-theme-kz-0373",
+    "name": "Little Nightmares - Janitor",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Little%20Nightmares%20-%20Janitor.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Little%20Nightmares%20-%20Janitor.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Little Nightmares - Janitor",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0402",
+    "name": "Metal Gear Solid V - The Phantom Pain",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Metal%20Gear%20Solid%20V%20-%20The%20Phantom%20Pain.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Metal%20Gear%20Solid%20V%20-%20The%20Phantom%20Pain.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Metal Gear Solid V - The Phantom Pain",
+    "themePreviewLayout": "paired"
+  },
+  {
     "id": "f4d22ec3-d80b-47c4-b5fe-0dba8332c0a2",
     "name": "NaviFreq",
     "category": "Aplicativos",
@@ -7559,6 +8972,140 @@
     "dlcs": []
   },
   {
+    "id": "dk-theme-kz-0445",
+    "name": "NieR Automata - DPE Exclusive - Amusement Park",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20DPE%20Exclusive%20-%20Amusement%20Park.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20DPE%20Exclusive%20-%20Amusement%20Park.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Automata - DPE Exclusive - Amusement Park",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0446",
+    "name": "NieR Automata - Flight Unit Type-B",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20Flight%20Unit%20Type-B.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20Flight%20Unit%20Type-B.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Automata - Flight Unit Type-B",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0447",
+    "name": "NieR Automata - Flight Unit Type-S",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20Flight%20Unit%20Type-S.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20Flight%20Unit%20Type-S.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Automata - Flight Unit Type-S",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0448",
+    "name": "NieR Automata - Forest",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20Forest.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20Forest.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Automata - Forest",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0449",
+    "name": "NieR Automata - GOTY",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20GOTY.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20GOTY.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Automata - GOTY",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0450",
+    "name": "NieR Music Concert - The Memories of Puppets (PMN)",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Music%20Concert%20-%20The%20Memories%20of%20Puppets%20(PMN).webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Music%20Concert%20-%20The%20Memories%20of%20Puppets%20(PMN).jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Music Concert - The Memories of Puppets (PMN)",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0451",
+    "name": "NieR Replicant ver122474487139 - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Replicant%20ver122474487139%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Replicant%20ver122474487139%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "NieR Replicant ver122474487139 - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
     "id": "f0d42d8e-b6a8-4cee-849c-c26c0b27685e",
     "name": "OrbisWeb",
     "category": "Aplicativos",
@@ -7579,6 +9126,120 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "dk-theme-kz-0497",
+    "name": "Persona 5 - Akechi",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Akechi.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Akechi.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Persona 5 - Akechi",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0498",
+    "name": "Persona 5 - Ann Takamaki",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Ann%20Takamaki.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Ann%20Takamaki.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Persona 5 - Ann Takamaki",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0499",
+    "name": "Persona 5 - Dancing in Starlight",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Dancing%20in%20Starlight.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Dancing%20in%20Starlight.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Persona 5 - Dancing in Starlight",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0500",
+    "name": "Persona 5 - Dancing Star Night",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Dancing%20Star%20Night.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Dancing%20Star%20Night.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Persona 5 - Dancing Star Night",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0501",
+    "name": "Persona 5 - Futaba Sakura",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Futaba%20Sakura.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Futaba%20Sakura.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Persona 5 - Futaba Sakura",
+    "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0502",
+    "name": "Persona 5 - Haru Okumura",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Haru%20Okumura.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Haru%20Okumura.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Persona 5 - Haru Okumura",
+    "themePreviewLayout": "paired"
   },
   {
     "id": "4cdf9698-a815-4c51-8cf5-965b7a2968e4",
@@ -7920,6 +9581,26 @@
     "dlcs": []
   },
   {
+    "id": "dk-theme-kz-0678",
+    "name": "Shadow of the Colossus - Wanda - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Shadow%20of%20the%20Colossus%20-%20Wanda%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Shadow%20of%20the%20Colossus%20-%20Wanda%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "Shadow of the Colossus - Wanda - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
     "id": "7fbf4a99-52bf-42de-a272-6e1ecbc58061",
     "name": "SteamLink PS4 - English Build",
     "category": "Aplicativos",
@@ -7966,6 +9647,46 @@
     "accentColor": ""
   },
   {
+    "id": "dk-theme-kz-0789",
+    "name": "The Last of Us - Outbreak Day - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20-%20Outbreak%20Day%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20-%20Outbreak%20Day%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "The Last of Us - Outbreak Day - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
+    "id": "dk-theme-kz-0792",
+    "name": "The Last of Us Part 2 - Duality - Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20Part%202%20-%20Duality%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20Part%202%20-%20Duality%20-%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "The Last of Us Part 2 - Duality - Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
+  },
+  {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265301",
     "name": "The Last of Us Part 2 - Ellie - Dynamic",
     "category": "Temas",
@@ -7991,6 +9712,26 @@
     "themeArchiveAuthorized": true,
     "themeSourceKey": "The Last of Us Part 2 - Ellie - Dynamic",
     "themePreviewLayout": "paired"
+  },
+  {
+    "id": "dk-theme-kz-0796",
+    "name": "The Last of Us Part 2 - Premium Dynamic",
+    "platform": "PS4",
+    "category": "Temas",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20Part%202%20-%20Premium%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20Part%202%20-%20Premium%20Dynamic.jpg"
+    ],
+    "description": "",
+    "cusa": "",
+    "region": "",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": false,
+    "themeSourceKey": "The Last of Us Part 2 - Premium Dynamic",
+    "themePreviewLayout": "paired",
+    "themeType": "dynamic"
   },
   {
     "id": "6a96bc1f-16f0-4a60-98aa-fc1d09af3c72",
@@ -8109,507 +9850,6 @@
     "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/2a82a949-9694-4562-b9bf-345b0c2d03d7.jpg",
     "musicUrl": "",
     "featured": true
-  },
-  {
-    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265305",
-    "name": "Uncharted 4 - A Thief's End - Mountain Vista - Dynamic",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Uncharted%204%20-%20A%20Thief's%20End%20-%20Mountain%20Vista%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Uncharted%204%20-%20A%20Thief's%20End%20-%20Mountain%20Vista%20-%20Dynamic.jpg"
-    ],
-    "themeType": "dynamic",
-    "dynamic": true,
-    "themePreviewVideo": "",
-    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
-    "themeSourceKey": "Uncharted 4 - A Thief's End - Mountain Vista - Dynamic",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-10T15:00:00.000Z",
-    "themePreviewLayout": "paired"
-  },
-  {
-    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
-    "name": "Xcloud4",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
-    "developer": "asp11edgr",
-    "version": "v1.3.0 BETA",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
-    "titleId": "XCLD00003",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
-      "sizeBytes": 18219008,
-      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
-      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
-      "version": "v1.3.0 BETA"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "dk-theme-kz-0017",
-    "name": "4K - Autumn Forest - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Autumn%20Forest%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Autumn%20Forest%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Autumn Forest - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0018",
-    "name": "4K - Beautiful Eyes Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Beautiful%20Eyes%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Beautiful%20Eyes%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Beautiful Eyes Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0019",
-    "name": "4K - Brain Breaker - Horror Dark Jungle - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Brain%20Breaker%20-%20Horror%20Dark%20Jungle%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Brain%20Breaker%20-%20Horror%20Dark%20Jungle%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Brain Breaker - Horror Dark Jungle - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0061",
-    "name": "Assassin's Creed - Origins - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Origins%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Origins%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Assassin's Creed - Origins - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0065",
-    "name": "Azure Earth Orbital Remastered - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Azure%20Earth%20Orbital%20Remastered%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Azure%20Earth%20Orbital%20Remastered%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Azure Earth Orbital Remastered - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0143",
-    "name": "Dark Souls III - Only Embers Remain Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20Only%20Embers%20Remain%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20Only%20Embers%20Remain%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls III - Only Embers Remain Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0146",
-    "name": "Days Gone - Broken Road - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Broken%20Road%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Broken%20Road%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Days Gone - Broken Road - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0147",
-    "name": "Days Gone - Deacon vs The Horde - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Deacon%20vs%20The%20Horde%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Deacon%20vs%20The%20Horde%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Days Gone - Deacon vs The Horde - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0148",
-    "name": "Days Gone - Pre-Order - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Pre-Order%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Pre-Order%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Days Gone - Pre-Order - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0149",
-    "name": "Days Gone - Proposal - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Days%20Gone%20-%20Proposal%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Days%20Gone%20-%20Proposal%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Days Gone - Proposal - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0158",
-    "name": "Death Stranding - Character Vignette - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Death%20Stranding%20-%20Character%20Vignette%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Death%20Stranding%20-%20Character%20Vignette%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Death Stranding - Character Vignette - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0169",
-    "name": "Detroit - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Detroit - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0170",
-    "name": "Detroit - Pre-Order - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Pre-Order%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Pre-Order%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Detroit - Pre-Order - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0227",
-    "name": "Final Fantasy VII REMAKE - Cloud & Sephiroth - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud%20%26%20Sephiroth%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud%20%26%20Sephiroth%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy VII REMAKE - Cloud & Sephiroth - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0228",
-    "name": "Final Fantasy VII REMAKE - Tifa - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE%20-%20Tifa%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE%20-%20Tifa%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy VII REMAKE - Tifa - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0229",
-    "name": "Final Fantasy X X-2 HD Remaster - To Zanarkand Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20X%20X-2%20HD%20Remaster%20-%20To%20Zanarkand%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20X%20X-2%20HD%20Remaster%20-%20To%20Zanarkand%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy X X-2 HD Remaster - To Zanarkand Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0269",
-    "name": "God of War - Your Journey Awaits - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/God%20of%20War%20-%20Your%20Journey%20Awaits%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/God%20of%20War%20-%20Your%20Journey%20Awaits%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "God of War - Your Journey Awaits - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0270",
-    "name": "God of War III - Fall of Olympus - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/God%20of%20War%20III%20-%20Fall%20of%20Olympus%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/God%20of%20War%20III%20-%20Fall%20of%20Olympus%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "God of War III - Fall of Olympus - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0451",
-    "name": "NieR Replicant ver122474487139 - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Replicant%20ver122474487139%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Replicant%20ver122474487139%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Replicant ver122474487139 - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0678",
-    "name": "Shadow of the Colossus - Wanda - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Shadow%20of%20the%20Colossus%20-%20Wanda%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Shadow%20of%20the%20Colossus%20-%20Wanda%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Shadow of the Colossus - Wanda - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0789",
-    "name": "The Last of Us - Outbreak Day - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20-%20Outbreak%20Day%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20-%20Outbreak%20Day%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "The Last of Us - Outbreak Day - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0792",
-    "name": "The Last of Us Part 2 - Duality - Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20Part%202%20-%20Duality%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20Part%202%20-%20Duality%20-%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "The Last of Us Part 2 - Duality - Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
-  },
-  {
-    "id": "dk-theme-kz-0796",
-    "name": "The Last of Us Part 2 - Premium Dynamic",
-    "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20Part%202%20-%20Premium%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20Part%202%20-%20Premium%20Dynamic.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "The Last of Us Part 2 - Premium Dynamic",
-    "themePreviewLayout": "paired",
-    "themeType": "dynamic"
   },
   {
     "id": "dk-theme-kz-0847",
@@ -8732,6 +9972,26 @@
     "themeType": "dynamic"
   },
   {
+    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265305",
+    "name": "Uncharted 4 - A Thief's End - Mountain Vista - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Uncharted%204%20-%20A%20Thief's%20End%20-%20Mountain%20Vista%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Uncharted%204%20-%20A%20Thief's%20End%20-%20Mountain%20Vista%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
+    "themeSourceKey": "Uncharted 4 - A Thief's End - Mountain Vista - Dynamic",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-10T15:00:00.000Z",
+    "themePreviewLayout": "paired"
+  },
+  {
     "id": "dk-theme-kz-0855",
     "name": "Uncharted 4 - Shipwreck - Dynamic",
     "platform": "PS4",
@@ -8752,1144 +10012,2013 @@
     "themeType": "dynamic"
   },
   {
-    "id": "dk-theme-kz-0020",
-    "name": "4K - Valentine Date",
+    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
+    "name": "Xcloud4",
+    "category": "Aplicativos",
     "platform": "PS4",
-    "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Date.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Date.jpg"
-    ],
-    "description": "",
-    "cusa": "",
-    "region": "",
+    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
+    "developer": "asp11edgr",
+    "version": "v1.3.0 BETA",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
+    "titleId": "XCLD00003",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
+      "sizeBytes": 18219008,
+      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
+      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
+      "version": "v1.3.0 BETA"
+    },
     "base": [],
     "updates": [],
-    "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Valentine Date",
-    "themePreviewLayout": "paired"
+    "dlcs": []
   },
   {
-    "id": "dk-theme-kz-0021",
-    "name": "4K - Valentine Mystery",
-    "platform": "PS4",
+    "id": "a35f0a0e-0cad-4b96-9993-0b20bf579ac5",
+    "name": "10 3D Images - Super Skylines",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Mystery.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/10%203D%20Images%20-%20Super%20Skylines.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Mystery.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/10%203D%20Images%20-%20Super%20Skylines.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "10 3D Images - Super Skylines",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/2irqvcrzhl4s623/10%203D%20Images%20-%20Super%20Skylines.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Valentine Mystery",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.353Z"
   },
   {
-    "id": "dk-theme-kz-0022",
-    "name": "4K - Valentine Stars",
-    "platform": "PS4",
+    "id": "e78a561d-5ca2-419d-8569-387204e0c3cd",
+    "name": "10 Images - 1800s Japanese Trade - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Stars.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/10%20Images%20-%201800s%20Japanese%20Trade%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Stars.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/10%20Images%20-%201800s%20Japanese%20Trade%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "10 Images - 1800s Japanese Trade - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/vs0b0facop04etb/10%20Images%20-%201800s%20Japanese%20Trade%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Valentine Stars",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.375Z"
   },
   {
-    "id": "dk-theme-kz-0023",
-    "name": "4K - Valentine Tree",
-    "platform": "PS4",
+    "id": "135c8fbd-9253-45f8-8f0f-5cd112a14945",
+    "name": "10 Images - 1800s Japanese Work - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4K%20-%20Valentine%20Tree.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/10%20Images%20-%201800s%20Japanese%20Work%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4K%20-%20Valentine%20Tree.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/10%20Images%20-%201800s%20Japanese%20Work%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "10 Images - 1800s Japanese Work - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mizlbd78vsdfy07/10%20Images%20-%201800s%20Japanese%20Work%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "4K - Valentine Tree",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.376Z"
   },
   {
-    "id": "dk-theme-kz-0058",
-    "name": "Assassin's Creed - Odyssey",
-    "platform": "PS4",
+    "id": "120da264-cd13-437e-88b3-99770de11db8",
+    "name": "10 Images - Japanese Landscapes - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Odyssey.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/10%20Images%20-%20Japanese%20Landscapes%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Odyssey.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/10%20Images%20-%20Japanese%20Landscapes%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "10 Images - Japanese Landscapes - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/cr1cl0sivw6icg7/10%20Images%20-%20Japanese%20Landscapes%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Assassin's Creed - Odyssey",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.376Z"
   },
   {
-    "id": "dk-theme-kz-0059",
-    "name": "Assassin's Creed - Odyssey - Vista",
-    "platform": "PS4",
+    "id": "dfbe47b9-6861-4c01-ad4b-a1b738ff6b39",
+    "name": "10 Images - Japanese Sights - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Odyssey%20-%20Vista.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/10%20Images%20-%20Japanese%20Sights%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Odyssey%20-%20Vista.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/10%20Images%20-%20Japanese%20Sights%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "10 Images - Japanese Sights - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ap9hld7c9f9nyw6/10%20Images%20-%20Japanese%20Sights%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Assassin's Creed - Odyssey - Vista",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.377Z"
   },
   {
-    "id": "dk-theme-kz-0060",
-    "name": "Assassin's Creed - Origins (Japanese)",
-    "platform": "PS4",
+    "id": "d3c4abca-b1fd-4a86-aa93-3219f6af856b",
+    "name": "13 SENTINELS - AEGIS RIM - Theme A",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Assassin's%20Creed%20-%20Origins%20(Japanese).webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/13%20SENTINELS%20-%20AEGIS%20RIM%20-%20Theme%20A.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Assassin's%20Creed%20-%20Origins%20(Japanese).jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/13%20SENTINELS%20-%20AEGIS%20RIM%20-%20Theme%20A.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "13 SENTINELS - AEGIS RIM - Theme A",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/e7qzcyz6uhweios/13%20SENTINELS%20-%20AEGIS%20RIM%20-%20Theme%20A.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Assassin's Creed - Origins (Japanese)",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.377Z"
   },
   {
-    "id": "dk-theme-kz-0076",
-    "name": "Bloodborne - City of Yharnam",
-    "platform": "PS4",
+    "id": "d2fd7e62-36dd-43ad-b921-188d2d88ccce",
+    "name": "3D Black Hole Escape - Slide N Go",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20City%20of%20Yharnam.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/3D%20Black%20Hole%20Escape%20-%20Slide%20N%20Go.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20City%20of%20Yharnam.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/3D%20Black%20Hole%20Escape%20-%20Slide%20N%20Go.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "3D Black Hole Escape - Slide N Go",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/63w7cq4ju4pldo0/3D%20Black%20Hole%20Escape%20-%20Slide%20N%20Go.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Bloodborne - City of Yharnam",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.377Z"
   },
   {
-    "id": "dk-theme-kz-0077",
-    "name": "Bloodborne - Nightmares",
-    "platform": "PS4",
+    "id": "f5a33131-072c-40e7-942d-e310719c9f87",
+    "name": "3D Jack O'Lantern - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20Nightmares.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/3D%20Jack%20O'Lantern%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20Nightmares.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/3D%20Jack%20O'Lantern%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "3D Jack O'Lantern - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/81ydq4fx7gtg1wr/3D%20Jack%20O'Lantern%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Bloodborne - Nightmares",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.377Z"
   },
   {
-    "id": "dk-theme-kz-0078",
-    "name": "Bloodborne - Platinum",
-    "platform": "PS4",
+    "id": "df966758-56a9-4fad-bdca-2948c9274979",
+    "name": "3D Poseidons Aquarium - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20Platinum.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/3D%20Poseidons%20Aquarium%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20Platinum.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/3D%20Poseidons%20Aquarium%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "3D Poseidons Aquarium - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/xukprfdra9ku8mx/3D%20Poseidons%20Aquarium%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Bloodborne - Platinum",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.377Z"
   },
   {
-    "id": "dk-theme-kz-0080",
-    "name": "Bloodborne - The Old Hunters",
-    "platform": "PS4",
+    "id": "9b18c667-0b86-4803-9bfd-2e1c879153a1",
+    "name": "3D Retaliation Rampage Interactive - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bloodborne%20-%20The%20Old%20Hunters.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/3D%20Retaliation%20Rampage%20Interactive%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bloodborne%20-%20The%20Old%20Hunters.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/3D%20Retaliation%20Rampage%20Interactive%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "3D Retaliation Rampage Interactive - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/l897hofk5hyaw0w/3D%20Retaliation%20Rampage%20Interactive%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Bloodborne - The Old Hunters",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.378Z"
   },
   {
-    "id": "dk-theme-kz-0138",
-    "name": "Dark Souls - Remastered",
-    "platform": "PS4",
+    "id": "f52a04c2-5631-4a32-9d22-70187811524f",
+    "name": "3ON3 CBT",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20-%20Remastered.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/3ON3%20CBT.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20-%20Remastered.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/3ON3%20CBT.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "3ON3 CBT",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1hix6fz3e1gseam/3ON3%20CBT.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls - Remastered",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.378Z"
   },
   {
-    "id": "dk-theme-kz-0139",
-    "name": "Dark Souls - Remastered - A Game of Chess",
-    "platform": "PS4",
+    "id": "40f1dc9a-c2df-414f-a2bf-5152179ebab0",
+    "name": "4 Goddesses Online - Chosen Ones CPU Candidates",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20-%20Remastered%20-%20A%20Game%20of%20Chess.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4%20Goddesses%20Online%20-%20Chosen%20Ones%20CPU%20Candidates.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20-%20Remastered%20-%20A%20Game%20of%20Chess.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4%20Goddesses%20Online%20-%20Chosen%20Ones%20CPU%20Candidates.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "4 Goddesses Online - Chosen Ones CPU Candidates",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/i10os0qs7ovh979/4%20Goddesses%20Online%20-%20Chosen%20Ones%20CPU%20Candidates.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls - Remastered - A Game of Chess",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.378Z"
   },
   {
-    "id": "dk-theme-kz-0140",
-    "name": "Dark Souls II - Scholar of the First Sin",
-    "platform": "PS4",
+    "id": "70d7c2de-d52e-428d-a74e-01d8a2c318a8",
+    "name": "4 Goddesses Online - Chosen Ones CPUs",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20II%20-%20Scholar%20of%20the%20First%20Sin.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4%20Goddesses%20Online%20-%20Chosen%20Ones%20CPUs.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20II%20-%20Scholar%20of%20the%20First%20Sin.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4%20Goddesses%20Online%20-%20Chosen%20Ones%20CPUs.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "4 Goddesses Online - Chosen Ones CPUs",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ixlekr0oz9xc9xa/4%20Goddesses%20Online%20-%20Chosen%20Ones%20CPUs.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls II - Scholar of the First Sin",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.378Z"
   },
   {
-    "id": "dk-theme-kz-0141",
-    "name": "Dark Souls III",
-    "platform": "PS4",
+    "id": "77e45d8f-0a42-4e7f-9ea1-f35843e87e07",
+    "name": "4 Goddesses Online - Goddesses Advent",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4%20Goddesses%20Online%20-%20Goddesses%20Advent.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4%20Goddesses%20Online%20-%20Goddesses%20Advent.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "4 Goddesses Online - Goddesses Advent",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/7ucb9vuye4gjo2h/4%20Goddesses%20Online%20-%20Goddesses%20Advent.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls III",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.378Z"
   },
   {
-    "id": "dk-theme-kz-0142",
-    "name": "Dark Souls III - Inventory",
-    "platform": "PS4",
+    "id": "f178367d-9b9d-4ef0-a7c9-c322f82a8a79",
+    "name": "4 Goddesses Online - Pixel",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20Inventory.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4%20Goddesses%20Online%20-%20Pixel.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20Inventory.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4%20Goddesses%20Online%20-%20Pixel.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "4 Goddesses Online - Pixel",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1mm7s0f5hj1fhsf/4%20Goddesses%20Online%20-%20Pixel.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls III - Inventory",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.381Z"
   },
   {
-    "id": "dk-theme-kz-0144",
-    "name": "Dark Souls III - The Ringed City",
-    "platform": "PS4",
+    "id": "12fe5435-b35a-4425-a236-102a73ee5597",
+    "name": "4ThePlayers - Dynamisches Design",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20The%20Ringed%20City.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/4ThePlayers%20-%20Dynamisches%20Design.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20The%20Ringed%20City.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/4ThePlayers%20-%20Dynamisches%20Design.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "4ThePlayers - Dynamisches Design",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/76riba7d8k51vyl/4ThePlayers%20-%20Dynamisches%20Design.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls III - The Ringed City",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.384Z"
   },
   {
-    "id": "dk-theme-kz-0145",
-    "name": "Dark Souls III - Transitory Lands",
-    "platform": "PS4",
+    "id": "0f786b4d-1f8d-4378-85f3-8bc99c523079",
+    "name": "A Good Librarian Like a Good Shepherd - Library Party",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Dark%20Souls%20III%20-%20Transitory%20Lands.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/A%20Good%20Librarian%20Like%20a%20Good%20Shepherd%20-%20Library%20Party.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Dark%20Souls%20III%20-%20Transitory%20Lands.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/A%20Good%20Librarian%20Like%20a%20Good%20Shepherd%20-%20Library%20Party.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "A Good Librarian Like a Good Shepherd - Library Party",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/xyxe8rg3z7zcywc/A%20Good%20Librarian%20Like%20a%20Good%20Shepherd%20-%20Library%20Party.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Dark Souls III - Transitory Lands",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.384Z"
   },
   {
-    "id": "dk-theme-kz-0167",
-    "name": "Detroit - Become Human - Character",
-    "platform": "PS4",
+    "id": "f9c194f7-9569-4781-8d36-6705a9241377",
+    "name": "A Hole New World",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Become%20Human%20-%20Character.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/A%20Hole%20New%20World.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Become%20Human%20-%20Character.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/A%20Hole%20New%20World.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "A Hole New World",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ol85cpatc09bfd4/A%20Hole%20New%20World.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Detroit - Become Human - Character",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.384Z"
   },
   {
-    "id": "dk-theme-kz-0168",
-    "name": "Detroit - Become Human - CyberLife",
-    "platform": "PS4",
+    "id": "02417c98-13a0-454e-b0b6-89ac012984f5",
+    "name": "A Rose in the Twilight",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Detroit%20-%20Become%20Human%20-%20CyberLife.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/A%20Rose%20in%20the%20Twilight.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Detroit%20-%20Become%20Human%20-%20CyberLife.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/A%20Rose%20in%20the%20Twilight.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "A Rose in the Twilight",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/rd6fm9qphw5gpgw/A%20Rose%20in%20the%20Twilight.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Detroit - Become Human - CyberLife",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.384Z"
   },
   {
-    "id": "dk-theme-kz-0222",
-    "name": "Final Fantasy - Dissidia NT - Special",
-    "platform": "PS4",
+    "id": "38ec6d87-44f1-4b62-a8ba-632e5b236a32",
+    "name": "ACA - NEOGEO 1st Anniversary",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20-%20Dissidia%20NT%20-%20Special.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/ACA%20-%20NEOGEO%201st%20Anniversary.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20-%20Dissidia%20NT%20-%20Special.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/ACA%20-%20NEOGEO%201st%20Anniversary.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "ACA - NEOGEO 1st Anniversary",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mlrdnoa4o538vr8/ACA%20-%20NEOGEO%201st%20Anniversary.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy - Dissidia NT - Special",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.384Z"
   },
   {
-    "id": "dk-theme-kz-0223",
-    "name": "Final Fantasy IX - Special",
-    "platform": "PS4",
+    "id": "a8b8414e-cacc-4f4e-ba9a-237962055a07",
+    "name": "Ace Combat 7 - Dynamic Theme 2",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20IX%20-%20Special.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ace%20Combat%207%20-%20Dynamic%20Theme%202.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20IX%20-%20Special.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ace%20Combat%207%20-%20Dynamic%20Theme%202.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ace Combat 7 - Dynamic Theme 2",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/vvptt7bhd994uus/Ace%20Combat%207%20-%20Dynamic%20Theme%202.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy IX - Special",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0224",
-    "name": "Final Fantasy VII – Midgar Custom",
-    "platform": "PS4",
+    "id": "81fd255f-80df-45ac-a1c7-50715ccea997",
+    "name": "Ace Combat 7 - Theme 2",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20%E2%80%93%20Midgar%20Custom.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ace%20Combat%207%20-%20Theme%202.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20%E2%80%93%20Midgar%20Custom.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ace%20Combat%207%20-%20Theme%202.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ace Combat 7 - Theme 2",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/es8jxmcd5znlk4q/Ace%20Combat%207%20-%20Theme%202.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy VII – Midgar Custom",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0225",
-    "name": "Final Fantasy VII REMAKE",
-    "platform": "PS4",
+    "id": "a26278c2-debd-4f27-b629-6258f362271d",
+    "name": "ADK Damashii",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/ADK%20Damashii.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/ADK%20Damashii.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "ADK Damashii",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/viltesfjokf1uxj/ADK%20Damashii.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy VII REMAKE",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0226",
-    "name": "Final Fantasy VII REMAKE - Cloud",
-    "platform": "PS4",
+    "id": "3feb145e-ae9a-4890-83a8-ce4be083fe50",
+    "name": "Afloat in the Great Wave off Kanagawa With Upgraded Icons",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Afloat%20in%20the%20Great%20Wave%20off%20Kanagawa%20With%20Upgraded%20Icons.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20VII%20REMAKE%20-%20Cloud.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Afloat%20in%20the%20Great%20Wave%20off%20Kanagawa%20With%20Upgraded%20Icons.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Afloat in the Great Wave off Kanagawa With Upgraded Icons",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/h6z3zl14t2vnrsa/Afloat%20in%20the%20Great%20Wave%20off%20Kanagawa%20With%20Upgraded%20Icons.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy VII REMAKE - Cloud",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0230",
-    "name": "Final Fantasy XII - The Zodiac Age",
-    "platform": "PS4",
+    "id": "593e48f9-acce-4b49-aa91-62541e45b18c",
+    "name": "Agents of Mayhem",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Agents%20of%20Mayhem.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Agents%20of%20Mayhem.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Agents of Mayhem",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/n95io1hwmhy8b48/Agents%20of%20Mayhem.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XII - The Zodiac Age",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0231",
-    "name": "Final Fantasy XII - The Zodiac Age - Eruyt Village",
-    "platform": "PS4",
+    "id": "605e7f7c-c103-4e15-b967-128188005d62",
+    "name": "Agony",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age%20-%20Eruyt%20Village.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Agony.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XII%20-%20The%20Zodiac%20Age%20-%20Eruyt%20Village.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Agony.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Agony",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/7jyuw4m7uxe93gm/Agony.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XII - The Zodiac Age - Eruyt Village",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0232",
-    "name": "Final Fantasy XIV - A Realm Reborn Eorzea",
-    "platform": "PS4",
+    "id": "62e41905-a0a7-43af-b28b-81ac95dbd94f",
+    "name": "Ai-chan - Greek Goddess Series - Aphrodite - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XIV%20-%20A%20Realm%20Reborn%20Eorzea.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ai-chan%20-%20Greek%20Goddess%20Series%20-%20Aphrodite%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XIV%20-%20A%20Realm%20Reborn%20Eorzea.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ai-chan%20-%20Greek%20Goddess%20Series%20-%20Aphrodite%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ai-chan - Greek Goddess Series - Aphrodite - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/lr39oew8bgm1zxv/Ai-chan%20-%20Greek%20Goddess%20Series%20-%20Aphrodite%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XIV - A Realm Reborn Eorzea",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0233",
-    "name": "Final Fantasy XIV - Heavensward",
-    "platform": "PS4",
+    "id": "92520a0a-5e99-4a9c-b191-f75e33e87211",
+    "name": "Ai-chan - Greek Goddess Series - Hebe - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XIV%20-%20Heavensward.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ai-chan%20-%20Greek%20Goddess%20Series%20-%20Hebe%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XIV%20-%20Heavensward.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ai-chan%20-%20Greek%20Goddess%20Series%20-%20Hebe%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ai-chan - Greek Goddess Series - Hebe - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/xxcjxt1gy7q5zgf/Ai-chan%20-%20Greek%20Goddess%20Series%20-%20Hebe%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XIV - Heavensward",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0234",
-    "name": "Final Fantasy XIV - Heavensward - Pre-Order",
-    "platform": "PS4",
+    "id": "638a06c6-a76e-4a46-8a85-163e6002337a",
+    "name": "Ai-chan - Walk with PlayStation - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XIV%20-%20Heavensward%20-%20Pre-Order.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ai-chan%20-%20Walk%20with%20PlayStation%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XIV%20-%20Heavensward%20-%20Pre-Order.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ai-chan%20-%20Walk%20with%20PlayStation%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ai-chan - Walk with PlayStation - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/2gbf0wyy1vetqkq/Ai-chan%20-%20Walk%20with%20PlayStation%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XIV - Heavensward - Pre-Order",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.385Z"
   },
   {
-    "id": "dk-theme-kz-0235",
-    "name": "Final Fantasy XV - Big Bang",
-    "platform": "PS4",
+    "id": "e8873639-bead-4cae-88cf-3314d921536f",
+    "name": "Aibeya",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XV%20-%20Big%20Bang.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Aibeya.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XV%20-%20Big%20Bang.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Aibeya.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Aibeya",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/umly6d7s5ikd97x/Aibeya.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XV - Big Bang",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.386Z"
   },
   {
-    "id": "dk-theme-kz-0236",
-    "name": "Final Fantasy XV - Digital Premium Edition",
-    "platform": "PS4",
+    "id": "f997d680-1697-42a7-8e96-969d46159da2",
+    "name": "Aikagi Kimi to Isshoni Pack - With You",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Final%20Fantasy%20XV%20-%20Digital%20Premium%20Edition.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Aikagi%20Kimi%20to%20Isshoni%20Pack%20-%20With%20You.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Final%20Fantasy%20XV%20-%20Digital%20Premium%20Edition.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Aikagi%20Kimi%20to%20Isshoni%20Pack%20-%20With%20You.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Aikagi Kimi to Isshoni Pack - With You",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1w3sslf0aghgg06/Aikagi%20Kimi%20to%20Isshoni%20Pack%20-%20With%20You.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Final Fantasy XV - Digital Premium Edition",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.386Z"
   },
   {
-    "id": "dk-theme-kz-0267",
-    "name": "God of War - 10th Anniversary",
-    "platform": "PS4",
+    "id": "5b37072f-3ab2-4763-9c35-2707522e27c9",
+    "name": "Akash - Path of the Five Decisions, Decisions - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/God%20of%20War%20-%2010th%20Anniversary.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Akash%20-%20Path%20of%20the%20Five%20Decisions,%20Decisions%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/God%20of%20War%20-%2010th%20Anniversary.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Akash%20-%20Path%20of%20the%20Five%20Decisions,%20Decisions%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Akash - Path of the Five Decisions, Decisions - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ajwv5bc6yrrxwzp/Akash%20-%20Path%20of%20the%20Five%20Decisions,%20Decisions%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "God of War - 10th Anniversary",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.386Z"
   },
   {
-    "id": "dk-theme-kz-0304",
-    "name": "Horizon Zero Dawn - 1st Anniversary",
-    "platform": "PS4",
+    "id": "082f7b22-c26a-4777-bac4-43081fe21fe6",
+    "name": "ALIENATION",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%201st%20Anniversary.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/ALIENATION.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%201st%20Anniversary.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/ALIENATION.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "ALIENATION",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/t8e0y9mvkxb5oyf/ALIENATION.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Horizon Zero Dawn - 1st Anniversary",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.387Z"
   },
   {
-    "id": "dk-theme-kz-0305",
-    "name": "Horizon Zero Dawn - Digital Deluxe",
-    "platform": "PS4",
+    "id": "342c1a57-7f4a-4a0a-8474-ef2ff064a63c",
+    "name": "Alliance Alive HD Remastered - Rainy World",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%20Digital%20Deluxe.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Alliance%20Alive%20HD%20Remastered%20-%20Rainy%20World.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%20Digital%20Deluxe.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Alliance%20Alive%20HD%20Remastered%20-%20Rainy%20World.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Alliance Alive HD Remastered - Rainy World",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/c4jmdmh0f5ykhoi/Alliance%20Alive%20HD%20Remastered%20-%20Rainy%20World.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Horizon Zero Dawn - Digital Deluxe",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.387Z"
   },
   {
-    "id": "dk-theme-kz-0307",
-    "name": "Horizon Zero Dawn - Exclusive",
-    "platform": "PS4",
+    "id": "d47cb3da-9278-450b-8393-ec106fbbff9c",
+    "name": "Amazing Dark Moon - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%20Exclusive.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Amazing%20Dark%20Moon%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%20Exclusive.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Amazing%20Dark%20Moon%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Amazing Dark Moon - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/amn8dx57gakza7u/Amazing%20Dark%20Moon%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Horizon Zero Dawn - Exclusive",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.387Z"
   },
   {
-    "id": "dk-theme-kz-0308",
-    "name": "Horizon Zero Dawn - Platinum",
-    "platform": "PS4",
+    "id": "2160af53-8c87-4ff9-bc64-d6ae579d8a41",
+    "name": "Ancient Amuletor Theme - Become One of Them",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Horizon%20Zero%20Dawn%20-%20Platinum.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ancient%20Amuletor%20Theme%20-%20Become%20One%20of%20Them.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Horizon%20Zero%20Dawn%20-%20Platinum.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ancient%20Amuletor%20Theme%20-%20Become%20One%20of%20Them.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ancient Amuletor Theme - Become One of Them",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/4xy7yl0ajxul7ss/Ancient%20Amuletor%20Theme%20-%20Become%20One%20of%20Them.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Horizon Zero Dawn - Platinum",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.387Z"
   },
   {
-    "id": "dk-theme-kz-0321",
-    "name": "Journey - Static",
-    "platform": "PS4",
+    "id": "54d0c755-2cd2-4031-b5aa-5a0987ff0178",
+    "name": "Animal Office",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Journey%20-%20Static.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Animal%20Office.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Journey%20-%20Static.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Animal%20Office.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Animal Office",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/njo5doag4zbkqnu/Animal%20Office.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Journey - Static",
-    "themePreviewLayout": "paired",
-    "themeType": "static"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.387Z"
   },
   {
-    "id": "dk-theme-kz-0345",
-    "name": "Kingdom Hearts - Back Cover",
-    "platform": "PS4",
+    "id": "604c0a7b-0a57-4ddd-a328-2a4e9adc3e57",
+    "name": "Anime Cyberpunk Girl",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Back%20Cover.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Anime%20Cyberpunk%20Girl.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Back%20Cover.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Anime%20Cyberpunk%20Girl.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Anime Cyberpunk Girl",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1kmnmi8p1xzz31h/Anime%20Cyberpunk%20Girl.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts - Back Cover",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.387Z"
   },
   {
-    "id": "dk-theme-kz-0346",
-    "name": "Kingdom Hearts - Birth by Sleep - Final Mix",
-    "platform": "PS4",
+    "id": "30e796b6-6142-4a4c-9d88-a1019c7bf127",
+    "name": "Anne Stokes - Realm of Enchantment - Slide N' Go",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Birth%20by%20Sleep%20-%20Final%20Mix.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Anne%20Stokes%20-%20Realm%20of%20Enchantment%20-%20Slide%20N'%20Go.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Birth%20by%20Sleep%20-%20Final%20Mix.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Anne%20Stokes%20-%20Realm%20of%20Enchantment%20-%20Slide%20N'%20Go.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Anne Stokes - Realm of Enchantment - Slide N' Go",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/syg6js7odlcfrbs/Anne%20Stokes%20-%20Realm%20of%20Enchantment%20-%20Slide%20N'%20Go.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts - Birth by Sleep - Final Mix",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0347",
-    "name": "Kingdom Hearts - Dream Drop Distance HD",
-    "platform": "PS4",
+    "id": "47211536-226e-47f7-b307-c7b279becab6",
+    "name": "Apocalyptic Mechanic Robot Sci-Fi War in City Traffic  - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Dream%20Drop%20Distance%20HD.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Apocalyptic%20Mechanic%20Robot%20Sci-Fi%20War%20in%20City%20Traffic%20%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Dream%20Drop%20Distance%20HD.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Apocalyptic%20Mechanic%20Robot%20Sci-Fi%20War%20in%20City%20Traffic%20%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Apocalyptic Mechanic Robot Sci-Fi War in City Traffic  - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/gyizmhlt71h38wi/Apocalyptic%20Mechanic%20Robot%20Sci-Fi%20War%20in%20City%20Traffic%20%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts - Dream Drop Distance HD",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0348",
-    "name": "Kingdom Hearts - Final Mix",
-    "platform": "PS4",
+    "id": "f5871216-e4f3-492c-a37a-b9e247cb9e02",
+    "name": "AR Bots",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20-%20Final%20Mix.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/AR%20Bots.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20-%20Final%20Mix.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/AR%20Bots.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "AR Bots",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/myqjxzh3t3jqgvv/AR%20Bots.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts - Final Mix",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0349",
-    "name": "Kingdom Hearts 0.2 - Birth by Sleep - A Fragmentary Passage",
-    "platform": "PS4",
+    "id": "003e6e94-78cf-4e21-b52e-324693afc3b1",
+    "name": "Ar-Nat - Village",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%200.2%20-%20Birth%20by%20Sleep%20-%20A%20Fragmentary%20Passage.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ar-Nat%20-%20Village.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%200.2%20-%20Birth%20by%20Sleep%20-%20A%20Fragmentary%20Passage.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ar-Nat%20-%20Village.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ar-Nat - Village",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/eert7tgmo4x070u/Ar-Nat%20-%20Village.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts 0.2 - Birth by Sleep - A Fragmentary Passage",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0350",
-    "name": "Kingdom Hearts 2.8 - Pre-Order",
-    "platform": "PS4",
+    "id": "6ed10d1a-72eb-43b9-9484-c75b8574effd",
+    "name": "Arca's Path - VR",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%202.8%20-%20Pre-Order.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Arca's%20Path%20-%20VR.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%202.8%20-%20Pre-Order.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Arca's%20Path%20-%20VR.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Arca's Path - VR",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/jffqoe0dfl7ohz7/Arca's%20Path%20-%20VR.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts 2.8 - Pre-Order",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0351",
-    "name": "Kingdom Hearts HD 1.5 2.5 ReMIX - Pre-Order",
-    "platform": "PS4",
+    "id": "c7590aff-29d0-4a45-913d-1e9e045f1b92",
+    "name": "Arcadia Explosion",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20HD%201.5%202.5%20ReMIX%20-%20Pre-Order.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Arcadia%20Explosion.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20HD%201.5%202.5%20ReMIX%20-%20Pre-Order.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Arcadia%20Explosion.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Arcadia Explosion",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/4mb15n0qputbyvi/Arcadia%20Explosion.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts HD 1.5 2.5 ReMIX - Pre-Order",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0352",
-    "name": "Kingdom Hearts II - Final Mix",
-    "platform": "PS4",
+    "id": "90e65b7a-3864-4150-93d8-d8ae0ddce765",
+    "name": "Architectural Perspectives - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Kingdom%20Hearts%20II%20-%20Final%20Mix.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Architectural%20Perspectives%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Kingdom%20Hearts%20II%20-%20Final%20Mix.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Architectural%20Perspectives%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Architectural Perspectives - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/bre2572op5lhqf0/Architectural%20Perspectives%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Kingdom Hearts II - Final Mix",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0373",
-    "name": "Little Nightmares - Janitor",
-    "platform": "PS4",
+    "id": "e544d599-61ea-40c8-90fc-b1845ff1f79d",
+    "name": "Arise - Hope",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Little%20Nightmares%20-%20Janitor.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Arise%20-%20Hope.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Little%20Nightmares%20-%20Janitor.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Arise%20-%20Hope.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Arise - Hope",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/boubbe46bhywu3o/Arise%20-%20Hope.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Little Nightmares - Janitor",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.390Z"
   },
   {
-    "id": "dk-theme-kz-0402",
-    "name": "Metal Gear Solid V - The Phantom Pain",
-    "platform": "PS4",
+    "id": "988bb4cb-02fd-4cd0-a8a5-3d7fca89959c",
+    "name": "Arise - Warmth",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Metal%20Gear%20Solid%20V%20-%20The%20Phantom%20Pain.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Arise%20-%20Warmth.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Metal%20Gear%20Solid%20V%20-%20The%20Phantom%20Pain.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Arise%20-%20Warmth.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Arise - Warmth",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mmkncn7trnoerv7/Arise%20-%20Warmth.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Metal Gear Solid V - The Phantom Pain",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0445",
-    "name": "NieR Automata - DPE Exclusive - Amusement Park",
-    "platform": "PS4",
+    "id": "615c38db-0978-4e80-8a30-3bb66243460d",
+    "name": "Armored Core - 20th Anniversary",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20DPE%20Exclusive%20-%20Amusement%20Park.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Armored%20Core%20-%2020th%20Anniversary.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20DPE%20Exclusive%20-%20Amusement%20Park.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Armored%20Core%20-%2020th%20Anniversary.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Armored Core - 20th Anniversary",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/4yd07bymd03nc0t/Armored%20Core%20-%2020th%20Anniversary.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Automata - DPE Exclusive - Amusement Park",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0446",
-    "name": "NieR Automata - Flight Unit Type-B",
-    "platform": "PS4",
+    "id": "c2568436-5bc0-4ec6-9613-057c9e81be06",
+    "name": "Artie Artwall",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20Flight%20Unit%20Type-B.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Artie%20Artwall.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20Flight%20Unit%20Type-B.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Artie%20Artwall.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Artie Artwall",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/h22ox1m7lafho7x/Artie%20Artwall.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Automata - Flight Unit Type-B",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0447",
-    "name": "NieR Automata - Flight Unit Type-S",
-    "platform": "PS4",
+    "id": "68df0faa-b84b-4235-8ae6-e474a67f3055",
+    "name": "Atelier Firis - Special",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20Flight%20Unit%20Type-S.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Atelier%20Firis%20-%20Special.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20Flight%20Unit%20Type-S.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Atelier%20Firis%20-%20Special.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Atelier Firis - Special",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kqobagczjwac7hj/Atelier%20Firis%20-%20Special.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Automata - Flight Unit Type-S",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0448",
-    "name": "NieR Automata - Forest",
-    "platform": "PS4",
+    "id": "97402899-53fd-4826-9c66-bb4dbc4c9b98",
+    "name": "Atelier Sophie - Theme B-1",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20Forest.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Atelier%20Sophie%20-%20Theme%20B-1.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20Forest.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Atelier%20Sophie%20-%20Theme%20B-1.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Atelier Sophie - Theme B-1",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kev5nchxk5aaxsy/Atelier%20Sophie%20-%20Theme%20B-1.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Automata - Forest",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0449",
-    "name": "NieR Automata - GOTY",
-    "platform": "PS4",
+    "id": "0df2e327-fa41-4b53-8820-f8b4b8346a1f",
+    "name": "Azur Lane - Crosswave",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Automata%20-%20GOTY.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Azur%20Lane%20-%20Crosswave.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Automata%20-%20GOTY.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Azur%20Lane%20-%20Crosswave.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Azur Lane - Crosswave",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kzso4hlm02sepw6/Azur%20Lane%20-%20Crosswave.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Automata - GOTY",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0450",
-    "name": "NieR Music Concert - The Memories of Puppets (PMN)",
-    "platform": "PS4",
+    "id": "d7ef5d87-cdc4-4153-84af-cdc398d7db56",
+    "name": "Back to Bed - Dynamic",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/NieR%20Music%20Concert%20-%20The%20Memories%20of%20Puppets%20(PMN).webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Back%20to%20Bed%20-%20Dynamic.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/NieR%20Music%20Concert%20-%20The%20Memories%20of%20Puppets%20(PMN).jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Back%20to%20Bed%20-%20Dynamic.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Back to Bed - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/h6jp5b2db4sfdfv/Back%20to%20Bed%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "NieR Music Concert - The Memories of Puppets (PMN)",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0497",
-    "name": "Persona 5 - Akechi",
-    "platform": "PS4",
+    "id": "079edc2d-eba2-45e4-8850-887f840fac31",
+    "name": "Batman - Arkham Knight",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Akechi.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Batman%20-%20Arkham%20Knight.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Akechi.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Batman%20-%20Arkham%20Knight.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Batman - Arkham Knight",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/uz9xn1ml8xapog9/Batman%20-%20Arkham%20Knight.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Persona 5 - Akechi",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0498",
-    "name": "Persona 5 - Ann Takamaki",
-    "platform": "PS4",
+    "id": "6a0b7b5f-2897-4c20-b1e1-cb6efa30a67c",
+    "name": "Batman - Arkham Knight - Hero & Villain - PS Plus Exclusive",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Ann%20Takamaki.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Batman%20-%20Arkham%20Knight%20-%20Hero%20&%20Villain%20-%20PS%20Plus%20Exclusive.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Ann%20Takamaki.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Batman%20-%20Arkham%20Knight%20-%20Hero%20&%20Villain%20-%20PS%20Plus%20Exclusive.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Batman - Arkham Knight - Hero & Villain - PS Plus Exclusive",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/wzbo8miv84vepod/Batman%20-%20Arkham%20Knight%20-%20Hero%20&%20Villain%20-%20PS%20Plus%20Exclusive.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Persona 5 - Ann Takamaki",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.391Z"
   },
   {
-    "id": "dk-theme-kz-0499",
-    "name": "Persona 5 - Dancing in Starlight",
-    "platform": "PS4",
+    "id": "bf6699a8-e7ab-41da-8874-fd3c02ba6c35",
+    "name": "Batman - Arkham Knight - Pre-Order",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Dancing%20in%20Starlight.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Batman%20-%20Arkham%20Knight%20-%20Pre-Order.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Dancing%20in%20Starlight.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Batman%20-%20Arkham%20Knight%20-%20Pre-Order.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Batman - Arkham Knight - Pre-Order",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/oyeafqm43s5slb0/Batman%20-%20Arkham%20Knight%20-%20Pre-Order.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Persona 5 - Dancing in Starlight",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
   },
   {
-    "id": "dk-theme-kz-0500",
-    "name": "Persona 5 - Dancing Star Night",
-    "platform": "PS4",
+    "id": "794d1fe7-adf9-4e3e-8564-48a17761dba4",
+    "name": "Batman - Return to Arkham",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Dancing%20Star%20Night.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Batman%20-%20Return%20to%20Arkham.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Dancing%20Star%20Night.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Batman%20-%20Return%20to%20Arkham.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Batman - Return to Arkham",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/7360cwj10899q7j/Batman%20-%20Return%20to%20Arkham.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Persona 5 - Dancing Star Night",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
   },
   {
-    "id": "dk-theme-kz-0501",
-    "name": "Persona 5 - Futaba Sakura",
-    "platform": "PS4",
+    "id": "327276c4-c494-4288-975f-1c5c5b590e24",
+    "name": "Batman vs. Superman - Dawn of Justice",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Futaba%20Sakura.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Batman%20vs.%20Superman%20-%20Dawn%20of%20Justice.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Futaba%20Sakura.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Batman%20vs.%20Superman%20-%20Dawn%20of%20Justice.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Batman vs. Superman - Dawn of Justice",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/oa9biwjag1vnslp/Batman%20vs.%20Superman%20-%20Dawn%20of%20Justice.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Persona 5 - Futaba Sakura",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
   },
   {
-    "id": "dk-theme-kz-0502",
-    "name": "Persona 5 - Haru Okumura",
-    "platform": "PS4",
+    "id": "f0f8a987-bdc6-4d3b-9302-abbebde497ae",
+    "name": "Battlefield Valkyria - Key Visual A",
     "category": "Temas",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Persona%205%20-%20Haru%20Okumura.webp",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Battlefield%20Valkyria%20-%20Key%20Visual%20A.webp",
     "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Persona%205%20-%20Haru%20Okumura.jpg"
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Battlefield%20Valkyria%20-%20Key%20Visual%20A.jpg"
     ],
-    "description": "",
-    "cusa": "",
-    "region": "",
-    "base": [],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Battlefield Valkyria - Key Visual A",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mm5c54ojgje8g2e/Battlefield%20Valkyria%20-%20Key%20Visual%20A.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
     "updates": [],
     "dlcs": [],
-    "themeArchiveAuthorized": false,
-    "themeSourceKey": "Persona 5 - Haru Okumura",
-    "themePreviewLayout": "paired"
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
+    "id": "fcb80e92-2537-485a-8070-a03ab692ce02",
+    "name": "Bearnard's Season Tour",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bearnard's%20Season%20Tour.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bearnard's%20Season%20Tour.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Bearnard's Season Tour",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/8mprpr1j7iburqk/Bearnard's%20Season%20Tour.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
+    "id": "3a8ac984-cfe8-49d7-9a36-cfd03c8ce6fd",
+    "name": "Bit Dungeon Plus",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bit%20Dungeon%20Plus.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bit%20Dungeon%20Plus.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Bit Dungeon Plus",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/uuqnag69w7piybq/Bit%20Dungeon%20Plus.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
+    "id": "9ae91ee8-a845-4c35-b6da-6720a397cc4a",
+    "name": "Bleed",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Bleed.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Bleed.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Bleed",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/rnpzv7nuvgee4db/Bleed.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.392Z"
+  },
+  {
+    "id": "8bfe86d9-7aad-4e62-9617-c04ee598d74e",
+    "name": "Blue Code - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Blue%20Code%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Blue%20Code%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Blue Code - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/h3d4wphihkj5znk/Blue%20Code%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "f63eb647-0e2d-43b3-bddb-7443c6d93e08",
+    "name": "Border Break - Amazing Trees",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Border%20Break%20-%20Amazing%20Trees.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Border%20Break%20-%20Amazing%20Trees.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Border Break - Amazing Trees",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/x3zaddgt1f0sv7d/Border%20Break%20-%20Amazing%20Trees.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "8a55f8c3-a8f7-4033-a0df-d9f22f97a78a",
+    "name": "BORDER BREAK - Main Visual",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/BORDER%20BREAK%20-%20Main%20Visual.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/BORDER%20BREAK%20-%20Main%20Visual.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "BORDER BREAK - Main Visual",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/1gdsm3e6ils9ob6/BORDER%20BREAK%20-%20Main%20Visual.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "06d2daf4-325e-46b4-b948-779c27d8b72f",
+    "name": "Borderlands - The Handsome Collection",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Borderlands%20-%20The%20Handsome%20Collection.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Borderlands%20-%20The%20Handsome%20Collection.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Borderlands - The Handsome Collection",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kf1j4rry14zjgeb/Borderlands%20-%20The%20Handsome%20Collection.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "879d36a8-bb10-4716-83af-ba007a5afd67",
+    "name": "Brawlhalla - Asgard",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Brawlhalla%20-%20Asgard.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Brawlhalla%20-%20Asgard.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Brawlhalla - Asgard",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/7sw8car57wmv00e/Brawlhalla%20-%20Asgard.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "436ba671-b06e-410c-8da5-3c36316a7e4a",
+    "name": "BRIKS - Abduzad Dark Elf Hero HD v2",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/BRIKS%20-%20Abduzad%20Dark%20Elf%20Hero%20HD%20v2.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/BRIKS%20-%20Abduzad%20Dark%20Elf%20Hero%20HD%20v2.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "BRIKS - Abduzad Dark Elf Hero HD v2",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/n54go1kev0ek9v4/BRIKS%20-%20Abduzad%20Dark%20Elf%20Hero%20HD%20v2.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.393Z"
+  },
+  {
+    "id": "f1a39031-eae9-4b3e-b4b4-c4e84a2d2d60",
+    "name": "BRIKS - Anime Chika - Dynamic HD",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/BRIKS%20-%20Anime%20Chika%20-%20Dynamic%20HD.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/BRIKS%20-%20Anime%20Chika%20-%20Dynamic%20HD.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "BRIKS - Anime Chika - Dynamic HD",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/dqda9iki3glpj9h/BRIKS%20-%20Anime%20Chika%20-%20Dynamic%20HD.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "d95fdbcb-dd6d-4072-ac79-5cf6370d1b35",
+    "name": "BRIKS 2 - Aika Anime - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/BRIKS%202%20-%20Aika%20Anime%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/BRIKS%202%20-%20Aika%20Anime%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "BRIKS 2 - Aika Anime - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/i4y54cmmp60w30k/BRIKS%202%20-%20Aika%20Anime%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "889385a0-9a13-432c-a9a6-b38605b5912c",
+    "name": "BRIKS 2 - Nora - Futbol",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/BRIKS%202%20-%20Nora%20-%20Futbol.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/BRIKS%202%20-%20Nora%20-%20Futbol.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "BRIKS 2 - Nora - Futbol",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/kmylf6ahc6t4itb/BRIKS%202%20-%20Nora%20-%20Futbol.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "6f892aab-9319-41b7-a94c-8a877e240b37",
+    "name": "Butter & Friends - Babysitter Sim",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Butter%20&%20Friends%20-%20Babysitter%20Sim.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Butter%20&%20Friends%20-%20Babysitter%20Sim.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Butter & Friends - Babysitter Sim",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/u4s03f6kdjpt7dq/Butter%20&%20Friends%20-%20Babysitter%20Sim.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "f1946bc8-df5b-4e68-a3fa-b94d65e98e68",
+    "name": "Call of Duty - Advanced Warfare",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Advanced%20Warfare.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Advanced%20Warfare.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Advanced Warfare",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/6n2ksg9isr1qfri/Call%20of%20Duty%20-%20Advanced%20Warfare.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "24ac2489-b46f-4773-a28b-e75d5fc88cad",
+    "name": "Call of Duty - Black Ops 3",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ygl0s3urhfh0err/Call%20of%20Duty%20-%20Black%20Ops%203.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "e1ecef09-f4e0-4675-8866-d958293ad321",
+    "name": "Call of Duty - Black Ops 3 - DLC 1 - Awakening",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%201%20-%20Awakening.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%201%20-%20Awakening.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - DLC 1 - Awakening",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/4jj6et335bzwrwp/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%201%20-%20Awakening.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "c0a6bb7b-7533-44a8-8c39-0aa55900b539",
+    "name": "Call of Duty - Black Ops 3 - DLC 2 - Eclipse",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%202%20-%20Eclipse.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%202%20-%20Eclipse.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - DLC 2 - Eclipse",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/d6fpyvo9mhkjpb4/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%202%20-%20Eclipse.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "730beb75-b0f8-4779-8c82-2307f5c1cce3",
+    "name": "Call of Duty - Black Ops 3 - DLC 3 - Stalingrad",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%203%20-%20Stalingrad.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%203%20-%20Stalingrad.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - DLC 3 - Stalingrad",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/emgcj3p4s1asxv6/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%203%20-%20Stalingrad.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.394Z"
+  },
+  {
+    "id": "7c05dde9-e249-4ca3-9c35-056566ff9818",
+    "name": "Call of Duty - Black Ops 3 - DLC 4 - Salvation",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%204%20-%20Salvation.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%204%20-%20Salvation.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - DLC 4 - Salvation",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/uedsugr91zqzqad/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20DLC%204%20-%20Salvation.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.395Z"
+  },
+  {
+    "id": "e289c522-4d82-446d-91e5-91a6a6f5d9d1",
+    "name": "Call of Duty - Black Ops 3 - Morg City",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Morg%20City.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Morg%20City.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - Morg City",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/6pfdspxac5b0uoq/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Morg%20City.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.395Z"
+  },
+  {
+    "id": "9017f03f-2359-482a-b706-2b8489115dd3",
+    "name": "Call of Duty - Black Ops 3 - Skyjacked",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Skyjacked.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Skyjacked.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - Skyjacked",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/d0t0jskz9jx4mnd/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Skyjacked.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.395Z"
+  },
+  {
+    "id": "ae931348-8539-425e-9204-36eaa6f82d44",
+    "name": "Call of Duty - Black Ops 3 - Zombies Celebration - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Zombies%20Celebration%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Zombies%20Celebration%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - Zombies Celebration - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/sc40shwje4sx0a7/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Zombies%20Celebration%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.395Z"
+  },
+  {
+    "id": "caabb91e-d113-4cd1-8268-8d0fd06cdf81",
+    "name": "Call of Duty - Black Ops 3 - Zombies Chronicles - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Zombies%20Chronicles%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Zombies%20Chronicles%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Call of Duty - Black Ops 3 - Zombies Chronicles - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/ipupe5u81vjgtme/Call%20of%20Duty%20-%20Black%20Ops%203%20-%20Zombies%20Chronicles%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "themeArchiveAuthorized": true,
+    "addedAt": "2026-12-10T18:51:04.395Z"
   }
 ]
