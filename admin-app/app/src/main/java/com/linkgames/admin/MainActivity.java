@@ -1033,6 +1033,7 @@ public class MainActivity extends Activity {
         w.addJavascriptInterface(homebrewUpload,"DKHomebrewUpload");
 
         dkInstallCredentials(w);
+        new ThemeArchive(this).attach(w);
         w.loadUrl(
             "https://appassets.androidplatform.net/assets/index.html"
         );
