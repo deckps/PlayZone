@@ -10239,7 +10239,7 @@
     "description": "Sobrevivência é apenas o começo. Seis anos se passaram desde o desastre biológico em Raccoon City. Leon S. Kennedy, um dos sobreviventes, segue o rastro da raptada filha do presidente até uma vila europeia isolada, onde há algo terrivelmente errado com os habitantes.",
     "theme": {
       "accent": "#8c0000",
-      "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
+      "background": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
       "videoUrl": "",
       "volume": 91,
       "darkness": 35,
@@ -10345,8 +10345,8 @@
     "region": "Europa",
     "dubPtBr": true,
     "subPtBr": true,
-    "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
-    "detailCover": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
+    "background": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/91afe0aa3bd368a118c8dc2ac2283988.png",
     "titleLogo": "https://cdn2.steamgriddb.com/logo/4f9c1e3870b83122432f4f15ac9bc9ca.png",
     "logoTransform": {
       "zoom": 160,
@@ -10354,7 +10354,7 @@
       "y": 14
     },
     "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
-    "homeCover": "",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg",
     "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg",
     "size": "26.34 GB",
     "audioLanguages": [
