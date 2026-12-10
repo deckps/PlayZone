@@ -310,13 +310,15 @@ public class MainActivity extends Activity {
             java.net.URI page = new java.net.URI(raw == null ? "" : raw.trim());
             String host = page.getHost();
             if (!"https".equalsIgnoreCase(page.getScheme()) || host == null
-                    || page.getUserInfo() != null || page.getPort() != -1 || page.getFragment() != null) return null;
+                    || page.getUserInfo() != null || page.getPort() != -1) return null;
             host = host.toLowerCase(java.util.Locale.ROOT);
             String path = page.getPath();
             boolean mocha = ("mocha.my".equals(host)) && path != null && path.matches("/share/[A-Za-z0-9_-]+/?");
             boolean akira = ("akirabox.to".equals(host) || "www.akirabox.to".equals(host))
                     && path != null && path.length() > 1 && !path.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
             boolean origin = "superpsx.com".equals(host) || "www.superpsx.com".equals(host);
+            // Page anchors are ordinary browser navigation, not authorization headers.
+            if (page.getRawFragment() != null && !origin) return null;
             boolean fichier = ("1fichier.com".equals(host) || "www.1fichier.com".equals(host))
                 && "/".equals(path) && page.getRawQuery()!=null && page.getRawQuery().matches("[A-Za-z0-9]+");
             return mocha || akira || fichier || origin ? android.net.Uri.parse(page.toASCIIString()) : null;
