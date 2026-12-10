@@ -12980,15 +12980,15 @@
     "dlcs": [],
     "homeCover": "https://cdn2.steamgriddb.com/grid/b10a6e5fbd79574fffb6715e58427acf.jpg",
     "catalogCover": "https://cdn2.steamgriddb.com/grid/60e0568efa4585f5801d4bacd7157867.jpg",
-    "detailCover": "https://raw.githubusercontent.com/deckps/PlayZone/main/game-art/d37c7ad4-da3d-489b-8fd8-36b6fa391237.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/2fbe18e4895a01383c7a39f63e900bf7.png",
     "titleLogo": "https://cdn2.steamgriddb.com/logo/a591024321c5e2bdbd23ed35f0574dde.png",
     "logoTransform": {
       "zoom": 160,
-      "x": 0,
-      "y": -1
+      "x": 2,
+      "y": 0
     },
     "theme": {
-      "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/2a82a949-9694-4562-b9bf-345b0c2d03d7.jpg",
+      "background": "https://cdn2.steamgriddb.com/hero/714a39cd3293e3458c37bdddefa7a1f2.jpg",
       "accent": "",
       "panelOpacity": 75,
       "videoUrl": "",
@@ -12997,7 +12997,7 @@
       "blur": 0,
       "logoShadow": 5
     },
-    "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/2a82a949-9694-4562-b9bf-345b0c2d03d7.jpg",
+    "background": "https://cdn2.steamgriddb.com/hero/714a39cd3293e3458c37bdddefa7a1f2.jpg",
     "musicUrl": "",
     "featured": true
   },
