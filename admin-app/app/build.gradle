@@ -11,4 +11,4 @@ tasks.register('copyPanel', Copy) {
 }
 android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/panel'))
 tasks.named('preBuild').configure { dependsOn 'copyPanel' }
-dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+dependencies { implementation 'androidx.webkit:webkit:1.11.0'; implementation 'com.github.junrar:junrar:8.1.2'; implementation 'org.jsoup:jsoup:1.18.3' }
