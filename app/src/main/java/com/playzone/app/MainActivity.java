@@ -700,6 +700,29 @@ public class MainActivity extends Activity {
         });
     }
     public class ConsoleBridge {
+        @JavascriptInterface public void installThemeArchive(String host,String url,boolean authorized){
+            runOnUiThread(()->{
+                if(!authorized||!validIp(host)||url==null||url.length()>2048||homebrewInstall.isBusy()){
+                    new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Tema indisponível, IP inválido ou outro envio ativo.").setPositiveButton("OK",null).show();return;
+                }
+                android.app.AlertDialog progress=new android.app.AlertDialog.Builder(MainActivity.this,R.style.DecksAlertTheme)
+                    .setTitle("Instalando tema no PS4").setMessage("Preparando tema… Mantenha o Decks aberto.")
+                    .setNegativeButton("Cancelar",null).setPositiveButton("Fechar",null).setCancelable(false).create();
+                progress.show();
+                progress.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+                progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v->{homebrewInstall.cancel();progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setEnabled(false);progress.setMessage("Cancelando…");});
+                getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                homebrewInstall.startTheme(getCacheDir(),host,url,(m,b)->runOnUiThread(()->{
+                    if(isDestroyed())return;
+                    progress.setMessage(m);
+                    if(!b){
+                        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
+                        progress.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setEnabled(true);
+                    }
+                }));
+            });
+        }
         @JavascriptInterface public void cancelDirectPkg(){homebrewInstall.cancel();}
         @JavascriptInterface public boolean directPkgBusy(){return homebrewInstall.isBusy();}
         @JavascriptInterface public void selectDirectPkg(String host,int request){runOnUiThread(()->{if(!validIp(host)){homebrewStatus(request,"IP inválido.",false);return;}if(homebrewInstall.isBusy()){homebrewStatus(request,"Já existe um envio ativo.",false);return;}directPkgHost=host;directPkgRequest=request;android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);intent.setType("*/*");intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);try{startActivityForResult(intent,DIRECT_PKG_PICK);}catch(Exception e){homebrewStatus(request,"Não foi possível abrir o seletor de arquivos.",false);}});}
