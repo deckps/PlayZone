@@ -347,7 +347,11 @@ function dkInstallThemeArchive(game,item){
     if(PlayZone.directPkgBusy?.()){alert("Já existe um envio ativo.");return;}
     PlayZone.installThemeArchive(ip,url,true);
 }
+function dkManualGameLink(game,item){if(!game||!item||game.downloadMode!=='manual'||!['PS2','PS4'].includes(platformCategory(game))||item.manualHosting!==true)return "";try{const u=new URL(String(item.directUrl||"").trim());return u.protocol==="https:"&&u.hostname&&!u.username&&!u.password&&!u.port&&u.href.length<=8192?u.href:""}catch(e){return ""}}
+function dkGameHost(game,item){const manual=dkManualGameLink(game,item);return dkRemoteServer(item?.directUrl)||(manual?new URL(manual).hostname.replace(/^www\./,""):"")}
 function startRemoteDownload(game, item) {
+    const manual=dkManualGameLink(game,item);
+    if(manual){try{PlayZone.openHosting(manual)}catch(e){alert("Não foi possível abrir a hospedagem.")}return;}
     if(platformCategory(game)==="Temas"&&(/\.rar(?:\/file)?\/?$/i.test(String(item?.directUrl||""))||item?.archiveFormat==="rar")){dkInstallThemeArchive(game,item);return;}
     if (!connected) { alert("Conecte seu PS4 primeiro."); showPage("console"); return; }
     var url = String(item.directUrl || "").trim();
@@ -2075,15 +2079,15 @@ function dkGroupServerOptions(items,index){
  });
 }
 function drawPackageChoices(index){dkActivePackageTab=index;dkCloseLanguageHint();rows();let tabs=el("packageTabs"),root=el("gamePackages");tabs.replaceChildren();root.replaceChildren();let keys=["base","updates","dlcs"];["Game Base","Update","DLC"].forEach((t,i)=>{let b=node("button",i===index?"selected":"",t);b.onclick=()=>drawPackageChoices(i);tabs.append(b)});const back=node("button","dk-return-summary","Voltar às informações");back.type="button";back.onclick=()=>draw(0);root.append(back);let items=packages(keys[index]);if(!items.length)root.append(node("div","package-empty","Ainda indisponível"));const groups=dkGroupServerOptions(items,index);groups.forEach(options=>{let p=options[0];let card=node("div","package-card");const label=String(p.name||"").trim();const generic=/^(?:game\s*base|jogo\s*base|base\s*game|base|update(?:s)?|atualizaç(?:ão|ões)|dlc(?:s)?)$/i.test(label);if(label&&!generic&&label!==(game.name||game.title||"")&&groups.length>1)card.append(node("strong","dk-package-name",label));let meta=node("div","package-meta dk-package-meta");function field(icon,label,value){if(!value)return;let line=node("div","dk-package-line");line.append(svg(icon),node("span","",label),node("b","",String(value)));meta.append(line)}const info=dkPackageMetadata(p,index,edition||game,(!edition||edition.cusa===norm(game.cusa))?game.version:"",groups.length===1),displayVersion=info.version;if(displayVersion)field('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h6"/>',"Versão",displayVersion);field('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>',info.firmwareFromEdition?"Firmware do CUSA":"Firmware",info.firmware);if(index!==0||dkBaseSizes().length>1)field(paths.size,"Tamanho",p.size);if(index===0||Array.isArray(p.audioLanguages)||Array.isArray(p.subtitleLanguages)||typeof p.dubPtBr==="boolean"||typeof p.subPtBr==="boolean"){dkLanguageLine(meta,p,index,"Dublagem","audioLanguages","dubPtBr",paths.dub);dkLanguageLine(meta,p,index,"Legendas","subtitleLanguages","subPtBr",paths.sub)}if(meta.children.length)card.append(meta);let h=node("h3","","Selecione o servidor"),grid=node("div","dk-server-grid"),b=node("button","full red",["Baixar no PS4","Baixar atualização","Baixar DLC"][index]);
-let selected=options.find(v=>url(v.directUrl)&&dkRemoteServer(v.directUrl))||null;
+let selected=options.find(v=>url(v.directUrl)&&dkGameHost(game,v))||null;
 const choices=[];
 function selectServer(item){
  selected=item;
  for(const [v,control] of choices){control.classList.toggle("selected",v===item);control.setAttribute("aria-pressed",String(v===item));}
- b.disabled=!selected||!url(selected.directUrl)||!dkRemoteServer(selected.directUrl);
+ b.disabled=!selected||!url(selected.directUrl)||!dkGameHost(game,selected);b.textContent=dkManualGameLink(game,selected)?"Acessar hospedagem":["Baixar no PS4","Baixar atualização","Baixar DLC"][index];
 }
 for(const item of options){
- const name=dkRemoteServer(item.directUrl),server=node("button","dk-server");
+ const name=dkGameHost(game,item),server=node("button","dk-server");
  server.type="button";server.disabled=!url(item.directUrl)||!name;
  server.append(svg('<rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h2m-2 10h2"/>'),node("span","",name||"Servidor"));
  server.setAttribute("aria-label",name||"Servidor indisponível");server.onclick=()=>selectServer(item);
@@ -2102,12 +2106,12 @@ function draw(index){
   const values=[...new Set(list.flatMap(p=>{const m=dkPackageMetadata(p,i,e,game.version,list.length===1);return [m.version?"v"+m.version:"",i===1&&m.firmware?"FW "+m.firmware:"",String(p.size||"")].filter(Boolean)}))];
   const row=node("div","dk-download-summary-row"),right=node("span","dk-download-summary-value",values.join(" · ")||(list.length?list.length+" arquivo(s)":"Ainda indisponível"));
   row.append(node("span","",label),right);info.append(row);
-  if(list.some(p=>!!url(p.directUrl)&&!!dkRemoteServer(p.directUrl)))available=true;
+  if(list.some(p=>!!url(p.directUrl)&&!!dkGameHost(game,p)))available=true;
  });
  root.append(info);
- let source="";try{const u=new URL(String(game.sourcePage||""));if(u.protocol==="https:"&&["superpsx.com","www.superpsx.com"].includes(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&u.pathname!=="/"&&!/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname)){u.hash="";source=u.href}}catch(e){}
+ let source="";try{const u=new URL(String(game.downloadMode==='manual'?"":game.sourcePage||""));if(u.protocol==="https:"&&["superpsx.com","www.superpsx.com"].includes(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&u.pathname!=="/"&&!/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname)){u.hash="";source=u.href}}catch(e){}
  const button=node("button","full dk-access-downloads","Acessar downloads");button.type="button";button.disabled=!source&&!available;
- button.onclick=()=>{if(!source){drawPackageChoices(0);return}try{if(audio)audio.pause();PlayZone.openHosting(source)}catch(e){alert("Não foi possível abrir a página de origem.")}};
+ button.onclick=()=>{if(!source){const manual=groups.flatMap(([key])=>packages(key)).filter(p=>dkManualGameLink(game,p));const all=groups.flatMap(([key])=>packages(key)).filter(p=>dkGameHost(game,p));if(manual.length===1&&all.length===1){if(audio)audio.pause();startRemoteDownload(game,manual[0]);return}drawPackageChoices(0);return}try{if(audio)audio.pause();PlayZone.openHosting(source)}catch(e){alert("Não foi possível abrir a página de origem.")}};
  root.append(button);
 }
 function carousel(root,items,per,render){let track=node("div","dk-track"),dots=node("div","dk-dots");for(let i=0;i<items.length;i+=per){let page=node("div","dk-media-page");page.style.gridTemplateColumns="repeat("+per+",minmax(0,1fr))";items.slice(i,i+per).forEach(x=>page.append(render(x)));track.append(page);let b=node("button",i===0?"active":"");b.setAttribute("aria-label","Página "+(i/per+1));b.onclick=()=>track.scrollTo({left:page.offsetLeft-track.offsetLeft,behavior:"smooth"});dots.append(b)}track.onscroll=()=>Array.from(dots.children).forEach((b,i)=>b.classList.toggle("active",i===Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));root.append(track);if(track.children.length>1)root.append(dots)}
