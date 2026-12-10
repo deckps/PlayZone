@@ -2097,8 +2097,9 @@ function draw(index){
   if(list.some(p=>!!url(p.directUrl)&&!!dkRemoteServer(p.directUrl)))available=true;
  });
  root.append(info);
- const button=node("button","full dk-access-downloads","Acessar downloads");button.type="button";button.disabled=!available;
- button.onclick=()=>drawPackageChoices(0);
+ let source="";try{const u=new URL(String(game.sourcePage||""));if(u.protocol==="https:"&&["superpsx.com","www.superpsx.com"].includes(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&u.pathname!=="/"&&!/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname)){u.hash="";source=u.href}}catch(e){}
+ const button=node("button","full dk-access-downloads","Acessar downloads");button.type="button";button.disabled=!source&&!available;
+ button.onclick=()=>{if(!source){drawPackageChoices(0);return}try{if(audio)audio.pause();PlayZone.openHosting(source)}catch(e){alert("Não foi possível abrir a página de origem.")}};
  root.append(button);
 }
 function carousel(root,items,per,render){let track=node("div","dk-track"),dots=node("div","dk-dots");for(let i=0;i<items.length;i+=per){let page=node("div","dk-media-page");page.style.gridTemplateColumns="repeat("+per+",minmax(0,1fr))";items.slice(i,i+per).forEach(x=>page.append(render(x)));track.append(page);let b=node("button",i===0?"active":"");b.setAttribute("aria-label","Página "+(i/per+1));b.onclick=()=>track.scrollTo({left:page.offsetLeft-track.offsetLeft,behavior:"smooth"});dots.append(b)}track.onscroll=()=>Array.from(dots.children).forEach((b,i)=>b.classList.toggle("active",i===Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));root.append(track);if(track.children.length>1)root.append(dots)}
