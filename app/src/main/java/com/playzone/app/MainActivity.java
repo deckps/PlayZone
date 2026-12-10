@@ -190,8 +190,22 @@ public class MainActivity extends Activity {
         return validIp(consoleIp) && (connectedPort==RPI_PORT || connectedPort==ORIGINAL_RPI_PORT);
     }
 
+    private void applyMochaDesktopMode(WebView browser, android.net.Uri page, String mobileAgent, String desktopAgent) {
+        String host=page.getHost()==null?"":page.getHost().toLowerCase(java.util.Locale.ROOT);
+        boolean desktop=host.equals("mocha.my")||host.endsWith(".mocha.my");
+        android.webkit.WebSettings settings=browser.getSettings();
+        String agent=desktop?desktopAgent:mobileAgent;
+        if(!agent.equals(settings.getUserAgentString()))settings.setUserAgentString(agent);
+        if(settings.getUseWideViewPort()!=desktop)settings.setUseWideViewPort(desktop);
+        if(settings.getLoadWithOverviewMode()!=desktop)settings.setLoadWithOverviewMode(desktop);
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
                 WebView browser = new WebView(this);
+                final String mobileAgent=browser.getSettings().getUserAgentString();
+                java.util.regex.Matcher chrome=java.util.regex.Pattern.compile("Chrome/([0-9.]+)").matcher(mobileAgent);
+                final String desktopAgent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/"+(chrome.find()?chrome.group(1):"131.0.0.0")+" Safari/537.36";
+                applyMochaDesktopMode(browser,uri,mobileAgent,desktopAgent);
                 browser.getSettings().setJavaScriptEnabled(true);
                 browser.getSettings().setDomStorageEnabled(true);
                 browser.getSettings().setAllowFileAccess(false);
@@ -221,10 +235,20 @@ public class MainActivity extends Activity {
                     @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest request) {
                         android.net.Uri target=request.getUrl();
                         if (!"https".equalsIgnoreCase(target.getScheme()) || isAdvertisingHost(target.toString())) return true;
-                        return request.isForMainFrame() && !hostingNavigationAllowed(uri,target);
+                        if(!request.isForMainFrame())return false;
+                        if(!hostingNavigationAllowed(uri,target))return true;
+                        applyMochaDesktopMode(v,target,mobileAgent,desktopAgent);
+                        return false;
                     }
                     @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                        return !hostingNavigationAllowed(uri,android.net.Uri.parse(u));
+                        android.net.Uri target=android.net.Uri.parse(u);
+                        if(!hostingNavigationAllowed(uri,target))return true;
+                        applyMochaDesktopMode(v,target,mobileAgent,desktopAgent);
+                        return false;
+                    }
+                    @Override public void onPageStarted(WebView v,String u,android.graphics.Bitmap favicon) {
+                        super.onPageStarted(v,u,favicon);
+                        if(u!=null)applyMochaDesktopMode(v,android.net.Uri.parse(u),mobileAgent,desktopAgent);
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
