@@ -2740,3 +2740,57 @@ main button.dk-gallery-first{background:#49346c!important;border-color:#7857ad!i
  refreshLabels();
 })();
 </script>
+
+<style id="dkSquareBatchStyle">
+#dkSquareBatch{margin:12px 0;padding:12px;border:1px solid #414149;border-radius:12px}
+#dkSquareBatch summary{font-weight:650;cursor:pointer}
+#dkSquareBatch [hidden]{display:none!important}
+#dkSquareBatch .dk-square-row{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid #39333e}
+#dkSquareBatch .dk-square-row img{width:68px;height:68px;object-fit:contain;border-radius:8px}
+#dkSquareBatch .dk-square-row label{margin:3px 0}
+#dkSquareBatch .dk-square-row input{width:auto!important}
+#dkSquareBatch .dk-square-row small{display:block}
+</style>
+<script id="dkSquareBatchScript">
+(function(){
+const host=$('logoEditor');if(!host)return;
+const panel=document.createElement('details');panel.id='dkSquareBatch';
+panel.innerHTML='<summary>Capas quadradas em massa</summary><p>Busca somente capas faltando no SteamGridDB. Revise antes de salvar.</p><label>Plataforma</label><select id="dkSqPlatform"><option>PS4</option><option>PS2</option><option value="all">PS2 e PS4</option></select><label>Preencher capas de</label><select id="dkSqTarget"><option value="both">Catálogo e Em destaque</option><option value="catalog">Somente catálogo</option><option value="home">Somente Em destaque</option></select><label>Quantidade por lote</label><select id="dkSqLimit"><option>10</option><option selected>20</option><option>30</option></select><button type="button" id="dkSqSearch">Buscar próximo lote</button><button type="button" id="dkSqStop" class="secondary" hidden>Parar busca</button><p id="dkSqMessage" role="status"></p><div id="dkSqResults"></div><button type="button" class="secondary" id="dkSqAll" hidden>Marcar prévias válidas</button><label id="dkSqRightsRow" hidden><input type="checkbox" id="dkSqRights"> Conferi as capas e tenho autorização para utilizá-las.</label><button type="button" id="dkSqSave" hidden>Salvar capas selecionadas</button>';
+host.prepend(panel);
+const root=$('dkSqResults'),message=$('dkSqMessage'),go=$('dkSqSearch'),stop=$('dkSqStop'),save=$('dkSqSave'),all=$('dkSqAll'),rights=$('dkSqRights'),rightsRow=$('dkSqRightsRow'),controls=['dkSqPlatform','dkSqTarget','dkSqLimit'].map($);
+let running=false,stopped=false,serial=0,waiting=null,rows=[],attempted=new Set();
+const norm=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[™®]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const title=g=>String(g.name||g.title||'').trim();
+const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port}catch(e){return false}};
+const fields=()=>({both:['catalogCover','homeCover'],catalog:['catalogCover'],home:['homeCover']}[$('dkSqTarget').value]);
+const missing=(g,keys)=>keys.filter(k=>!String(g[k]||'').trim());
+const pool=()=>games.filter(g=>dkContentType(g)==='games'&&($('dkSqPlatform').value==='all'||dkGamePlatform(g)===$('dkSqPlatform').value)&&missing(g,fields()).length&&title(g)).sort((a,b)=>title(a).localeCompare(title(b),'pt-BR'));
+const say=t=>message.textContent=t;
+const update=()=>{const ready=rows.filter(r=>r.ready);all.hidden=!ready.length;save.hidden=rightsRow.hidden=!ready.length;save.disabled=running||!rights.checked||!ready.some(r=>r.check.checked);all.disabled=running;};
+window.dkSquareBatchResult=(ticket,raw)=>{if(!waiting||waiting.id!==ticket)return;const w=waiting;waiting=null;clearTimeout(w.timer);try{const data=JSON.parse(raw);if(!Array.isArray(data))throw Error(data.error||'Resposta inválida');w.resolve(data)}catch(e){w.reject(e)}};
+function query(key,value,phase){return new Promise((resolve,reject)=>{const id=++serial;const timer=setTimeout(()=>{if(waiting?.id===id)waiting=null;reject(Error('Tempo limite de consulta'))},35000);waiting={id,resolve,reject,timer};try{SteamGridArt.squareBatchQuery(key,String(value),phase,id)}catch(e){clearTimeout(timer);waiting=null;reject(e)}})}
+function row(g,keys,art,reason){
+const item=document.createElement('div');item.className='dk-square-row';const img=document.createElement('img');img.alt='Prévia';const detail=document.createElement('div'),name=document.createElement('strong'),note=document.createElement('small');name.textContent=title(g);note.textContent=reason||keys.map(k=>k==='homeCover'?'Em destaque':'Catálogo').join(' e ');detail.append(name,note);item.append(img,detail);root.append(item);
+if(!art){img.hidden=true;return}
+const check=document.createElement('input');check.type='checkbox';check.disabled=true;const label=document.createElement('label');label.append(check,document.createTextNode(' Usar esta capa'));detail.append(label);const r={id:String(g.id),name:title(g),keys,art,check,ready:false};rows.push(r);check.onchange=update;
+img.onload=()=>{r.ready=img.naturalWidth>0&&img.naturalWidth===img.naturalHeight;check.disabled=!r.ready;check.checked=r.ready;if(!r.ready)note.textContent='Imagem não quadrada. Ignorada.';update()};img.onerror=()=>{r.ready=false;check.checked=false;check.disabled=true;note.textContent='Prévia indisponível.';update()};img.src=art.url;
+}
+function clear(){rows=[];root.replaceChildren();rights.checked=false;update()}
+controls.forEach(c=>c.onchange=()=>{attempted.clear();clear();say(pool().length+' jogos com capas faltando.');});
+rights.onchange=update;all.onclick=()=>{for(const r of rows)if(r.ready)r.check.checked=true;update()};
+stop.onclick=()=>{stopped=true;stop.disabled=true;say('Parando após a consulta atual…')};
+go.onclick=async()=>{
+if(running||busy||!sha)return say('Conecte ao catálogo primeiro.');
+if(!window.SteamGridArt||typeof SteamGridArt.squareBatchQuery!=='function')return say('Atualize o AdminDK para usar a busca em massa.');
+const key=$('sgdkKey').value.trim();if(!key)return say('Configure a chave SteamGridDB.');
+if(rows.some(r=>r.ready&&r.check.checked)&&!confirm('Descartar as prévias não salvas e buscar outro lote?'))return;
+const keys=fields(),available=pool(),batch=available.filter(g=>!attempted.has(String(g.id))).slice(0,Number($('dkSqLimit').value));if(!batch.length){attempted.clear();return say(available.length?'Todos os jogos restantes foram consultados. Toque novamente para repetir.':'Não há capas faltando.')}
+clear();running=true;stopped=false;go.disabled=true;stop.hidden=false;stop.disabled=false;controls.forEach(c=>c.disabled=true);update();let done=0,found=0,failure='';
+try{for(const g of batch){if(stopped)break;const k=missing(g,keys);if(!k.length)continue;say('Buscando '+(done+1)+' de '+batch.length+' — '+title(g));
+try{const name=title(g),matches=await query(key,name,'search');if(stopped)break;const exact=matches.filter(x=>norm(x.name)===norm(name));if(exact.length!==1){row(g,k,null,exact.length?'Título ambíguo — escolha manualmente.':'Sem correspondência exata — capa original preservada.')}else{const arts=await query(key,exact[0].id,'art');if(stopped)break;const options=arts.filter(x=>safe(x.url)&&x.width===x.height&&x.width>=512).sort((a,b)=>b.width-a.width);if(options.length){row(g,k,options[0]);found++}else row(g,k,null,'Sem capa quadrada disponível.')}attempted.add(String(g.id));done++;await new Promise(r=>setTimeout(r,250));}catch(e){failure=e.message||'Falha de consulta';row(g,k,null,failure);break}
+}}finally{running=false;go.disabled=false;stop.hidden=true;controls.forEach(c=>c.disabled=false);say(done+' consultados • '+found+' sugestões'+(failure?' • '+failure:stopped?' • busca interrompida':'')+'. Revise e salve antes de publicar.');update()}
+};
+save.onclick=()=>{if(running||busy||!sha||!rights.checked)return;const edits=[];for(const r of rows.filter(r=>r.ready&&r.check.checked)){const g=games.find(x=>String(x.id)===r.id);if(!g||title(g)!==r.name)continue;for(const k of missing(g,r.keys))edits.push({g,k,url:r.art.url,had:Object.prototype.hasOwnProperty.call(g,k),old:g[k]})}if(!edits.length)return say('Nenhuma capa vazia selecionada.');if(!confirm('Preencher '+edits.length+' campo(s) de capa sem substituir os existentes?'))return;for(const e of edits)e.g[e.k]=e.url;if(!dkSaveCatalogDraft()){for(const e of edits){if(e.had)e.g[e.k]=e.old;else delete e.g[e.k]}return say('Falha ao salvar. Nenhuma capa foi alterada.')}clear();filter();loadMeta();say(edits.length+' capa(s) salvas no rascunho. Publique o catálogo quando terminar.');};
+panel.addEventListener('toggle',()=>{if(panel.open&&!running&&!rows.length)say(pool().length+' jogos com capas faltando neste filtro.');});
+})();
+</script>

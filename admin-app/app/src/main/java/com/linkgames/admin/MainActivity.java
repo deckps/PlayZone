@@ -872,6 +872,15 @@ public class MainActivity extends Activity {
             @JavascriptInterface public void backgroundArt(String key,String id,int ticket){
                 backgroundPool.execute(()->sendBackground(ticket,"art",art(key,id,"background")));
             }
+            private final java.util.concurrent.ExecutorService squarePool=java.util.concurrent.Executors.newSingleThreadExecutor();
+            @JavascriptInterface public void squareBatchQuery(String key,String value,String phase,int ticket){
+                if(!"search".equals(phase)&&!"art".equals(phase))return;
+                squarePool.execute(()->{
+                    String result="search".equals(phase)?search(key,value):art(key,value,"catalog");
+                    String call="window.dkSquareBatchResult&&window.dkSquareBatchResult("+ticket+","+org.json.JSONObject.quote(result)+")";
+                    runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())w.evaluateJavascript(call,null);});
+                });
+            }
         }, "SteamGridArt");
 
 
