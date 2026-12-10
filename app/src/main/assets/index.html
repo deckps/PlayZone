@@ -2418,6 +2418,28 @@ if(window.ResizeObserver){const ob=new ResizeObserver(measure);ob.observe(header
 window.addEventListener('resize',measure);
 })();
 </script>
+<style id="dkApprovedMedia3D">
+body #gameDetails{--dk-hero-base:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 12%,#090e12);--dk-hero-mid:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 26%,#10191b);background:radial-gradient(ellipse at 16% 62%,color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 32%,#12201b) 0%,color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 19%,#0e1918) 32%,transparent 67%),linear-gradient(180deg,var(--dk-hero-mid),var(--dk-hero-base))!important}
+body #gameDetails .detail-content{display:flex!important;flex-direction:column;min-height:100%}
+body #gameDetails #dkMedia{display:flex;flex-direction:column;flex:1;min-width:0}
+body #gameDetails #dkMedia .dk-media-strip{margin:24px 0 0;min-width:0;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+body #gameDetails .dk-media-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 11px}
+body #gameDetails .dk-media-heading h3{font-size:15px!important;font-weight:650!important;margin:0!important;padding:0!important;border:0!important;color:#f4f5f5!important}
+body #gameDetails .dk-media-heading>span{font-size:11px;color:var(--dk-detail-soft,#b3c7bc)}
+body #gameDetails .dk-media-track{position:relative;display:flex;--card-width:min(56vw,260px);margin-inline:-16px;padding:12px max(12px,calc((min(100vw,480px) - var(--card-width))/2)) 17px;gap:9px;overflow-x:auto;overflow-y:hidden;perspective:720px;scrollbar-width:none;scroll-padding-inline:max(12px,calc((min(100vw,480px) - var(--card-width))/2));scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+body #gameDetails .dk-media-track::-webkit-scrollbar{display:none}
+body #gameDetails .dk-media-tile{flex:0 0 var(--card-width);scroll-snap-align:center;position:relative;display:block;aspect-ratio:16/9;min-height:0!important;border:0!important;border-radius:11px!important;overflow:hidden;padding:0!important;margin:0!important;background:#18251f;color:white;transform:perspective(600px) rotateY(var(--turn,0deg)) scale(var(--zoom,1));filter:brightness(var(--light,1));transform-origin:center;box-shadow:0 6px 14px #0004!important;will-change:transform;transition:filter 80ms linear}
+body #gameDetails .dk-media-tile img{width:100%!important;height:100%!important;object-fit:cover!important;display:block;border:0!important;border-radius:0!important;box-shadow:none!important}
+body #gameDetails .dk-media-trailer:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0008);pointer-events:none}
+body #gameDetails .dk-media-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:35px;height:35px;border-radius:50%;background:#101a17b8;border:1px solid #fff9;display:grid;place-items:center;z-index:1}
+body #gameDetails .dk-media-play svg{width:16px;height:16px}
+body #gameDetails .dk-media-label{position:absolute;bottom:7px;left:8px;font-size:11px;z-index:1;font-weight:650}
+body #gameDetails .dk-mocha-note{margin:auto 0 0;padding:32px 4px 8px;text-align:center;color:var(--dk-detail-soft,#a5b4ad);opacity:.72;font-size:11px;line-height:1.5;display:flex;align-items:center;justify-content:center;gap:6px}
+body #gameDetails .dk-mocha-note[hidden]{display:none!important}
+body #gameDetails .dk-mocha-note svg{width:13px;height:13px}
+body .dk-media-viewer video{max-width:94vw;max-height:78vh;width:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){body #gameDetails .dk-media-tile{transform:none!important;filter:none!important;transition:none!important}}
+</style>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
 </html>
