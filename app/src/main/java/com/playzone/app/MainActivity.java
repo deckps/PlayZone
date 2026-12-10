@@ -252,7 +252,14 @@ public class MainActivity extends Activity {
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
-                    boolean approvedShare = "https".equalsIgnoreCase(uri.getScheme()) && "mocha.my".equalsIgnoreCase(uri.getHost()) && uri.getPath()!=null && uri.getPath().matches("/share/[A-Za-z0-9_-]+/?");
+                    // Keep the existing share validation, but allow a real browser navigation
+                    // from a reviewed source page to an actual Mocha share. No synthetic headers.
+                    android.net.Uri currentPage = android.net.Uri.parse(browser.getUrl() == null ? "" : browser.getUrl());
+                    boolean sourceNavigation = "https".equalsIgnoreCase(uri.getScheme())
+                        && ("superpsx.com".equalsIgnoreCase(uri.getHost()) || "www.superpsx.com".equalsIgnoreCase(uri.getHost()))
+                        && uri.getUserInfo() == null && uri.getPath() != null && !"/".equals(uri.getPath());
+                    android.net.Uri sharePage = sourceNavigation ? currentPage : uri;
+                    boolean approvedShare = "https".equalsIgnoreCase(sharePage.getScheme()) && "mocha.my".equalsIgnoreCase(sharePage.getHost()) && sharePage.getUserInfo()==null && sharePage.getPath()!=null && sharePage.getPath().matches("/share/[A-Za-z0-9_-]+/?");
                     String fileName = android.webkit.URLUtil.guessFileName(url, disposition, mime);
                     String diagnostics = "\n\nDiagnóstico:\nDomínio do compartilhamento: " + String.valueOf(uri.getHost()) + "\nDomínio do download: " + String.valueOf(server) + "\nProtocolo: " + String.valueOf(download.getScheme()) + "\nArquivo: " + fileName + "\nTamanho (bytes): " + length;
                     boolean ownTestShare = "https".equalsIgnoreCase(uri.getScheme())
