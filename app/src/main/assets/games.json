@@ -8006,5 +8006,63 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "c237994c-8d1d-4b5a-9229-159b4f0fa481",
+    "name": "The Last of Us Remastered",
+    "cusa": "CUSA00552",
+    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202010/2716/wYq1UsVEyQp6dT6cS1omgKiJ.png",
+    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA00552_00-THELASTOFUS00000",
+    "description": "Acompanhe Joel e Ellie em uma jornada por um mundo devastado por uma pandemia, enfrentando infectados e sobreviventes. A versão remasterizada inclui a campanha adicional Left Behind.",
+    "releaseDate": "2014-07-29",
+    "platform": "PS4",
+    "category": "Ação e aventura",
+    "developer": "Naughty Dog",
+    "region": "USA",
+    "dubPtBr": true,
+    "subPtBr": true,
+    "size": "",
+    "version": "",
+    "sourcePage": "",
+    "editions": [
+      {
+        "cusa": "CUSA00552",
+        "region": "USA",
+        "dubPtBr": true,
+        "subPtBr": true
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "6a96bc1f-16f0-4a60-98aa-fc1d09af3c72",
+    "name": "The Last of Us Part II",
+    "cusa": "CUSA07820",
+    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202010/2618/UIRjzDjQKrOD4kx6ubmlOsrA.png",
+    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA07820_00-THELASTOFUSPART2",
+    "description": "Cinco anos após a primeira jornada, Ellie enfrenta as consequências de uma tragédia em uma busca por justiça. Explore ambientes pós-apocalípticos e sobreviva usando furtividade, combate e recursos limitados.",
+    "releaseDate": "2020-06-19",
+    "platform": "PS4",
+    "category": "Ação e aventura",
+    "developer": "Naughty Dog",
+    "region": "USA",
+    "dubPtBr": true,
+    "subPtBr": true,
+    "size": "",
+    "version": "",
+    "sourcePage": "",
+    "editions": [
+      {
+        "cusa": "CUSA07820",
+        "region": "USA",
+        "dubPtBr": true,
+        "subPtBr": true
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": []
   }
 ]
