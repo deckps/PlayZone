@@ -253,16 +253,76 @@ public class MainActivity extends Activity {
         label.setText("Nova janela"); label.setTextColor(Color.WHITE); label.setTextSize(16);
         label.setSingleLine(true); label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         panel.addView(label);
+        // Secondary windows keep their own browser history and controls.
+        final boolean[] wide = {true};
+        android.widget.LinearLayout controls = new android.widget.LinearLayout(this);
+        android.widget.Button back = new android.widget.Button(this);
+        android.widget.Button refresh = new android.widget.Button(this);
+        android.widget.Button mode = new android.widget.Button(this);
         android.widget.Button close = new android.widget.Button(this);
-        styleBrowserButton(close,"×  Fechar janela e voltar",false);
-        panel.addView(close,new android.widget.LinearLayout.LayoutParams(-1,browserDp(48)));
+        styleBrowserButton(back,"‹ Voltar",false);
+        styleBrowserButton(refresh,"↻ Atualizar",false);
+        styleBrowserButton(mode,"Amplo",false);
+        styleBrowserButton(close,"× Fechar",true);
+        back.setContentDescription("Voltar na janela atual");
+        refresh.setContentDescription("Recarregar a página atual");
+        mode.setContentDescription("Alternar visualização ampla ou móvel");
+        close.setContentDescription("Fechar janela e retornar ao navegador principal");
+        android.widget.Button[] buttons = {back,refresh,mode,close};
+        for (int i=0;i<buttons.length;i++) {
+            android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1);
+            if (i<buttons.length-1) p.rightMargin=browserDp(4);
+            controls.addView(buttons[i],p);
+        }
+        android.widget.LinearLayout.LayoutParams controlsParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
+        controlsParams.topMargin=browserDp(6);
+        controlsParams.bottomMargin=browserDp(6);
+        panel.addView(controls,controlsParams);
+        final Runnable goBack = () -> {
+            if (child.canGoBack()) {
+                child.stopLoading();
+                child.goBack();
+            } else {
+                android.widget.Toast.makeText(MainActivity.this,"Sem página anterior. Use Fechar para voltar à origem.",android.widget.Toast.LENGTH_SHORT).show();
+            }
+        };
+        back.setOnClickListener(v -> goBack.run());
+        refresh.setOnClickListener(v -> child.reload());
+        mode.setOnClickListener(v -> new android.app.AlertDialog.Builder(MainActivity.this)
+            .setTitle("Visualização da página")
+            .setMessage("Alternar a visualização recarrega a página atual.")
+            .setNegativeButton("Cancelar",null)
+            .setPositiveButton("Alternar",(d,w) -> {
+                wide[0] = !wide[0];
+                child.getSettings().setUseWideViewPort(wide[0]);
+                child.getSettings().setLoadWithOverviewMode(wide[0]);
+                child.setInitialScale(0);
+                mode.setText(wide[0] ? "Amplo" : "Móvel");
+                child.reload();
+            }).show());
+        childDialog.setOnKeyListener((d,key,event) -> {
+            if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
+            if (event.getAction() == android.view.KeyEvent.ACTION_UP) goBack.run();
+            return true;
+        });
         panel.addView(child,new android.widget.LinearLayout.LayoutParams(-1,0,1));
 
         child.setWebViewClient(new WebViewClient() {
+            // Block only known advertising destinations in the top-level window.
+            // Do not filter subresources, verification challenges, or change cookies.
+            private boolean blockNavigation(String url) {
+                if (!"https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme())) return true;
+                if (isAdvertisingHost(url)) {
+                    android.widget.Toast.makeText(MainActivity.this,"Redirecionamento publicitário bloqueado.",android.widget.Toast.LENGTH_SHORT).show();
+                    return true;
+                }
+                return false;
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest req) {
-                return req.isForMainFrame() && !"https".equalsIgnoreCase(req.getUrl().getScheme());
+                return req.isForMainFrame() && blockNavigation(req.getUrl().toString());
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v,String url) {
+                // Legacy callback cannot distinguish main-frame from subframe.
                 return !"https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme());
             }
             @Override public void onPageCommitVisible(WebView v,String url) {
