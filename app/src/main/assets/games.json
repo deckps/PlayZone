@@ -7970,6 +7970,85 @@
     "themeArchiveAuthorized": true
   },
   {
+    "id": "6a96bc1f-16f0-4a60-98aa-fc1d09af3c72",
+    "name": "The Last of Us Part II",
+    "cusa": "CUSA07820",
+    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202010/2618/UIRjzDjQKrOD4kx6ubmlOsrA.png",
+    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA07820_00-THELASTOFUSPART2",
+    "description": "Cinco anos após a primeira jornada, Ellie enfrenta as consequências de uma tragédia em uma busca por justiça. Explore ambientes pós-apocalípticos e sobreviva usando furtividade, combate e recursos limitados.",
+    "releaseDate": "2020-06-19",
+    "platform": "PS4",
+    "category": "Ação e aventura",
+    "developer": "Naughty Dog",
+    "region": "USA",
+    "dubPtBr": true,
+    "subPtBr": true,
+    "size": "",
+    "version": "",
+    "sourcePage": "",
+    "editions": [
+      {
+        "cusa": "CUSA07820",
+        "region": "USA",
+        "dubPtBr": true,
+        "subPtBr": true
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "c237994c-8d1d-4b5a-9229-159b4f0fa481",
+    "name": "The Last of Us Remastered",
+    "cusa": "CUSA00552",
+    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202010/2716/wYq1UsVEyQp6dT6cS1omgKiJ.png",
+    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA00552_00-THELASTOFUS00000",
+    "description": "Acompanhe Joel e Ellie em uma jornada por um mundo devastado por uma pandemia, enfrentando infectados e sobreviventes. A versão remasterizada inclui a campanha adicional Left Behind.",
+    "releaseDate": "2014-07-29",
+    "platform": "PS4",
+    "category": "Ação e aventura",
+    "developer": "Naughty Dog",
+    "region": "USA",
+    "dubPtBr": true,
+    "subPtBr": true,
+    "size": "",
+    "version": "",
+    "sourcePage": "https://www.superpsx.com/dll-ps4tlour/",
+    "editions": [
+      {
+        "cusa": "CUSA00552",
+        "region": "USA",
+        "dubPtBr": true,
+        "subPtBr": true
+      }
+    ],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "homeCover": "https://cdn2.steamgriddb.com/grid/b10a6e5fbd79574fffb6715e58427acf.jpg",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/60e0568efa4585f5801d4bacd7157867.jpg",
+    "detailCover": "https://raw.githubusercontent.com/deckps/PlayZone/main/game-art/d37c7ad4-da3d-489b-8fd8-36b6fa391237.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/ddd21fdd3158de79052d4dd683573113.png",
+    "logoTransform": {
+      "zoom": 128,
+      "x": 0,
+      "y": 0
+    },
+    "theme": {
+      "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/c7179c8d-9f96-4faa-bc51-bc205d58417d.jpg",
+      "accent": "",
+      "panelOpacity": 75,
+      "videoUrl": "",
+      "volume": 15,
+      "darkness": 35,
+      "blur": 0,
+      "logoShadow": 5
+    },
+    "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/c7179c8d-9f96-4faa-bc51-bc205d58417d.jpg",
+    "musicUrl": ""
+  },
+  {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265305",
     "name": "Uncharted 4 - A Thief's End - Mountain Vista - Dynamic",
     "category": "Temas",
@@ -8003,64 +8082,6 @@
       "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
       "version": "v1.3.0 BETA"
     },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "c237994c-8d1d-4b5a-9229-159b4f0fa481",
-    "name": "The Last of Us Remastered",
-    "cusa": "CUSA00552",
-    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202010/2716/wYq1UsVEyQp6dT6cS1omgKiJ.png",
-    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA00552_00-THELASTOFUS00000",
-    "description": "Acompanhe Joel e Ellie em uma jornada por um mundo devastado por uma pandemia, enfrentando infectados e sobreviventes. A versão remasterizada inclui a campanha adicional Left Behind.",
-    "releaseDate": "2014-07-29",
-    "platform": "PS4",
-    "category": "Ação e aventura",
-    "developer": "Naughty Dog",
-    "region": "USA",
-    "dubPtBr": true,
-    "subPtBr": true,
-    "size": "",
-    "version": "",
-    "sourcePage": "",
-    "editions": [
-      {
-        "cusa": "CUSA00552",
-        "region": "USA",
-        "dubPtBr": true,
-        "subPtBr": true
-      }
-    ],
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "6a96bc1f-16f0-4a60-98aa-fc1d09af3c72",
-    "name": "The Last of Us Part II",
-    "cusa": "CUSA07820",
-    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202010/2618/UIRjzDjQKrOD4kx6ubmlOsrA.png",
-    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA07820_00-THELASTOFUSPART2",
-    "description": "Cinco anos após a primeira jornada, Ellie enfrenta as consequências de uma tragédia em uma busca por justiça. Explore ambientes pós-apocalípticos e sobreviva usando furtividade, combate e recursos limitados.",
-    "releaseDate": "2020-06-19",
-    "platform": "PS4",
-    "category": "Ação e aventura",
-    "developer": "Naughty Dog",
-    "region": "USA",
-    "dubPtBr": true,
-    "subPtBr": true,
-    "size": "",
-    "version": "",
-    "sourcePage": "",
-    "editions": [
-      {
-        "cusa": "CUSA07820",
-        "region": "USA",
-        "dubPtBr": true,
-        "subPtBr": true
-      }
-    ],
     "base": [],
     "updates": [],
     "dlcs": []
