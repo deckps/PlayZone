@@ -976,9 +976,9 @@ if(status)new MutationObserver(()=>{if(!pending)return;const msg=status.textCont
 </style><script>(function(){
 const catalog=document.getElementById('catalog'),back=document.createElement('button'),search=document.getElementById('gameSearch');
 back.id='dkThemesBack';back.textContent='‹ Voltar';search.before(back);
-const filters=document.createElement('div');filters.id='dkThemeFilters';filters.hidden=true;search.after(filters);for(const [v,t] of [['all','Todos'],['dynamic','Dinâmicos'],['static','Estáticos']]){const b=document.createElement('button');b.type='button';b.dataset.kind=v;b.textContent=t;b.onclick=()=>{dkThemeFilter=v;renderGames()};filters.append(b)}
+dkThemeFilter='all';
 back.onclick=function(){currentCategory='PS4';search.value='';renderCategories();renderGames();showPage('home')};
-function sync(){const active=currentCategory==='Temas';catalog.classList.toggle('dk-themes',active);filters.hidden=!active;for(const b of filters.children){b.classList.toggle('selected',b.dataset.kind===dkThemeFilter);b.setAttribute('aria-pressed',String(b.dataset.kind===dkThemeFilter))}if(active){document.getElementById('catalogHeading').textContent='Temas';search.placeholder='Pesquisar temas...';const count=document.getElementById('catalogCount');if(count)count.textContent=catalogItems.length+' temas disponíveis';const empty=document.getElementById('emptyCatalog');if(empty&&!catalogItems.length)empty.textContent='Nenhum tema encontrado.'}}
+function sync(){const active=currentCategory==='Temas';catalog.classList.toggle('dk-themes',active);dkThemeFilter='all';if(active){document.getElementById('catalogHeading').textContent='Temas';search.placeholder='Pesquisar temas...';const count=document.getElementById('catalogCount');if(count)count.textContent=catalogItems.length+' temas disponíveis';const empty=document.getElementById('emptyCatalog');if(empty&&!catalogItems.length)empty.textContent='Nenhum tema encontrado.'}}
 const old=renderGames;renderGames=function(){old.apply(this,arguments);sync()};sync();
 const nav=document.getElementById('nav-catalog');if(nav)nav.addEventListener('click',function(){if(currentCategory==='Temas'){currentCategory='PS4';search.value='';renderCategories();renderGames()}},true);
 })();</script><style id="dkCatalogNames">
@@ -2110,7 +2110,7 @@ body #dkBoot svg path[fill="#086eae"]{fill:#36b3ff!important}
  const statusNodes=['console','ftp'].map(id=>{const page=document.getElementById(id);if(!page)return null;const n=document.createElement('div');n.className='v8-page-status';n.innerHTML='<i></i><div></div>';page.prepend(n);return n}).filter(Boolean);
  function updateV8Status(){for(const n of statusNodes){n.classList.toggle('ok',!!connected);n.lastChild.textContent=connected?'Conectado ao PS4':connecting?'Conectando…':'Desconectado'}}
  const old=updateConnectionUI;updateConnectionUI=function(){const result=old.apply(this,arguments);updateV8Status();return result};updateV8Status();
- const cat=document.getElementById('catalog');const search=document.getElementById('gameSearch'),cats=document.getElementById('categories');if(search&&cats)cats.before(search);
+ const cat=document.getElementById('catalog');const search=document.getElementById('gameSearch'),cats=document.getElementById('categories');if(search&&cats)cats.after(search);
 })();
 </script>
 
@@ -2369,4 +2369,19 @@ body #themeDetail.visible::-webkit-scrollbar{display:none}
 body #themeDetail.visible .dk-theme-detail{padding:12px 15px 10px!important;min-height:0!important;height:auto!important;margin:0!important;box-sizing:border-box!important}
 #themeDetail .dk-theme-flow,#themeDetail .dk-theme-flow-card{touch-action:none!important}
 body:has(#themeDetail.visible) nav #nav-catalog.active::before,body:has(#themeDetail.visible) nav #nav-catalog.active::after{border-color:var(--dk-active-theme-accent,#63c5ff)!important}
+</style>
+
+<style id="dkApprovedHomeCatalogSoft">
+/* Approved home preview: unframed art, original vertical proportions, reflection and a fading halo. */
+body #home #dkFeaturedPanel{background:none!important;border:0!important;box-shadow:none!important}
+body #home #dkFeaturedPanel .recent-heading h3,body #home .home-category-title{font-size:14px!important;line-height:1.35!important;font-weight:500!important;letter-spacing:0!important;color:#a4b6c9!important;border:0!important;text-shadow:none!important;padding:0!important}
+body #home #recentGames .dk-featured-track{height:clamp(205px,57vw,255px)!important;isolation:isolate}
+body #home #recentGames .dk-featured-track::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#20496b66 0%,#163c5b40 28%,#14283e24 48%,transparent 75%);border:0;box-shadow:none}
+body #home #recentGames .dk-featured-card{top:17px!important;width:clamp(100px,34.8%,167px)!important;aspect-ratio:4/5!important}
+body #home #recentGames .dk-featured-card .dk-featured-cover,body #home #recentGames .dk-featured-card.active .dk-featured-cover,body #home #recentGames .dk-featured-card[data-side] .dk-featured-cover{border:0!important;border-radius:4px!important;box-shadow:0 9px 18px #0007!important;background:#0a131d!important;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#ffffff20)!important}
+body #home #recentGames .dk-featured-cover::after{display:none!important;content:none!important}
+body #home #recentGames .dk-featured-cover img{object-fit:cover!important;border-radius:4px!important;border:0!important;box-shadow:none!important}
+body #catalog #dkThemeFilters{display:none!important}
+body #catalog #categories{margin:0 0 13px!important}
+body:not(.dk-remote-catalog) #catalog.visible #gameSearch,body.dk-remote-catalog #catalog.visible #gameSearch{margin:0 0 15px!important;height:52px!important;min-height:52px!important;padding:0 15px 0 40px!important;border-radius:11px!important;background:#080f1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393b2ca' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E") no-repeat 14px center/18px!important}
 </style>
