@@ -2145,3 +2145,46 @@ body #gameDetails #gamePackages .dk-return-summary{display:block;width:100%;padd
 body #gameDetails #packageTabs button,body #gameDetails #decksEditions button{box-shadow:none!important}
 body #gameDetails #gamePackages .package-card{box-shadow:none!important}
 </style>
+
+<style id="dkApprovedV11">
+/* Final overrides for the approved V11 palette and controls. */
+body:not(.dk-remote-catalog) #catalog.visible #gameSearch,
+body.dk-remote-catalog #catalog.visible #gameSearch{
+ background:#050d1b!important;border:1px solid #315f83!important;box-shadow:none!important;color:#e8f3ff!important;outline-color:#468cbe!important
+}
+body #catalog.visible #gameSearch::placeholder{color:#b9c8d8!important}
+body:not(.dk-remote-catalog) #catalog.visible #catalogOrder,
+body.dk-remote-catalog #catalog.visible #catalogOrder{background:#08131f!important;border:1px solid #315f83!important;color:#e8f3ff!important;box-shadow:none!important}
+body #catalog:not(.dk-themes) #gameGrid .game-card .game-name{width:100%!important;text-align:center!important;align-self:center!important;color:#d1dfed!important}
+body #catalog.dk-themes #gameGrid .game-card .game-name{font-size:12px!important;color:#aebfd0!important;font-weight:500!important;line-height:1.35!important;text-align:center!important}
+body #catalog #categories,body #catalog.dk-themes #categories{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;overflow:visible!important}
+body #catalog #categories button,body:not(.dk-remote-catalog) #catalog #categories button,body.dk-remote-catalog #catalog #categories button{width:100%!important;min-width:0!important;min-height:54px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:8px 2px!important;border-radius:12px!important;background:#08182bcc!important;border:1px solid #264969!important;color:#d3e3f2!important;font-size:clamp(10px,2.8vw,12px)!important;font-weight:650!important;box-shadow:none!important}
+body #catalog #categories button.selected,body:not(.dk-remote-catalog) #catalog #categories button.selected,body.dk-remote-catalog #catalog #categories button.selected{background:linear-gradient(120deg,#16568f,#1f76b5)!important;border-color:#63bbff!important;color:#fff!important}
+body #catalog #categories button svg{display:block!important;width:21px!important;height:21px!important;flex:none!important;color:#8fd0ff!important;filter:none!important}
+body #catalog #categories button span{display:block!important;font-size:inherit!important;line-height:1.1!important}
+body #catalog #dkThemeFilters button{min-height:38px!important;padding:8px 4px!important;border-radius:10px!important;border:1px solid #264969!important;background:#0b1b2e!important;color:#c2d4e5!important;box-shadow:none!important}
+body #catalog #dkThemeFilters button.selected{background:#16568f!important;border-color:#63bbff!important;color:#fff!important}
+body #catalog.dk-themes #gameGrid .cover-box{aspect-ratio:16/9!important}
+body #home .dk-catalog-head .dk-menu-toggle{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body #home .dk-catalog-head .dk-menu-toggle svg{filter:none!important;text-shadow:none!important}
+body #console .warning{border-left:2px solid #f26775!important}
+body #console .warning-title,body #console .warning-title svg{color:#f26775!important}
+body #console .dk-download-recommendation{border-left:2px solid #edc354!important}
+body #console .dk-recommendation-title,body #console .dk-recommendation-title svg{color:#edc354!important}
+body #ftp #dkPkgStatus.dk-idle-status{display:none!important}
+</style>
+<script id="dkApprovedV11Ui">
+(function(){
+ const icons={PS4:'gamepad',PS2:'gamepad',Homebrews:'gridIcon',Temas:'dkPalette'};
+ function decorate(){
+  const root=document.getElementById('categories');if(!root)return;
+  for(const b of root.querySelectorAll('button')){
+   const name=Object.keys(icons).find(k=>b.textContent.trim().endsWith(k));if(!name)continue;
+   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icons[name]+'"/></svg><span>'+name+'</span>';
+  }
+ }
+ const old=renderCategories;renderCategories=function(){const result=old.apply(this,arguments);decorate();return result};decorate();
+ const status=document.getElementById('dkPkgStatus');
+ if(status){const sync=()=>status.classList.toggle('dk-idle-status',!status.textContent.trim()||/^Nenhum envio ativo\.?$/i.test(status.textContent.trim()));sync();new MutationObserver(sync).observe(status,{childList:true,characterData:true,subtree:true})}
+})();
+</script>
