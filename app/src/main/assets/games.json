@@ -7994,9 +7994,46 @@
         "subPtBr": true
       }
     ],
-    "base": [],
-    "updates": [],
-    "dlcs": []
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "7.00+",
+        "firmware": "",
+        "size": "72.82 GB",
+        "cusa": "CUSA07820",
+        "server": "Mocha",
+        "compatibility": "compatible",
+        "variant": ""
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.09",
+        "firmware": "7.50+",
+        "size": "4.44 GB",
+        "cusa": "CUSA07820",
+        "server": "",
+        "compatibility": "unknown",
+        "variant": ""
+      }
+    ],
+    "dlcs": [],
+    "homeCover": "https://cdn2.steamgriddb.com/grid/040f5ef41f71c15f206e6d77fb76990b.png",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/baf180402abfb524c2c4dc61b01e5513.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/89a820e8b379b4691216d2ea01851e0e.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/e93dab86a8848c52e0f59c723aaee85e.png",
+    "logoTransform": {
+      "zoom": 112,
+      "x": -7,
+      "y": 15
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/a4f66a42a5b5dc395d00463d77e0a0c6.png",
+      "accent": "",
+      "panelOpacity": 75
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/a4f66a42a5b5dc395d00463d77e0a0c6.png"
   },
   {
     "id": "c237994c-8d1d-4b5a-9229-159b4f0fa481",
