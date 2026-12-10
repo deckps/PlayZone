@@ -2112,7 +2112,7 @@ body #dkBoot svg path[fill="#086eae"]{fill:#36b3ff!important}
 </script>
 
 <style id="dkApprovedV10">
-html,body:not(.dk-remote-background),body.dk-static:not(.dk-remote-background){background:radial-gradient(ellipse at 72% 15%,#0b2444a6 0%,transparent 43%),radial-gradient(ellipse at 82% 79%,#0a31575c 0%,transparent 45%),radial-gradient(ellipse at 15% 55%,#0a20403d 0%,transparent 54%),linear-gradient(165deg,#050a18 0%,#071326 39%,#050b1d 72%,#030815 100%) center/100% 100% fixed no-repeat!important}
+html{background:#091426!important}body:not(.dk-remote-background),body.dk-static:not(.dk-remote-background){background:transparent!important}body:not(.dk-remote-background)::before{content:'';position:fixed;inset:0;z-index:-10;pointer-events:none;background:linear-gradient(135deg,#080e1b 0%,#0c1c31 100%)}
 :root{--dk-gold:#4dbbff;--dk-gold-soft:#89ccff}
 body #home .v8-footer{display:none!important}
 body #console #dkInstallerPanel{display:none!important}
@@ -2286,4 +2286,12 @@ body #home .dk-catalog-head button.dk-menu-toggle:focus-visible{outline:2px soli
 #dkPS2LegacyCanvas,#dkThemeVideo,#dkRemoteLayer video{display:none!important}
 body #catalog #gameGrid .game-card{contain:layout paint}
 body #catalog #gameGrid .cover-box img{animation:none!important;transition:none!important}
+</style>
+
+<style id="dkUniformStaticBackground">
+html{background:linear-gradient(135deg,#080e1b,#0c1c31) no-repeat fixed!important;background-size:100% 100%!important}
+body:not(.dk-remote-background),body.dk-static:not(.dk-remote-background){background:transparent!important}
+body:not(.dk-remote-background)::before{background:none!important}
+body:not(.dk-remote-background) #dkShellTheme{display:none!important}
+body:not(.dk-remote-background) #home.visible,body:not(.dk-remote-background) #catalog.visible,body:not(.dk-remote-background) #ftp.visible,body:not(.dk-remote-background) #console.visible,body:not(.dk-remote-background) #settings.visible,body:not(.dk-remote-background) #more.visible{background:transparent!important;background-image:none!important}
 </style>
