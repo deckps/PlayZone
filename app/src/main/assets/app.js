@@ -120,6 +120,12 @@ function renderGames() {
     updateCatalogTop();
 }
 function updateCatalogTop(){el("catalogTop")?.remove();}
+function dkThemeComposite(g,url){
+ if(g?.themePreviewLayout==="single")return false;
+ if(g?.themePreviewLayout==="paired")return true;
+ try{const u=new URL(url);return u.hostname==="raw.githubusercontent.com"&&/^\/kizeo404\/PS4-THM-KZ\/[^/]+\/(?:compressed|full preview)\//i.test(decodeURIComponent(u.pathname));}catch(e){return false}
+}
+function dkThemeHomeArt(g){const explicit=Array.isArray(g.themeImages)?g.themeImages[0]:g.themeHomePreview;return [explicit,...dkArtwork(g,"home"),...(Array.isArray(g.screenshots)?g.screenshots:[])].filter((u,i,a)=>typeof u==="string"&&/^https:\/\//i.test(u)&&a.indexOf(u)===i)}
 function dkArtwork(g,kind){
  const keys=kind==="home"?["homeCover","cover","catalogCover"]:kind==="detail"?["detailCover","cover","homeCover","catalogCover"]:["catalogCover","cover","homeCover"];
  return [...new Set(keys.map(k=>g?.[k]).filter(v=>typeof v==="string"&&/^https:\/\//i.test(v.trim())).map(v=>v.trim()))];
@@ -141,13 +147,16 @@ function appendCatalogBatch(){
         var box = document.createElement("div");
         box.className = "cover-box";
 
-        const covers=dkArtwork(game,platformCategory(game)==='Temas'?'home':'catalog');
+        const isTheme=platformCategory(game)==='Temas';
+        if(isTheme)card.setAttribute("aria-label",game.name||game.title||"Tema");
+        const covers=isTheme?dkThemeHomeArt(game):dkArtwork(game,"catalog");
         if (covers.length) {
             var img = document.createElement("img");
             img.loading = "lazy";
             img.decoding = "async";
             img.alt = game.name || game.title;
-            dkSetArtwork(img,covers,()=>{box.textContent=game.name||game.title||"Sem capa"});
+            if(isTheme){img.addEventListener("load",()=>{box.classList.toggle("dk-theme-crop-home",dkThemeComposite(game,img.src)&&img.naturalWidth/img.naturalHeight>1.65&&img.naturalWidth/img.naturalHeight<1.9);});}
+            dkSetArtwork(img,covers,()=>{box.classList.remove("dk-theme-crop-home");box.textContent=game.name||game.title||"Sem capa"});
 
             box.appendChild(img);
         } else {
