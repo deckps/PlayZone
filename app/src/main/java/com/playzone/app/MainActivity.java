@@ -398,6 +398,23 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    // Back within the main browser must never dismiss the hosting dialog.
+    private void goBackInHostingBrowser(WebView browser) {
+        android.webkit.WebBackForwardList history = browser.copyBackForwardList();
+        int current = history.getCurrentIndex();
+        for (int index = current - 1; index >= 0; index--) {
+            android.webkit.WebHistoryItem item = history.getItemAtIndex(index);
+            String target = item == null ? null : item.getUrl();
+            if (target == null) continue;
+            android.net.Uri previous = android.net.Uri.parse(target);
+            if (!"https".equalsIgnoreCase(previous.getScheme()) || previous.getHost()==null || isAdvertisingHost(target)) continue;
+            browser.stopLoading();
+            browser.goBackOrForward(index - current);
+            return;
+        }
+        android.widget.Toast.makeText(this,"Você já está na primeira página. Use Fechar para sair.",android.widget.Toast.LENGTH_SHORT).show();
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
         openHostingBrowser(uri, false);
     }
@@ -502,7 +519,7 @@ public class MainActivity extends Activity {
                 android.widget.LinearLayout toolbar = new android.widget.LinearLayout(this);
                 android.widget.Button back = new android.widget.Button(this);
                 styleBrowserButton(back,"‹  Voltar",false);
-                back.setOnClickListener(v -> { browser.stopLoading(); if (browser.canGoBack()) browser.goBack(); else dialog.dismiss(); });
+                back.setOnClickListener(v -> goBackInHostingBrowser(browser));
                 android.widget.LinearLayout.LayoutParams backParams = new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1);
                 backParams.setMargins(0,0,browserDp(8),0); toolbar.addView(back,backParams);
                 android.widget.Button close = new android.widget.Button(this);
@@ -549,7 +566,7 @@ public class MainActivity extends Activity {
                 layout.addView(external,externalParams);
                 dialog.setOnKeyListener((browserDialog,key,event) -> {
                     if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
-                    if (event.getAction() == android.view.KeyEvent.ACTION_UP) { browser.stopLoading(); if(browser.canGoBack()) browser.goBack(); else dialog.dismiss(); }
+                    if (event.getAction() == android.view.KeyEvent.ACTION_UP) goBackInHostingBrowser(browser);
                     return true;
                 });
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
