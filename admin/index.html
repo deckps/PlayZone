@@ -75,12 +75,14 @@ function dkSourcePage(raw){
  try{const u=new URL(String(raw||"").trim());if(u.protocol!=="https:"||!["superpsx.com","www.superpsx.com"].includes(u.hostname)||u.username||u.password||u.port||u.search||u.pathname==="/"||/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname))return "";u.hash="";return u.href}catch(e){return ""}
 }
 function dkRecordSource(g){
- const main=dkSourcePage(g.page_url), pages=[...new Set((Array.isArray(g.download_pages)?g.download_pages:[]).map(dkSourcePage).filter(v=>v&&v!==main))];
+ const main=dkSourcePage(g.page_url);if(dkGamePlatform(g)==='PS2')return main;
+ const pages=[...new Set((Array.isArray(g.download_pages)?g.download_pages:[]).map(dkSourcePage).filter(v=>v&&v!==main))];
  if(pages.length===1)return pages[0];if(pages.length>1)return "";
  const fallback=[...new Set((Array.isArray(g.release_links)?g.release_links:[]).map(p=>dkSourcePage(p?.source_url)).filter(v=>v&&v!==main))];
  return fallback.length===1?fallback[0]:"";
 }
-function dkPs4Game(g){return !!g&&dkContentType(g)==='games'&&(!g.platform||String(g.platform).toUpperCase()==='PS4')}
+function dkGamePlatform(g){return String(g?.platform||'').toUpperCase()==='PS2'||/\bPS2\s*[-–—]?\s*PS4\s+port(?:ed|erd)?\b/i.test(String(g?.name||g?.title||''))||/\/[^/]*-ps2-ps4-(?:port(?:ed)?|poterd)\/?$/i.test(String(g?.page_url||g?.originMain||''))?'PS2':'PS4'}
+function dkPs4Game(g){return !!g&&dkContentType(g)==='games'&&(!g.platform||['PS4','PS2'].includes(String(g.platform).toUpperCase()))}
 function dkPackageInfoKey(p){return JSON.stringify([dkFileCusa(p.cusa),...['name','version','size','firmware','server'].map(k=>String(p[k]||'').trim().toLowerCase())])}
 function dkSourceTitle(raw){return String(raw||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+PS4\s*$/i,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 async function dkFindSourcePage(game){
@@ -188,7 +190,7 @@ $('bulkFile').onchange=async()=>{clear();try{const f=$('bulkFile').files[0];if(!
 $('bulkExample').onclick=()=>{clear();$('bulkJson').value=JSON.stringify([{name:'Nome do jogo',category:'Aventura',cusa:'CUSA12345',region:'América',cover:'',description:'',dubPtBr:null,subPtBr:null,base:[],updates:[],dlcs:[]}],null,2)};
 const editionFields=['region','size','updateVersion','firmware'];
 function parseEditions(g){const m=new Map(),conflicts=new Map();function add(e){const c=code(e.cusa);if(!c)return;if(!valid(c))throw Error(g.name+': CUSA inválido.');if(!m.has(c)){m.set(c,{cusa:c});conflicts.set(c,new Set())}const old=m.get(c),blocked=conflicts.get(c);for(const key of editionFields){const v=String(e[key]||'').trim().slice(0,100);if(!v||blocked.has(key))continue;if(old[key]&&old[key]!==v){old[key]='';blocked.add(key)}else old[key]=v}}if(g.editions!=null&&!Array.isArray(g.editions))throw Error('Edições inválidas.');add({cusa:g.cusa,region:g.region});for(const e of list(g.editions))if(e)add(e);return [...m.values()]}
-function assess(g,catalog){const c=allCodes(g),same=catalog.filter(x=>(!x.platform||norm(x.platform)==='ps4')&&sameFamily(x.name||x.title,g.name)),byCode=catalog.filter(x=>[...allCodes(x)].some(id=>c.has(id))),targets=[...new Set([...same,...byCode])];
+function assess(g,catalog){const c=allCodes(g),same=catalog.filter(x=>dkPs4Game(x)&&dkGamePlatform(x)===dkGamePlatform(g)&&sameFamily(x.name||x.title,g.name)),byCode=catalog.filter(x=>[...allCodes(x)].some(id=>c.has(id))),targets=[...new Set([...same,...byCode])];
 if(targets.length>1||targets.length===1&&!same.includes(targets[0]))return {kind:'blocked',reason:'Conflito de título ou CUSA. Confira manualmente.'};
 if(!targets.length)return {kind:'new'};
 const target=targets[0],existing=allCodes(target),add=g.editions.filter(e=>!existing.has(e.cusa)),alias=norm(target.name||target.title)!==norm(g.name);
@@ -293,7 +295,7 @@ const parsed=/^[\[{]/.test(raw)?JSON.parse(raw):csv(raw),data=Array.isArray(pars
 function packages(g,key){let v=g[key];if(typeof v==='string'&&v.trim()){v=v.trim();v=v.startsWith('[')?JSON.parse(v):[v];}if(v==null||v==='')return [];if(!Array.isArray(v))throw Error(g.name+': '+key+' deve ser uma lista.');const seen=new Set();return v.map(p=>{if(typeof p==='string')p={directUrl:p};if(!p||typeof p!=='object')throw Error(g.name+': pacote inválido.');const raw=String(p.directUrl||p.url||'');const metadata=dkPs4Game({...g,platform:'PS4'});const host=dkAdminHost(raw);if(!metadata&&!host)throw Error(g.name+': servidor ou link não suportado em '+key);const cusa=dkFileCusa(p.cusa||g.cusa);if(p.cusa&&!cusa)throw Error(g.name+': CUSA do arquivo inválido.');const candidates=parseEditions(g);if(cusa&&candidates.length&&!candidates.some(e=>e.cusa===cusa))throw Error(g.name+': arquivo com CUSA fora das edições.');if(candidates.length>1&&!p.cusa)throw Error(g.name+': informe o CUSA de cada arquivo.');const archiveFormat=host?.server==='MediaFire'?(/\.rar\/file$/i.test(host.url)?'rar':/\.zip\/file$/i.test(host.url)?'zip':'pkg'):String(p.archiveFormat||'pkg');if(!['pkg','rar','zip'].includes(archiveFormat))throw Error(g.name+': formato inválido.');return {name:String(p.name||g.name).slice(0,240),cusa,version:String(p.version||'').slice(0,100),size:String(p.size||'').slice(0,100),firmware:String(p.firmware||'').slice(0,100),server:host?.server||String(p.server||'').slice(0,60),directUrl:metadata?'':host.url,archiveFormat};}).filter(p=>{const k=p.directUrl?p.cusa+'|'+dkFileKey(p.directUrl):dkPackageInfoKey(p);if(seen.has(k))return false;seen.add(k);return true;});}
 const grouped=new Map(),conflicts=new Set();
 for(const [i,g] of data.entries()){if(!g||typeof g.name!=='string'||!g.name.trim())throw Error('Jogo '+(i+1)+': nome obrigatório.');const name=g.name.trim(),cover=String(g.cover||'').trim(),ed=parseEditions(g);if(cover&&new URL(cover).protocol!=='https:')throw Error(name+': capa deve usar HTTPS.');
-const item={id:crypto.randomUUID(),name,cusa:ed[0]?.cusa||'',cover,category:String(g.category||''),region:ed[0]?.region||'',description:String(g.description||''),size:String(g.size||''),version:String(g.version||''),platform:'PS4',sourcePage:dkSourcePage(g.sourcePage),originMain:dkSourcePage(g.originMain),dubPtBr:typeof g.dubPtBr==='boolean'?g.dubPtBr:null,subPtBr:typeof g.subPtBr==='boolean'?g.subPtBr:null,editions:ed,base:packages(g,'base'),updates:packages(g,'updates'),dlcs:packages(g,'dlcs')};
+const item={id:crypto.randomUUID(),name,cusa:ed[0]?.cusa||'',cover,category:String(g.category||''),region:ed[0]?.region||'',description:String(g.description||''),size:String(g.size||''),version:String(g.version||''),platform:dkGamePlatform(g),sourcePage:dkSourcePage(g.sourcePage),originMain:dkSourcePage(g.originMain),dubPtBr:typeof g.dubPtBr==='boolean'?g.dubPtBr:null,subPtBr:typeof g.subPtBr==='boolean'?g.subPtBr:null,editions:ed,base:packages(g,'base'),updates:packages(g,'updates'),dlcs:packages(g,'dlcs')};
 // Primary region and language remain in the original game fields.
 const key=norm(name),prev=grouped.get(key);if(prev){if(keys.some(k=>prev[k].length||item[k].length)){conflicts.add(key);continue}for(const e of ed){const old=prev.editions.find(x=>x.cusa===e.cusa);if(!old)prev.editions.push(e);else if(old.region!==e.region)old.region=''}if(!prev.sourcePage&&item.sourcePage)prev.sourcePage=item.sourcePage;if(!prev.cusa&&prev.editions.length){prev.cusa=prev.editions[0].cusa;prev.region=prev.editions[0].region}continue}grouped.set(key,item)}
 const rows=[...grouped.values()];for(const g of rows){const saved=manualEdits.get(norm(g.name));if(saved&&(!keys.some(k=>g[k].length)||manualPackages.has(norm(g.name)))){g.editions=saved.map(e=>({...e}));g.cusa=g.editions[0]?.cusa||'';g.region=g.editions[0]?.region||'';const files=manualPackages.get(norm(g.name));if(files)for(const k of keys)g[k]=JSON.parse(JSON.stringify(files[k]));}}reviewConflicts=conflicts;pending=reviewStates(rows,conflicts);for(const x of pending)x.selected=['new','merge'].includes(x.kind);
@@ -321,7 +323,7 @@ function dkApplyReviewed(id=null){
   else if(x.kind==='merge'){
    x.target.editions=[...list(x.target.editions),...x.add.map(e=>({...e}))];
    for(const k of keys)x.target[k]=[...list(x.target[k]),...list(x.extra?.[k]).map(p=>({...p}))];
-   if(x.sourceChange)x.target.sourcePage=x.game.sourcePage;
+   if(x.sourceChange)x.target.sourcePage=x.game.sourcePage;if(dkGamePlatform(x.game)==='PS2')x.target.platform='PS2';
    applied.push(x.target);merged++;
   }
  }
@@ -1518,10 +1520,10 @@ single.append(singleLabel,one,oneInfo,reviewOne,existingLabel,existing,fillOne,h
 const normRecord=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
 const codesOf=g=>new Set([g?.cusa,...(Array.isArray(g?.editions)?g.editions:[]).map(e=>e.cusa)].map(dkFileCusa).filter(Boolean));
 const chosenRow=()=>filteredRows[Number(one.value)]||null;
-function matchingExisting(row){if(!row)return [];const codes=codesOf(row);return games.filter(dkPs4Game).filter(g=>normRecord(g.name||g.title)===normRecord(row.name)||[...codesOf(g)].some(c=>codes.has(c)))}
+function matchingExisting(row){if(!row)return [];const codes=codesOf(row);return games.filter(dkPs4Game).filter(g=>dkGamePlatform(g)===dkGamePlatform(row)&&(normRecord(g.name||g.title)===normRecord(row.name)||[...codesOf(g)].some(c=>codes.has(c))))}
 function updateSingleDetails(){
  const row=chosenRow(),prior=existing.value;existing.replaceChildren();
- oneInfo.textContent=row?[(row.editions||[]).map(e=>e.cusa).join(' / '),row.sourcePage?'Página de origem identificada':'Sem página de origem identificada'].filter(Boolean).join(' • '):'Nenhum título selecionado.';
+ oneInfo.textContent=row?[dkGamePlatform(row),(row.editions||[]).map(e=>e.cusa).join(' / '),row.sourcePage?'Página de origem identificada':'Sem página de origem identificada'].filter(Boolean).join(' • '):'Nenhum título selecionado.';
  const candidates=matchingExisting(row),empty=document.createElement('option');empty.value='';empty.textContent=candidates.length?'Selecione o cadastro a completar':'Nenhum cadastro correspondente';existing.append(empty);
  for(const g of candidates){const o=document.createElement('option');o.value=String(g.id);o.textContent=(g.name||g.title)+' • '+[...codesOf(g)].join(' / ');existing.append(o)}
  existing.value=candidates.some(g=>String(g.id)===prior)?prior:candidates.length===1?String(candidates[0].id):'';
@@ -1572,7 +1574,7 @@ fillOne.onclick=()=>{
   else g.editions.push(edit);
  }
  if(!dkFileCusa(g.cusa)&&g.editions.length)g.cusa=g.editions[0].cusa;
- Object.assign(g,top);if(page&&!oldPage)g.sourcePage=page;
+ Object.assign(g,top);if(page&&!oldPage)g.sourcePage=page;if(dkGamePlatform(row)==='PS2')g.platform='PS2';
  $('search').value='';$('availability').value='all';filter();
  $('game').value=String(g.id);resetPackageForm();render();loadMeta();
  document.dispatchEvent(new Event('dkImportDraftChanged'));
@@ -1583,11 +1585,12 @@ function refreshRecordBatches(reset=false){
  const normalize=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
  const existing=new Map();for(const g of games){const n=normalize(g.name||g.title);if(!existing.has(n))existing.set(n,[]);existing.get(n).push(g)}
  const keys=['base','updates','dlcs'];
- const known=g=>{const candidates=existing.get(normalize(g.name))||[];if(candidates.length!==1)return false;const old=candidates[0];const codes=new Set(dkEditionRecords(old).map(e=>e.cusa));if((g.editions||[]).some(e=>!codes.has(e.cusa)))return false;if(g.sourcePage&&(!dkSourcePage(old.sourcePage)||dkSourcePage(old.sourcePage)===dkSourcePage(g.originMain))&&dkSourcePage(old.sourcePage)!==g.sourcePage)return false;return keys.every(k=>!(g[k]||[]).some(p=>!(old[k]||[]).some(q=>(p.directUrl?dkFileKey(q.directUrl)===dkFileKey(p.directUrl)&&dkFileCusa(q.cusa)===dkFileCusa(p.cusa):dkPackageInfoKey(q)===dkPackageInfoKey(p)))));};
- const q=normalize($('dkRecordsSearch').value),only=mode.value==='batch'&&$('dkRecordsOnlyNew').checked;
- filteredRows=recordRows.filter(g=>(!q||q.split(' ').every(word=>normalize([g.name,g.cusa,...(g.editions||[]).map(e=>e.cusa)].join(' ')).includes(word)))&&(!only||!known(g)));
+ const known=g=>{const candidates=(existing.get(normalize(g.name))||[]).filter(x=>dkGamePlatform(x)===dkGamePlatform(g));if(candidates.length!==1)return false;const old=candidates[0];const codes=new Set(dkEditionRecords(old).map(e=>e.cusa));if((g.editions||[]).some(e=>!codes.has(e.cusa)))return false;if(g.sourcePage&&(!dkSourcePage(old.sourcePage)||dkSourcePage(old.sourcePage)===dkSourcePage(g.originMain))&&dkSourcePage(old.sourcePage)!==g.sourcePage)return false;return keys.every(k=>!(g[k]||[]).some(p=>!(old[k]||[]).some(q=>(p.directUrl?dkFileKey(q.directUrl)===dkFileKey(p.directUrl)&&dkFileCusa(q.cusa)===dkFileCusa(p.cusa):dkPackageInfoKey(q)===dkPackageInfoKey(p)))));};
+ const q=normalize($('dkRecordsSearch').value),only=mode.value==='batch'&&$('dkRecordsOnlyNew').checked,platform=$('dkRecordsPlatform').value;
+ filteredRows=recordRows.filter(g=>(platform==='all'||dkGamePlatform(g)===platform)&&(!q||q.split(' ').every(word=>normalize([g.name,g.cusa,...(g.editions||[]).map(e=>e.cusa)].join(' ')).includes(word)))&&(!only||!known(g)));
  const select=$('dkRecordsBatch'),previous=reset?0:Number(select.value)||0;select.replaceChildren();for(let i=0;i<Math.ceil(filteredRows.length/100);i++){const o=document.createElement('option');o.value=String(i);o.textContent='Lote '+(i+1)+' • '+(i*100+1)+'–'+Math.min((i+1)*100,filteredRows.length);select.append(o)}select.value=String(Math.max(0,Math.min(previous,select.options.length-1)));$('dkRecordsReview').disabled=!filteredRows.length;$('dkRecordsFiltered').textContent=filteredRows.length+' de '+recordRows.length+' títulos no filtro.';updateSingleList();applyImportMode();
 }
+const platformFilter=document.createElement('select');platformFilter.id='dkRecordsPlatform';for(const [v,t] of [['all','Todas as plataformas'],['PS4','PS4'],['PS2','PS2 adaptados para PS4']]){const o=document.createElement('option');o.value=v;o.textContent=t;platformFilter.append(o)}const platformLabel=document.createElement('label');platformLabel.textContent='Plataforma';platformLabel.htmlFor=platformFilter.id;$('dkRecordsSearch').after(platformLabel,platformFilter);platformFilter.onchange=()=>refreshRecordBatches(true);
 $('dkRecordsSearch').oninput=()=>refreshRecordBatches(true);$('dkRecordsOnlyNew').onchange=()=>refreshRecordBatches(true);document.addEventListener('dkImportDraftChanged',()=>{if(recordRows.length)refreshRecordBatches()});
 function metadataRows(records){
  const rows=[];let skipped=0,accepted=0,duplicates=0;
@@ -1616,7 +1619,7 @@ function metadataRows(records){
   const one=set=>set.size===1?[...set][0]:'';
   const ed=[...editions].map(([cusa,e])=>({cusa,region:one(e.regions),firmware:one(e.firmwares),updateVersion:one(e.versions)}));
   let cover='';try{const u=new URL(g.cover_image);if(u.protocol==='https:'&&!u.username&&!u.password)cover=u.href}catch(e){}
-  rows.push({name,cover,cusa:ed[0]?.cusa||'',region:ed[0]?.region||'',editions:ed,sourcePage:dkRecordSource(g),originMain:dkSourcePage(g.page_url),...files});
+  rows.push({name,cover,platform:dkGamePlatform(g),cusa:ed[0]?.cusa||'',region:ed[0]?.region||'',editions:ed,sourcePage:dkRecordSource(g),originMain:dkSourcePage(g.page_url),...files});
  }
  return {rows,skipped,accepted,duplicates};
 }
@@ -1639,7 +1642,7 @@ if(raw&&Array.isArray(raw.records)){
  const converted=metadataRows(raw.records);recordRows=converted.rows;
  if(!recordRows.length)throw Error('Nenhum título válido encontrado.');
  $('dkRecordsSearch').value='';refreshRecordBatches(true);
- $('dkRecordsCount').textContent=recordRows.length+' títulos • '+recordRows.filter(g=>g.sourcePage).length+' com página identificada • '+converted.accepted+' informações de pacotes • nenhum link hospedado importado. Confira os direitos antes de salvar.';
+ $('dkRecordsCount').textContent=recordRows.length+' títulos • '+recordRows.filter(g=>dkGamePlatform(g)==='PS2').length+' PS2 • '+recordRows.filter(g=>g.sourcePage).length+' com página identificada • '+converted.accepted+' informações de pacotes • nenhum link hospedado importado. Confira os direitos antes de salvar.';
  batches.hidden=false;applyImportMode();if(mode.value==='batch'&&filteredRows.length)reviewRecordBatch();return;
 }
 if(raw&&raw.DATA&&typeof raw.DATA==='object'&&!Array.isArray(raw.DATA)){
@@ -2613,7 +2616,7 @@ main button.dk-gallery-first{background:#49346c!important;border-color:#7857ad!i
   url.required=!ps4;auth.required=!ps4;url.disabled=ps4;auth.disabled=ps4;
   const help=$('dkManualPackageHelp');if(help)help.textContent=ps4?'Cadastre somente as informações do pacote: CUSA, versão, firmware e tamanho.':'Escolha o CUSA e informe o link autorizado do arquivo.';
  }
- save.onclick=()=>{const g=current();if(!sha||busy||!dkPs4Game(g))return status('Selecione um jogo PS4.');const raw=input.value.trim(),page=dkSourcePage(raw);if(raw&&!page)return status('Página HTTPS inválida ou não suportada.');if(page&&!check.checked)return status('Confirme os direitos da página antes de salvar.');if(g.sourcePage&&g.sourcePage!==page&&!confirm('Alterar a página de origem deste jogo?'))return;g.sourcePage=page;input.value=page;check.checked=false;drawList();status('Página de origem salva no rascunho. Publique quando terminar.');};
+ save.onclick=()=>{const g=current();if(!sha||busy||!dkPs4Game(g))return status('Selecione um jogo PS4 ou PS2.');const raw=input.value.trim(),page=dkSourcePage(raw);if(raw&&!page)return status('Página HTTPS inválida ou não suportada.');if(page&&!check.checked)return status('Confirme os direitos da página antes de salvar.');if(g.sourcePage&&g.sourcePage!==page&&!confirm('Alterar a página de origem deste jogo?'))return;g.sourcePage=page;input.value=page;check.checked=false;drawList();status('Página de origem salva no rascunho. Publique quando terminar.');};
  const prev=form.onsubmit;
  form.onsubmit=function(e){if(!dkPs4Game(current()))return prev.call(this,e);e.preventDefault();if(busy||!sha)return;try{const c=dkFileCusa($('dkManualPackageCusa').value);if(!c&&dkEditionRecords(current()).length)throw Error('Escolha o CUSA.');const a=items(),old=editing>=0?a[editing]:{};const p={...old,name:$('name').value.trim()||dkFileType($('kind').value),version:$('version').value.trim(),firmware:$('dkManualFirmware').value.trim(),size:$('size').value.trim(),cusa:c,server:$('dkPackageServerName')?.value.trim()||'',compatibility:$('dkPackageCompatibility')?.value||'unknown',variant:$('dkPackageVariant')?.value.trim()||''};if(editing>=0)a[editing]=p;else a.push(p);resetPackageForm();render();drawList();status('Informações do pacote salvas. Nenhum link hospedado foi alterado.');}catch(err){status(err.message)}};
  const beforeRender=render;render=function(){beforeRender.apply(this,arguments);refresh()};
