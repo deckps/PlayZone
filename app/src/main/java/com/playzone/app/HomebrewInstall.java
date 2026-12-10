@@ -50,9 +50,13 @@ final class HomebrewInstall {
                 InetAddress ps=InetAddress.getByName(host);if(!(ps instanceof Inet4Address)||!ps.isSiteLocalAddress())throw new IOException("Use o IP local do PS4.");
                 work=new File(cache,"decks-theme-"+java.util.UUID.randomUUID());
                 if(!work.mkdir())throw new IOException("Não foi possível criar pasta temporária.");
-                status.report("Baixando tema para o cache do Decks…",true);
+                status.report("Baixando tema…",true);
                 File archive=new File(work,"source.rar");
-                ThemeArchive.download(url,archive);checkCancelled();
+                ThemeArchive.download(url,archive,(bytes,total)->{
+                    checkCancelled();
+                    String progress=total>0?Math.min(100,bytes*100/total)+"%":String.format(java.util.Locale.ROOT,"%.1f MB",bytes/1048576.0);
+                    status.report("Baixando tema… "+progress,true);
+                });checkCancelled();
                 status.report("Extraindo e validando PKGs…",true);
                 java.util.List<File> files=ThemeArchive.extract(archive,work);checkCancelled();
                 archive.delete();
