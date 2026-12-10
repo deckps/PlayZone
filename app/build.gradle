@@ -28,4 +28,6 @@ android {
 
 dependencies {
     implementation 'commons-net:commons-net:3.11.1'
+    implementation 'com.github.junrar:junrar:8.1.2'
+    implementation 'org.jsoup:jsoup:1.18.3'
 }
