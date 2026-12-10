@@ -2122,10 +2122,10 @@ function media(){
  const root=el("dkMedia");root.replaceChildren();
  document.getElementById("pz-gallery")?.remove();
  const desc=typeof game.description==="string"?game.description.trim():"";
- if(desc){
+ {
   const d=node("details","dk-about"),s=node("summary","dk-about-summary");
   s.append(svg('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'),node("span","","Descrição"),svg('<path d="m6 9 6 6 6-6"/>',"dk-about-chevron"));
-  d.append(s,node("p","",desc));root.append(d);
+  d.append(s,node("p","",desc||"Descrição ainda não cadastrada."));root.append(d);
  }
  const raw=Array.isArray(game.screenshots)?game.screenshots:typeof game.screenshots==="string"?game.screenshots.split(/\r?\n/):[];
  const shots=[...new Set(raw.filter(v=>typeof v==="string").map(v=>url(v.trim())).filter(Boolean))].slice(0,10);

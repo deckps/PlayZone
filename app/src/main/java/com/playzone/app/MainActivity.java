@@ -192,7 +192,7 @@ public class MainActivity extends Activity {
 
     private void applyMochaDesktopMode(WebView browser, android.net.Uri page, String mobileAgent, String desktopAgent) {
         String host=page.getHost()==null?"":page.getHost().toLowerCase(java.util.Locale.ROOT);
-        boolean desktop=host.equals("mocha.my")||host.endsWith(".mocha.my");
+        boolean desktop=host.equals("mocha.my")||host.endsWith(".mocha.my")||host.equals("superpsx.com")||host.endsWith(".superpsx.com");
         android.webkit.WebSettings settings=browser.getSettings();
         String agent=desktop?desktopAgent:mobileAgent;
         if(!agent.equals(settings.getUserAgentString()))settings.setUserAgentString(agent);
