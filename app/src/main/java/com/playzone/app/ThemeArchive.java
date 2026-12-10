@@ -28,7 +28,8 @@ final class ThemeArchive {
         }
         throw new IOException("Redirecionamentos demais.");
     }
-    static void download(String raw,File out)throws Exception{
+    interface DownloadProgress { void update(long bytes,long total)throws IOException; }
+    static void download(String raw,File out,DownloadProgress progress)throws Exception{
         URL u=new URL(raw);if(!allowed(u))throw new IOException("Use uma URL HTTPS pública do MediaFire.");
         HttpURLConnection c=open(u);
         try{
@@ -44,8 +45,19 @@ final class ThemeArchive {
                 if(!direct.getHost().matches("(?i)download[0-9]*\\.mediafire\\.com"))throw new IOException("O MediaFire não ofereceu um download direto.");
                 c.disconnect();c=open(direct);
             }
-            if((android.os.Build.VERSION.SDK_INT>=24?c.getContentLengthLong():c.getContentLength())>LIMIT)throw new IOException("RAR acima de 512 MB.");
-            try(InputStream in=c.getInputStream();OutputStream file=new FileOutputStream(out)){copy(in,file,LIMIT);}
+            long total=android.os.Build.VERSION.SDK_INT>=24?c.getContentLengthLong():c.getContentLength();
+            if(total>LIMIT)throw new IOException("RAR acima de 512 MB.");
+            try(InputStream in=c.getInputStream();OutputStream file=new FileOutputStream(out)){
+                byte[] buf=new byte[65536];long done=0,last=0;int n;
+                progress.update(0,total);
+                while((n=in.read(buf))!=-1){
+                    done+=n;if(done>LIMIT)throw new IOException("Limite de tamanho excedido.");
+                    file.write(buf,0,n);
+                    long now=android.os.SystemClock.elapsedRealtime();
+                    if(now-last>=250){progress.update(done,total);last=now;}
+                }
+                progress.update(done,total);
+            }
             try(InputStream in=new FileInputStream(out)){
                 byte[] sig=new byte[7];new DataInputStream(in).readFully(sig);
                 if(!Arrays.equals(Arrays.copyOf(sig,6),new byte[]{82,97,114,33,26,7})||(sig[6]!=0&&sig[6]!=1))throw new IOException("O servidor não retornou um RAR válido.");
