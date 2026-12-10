@@ -234,6 +234,8 @@ public class MainActivity extends Activity {
                 || !(resultMsg.obj instanceof WebView.WebViewTransport)) return false;
         final android.app.Dialog childDialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
         final WebView child = new WebView(this);
+        final boolean[] childVisible = {false};
+        final int pendingFlags = android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
         child.getSettings().setJavaScriptEnabled(true);
         child.getSettings().setDomStorageEnabled(true);
         child.getSettings().setUseWideViewPort(true);
@@ -342,7 +344,14 @@ public class MainActivity extends Activity {
                     return;
                 }
                 String host = android.net.Uri.parse(url).getHost();
-                label.setText(host == null ? "Nova janela" : "Nova janela · " + host);
+                if (host == null || !"https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme())) return;
+                label.setText("Nova janela · " + host);
+                if (!childVisible[0] && activeChild[0] == childDialog && childDialog.isShowing()) {
+                    childVisible[0] = true;
+                    android.view.Window childWindow = childDialog.getWindow();
+                    childWindow.getDecorView().setAlpha(1f);
+                    childWindow.clearFlags(pendingFlags);
+                }
             }
             @Override public void onReceivedError(WebView v,android.webkit.WebResourceRequest req,android.webkit.WebResourceError error) {
                 super.onReceivedError(v,req,error);
@@ -355,8 +364,13 @@ public class MainActivity extends Activity {
             }
             @Override public void onCloseWindow(WebView v) { childDialog.dismiss(); }
         });
-        child.setDownloadListener((url,agent,disposition,mime,length) ->
-            action.handle(child,childDialog.getWindow(),url,agent,disposition,mime,length));
+        child.setDownloadListener((url,agent,disposition,mime,length) -> {
+            if (activeChild[0] != childDialog || !childDialog.isShowing() || isAdvertisingHost(url)) return;
+            childVisible[0] = true;
+            childDialog.getWindow().getDecorView().setAlpha(1f);
+            childDialog.getWindow().clearFlags(pendingFlags);
+            action.handle(child,childDialog.getWindow(),url,agent,disposition,mime,length);
+        });
         close.setOnClickListener(v -> childDialog.dismiss());
         childDialog.setContentView(panel);
         childDialog.setOnDismissListener(v -> {
@@ -367,8 +381,17 @@ public class MainActivity extends Activity {
             child.destroy();
         });
         activeChild[0]=childDialog;
+        // Keep the parent interactive until an actual HTTPS page has committed.
+        // A popup that only redirects to an ad must not steal focus from the form.
+        android.view.Window childWindow = childDialog.getWindow();
+        childWindow.addFlags(pendingFlags);
+        childWindow.clearFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        childWindow.getDecorView().setAlpha(0f);
         childDialog.show();
-        childDialog.getWindow().setLayout(-1,-1);
+        childWindow.setLayout(-1,-1);
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (activeChild[0] == childDialog && !childVisible[0]) childDialog.dismiss();
+        }, 12000L);
         WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
         transport.setWebView(child);
         resultMsg.sendToTarget();
@@ -511,7 +534,24 @@ public class MainActivity extends Activity {
                 modeParams.setMargins(0,0,browserDp(8),0); toolbar.addView(viewMode,modeParams);
                 toolbar.addView(close,new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1));
                 android.widget.LinearLayout.LayoutParams toolbarParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
-                toolbarParams.bottomMargin=browserDp(10); layout.addView(toolbar,toolbarParams);
+                toolbarParams.bottomMargin=browserDp(6); layout.addView(toolbar,toolbarParams);
+                android.widget.Button external = new android.widget.Button(this);
+                styleBrowserButton(external,"Abrir página no navegador externo",false);
+                external.setOnClickListener(v -> {
+                    String current = browser.getUrl();
+                    android.net.Uri target = android.net.Uri.parse(current == null ? uri.toString() : current);
+                    if (!"https".equalsIgnoreCase(target.getScheme()) || target.getHost()==null || isAdvertisingHost(target.toString())) return;
+                    try {
+                        android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW,target);
+                        intent.addCategory(android.content.Intent.CATEGORY_BROWSABLE);
+                        startActivity(intent);
+                    } catch (android.content.ActivityNotFoundException e) {
+                        android.widget.Toast.makeText(MainActivity.this,"Nenhum navegador disponível.",android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                });
+                android.widget.LinearLayout.LayoutParams externalParams = new android.widget.LinearLayout.LayoutParams(-1,browserDp(38));
+                externalParams.bottomMargin=browserDp(6);
+                layout.addView(external,externalParams);
                 dialog.setOnKeyListener((browserDialog,key,event) -> {
                     if (key != android.view.KeyEvent.KEYCODE_BACK) return false;
                     if (event.getAction() == android.view.KeyEvent.ACTION_UP) { browser.stopLoading(); if(browser.canGoBack()) browser.goBack(); else dialog.dismiss(); }
