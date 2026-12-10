@@ -705,17 +705,43 @@ public class MainActivity extends Activity {
                 if(!authorized||!validIp(host)||url==null||url.length()>2048||homebrewInstall.isBusy()){
                     new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Tema indisponível, IP inválido ou outro envio ativo.").setPositiveButton("OK",null).show();return;
                 }
+                int pad=Math.round(24*getResources().getDisplayMetrics().density);
+                android.widget.LinearLayout content=new android.widget.LinearLayout(MainActivity.this);
+                content.setOrientation(android.widget.LinearLayout.VERTICAL);
+                content.setPadding(pad,pad/2,pad,pad/2);
+                android.widget.TextView status=new android.widget.TextView(MainActivity.this);
+                status.setText("Preparando tema…");status.setTextSize(15);status.setTextColor(0xffdce5ee);
+                content.addView(status);
+                android.widget.ProgressBar bar=new android.widget.ProgressBar(MainActivity.this,null,android.R.attr.progressBarStyleHorizontal);
+                bar.setMax(100);bar.setIndeterminate(true);
+                bar.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff399cff));
+                bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xff399cff));
+                bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff354151));
+                android.widget.LinearLayout.LayoutParams barParams=new android.widget.LinearLayout.LayoutParams(-1,Math.round(12*getResources().getDisplayMetrics().density));barParams.topMargin=pad/2;barParams.bottomMargin=pad/2;
+                content.addView(bar,barParams);
+                android.widget.TextView hint=new android.widget.TextView(MainActivity.this);
+                hint.setText("Mantenha o Deck's aberto durante o envio.");hint.setTextColor(0xffa5b1bd);hint.setTextSize(12);content.addView(hint);
                 android.app.AlertDialog progress=new android.app.AlertDialog.Builder(MainActivity.this,R.style.DecksAlertTheme)
-                    .setTitle("Instalando tema no PS4").setMessage("Preparando tema… Mantenha o Decks aberto.")
+                    .setTitle("Instalando tema no PS4").setView(content)
                     .setNegativeButton("Cancelar",null).setPositiveButton("Fechar",null).setCancelable(false).create();
                 progress.show();
                 progress.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setEnabled(false);
-                progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v->{homebrewInstall.cancel();progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setEnabled(false);progress.setMessage("Cancelando…");});
+                progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v->{homebrewInstall.cancel();progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setEnabled(false);status.setText("Cancelando…");});
                 getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 homebrewInstall.startTheme(getCacheDir(),host,url,(m,b)->runOnUiThread(()->{
                     if(isDestroyed())return;
-                    progress.setMessage(m);
+                    status.setText(m);
+                    java.util.regex.Matcher pct=java.util.regex.Pattern.compile("(\\d{1,3})%").matcher(m);
+                    if(b){
+                        if(pct.find()){bar.setIndeterminate(false);bar.setProgress(Math.min(100,Integer.parseInt(pct.group(1))));}
+                        else bar.setIndeterminate(true);
+                    }
                     if(!b){
+                        boolean success=m.startsWith("Transferência concluída.");
+                        bar.setIndeterminate(false);
+                        if(success){bar.setProgress(100);bar.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff44c783));status.setTextColor(0xff44c783);hint.setText("Confira o tema em Configurações → Temas no PS4.");}
+                        else{bar.setVisibility(android.view.View.GONE);hint.setText("Confira o estado da transferência no PS4.");}
+
                         getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                         progress.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
                         progress.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setEnabled(true);
