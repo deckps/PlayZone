@@ -1588,14 +1588,14 @@ function refreshRecordBatches(reset=false){
  const keys=['base','updates','dlcs'];
  const known=g=>{const candidates=(existing.get(normalize(g.name))||[]).filter(x=>dkGamePlatform(x)===dkGamePlatform(g));if(candidates.length!==1)return false;const old=candidates[0];const codes=new Set(dkEditionRecords(old).map(e=>e.cusa));if((g.editions||[]).some(e=>!codes.has(e.cusa)))return false;if(g.sourcePage&&(!dkSourcePage(old.sourcePage)||dkSourcePage(old.sourcePage)===dkSourcePage(g.originMain))&&dkSourcePage(old.sourcePage)!==g.sourcePage)return false;return keys.every(k=>!(g[k]||[]).some(p=>!(old[k]||[]).some(q=>(p.directUrl?dkFileKey(q.directUrl)===dkFileKey(p.directUrl)&&dkFileCusa(q.cusa)===dkFileCusa(p.cusa):dkPackageInfoKey(q)===dkPackageInfoKey(p)))));};
  const q=normalize($('dkRecordsSearch').value),only=mode.value==='batch'&&$('dkRecordsOnlyNew').checked,platform=$('dkRecordsPlatform').value;
- const candidates=sourceOnly?recordRows.filter(g=>dkSourcePage(g.sourcePage)).map(g=>({...g,base:[],updates:[],dlcs:[],editions:[],cusa:'',region:'',size:'',version:''})):recordRows;
+ const candidates=sourceOnly?recordRows.filter(g=>dkSourcePage(g.sourcePage)&&g.originMocha===true).map(({originMocha,...g})=>({...g,base:[],updates:[],dlcs:[],editions:[],cusa:'',region:'',size:'',version:''})):recordRows.map(({originMocha,...g})=>g);
  filteredRows=candidates.filter(g=>(platform==='all'||dkGamePlatform(g)===platform)&&(!q||q.split(' ').every(word=>normalize([g.name,g.cusa,...(g.editions||[]).map(e=>e.cusa)].join(' ')).includes(word)))&&(!only||!known(g)));
- const select=$('dkRecordsBatch'),previous=reset?0:Number(select.value)||0;select.replaceChildren();for(let i=0;i<Math.ceil(filteredRows.length/100);i++){const o=document.createElement('option');o.value=String(i);o.textContent='Lote '+(i+1)+' • '+(i*100+1)+'–'+Math.min((i+1)*100,filteredRows.length);select.append(o)}select.value=String(Math.max(0,Math.min(previous,select.options.length-1)));$('dkRecordsReview').disabled=!filteredRows.length;$('dkRecordsFiltered').textContent=filteredRows.length+' de '+recordRows.length+' títulos no filtro.';updateSingleList();applyImportMode();
+ const select=$('dkRecordsBatch'),previous=reset?0:Number(select.value)||0;select.replaceChildren();for(let i=0;i<Math.ceil(filteredRows.length/100);i++){const o=document.createElement('option');o.value=String(i);o.textContent='Lote '+(i+1)+' • '+(i*100+1)+'–'+Math.min((i+1)*100,filteredRows.length);select.append(o)}select.value=String(Math.max(0,Math.min(previous,select.options.length-1)));$('dkRecordsReview').disabled=!filteredRows.length;$('dkRecordsFiltered').textContent=filteredRows.length+' de '+recordRows.length+' títulos no filtro.'+(sourceOnly?' • '+candidates.filter(g=>dkGamePlatform(g)===platform).length+' com Mocha identificado na origem desta plataforma.':'');updateSingleList();applyImportMode();
 }
 const platformFilter=document.createElement('select');platformFilter.id='dkRecordsPlatform';for(const [v,t] of [['all','Todas as plataformas'],['PS4','PS4'],['PS2','PS2 adaptados para PS4']]){const o=document.createElement('option');o.value=v;o.textContent=t;platformFilter.append(o)}const platformLabel=document.createElement('label');platformLabel.textContent='Plataforma';platformLabel.htmlFor=platformFilter.id;$('dkRecordsSearch').after(platformLabel,platformFilter);platformFilter.onchange=()=>refreshRecordBatches(true);
 const sourceMenu=document.createElement('div');sourceMenu.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0';
 const sourceHeading=document.createElement('h3');sourceHeading.textContent='Importação em massa de páginas de origem';
-const sourceHint=document.createElement('p');sourceHint.textContent='Selecione PS2 ou PS4 antes de carregar o JSON. Apenas páginas de origem da plataforma escolhida serão exibidas; nenhum pacote será importado.';
+const sourceHint=document.createElement('p');sourceHint.textContent='Selecione PS2 ou PS4 antes de carregar o JSON. Apenas origens com Mocha identificado no jogo base ou pacote completo serão exibidas (PS2: também links sem classificação na própria página). Sem evidência no JSON, o título é ignorado. Nenhum link hospedado será importado; confirme os direitos e a disponibilidade na origem.';
 const general=document.createElement('button');general.type='button';general.className='secondary';general.textContent='Importar outros metadados';
 function setSourceScope(platform){
  sourceOnly=platform!=='all';platformFilter.value=platform;platformFilter.disabled=sourceOnly;mode.value=sourceOnly?'batch':'single';mode.disabled=sourceOnly;
@@ -1607,6 +1607,17 @@ for(const platform of ['PS2','PS4']){const b=document.createElement('button');b.
 general.onclick=()=>{if(busy)return;if($('bulkResults').children.length&&!$('bulkAdd').disabled&&!confirm('Descartar a revisão atual?'))return;setSourceScope('all')};
 panel.prepend(sourceHeading,sourceHint,sourceMenu,general);setSourceScope('PS4');
 $('dkRecordsSearch').oninput=()=>refreshRecordBatches(true);$('dkRecordsOnlyNew').onchange=()=>refreshRecordBatches(true);document.addEventListener('dkImportDraftChanged',()=>{if(recordRows.length)refreshRecordBatches()});
+function dkOriginHasMocha(g,page){
+ const identity=raw=>{const url=dkSourcePage(raw);if(!url)return '';const u=new URL(url);return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/+$/,'')};
+ const target=identity(page);if(!target)return false;
+ const ps2=dkGamePlatform(g)==='PS2';
+ return (Array.isArray(g.release_links)?g.release_links:[]).some(p=>{
+  if(!p||typeof p!=='object'||identity(p.source_url)!==target)return false;
+  let mocha=false;try{const u=new URL(String(p.url||'').trim());mocha=u.protocol==='https:'&&['mocha.my','www.mocha.my'].includes(u.hostname)&&!u.username&&!u.password&&!u.port&&/^\/share\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)}catch(e){}
+  const kind=String(p.kind||'').toLowerCase();
+  return mocha&&(['base','bundle'].includes(kind)||(ps2&&!kind&&p.unlabelled===true));
+ });
+}
 function metadataRows(records){
  const rows=[];let skipped=0,accepted=0,duplicates=0;
  for(const g of records){
@@ -1634,7 +1645,7 @@ function metadataRows(records){
   const one=set=>set.size===1?[...set][0]:'';
   const ed=[...editions].map(([cusa,e])=>({cusa,region:one(e.regions),firmware:one(e.firmwares),updateVersion:one(e.versions)}));
   let cover='';try{const u=new URL(g.cover_image);if(u.protocol==='https:'&&!u.username&&!u.password)cover=u.href}catch(e){}
-  rows.push({name,cover,platform:dkGamePlatform(g),cusa:ed[0]?.cusa||'',region:ed[0]?.region||'',editions:ed,sourcePage:dkRecordSource(g),originMain:dkSourcePage(g.page_url),...files});
+  const sourcePage=dkRecordSource(g);rows.push({name,cover,platform:dkGamePlatform(g),cusa:ed[0]?.cusa||'',region:ed[0]?.region||'',editions:ed,sourcePage,originMocha:dkOriginHasMocha(g,sourcePage),originMain:dkSourcePage(g.page_url),...files});
  }
  return {rows,skipped,accepted,duplicates};
 }
