@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
         host = host.toLowerCase(java.util.Locale.ROOT);
         String[] domains = {"doubleclick.net", "googlesyndication.com", "googleadservices.com",
             "adnxs.com", "adform.net", "popads.net", "popcash.net", "propellerads.com",
-            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com", "adservice.google.com.br", "adroll.com", "adsrvr.org", "criteo.com", "criteo.net", "taboola.com", "outbrain.com", "rubiconproject.com", "pubmatic.com", "openx.net", "smartadserver.com", "hilltopads.net", "onclickads.net", "ad-maven.com", "ad-maven.net", "monetag.com", "adnxs-simple.com", "adservice.google.co.uk", "amazon-adsystem.com", "adcolony.com", "admarvel.com", "adzerk.net", "adkernel.com", "adnium.com", "adpushup.com", "adclick.g.doubleclick.net", "adtrafficquality.google", "pushground.com", "push.house", "richpush.com", "rollerads.com", "evadav.com", "clickadu.com", "adcash.com", "popunder.net", "popmyads.com", "realsrv.com", "juicyads.com", "trafficstars.com", "bidvertiser.com", "mgid.com", "revcontent.com", "infolinks.com", "adblade.com", "adskeeper.com", "admixer.net", "yieldmo.com", "adthrive.com"};
+            "adsterra.com", "exoclick.com", "trafficjunky.net", "adservice.google.com", "adservice.google.com.br", "adroll.com", "adsrvr.org", "criteo.com", "criteo.net", "taboola.com", "outbrain.com", "rubiconproject.com", "pubmatic.com", "openx.net", "smartadserver.com", "hilltopads.net", "onclickads.net", "ad-maven.com", "ad-maven.net", "monetag.com", "adnxs-simple.com", "adservice.google.co.uk", "amazon-adsystem.com", "adcolony.com", "admarvel.com", "adzerk.net", "adkernel.com", "adnium.com", "adpushup.com", "adclick.g.doubleclick.net", "adtrafficquality.google", "pushground.com", "push.house", "richpush.com", "rollerads.com", "evadav.com", "clickadu.com", "adcash.com", "popunder.net", "popmyads.com", "realsrv.com", "juicyads.com", "trafficstars.com", "bidvertiser.com", "mgid.com", "revcontent.com", "infolinks.com", "adblade.com", "adskeeper.com", "admixer.net", "yieldmo.com", "adthrive.com", "xtake.space"};
         for (String domain : domains) {
             if (host.equals(domain) || host.endsWith("." + domain)) return true;
         }
@@ -283,7 +283,7 @@ public class MainActivity extends Activity {
                 child.stopLoading();
                 child.goBack();
             } else {
-                android.widget.Toast.makeText(MainActivity.this,"Sem página anterior. Use Fechar para voltar à origem.",android.widget.Toast.LENGTH_SHORT).show();
+                childDialog.dismiss();
             }
         };
         back.setOnClickListener(v -> goBack.run());
@@ -313,7 +313,11 @@ public class MainActivity extends Activity {
             private boolean blockNavigation(String url) {
                 if (!"https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme())) return true;
                 if (isAdvertisingHost(url)) {
-                    android.widget.Toast.makeText(MainActivity.this,"Redirecionamento publicitário bloqueado.",android.widget.Toast.LENGTH_SHORT).show();
+                    child.post(() -> {
+                        if (activeChild[0] != childDialog || !childDialog.isShowing()) return;
+                        android.widget.Toast.makeText(MainActivity.this,"Anúncio bloqueado. Voltando à origem.",android.widget.Toast.LENGTH_SHORT).show();
+                        childDialog.dismiss();
+                    });
                     return true;
                 }
                 return false;
@@ -323,9 +327,20 @@ public class MainActivity extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v,String url) {
                 // Legacy callback cannot distinguish main-frame from subframe.
-                return !"https".equalsIgnoreCase(android.net.Uri.parse(url).getScheme());
+                return blockNavigation(url);
+            }
+            @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap favicon) {
+                super.onPageStarted(v,url,favicon);
+                if (isAdvertisingHost(url)) {
+                    v.stopLoading();
+                    blockNavigation(url);
+                }
             }
             @Override public void onPageCommitVisible(WebView v,String url) {
+                if (isAdvertisingHost(url)) {
+                    blockNavigation(url);
+                    return;
+                }
                 String host = android.net.Uri.parse(url).getHost();
                 label.setText(host == null ? "Nova janela" : "Nova janela · " + host);
             }
@@ -434,10 +449,10 @@ public class MainActivity extends Activity {
                         }
                     }
                     @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest request) {
-                        return request.isForMainFrame() && !"https".equalsIgnoreCase(request.getUrl().getScheme());
+                        return request.isForMainFrame() && (!"https".equalsIgnoreCase(request.getUrl().getScheme()) || isAdvertisingHost(request.getUrl().toString()));
                     }
                     @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme());
+                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme()) || isAdvertisingHost(u);
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
