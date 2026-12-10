@@ -183,14 +183,22 @@ public class MainActivity extends Activity {
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
                 android.webkit.CookieManager.getInstance().setAcceptCookie(true);
-                browser.getSettings().setSupportMultipleWindows(true);
+                // Use a single browsing context. User-clicked links targeting a new tab
+                // can navigate in this WebView instead of being silently discarded.
+                // Automatic script popups and non-HTTPS navigation remain disabled.
+                browser.getSettings().setSupportMultipleWindows(false);
                 browser.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
-                browser.setWebChromeClient(new WebChromeClient() {
-                    @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
-                        return false;
-                    }
-                });
+                browser.setWebChromeClient(new WebChromeClient());
+                final android.widget.TextView[] addressView = new android.widget.TextView[1];
                 browser.setWebViewClient(new WebViewClient() {
+                    @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+                        super.doUpdateVisitedHistory(view, url, isReload);
+                        if (addressView[0] != null && url != null) {
+                            android.net.Uri page = android.net.Uri.parse(url);
+                            if ("https".equalsIgnoreCase(page.getScheme()) && page.getHost() != null)
+                                addressView[0].setText("🔒  " + page.getHost());
+                        }
+                    }
                     @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
                             if (isAdvertisingHost(request.getUrl().toString()))
                                 return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
@@ -222,6 +230,7 @@ public class MainActivity extends Activity {
                 connection.setBackground(browserShape("#191919","#121212","#2b2b2b",12));
                 header.addView(connection); layout.addView(header);
                 android.widget.TextView domain = new android.widget.TextView(this);
+                addressView[0] = domain;
                 domain.setText("🔒  " + uri.getHost()); domain.setTextColor(Color.WHITE); domain.setTextSize(14);
                 domain.setSingleLine(true); domain.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 domain.setPadding(browserDp(14),browserDp(9),browserDp(14),browserDp(9));
