@@ -41,6 +41,34 @@ final class HomebrewInstall {
         cancelled=false;localInput=input;
         new Thread(()->run(cache,host,null,title,input,length,status),"Decks-Local-PKG").start();
     }
+    synchronized void startTheme(File cache,String host,String url,Status status){
+        if(closed||!busy.compareAndSet(false,true)){status.report("Já existe um envio ativo.",false);return;}
+        cancelled=false;
+        new Thread(()->{
+            File work=null;String result="Tema não enviado.";
+            try{
+                InetAddress ps=InetAddress.getByName(host);if(!(ps instanceof Inet4Address)||!ps.isSiteLocalAddress())throw new IOException("Use o IP local do PS4.");
+                work=new File(cache,"decks-theme-"+java.util.UUID.randomUUID());
+                if(!work.mkdir())throw new IOException("Não foi possível criar pasta temporária.");
+                status.report("Baixando tema para o cache do Decks…",true);
+                File archive=new File(work,"source.rar");
+                ThemeArchive.download(url,archive);checkCancelled();
+                status.report("Extraindo e validando PKGs…",true);
+                java.util.List<File> files=ThemeArchive.extract(archive,work);checkCancelled();
+                archive.delete();
+                for(int i=0;i<files.size();i++){
+                    checkCancelled();File pkg=files.get(i);String label="PKG "+(i+1)+"/"+files.size()+" • ";
+                    localInput=new FileInputStream(pkg);
+                    String message=runTransfer(cache,host,null,pkg.getName(),localInput,pkg.length(),(m,b)->status.report(label+m,true),true);
+                    if(!message.startsWith("Transferência concluída."))throw new IOException(label+message);
+                    pkg.delete();
+                }
+                result="Transferência concluída. Confira a instalação de todos os PKGs no PS4.";
+            }catch(Exception e){result=cancelled?"Envio cancelado. Confira as tarefas já enviadas ao PS4.":"Falha no tema: "+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage());}
+            catch(OutOfMemoryError e){result="Memória insuficiente para preparar o tema.";}
+            finally{quiet(localInput);localInput=null;if(work!=null){File[] files=work.listFiles();if(files!=null)for(File f:files)f.delete();work.delete();}busy.set(false);status.report(result,false);}
+        },"Decks-Theme").start();
+    }
     boolean isBusy(){return busy.get();}
     void cancel(){cancelled=true;quiet(server);quiet(callback);quiet(active);quiet(sendingSocket);quiet(localInput);HttpURLConnection d=downloading;if(d!=null)d.disconnect();for(Socket s:clients)quiet(s);}
     void close(){closed=true;cancel();}
@@ -145,6 +173,9 @@ final class HomebrewInstall {
         }
     }
     private void run(File cache,String host,String url,String title,InputStream input,long localSize,Status status){
+        runTransfer(cache,host,url,title,input,localSize,status,false);
+    }
+    private String runTransfer(File cache,String host,String url,String title,InputStream input,long localSize,Status status,boolean batch){
         File file=null;Thread http=null;boolean sent=false;Trace trace=new Trace();java.util.concurrent.ExecutorService workers=java.util.concurrent.Executors.newFixedThreadPool(8);String finalMessage="Sessão encerrada.";
         try{
             InetAddress ps=InetAddress.getByName(host);if(!ps.isSiteLocalAddress()||!(ps instanceof Inet4Address))throw new IOException("Use o IP local do seu PS4.");
@@ -182,6 +213,7 @@ final class HomebrewInstall {
             }
             if(cancelled)finalMessage="Envio cancelado no Decks. Cancele também a tarefa no PS4, se existir.";
         }catch(Exception e){finalMessage=cancelled?"Envio cancelado no Decks.":(sent?"Envio interrompido: ":"Não foi possível iniciar: ")+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage());}
-        finally{quiet(callback);quiet(server);quiet(active);quiet(sendingSocket);quiet(localInput);for(Socket c:clients)quiet(c);workers.shutdownNow();try{workers.awaitTermination(3,java.util.concurrent.TimeUnit.SECONDS);}catch(InterruptedException ignored){}if(http!=null)try{http.join(1500);}catch(InterruptedException ignored){}if(file!=null)file.delete();callback=null;server=null;active=null;localInput=null;sendingSocket=null;clients.clear();busy.set(false);status.report(finalMessage,false);}
+        finally{quiet(callback);quiet(server);quiet(active);quiet(sendingSocket);quiet(localInput);for(Socket c:clients)quiet(c);workers.shutdownNow();try{workers.awaitTermination(3,java.util.concurrent.TimeUnit.SECONDS);}catch(InterruptedException ignored){}if(http!=null)try{http.join(1500);}catch(InterruptedException ignored){}if(file!=null)file.delete();callback=null;server=null;active=null;localInput=null;sendingSocket=null;clients.clear();if(!batch){busy.set(false);status.report(finalMessage,false);}}
+        return finalMessage;
     }
 }
