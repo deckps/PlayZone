@@ -852,11 +852,12 @@ public class MainActivity extends Activity {
                     else if("home".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("catalog".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=alternate,blurred,white_logo,material&types=static&nsfw=false&humor=false";
                     else if("detail".equals(kind))path="grids/game/"+id+"?dimensions=512x512,1024x1024&styles=no_logo&types=static&nsfw=false&humor=false";
-                    else if("background".equals(kind))path="heroes/game/"+id+"?dimensions=1600x650,1920x620,3840x1240&types=static&nsfw=false&humor=false";
+                    else if("background".equals(kind))path="heroes/game/"+id+"?types=static&nsfw=false&humor=false";
+                    else if("background_grid".equals(kind))path="grids/game/"+id+"?styles=no_logo&types=static&nsfw=false&humor=false";
                     else return "[]";
                     org.json.JSONArray rows=request(key,path),out=new org.json.JSONArray();
                     boolean alternative=false;
-                    for(int i=0;i<Math.min("background".equals(kind)?180:40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;int width=g.optInt("width"),height=g.optInt("height");if("background".equals(kind)&&!((width==1600&&height==650)||(width==1920&&height==620)||(width==3840&&height==1240)))continue;if("detail".equals(kind)&&!(width==height&&(width==512||width==1024)))continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
+                    for(int i=0;i<Math.min(kind.startsWith("background")?180:40,rows.length());i++){org.json.JSONObject g=rows.optJSONObject(i);if(g==null)continue;int width=g.optInt("width"),height=g.optInt("height");if(kind.startsWith("background")&&(width<512||height<320))continue;if("detail".equals(kind)&&!(width==height&&(width==512||width==1024)))continue;String u=g.optString("url"),thumb=g.optString("thumb");if(!u.startsWith("https://"))continue;out.put(new org.json.JSONObject().put("url",u).put("thumb",thumb.startsWith("https://")?thumb:u).put("width",g.optInt("width")).put("height",g.optInt("height")).put("alternative",alternative));}
                     return out.toString();
                 }catch(Exception e){return error(e);}
             }
@@ -870,7 +871,7 @@ public class MainActivity extends Activity {
                 backgroundPool.execute(()->sendBackground(ticket,"games",search(key,name)));
             }
             @JavascriptInterface public void backgroundArt(String key,String id,int ticket){
-                backgroundPool.execute(()->sendBackground(ticket,"art",art(key,id,"background")));
+                backgroundPool.execute(()->{try{org.json.JSONArray out=new org.json.JSONArray(art(key,id,"background"));try{org.json.JSONArray grids=new org.json.JSONArray(art(key,id,"background_grid"));for(int i=0;i<grids.length();i++)out.put(grids.get(i));}catch(Exception ignored){}sendBackground(ticket,"art",out.toString());}catch(Exception e){sendBackground(ticket,"art",art(key,id,"background_grid"));}});
             }
             private final java.util.concurrent.ExecutorService squarePool=java.util.concurrent.Executors.newSingleThreadExecutor();
             @JavascriptInterface public void squareBatchQuery(String key,String value,String phase,int ticket){

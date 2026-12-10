@@ -45,9 +45,9 @@ function dkHeroBackgrounds(data,safe){
  return data.filter(item=>{
   if(!item)return false;
   const url=safe(item.url),w=Number(item.width),h=Number(item.height);
-  if(!url||!["1600x650","1920x620","3840x1240"].includes(w+"x"+h)||seen.has(url))return false;
+  if(!url||!Number.isFinite(w)||!Number.isFinite(h)||w<512||h<320||seen.has(url))return false;
   seen.add(url);return true;
- }).sort((a,b)=>(Number(a.width)===1600?0:Number(a.width)===3840?1:2)-(Number(b.width)===1600?0:Number(b.width)===3840?1:2));
+ }).sort((a,b)=>(a.width===1600&&a.height===650?0:a.width>a.height?1:2)-(b.width===1600&&b.height===650?0:b.width>b.height?1:2)||b.width*b.height-a.width*a.height);
 }
 
 const dkLanguageNames=[["pt-br","Português brasileiro","Português (Brasil)","Português do Brasil","Brazilian Portuguese","Portuguese (Brazil)","Portuguese - Brazil","Portuguese Brazilian","Português BR"],["pt-pt","Português de Portugal","Português (Portugal)","Portuguese (Portugal)","European Portuguese","Português europeu"],["pt","Português (variante não informada)","Português","Portuguese"],["en","Inglês","English"],["en-us","Inglês americano","English (United States)","English (US)"],["en-gb","Inglês britânico","English (United Kingdom)","English (UK)"],["es","Espanhol","Spanish","Castelhano","Español"],["es-es","Espanhol da Espanha","Spanish (Spain)","Espanhol (Espanha)","Castilian Spanish"],["es-419","Espanhol latino-americano","Spanish (Latin America)","Latin American Spanish","Espanhol (América Latina)"],["es-mx","Espanhol mexicano","Spanish (Mexico)"],["fr","Francês","French","Français"],["fr-ca","Francês canadense","French (Canada)"],["de","Alemão","German","Deutsch"],["it","Italiano","Italian"],["ja","Japonês","Japanese"],["ko","Coreano","Korean"],["zh","Chinês","Chinese"],["zh-hans","Chinês simplificado","Simplified Chinese","Chinese (Simplified)"],["zh-hant","Chinês tradicional","Traditional Chinese","Chinese (Traditional)"],["ru","Russo","Russian"],["pl","Polonês","Polish"],["nl","Holandês","Dutch","Neerlandês"],["tr","Turco","Turkish"],["ar","Árabe","Arabic"],["cs","Tcheco","Czech","Checo"],["hu","Húngaro","Hungarian"],["sv","Sueco","Swedish"],["no","Norueguês","Norwegian"],["da","Dinamarquês","Danish"],["fi","Finlandês","Finnish"],["uk","Ucraniano","Ukrainian"],["el","Grego","Greek"],["th","Tailandês","Thai"],["id","Indonésio","Indonesian"],["vi","Vietnamita","Vietnamese"],["ro","Romeno","Romanian"],["he","Hebraico","Hebrew"],["hi","Hindi"],["bg","Búlgaro","Bulgarian"],["hr","Croata","Croatian"],["sk","Eslovaco","Slovak"],["sl","Esloveno","Slovenian"],["ms","Malaio","Malay"],["ca","Catalão","Catalan"]];
@@ -946,10 +946,11 @@ refresh();
  let serial=0,owner=null,queryKey='',selected=null,rows=[],visible=0,phase='';
  const say=t=>{message.textContent=t;status(t)};
  const search=btn('Buscar fundos no SteamGridDB',()=>run(),false);
+ const format=make('select','dkBgFormat');for(const [v,t] of [['all','Todos os formatos'],['wide','Horizontais'],['square','Quadrados'],['portrait','Verticais']]){const o=make('option','',t);o.value=v;format.append(o)}format.onchange=()=>render(true);
  const more=btn('Ver mais fundos',()=>render(false));more.id='dkBgMore';more.hidden=true;
  const key=()=>$('sgdkKey')?.value.trim()||'';
  const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}};
- panel.append(make('h3','','Fundo automático • SteamGridDB'),make('small','','Fundos panorâmicos (Heroes). Prioridade: 1600 × 650; alternativas: 3840 × 1240 e 1920 × 620. Confira se a arte está sem título. Use somente imagens autorizadas.'),make('label','','Nome do jogo'),query,search,btn('Configurar chave SteamGridDB',()=>showTab('settings')),message,gamesBox,results,more);
+ panel.append(make('h3','','Fundo automático • SteamGridDB'),make('small','','Todos os Heroes disponíveis e artes sem logo de outros formatos. Escolha o enquadramento antes de salvar. Use somente imagens autorizadas.'),make('label','','Nome do jogo'),query,search,btn('Configurar chave SteamGridDB',()=>showTab('settings')),message,gamesBox,format,results,more);
  const manualTitle=make('h3','dkBackgroundManualTitle','Fundo manual');
  preview.before(panel,manualTitle);
  const previewBox=make('div','dkBgPreviewBox'),original=make('div'),mobile=make('div'),phone=make('div','dkBgPhone'),cover=make('img','dkBgPhoneCover'),name=make('strong','dkBgPhoneTitle');
@@ -980,16 +981,16 @@ refresh();
  }
  function render(first){
   if(first){results.replaceChildren();visible=0}
-  const end=Math.min(visible+8,rows.length);
+  const shown=rows.filter(r=>format.value==="all"||(format.value==="wide"&&r.width>r.height)||(format.value==="square"&&r.width===r.height)||(format.value==="portrait"&&r.width<r.height));const end=Math.min(visible+8,shown.length);
   for(let i=visible;i<end;i++){
-   const item=rows[i],url=safe(item.url),thumb=safe(item.thumb)||url;if(!url)continue;
+   const item=shown[i],url=safe(item.url),thumb=safe(item.thumb)||url;if(!url)continue;
    const tile=make('div');tile.className='dk-bg-result';const img=make('img');img.alt='Arte de fundo';img.loading='lazy';
-   const label=make('small','',['Hero',item.width&&item.height?item.width+' × '+item.height:'',item.width===1600?'Recomendado':item.width>=3840?'Alta resolução':''].filter(Boolean).join(' · '));
+   const label=make('small','',[item.width>item.height?'Horizontal':item.width===item.height?'Quadrada':'Vertical',item.width&&item.height?item.width+' × '+item.height:'',item.width===1600&&item.height===650?'Recomendado':''].filter(Boolean).join(' · '));
    const pick=btn('Usar como fundo',()=>{if(current()?.id!==owner)return say('O jogo selecionado mudou. Faça outra busca.');input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));say('Fundo selecionado. Salve a personalização e publique.');previewBox.scrollIntoView({block:'center',behavior:'smooth'})},false);
    pick.disabled=true;img.onload=()=>{pick.disabled=false};img.onerror=()=>{pick.disabled=true;label.textContent='Imagem indisponível'};
    tile.append(img,label,pick);results.append(tile);img.src=thumb;
   }
-  visible=end;more.hidden=visible>=rows.length;
+  visible=end;more.hidden=visible>=shown.length;
  }
  window.dkBackgroundResults=function(ticket,kind,raw){
   if(ticket!==serial||current()?.id!==owner||kind!==phase)return;
@@ -1004,8 +1005,8 @@ refresh();
    else say('Escolha o jogo correto para ver os fundos.');
   }else{
    rows=dkHeroBackgrounds(data,safe);
-   if(!rows.length)return say('Nenhum fundo Hero nesses formatos. Use uma URL de arte panorâmica ou envie uma imagem do celular.');
-   render(true);say(rows.length+' fundos panorâmicos encontrados, com 1600 × 650 primeiro.');
+   if(!rows.length)return say('Nenhuma arte compatível encontrada. Use uma URL ou imagem do celular.');
+   render(true);say(rows.length+' fundos encontrados em diferentes formatos.');
   }
  };
  query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
@@ -2845,5 +2846,47 @@ const previousSave=meta.onclick;meta.onclick=function(){if(mode==='panel')return
 const previousLoad=loadMeta;loadMeta=function(){previousLoad.apply(this,arguments);if(mode==='panel'&&current()!==owner)refresh()};
 const previousShow=showTab;showTab=function(tab){previousShow.apply(this,arguments);if(tab==='games'){switchMode('info')}};
 switchMode('info');
+})();
+</script>
+
+<style id="dkBackgroundCropEditorStyle">
+#dkBgPreviewBox #themePreview{aspect-ratio:auto!important;max-height:250px;object-fit:contain!important}
+#dkBgCropSource{position:relative;touch-action:none;overflow:hidden;border-radius:8px;background:#100d17}
+#dkBgCropSource img{display:block;width:100%;height:auto;max-height:none!important}
+#dkBgCropRect{position:absolute;pointer-events:none;border:2px solid #e5d9ff;box-shadow:0 0 0 999px #0007;box-sizing:border-box}
+#dkBgCropControls{margin:8px 0 14px}
+#dkBgCropControls input{padding:0!important}
+#dkBgPhone{background-image:none!important}
+#dkBgPhone::before{z-index:0!important;pointer-events:none;background:linear-gradient(180deg,transparent 12%,var(--dk-bg-preview-color,#16101e) 62%)!important}
+#dkBgCropHero{position:absolute;inset:0 0 auto;height:55%;background-repeat:no-repeat;pointer-events:none;z-index:-1}
+#dkBgPhone>*:not(#dkBgCropHero){z-index:1}
+</style>
+<script id="dkBackgroundCropEditor">
+(function(){
+ const input=$('themeBackground'),phone=$('dkBgPhone'),preview=$('themePreview'),save=$('themeSave');if(!input||!phone||!preview||!save)return;
+ const mk=(tag,id,t)=>{const n=document.createElement(tag);if(id)n.id=id;if(t)n.textContent=t;return n};
+ const source=mk('div','dkBgCropSource'),image=mk('img'),rect=mk('div','dkBgCropRect'),hero=mk('div','dkBgCropHero'),controls=mk('div','dkBgCropControls');rect.hidden=true;source.append(image,rect);preview.before(source);preview.style.display='none';phone.prepend(hero);
+ const zoom=mk('input','dkBgCropZoom');zoom.type='range';zoom.min='100';zoom.max='220';zoom.step='1';const label=mk('label','','Zoom do fundo');const val=mk('span');label.append(val);const reset=mk('button','','Centralizar / restaurar');reset.type='button';reset.className='secondary';controls.append(mk('small','','Arraste o retângulo sobre a imagem original para escolher a parte visível. Ajuste o zoom se necessário.'),label,zoom,reset);$('dkBgPreviewBox').after(controls);
+ let owner=null,sourceUrl='',x=50,y=42,z=100,drag=false;
+ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+ function paint(){
+  val.textContent=' · '+z+'%';zoom.value=z;
+  const w=image.naturalWidth,h=image.naturalHeight,pw=hero.clientWidth,ph=hero.clientHeight;
+  if(!w||!h||!pw||!ph){rect.hidden=true;return}
+  const scale=Math.max(pw/w,ph/h)*z/100,rw=pw/scale/w,rh=ph/scale/h;
+  const left=(1-rw)*x/100,top=(1-rh)*y/100;
+  Object.assign(rect.style,{left:left*100+'%',top:top*100+'%',width:rw*100+'%',height:rh*100+'%'});rect.hidden=false;
+  hero.style.backgroundSize=(w*scale)+'px '+(h*scale)+'px';hero.style.backgroundPosition=x+'% '+y+'%';
+ }
+ function sync(){
+  const g=current(),u=input.value.trim();if(g!==owner||u!==sourceUrl){owner=g;sourceUrl=u;const stored=u===(g?.theme?.background||g?.background||'')?g?.theme?.backgroundCrop:null;x=clamp(Number(stored?.x??50),0,100);y=clamp(Number(stored?.y??42),0,100);z=clamp(Number(stored?.zoom??100),100,220);rect.hidden=true;if(/^https:\/\//i.test(u)){image.src=u;hero.style.backgroundImage='url('+JSON.stringify(u)+')'}else{image.removeAttribute('src');hero.style.backgroundImage='none'}}
+  controls.hidden=!/^https:\/\//i.test(u);paint();
+ }
+ image.onload=paint;image.onerror=()=>{rect.hidden=true};zoom.oninput=()=>{z=+zoom.value;paint()};reset.onclick=()=>{x=50;y=42;z=100;paint()};
+ function move(e){const r=image.getBoundingClientRect();if(!r.width||!r.height||rect.hidden)return;const rw=parseFloat(rect.style.width)/100,rh=parseFloat(rect.style.height)/100;if(rw<.999)x=clamp(((e.clientX-r.left)/r.width-rw/2)/(1-rw)*100,0,100);if(rh<.999)y=clamp(((e.clientY-r.top)/r.height-rh/2)/(1-rh)*100,0,100);paint()}
+ source.onpointerdown=e=>{if(rect.hidden)return;drag=true;source.setPointerCapture(e.pointerId);move(e)};source.onpointermove=e=>{if(drag)move(e)};source.onpointerup=source.onpointercancel=()=>{drag=false};
+ input.addEventListener('input',sync);new MutationObserver(sync).observe(preview,{attributes:true,attributeFilter:['src','hidden']});if(window.ResizeObserver)new ResizeObserver(paint).observe(hero);
+ const load=loadMeta;loadMeta=function(){load.apply(this,arguments);sync()};const show=showTab;showTab=function(tab){show.apply(this,arguments);if(tab==='visual'){sync();requestAnimationFrame(paint)}};
+ const prior=save.onclick;save.onclick=function(){const g=current(),u=input.value.trim(),c=$('themeAccent').value.trim();if(!g||busy||(u&&!/^https:\/\//i.test(u))||(c&&!/^#[0-9a-f]{6}$/i.test(c)))return prior.apply(this,arguments);sync();prior.apply(this,arguments);g.theme={...(g.theme||{}),backgroundCrop:{x:Math.round(x),y:Math.round(y),zoom:z}};if(!dkSaveCatalogDraft())status('Falha ao salvar o rascunho. Publique antes de fechar.')};sync();
 })();
 </script>
