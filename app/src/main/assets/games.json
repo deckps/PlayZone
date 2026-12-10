@@ -8084,7 +8084,8 @@
       "logoShadow": 5
     },
     "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/2a82a949-9694-4562-b9bf-345b0c2d03d7.jpg",
-    "musicUrl": ""
+    "musicUrl": "",
+    "featured": true
   },
   {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265305",
