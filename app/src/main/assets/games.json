@@ -6761,7 +6761,7 @@
     },
     "theme": {
       "background": "https://cdn2.steamgriddb.com/grid/75a74d2ababfaaf57097845bea76b5a2.png",
-      "accent": "",
+      "accent": "#2b2c3d",
       "panelOpacity": 75
     },
     "background": "https://cdn2.steamgriddb.com/grid/75a74d2ababfaaf57097845bea76b5a2.png"
@@ -9011,7 +9011,13 @@
       "zoom": 160,
       "x": 5,
       "y": 29
-    }
+    },
+    "theme": {
+      "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/078aa849-7c77-4a62-b891-854c8a325565.jpg",
+      "accent": "",
+      "panelOpacity": 75
+    },
+    "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/078aa849-7c77-4a62-b891-854c8a325565.jpg"
   },
   {
     "id": "f0f8a987-bdc6-4d3b-9302-abbebde497ae",
