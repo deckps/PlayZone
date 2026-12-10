@@ -402,24 +402,19 @@ public class MainActivity extends Activity {
         openHostingBrowser(uri, false);
     }
 
-    // Only normal, user-entered HTTPS pages on the explicitly supported services.
+    // Browser navigation accepts ordinary public HTTPS addresses in any path/query format.
+    // Opening a page does not grant permission to send a download to the console.
     private android.net.Uri hostingTestPage(String raw) {
         try {
-            java.net.URI page = new java.net.URI(raw == null ? "" : raw.trim());
+            String input = raw == null ? "" : raw.trim();
+            if (input.isEmpty()) return null;
+            if (!input.matches("(?i)^[a-z][a-z0-9+.-]*:.*")) input = "https://" + input;
+            java.net.URI page = new java.net.URI(input.replace(" ", "%20"));
             String host = page.getHost();
             if (!"https".equalsIgnoreCase(page.getScheme()) || host == null
-                    || page.getUserInfo() != null || page.getPort() != -1) return null;
-            host = host.toLowerCase(java.util.Locale.ROOT);
-            String path = page.getPath();
-            boolean mocha = ("mocha.my".equals(host)) && path != null && path.matches("/share/[A-Za-z0-9_-]+/?");
-            boolean akira = ("akirabox.to".equals(host) || "www.akirabox.to".equals(host))
-                    && path != null && path.length() > 1 && !path.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
-            boolean origin = "superpsx.com".equals(host) || "www.superpsx.com".equals(host);
-            // Page anchors are ordinary browser navigation, not authorization headers.
-            if (page.getRawFragment() != null && !origin) return null;
-            boolean fichier = ("1fichier.com".equals(host) || "www.1fichier.com".equals(host))
-                && "/".equals(path) && page.getRawQuery()!=null && page.getRawQuery().matches("[A-Za-z0-9]+");
-            return mocha || akira || fichier || origin ? android.net.Uri.parse(page.toASCIIString()) : null;
+                    || page.getUserInfo() != null || (page.getPort() != -1 && page.getPort() != 443)
+                    || !isExternalDeliveryName(host) || isAdvertisingHost(page.toASCIIString())) return null;
+            return android.net.Uri.parse(page.toASCIIString());
         } catch (Exception e) { return null; }
     }
 
@@ -598,7 +593,7 @@ public class MainActivity extends Activity {
                         && ("1fichier.com".equalsIgnoreCase(sharePage.getHost()) || "www.1fichier.com".equalsIgnoreCase(sharePage.getHost()))
                         && sharePage.getUserInfo()==null && sharePage.getPort()==-1
                         && "/".equals(sharePage.getPath()) && sharePage.getEncodedQuery()!=null
-                        && sharePage.getEncodedQuery().matches("[A-Za-z0-9]+");
+                        && sharePage.getEncodedQuery().matches("[A-Za-z0-9_-]+(?:&[^#]*)?");
                     boolean fichierDelivery = fichierShare && server != null
                         && ("1fichier.com".equalsIgnoreCase(server) || server.toLowerCase(java.util.Locale.ROOT).endsWith(".1fichier.com"));
                     // No automatic trust, persistent approval, referrer spoofing, or bypass of site checks.
@@ -1223,7 +1218,7 @@ public class MainActivity extends Activity {
                 if (page == null) {
                     new android.app.AlertDialog.Builder(MainActivity.this)
                         .setTitle("Endereço não aceito")
-                        .setMessage("Cole uma página HTTPS de compartilhamento da Mocha, do AkiraBox, do 1fichier ou uma página de origem suportada. Não cole o endereço de um PKG.")
+                        .setMessage("Digite ou cole um endereço público HTTPS válido. Caminhos, nomes de arquivos, parâmetros e âncoras são aceitos. O envio ao PS4 continua sujeito à confirmação e às verificações de segurança.")
                         .setPositiveButton("OK",null).show();
                     return;
                 }
