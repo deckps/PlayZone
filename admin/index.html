@@ -2805,3 +2805,44 @@ save.onclick=()=>{if(running||busy||!sha||!rights.checked)return;const edits=[];
 panel.addEventListener('toggle',()=>{if(panel.open&&!running&&!rows.length)say(pool().length+' jogos com capas faltando neste filtro.');});
 })();
 </script>
+
+<style id="dkIndependentDetailPanelStyle">
+#dkCatalogPanelTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#dkCatalogPanelTabs button{margin:0!important;padding:10px 3px!important;font-size:12px}
+#dkDetailPanelEditor[hidden]{display:none!important}
+section[data-page="games"].dk-panel-editing>:not(h2):not(#dkCatalogPanelTabs):not(#dkDetailPanelEditor):not(.dk-simple-tools){display:none!important}
+#dkDetailPanelEditor .dk-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dkDetailPanelEditor .dk-panel-grid>div{min-width:0}
+#dkDetailPanelEditor .dk-panel-grid label{margin:4px 0 5px}
+#dkDetailPanelEditor .dk-panel-grid input,#dkDetailPanelEditor .dk-panel-grid select{margin:0}
+#dkDetailPanelEditor input[type="checkbox"]{width:auto!important}
+#dkDetailPanelEditor .dk-panel-wide{grid-column:1/-1}
+</style>
+<script id="dkIndependentDetailPanelEditor">
+(function(){
+const page=document.querySelector('section[data-page="games"]'),meta=$('saveMeta');if(!page||!meta)return;
+const mk=(tag,txt)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;return n};
+const btn=(text,fn)=>{const b=mk('button',text);b.type='button';b.className='secondary';b.onclick=fn;return b};
+const tabs=mk('div');tabs.id='dkCatalogPanelTabs';
+const editor=mk('div');editor.id='dkDetailPanelEditor';editor.hidden=true;
+const grid=mk('div');grid.className='dk-panel-grid';
+const fields={},spec=[['category','Categoria'],['region','Região'],['dub','Dublagem PT-BR'],['sub','Legendas PT-BR'],['size','Tamanho'],['firmware','Firmware'],['server','Servidor']];
+for(const [key,label] of spec){const wrap=mk('div'),l=mk('label',label),n=mk(['dub','sub'].includes(key)?'select':'input');n.id='dkPanelField_'+key;l.htmlFor=n.id;
+if(n.tagName==='SELECT'){for(const [v,txt] of [['auto','Automático'],['yes','Sim'],['no','Não'],['unknown','Não informado']]){const o=mk('option',txt);o.value=v;n.append(o)}}else{n.maxLength=120;n.placeholder='Automático'}
+wrap.append(l,n);if(key==='category')wrap.className='dk-panel-wide';grid.append(wrap);fields[key]=n}
+const hide=mk('input');hide.type='checkbox';hide.id='dkPanelHideUnknown';const label=mk('label');label.append(hide,document.createTextNode(' Ocultar informações não preenchidas'));
+const note=mk('small','Os valores deste painel são apenas para exibição e valem para o jogo inteiro. Campos em branco ou Automático usam os dados existentes de cada CUSA. Nenhum arquivo, link ou CUSA é alterado.');
+const save=btn('Salvar painel',savePanel),reset=btn('Restaurar dados automáticos',()=>{if(!current()||!confirm('Remover as personalizações deste painel? Salve para confirmar.'))return;for(const [k,n] of Object.entries(fields))n.value=['dub','sub'].includes(k)?'auto':'';hide.checked=true;});
+save.id='dkSaveDetailPanel';editor.append(mk('h3','Painel de informações'),note,grid,label,save,reset);
+let mode='info',owner=null;
+const info=btn('Informações',()=>switchMode('info')),panel=btn('Painel',()=>switchMode('panel')),shots=btn('Capturas',()=>{switchMode('info');showTab('captures')});tabs.append(info,panel,shots);
+const tools=page.querySelector('.dk-simple-tools'),heading=page.querySelector('h2');(tools||heading).after(tabs,editor);
+function refresh(){const g=current();owner=g;const p=g?.detailPanel||{};const e=dkEditionRecords(g).find(x=>x.cusa===dkFileCusa(g?.cusa))||g||{};const base=Array.isArray(g?.base)?g.base:[];const derived={category:g?.category,region:e.region,size:e.size||g?.size,firmware:e.firmware||g?.firmware,server:[...new Set(base.map(x=>x.server).filter(Boolean))].join(' / ')};for(const [k,n] of Object.entries(fields)){if(['dub','sub'].includes(k)){n.value=['yes','no','unknown'].includes(p[k])?p[k]:'auto'}else{n.value=typeof p[k]==='string'?p[k]:'';n.placeholder=derived[k]?'Automático: '+derived[k]:'Automático'}}hide.checked=p.hideUnknown!==false;save.disabled=!g||!dkPs4Game(g);}
+function switchMode(next){mode=next;editor.hidden=mode!=='panel';page.classList.toggle('dk-panel-editing',mode==='panel');info.classList.toggle('active',mode==='info');panel.classList.toggle('active',mode==='panel');if(mode==='panel')refresh();}
+function savePanel(){const g=current();if(!sha||busy||!g||!dkPs4Game(g)||g!==owner)return status('Selecione um jogo PS4 ou PS2.');const p={hideUnknown:hide.checked};for(const [k,n] of Object.entries(fields)){const v=n.value.trim();if(v&&v!=='auto')p[k]=v.slice(0,120)}const had=Object.prototype.hasOwnProperty.call(g,'detailPanel'),prior=g.detailPanel;g.detailPanel=p;if(!dkSaveCatalogDraft()){if(had)g.detailPanel=prior;else delete g.detailPanel;return status('Não foi possível salvar o painel.')}status('Painel salvo localmente. Publique para atualizar o Decks.');}
+const previousSave=meta.onclick;meta.onclick=function(){if(mode==='panel')return savePanel();return previousSave?.apply(this,arguments)};
+const previousLoad=loadMeta;loadMeta=function(){previousLoad.apply(this,arguments);if(mode==='panel'&&current()!==owner)refresh()};
+const previousShow=showTab;showTab=function(tab){previousShow.apply(this,arguments);if(tab==='games'){switchMode('info')}};
+switchMode('info');
+})();
+</script>
