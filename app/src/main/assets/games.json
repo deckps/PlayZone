@@ -9108,7 +9108,22 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/e9247be73ce24437d55f5df6b945ba46.png",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/02d49e5616200f4400e391d490cba224.png",
+    "logoTransform": {
+      "zoom": 160,
+      "x": 0,
+      "y": 15
+    },
+    "theme": {
+      "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/ac1b2a5f-63c2-434b-9c0f-0e9aaf7d9ef6.jpg",
+      "accent": "#bd7031",
+      "panelOpacity": 75
+    },
+    "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/ac1b2a5f-63c2-434b-9c0f-0e9aaf7d9ef6.jpg"
   },
   {
     "id": "9ae91ee8-a845-4c35-b6da-6720a397cc4a",
@@ -9503,7 +9518,16 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/d5fc93640233c90c41c729d8b185bd56.png",
+    "logoTransform": {
+      "zoom": 160,
+      "x": -8,
+      "y": -10
+    }
   },
   {
     "id": "c1573a03-0877-4855-98ea-474d628e6bf5",
@@ -9522,7 +9546,22 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/c6a918f9e0b52321db193452db1a1934.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/e35fc9a54bb0f20233c11089040ba40f.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/d6851462811d1e6515486180905b14f6.png",
+    "logoTransform": {
+      "zoom": 144,
+      "x": 6,
+      "y": 1
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/6ffd717dc675c1ddf7fd9f7889aefd97.jpg",
+      "accent": "",
+      "panelOpacity": 75
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/6ffd717dc675c1ddf7fd9f7889aefd97.jpg"
   },
   {
     "id": "6f892aab-9319-41b7-a94c-8a877e240b37",
