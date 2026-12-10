@@ -905,8 +905,8 @@ const original=renderGames;renderGames=function(){original.apply(this,arguments)
 <script>
 (function(){
 const bg=document.createElement('div');bg.id='dkShellTheme';bg.setAttribute('aria-hidden','true');
-bg.innerHTML='<canvas id="dkPS2LegacyCanvas" aria-hidden="true"></canvas><div class="dk-legacy-shade"></div>';
-if(localStorage.getItem('dkMotion')===null)localStorage.setItem('dkMotion','on');
+bg.innerHTML='<div class="dk-legacy-shade"></div>';
+localStorage.setItem('dkMotion','off');
 const pauseFog=()=>bg.classList.toggle('dk-fog-paused',document.hidden||document.getElementById('gameDetails').classList.contains('visible'));
 document.addEventListener('visibilitychange',pauseFog);
 new MutationObserver(pauseFog).observe(document.getElementById('gameDetails'),{attributes:true,attributeFilter:['class']});pauseFog();
@@ -915,7 +915,7 @@ const toggle=document.createElement('button');toggle.id='dkShellAudio';toggle.ty
 function label(){const enabled=localStorage.getItem('dkAmbientAudio')!=='off';toggle.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/>'+(enabled?'<path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';toggle.setAttribute('aria-label',enabled?'Silenciar música ambiente':'Ativar música ambiente');toggle.setAttribute('aria-pressed',String(enabled))}
 label();toggle.onclick=()=>{localStorage.setItem('dkAmbientAudio',localStorage.getItem('dkAmbientAudio')==='off'?'on':'off');window.dispatchEvent(new Event('dkAudioSettings'))};
 const panel=document.getElementById('settings');
-const items=[['dkAmbientAudio','Música ambiente','Início, catálogo e conexão'],['dkUiSound','Efeitos sonoros','Botões do início, catálogo e conexão'],['dkThemeAudio','Áudio dos jogos','Temas personalizados'],['dkMotion','Temas dinâmicos','Desative para usar fundos estáticos']];
+const items=[['dkAmbientAudio','Música ambiente','Início, catálogo e conexão'],['dkUiSound','Efeitos sonoros','Botões do início, catálogo e conexão'],['dkThemeAudio','Áudio dos jogos','Temas personalizados']];
 items.forEach(([key,name,desc])=>{const row=document.createElement('label');const copy=document.createElement('span');copy.textContent=name;const sub=document.createElement('small');sub.textContent=desc;copy.append(sub);const input=document.createElement('input');input.type='checkbox';input.checked=localStorage.getItem(key)!=='off';input.onchange=()=>{localStorage.setItem(key,input.checked?'on':'off');window.dispatchEvent(new Event('dkAudioSettings'))};row.append(copy,input);panel.querySelector('#dkSettingsRows').append(row)});
 window.addEventListener('dkAudioSettings',()=>{label();panel.querySelectorAll('input').forEach((input,i)=>input.checked=localStorage.getItem(items[i][0])!=='off')});
 const sounds={};['navigation','select','back','error','success'].forEach(k=>{const a=new Audio('dk_'+k+'.wav');a.preload='auto';a.volume=.65;sounds[k]=a});
@@ -2279,4 +2279,11 @@ body:not(.dk-remote-home) #home .dk-catalog-head button.dk-menu-toggle,body.dk-r
 body #home .dk-catalog-head button.dk-menu-toggle:before,body #home .dk-catalog-head button.dk-menu-toggle:after{content:none!important;display:none!important}
 body #home .dk-catalog-head button.dk-menu-toggle svg{background:none!important;border:0!important;box-shadow:none!important;filter:none!important;color:#f3f7ff!important}
 body #home .dk-catalog-head button.dk-menu-toggle:focus-visible{outline:2px solid #61c7ff!important;outline-offset:2px}
+</style>
+
+<style id="dkStaticShellCatalogPerformance">
+/* Keep the approved blue background and all catalog dimensions. */
+#dkPS2LegacyCanvas,#dkThemeVideo,#dkRemoteLayer video{display:none!important}
+body #catalog #gameGrid .game-card{contain:layout paint}
+body #catalog #gameGrid .cover-box img{animation:none!important;transition:none!important}
 </style>
