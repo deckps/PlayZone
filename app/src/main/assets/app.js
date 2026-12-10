@@ -320,7 +320,18 @@ function dkFichierLink(raw){try{const u=new URL(String(raw||"").trim());if(u.pro
 function dkRemoteServer(raw){return dkFichierLink(raw)?"1Fichier":dkMediaFireLink(raw)?"MediaFire":/^https:\/\/(?:www\.)?mocha\.my\/share\//i.test(String(raw||""))?"Mocha":""}
 function dkCopyRemote(raw){const link=dkFichierLink(raw)||dkMediaFireLink(raw)||String(raw||"");if(!dkRemoteServer(link))return;try{PlayZone.copyRemoteLink(link)}catch(e){if(navigator.clipboard)navigator.clipboard.writeText(link).catch(()=>alert("Não foi possível copiar."));else alert("Atualize o Decks.")}}
 function dkMediaFireLink(raw){try{const u=new URL(String(raw||"").trim());if(u.protocol!=="https:"||!["mediafire.com","www.mediafire.com"].includes(u.hostname)||u.username||u.password||u.port||!/^\/file\/[A-Za-z0-9_-]+\/[^/]+\.(?:pkg|rar)(?:\/file)?\/?$/i.test(u.pathname))return "";return "https://www.mediafire.com"+u.pathname.replace(/\/+$/,"").replace(/\/file$/,"")+"/file"}catch(e){return ""}}
+function dkInstallThemeArchive(game,item){
+    if(!game?.themeArchiveAuthorized){alert("Tema aguardando confirmação de autorização no AdminDK.");return;}
+    const url=dkMediaFireLink(item?.directUrl);
+    if(!url||!/\.rar\/file$/i.test(url)){alert("RAR do tema ainda não cadastrado.");return;}
+    const ip=String(el("ip")?.value||"").trim();
+    if(!ip){alert("Informe o IP do PS4 na aba Conexão.");showPage("console");return;}
+    if(typeof PlayZone.installThemeArchive!=="function"){alert("Atualize o Decks.");return;}
+    if(PlayZone.directPkgBusy?.()){alert("Já existe um envio ativo.");return;}
+    PlayZone.installThemeArchive(ip,url,true);
+}
 function startRemoteDownload(game, item) {
+    if(platformCategory(game)==="Temas"&&(/\.rar(?:\/file)?\/?$/i.test(String(item?.directUrl||""))||item?.archiveFormat==="rar")){dkInstallThemeArchive(game,item);return;}
     if (!connected) { alert("Conecte seu PS4 primeiro."); showPage("console"); return; }
     var url = String(item.directUrl || "").trim();
     const fichier=dkFichierLink(url);if(fichier){const archive=String(item.archiveFormat||"").toLowerCase()==="rar";if(!confirm(archive?"Baixar RAR no PS4? Extração e instalação manuais.":"Enviar PKG do 1Fichier ao PS4? Servidor experimental."))return;try{PlayZone.sendFichier(fichier,archive)}catch(e){alert("Atualize o Decks para usar o 1Fichier.")}return;}
