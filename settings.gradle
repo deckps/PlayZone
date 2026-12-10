@@ -10,6 +10,15 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        // Stable Maven Central mirror for application dependencies.
+        maven {
+            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+            content {
+                includeGroup("com.github.junrar")
+                includeGroup("org.jsoup")
+                includeGroup("org.slf4j")
+            }
+        }
         mavenCentral()
     }
 }
