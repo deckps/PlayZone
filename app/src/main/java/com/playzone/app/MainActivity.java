@@ -247,6 +247,14 @@ public class MainActivity extends Activity {
                 android.widget.Button close = new android.widget.Button(this);
                 styleBrowserButton(close,"×  Fechar",true);
                 close.setOnClickListener(v -> { browser.stopLoading(); dialog.dismiss(); });
+                if (navigationOnly) {
+                    android.widget.Button origin = new android.widget.Button(this);
+                    styleBrowserButton(origin,"Origem",false);
+                    origin.setOnClickListener(v -> { browser.stopLoading(); browser.loadUrl(uri.toString()); });
+                    android.widget.LinearLayout.LayoutParams originParams = new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1);
+                    originParams.setMargins(0,0,browserDp(8),0);
+                    toolbar.addView(origin,originParams);
+                }
                 toolbar.addView(close,new android.widget.LinearLayout.LayoutParams(0,browserDp(44),1));
                 android.widget.LinearLayout.LayoutParams toolbarParams = new android.widget.LinearLayout.LayoutParams(-1,-2);
                 toolbarParams.bottomMargin=browserDp(10); layout.addView(toolbar,toolbarParams);
@@ -267,9 +275,11 @@ public class MainActivity extends Activity {
                     boolean approvedShare = "https".equalsIgnoreCase(sharePage.getScheme()) && "mocha.my".equalsIgnoreCase(sharePage.getHost()) && sharePage.getUserInfo()==null && sharePage.getPort()==-1 && sharePage.getPath()!=null && sharePage.getPath().matches("/share/[A-Za-z0-9_-]+/?");
                     String fileName = android.webkit.URLUtil.guessFileName(url, disposition, mime);
                     String diagnostics = "\n\nDiagnóstico:\nDomínio do compartilhamento: " + String.valueOf(sharePage.getHost()) + "\nDomínio do download: " + String.valueOf(server) + "\nProtocolo: " + String.valueOf(download.getScheme()) + "\nArquivo: " + fileName + "\nTamanho (bytes): " + length;
-                    boolean ownTestShare = "https".equalsIgnoreCase(uri.getScheme())
-                        && ("vikingfile.com".equalsIgnoreCase(uri.getHost()) || "vik1ngf1le.online".equalsIgnoreCase(uri.getHost()))
-                        && "/f/fUtG2I3SKg".equals(uri.getPath())
+                    boolean ownTestShare = "https".equalsIgnoreCase(sharePage.getScheme())
+                        && sharePage.getUserInfo()==null && sharePage.getPort()==-1
+                        && ("vikingfile.com".equalsIgnoreCase(sharePage.getHost()) || "vik1ngf1le.online".equalsIgnoreCase(sharePage.getHost()))
+                        && "/f/fUtG2I3SKg".equals(sharePage.getPath())
+                        && download.getUserInfo()==null && download.getPort()==-1
                         && "https".equalsIgnoreCase(download.getScheme())
                         && "charming-glaser.s3.bhs.io.cloud.ovh.net".equalsIgnoreCase(server)
                         && "UP9000-ORBT00003_00-PKGINSTALLER0001.pkg".equalsIgnoreCase(fileName)
@@ -282,13 +292,24 @@ public class MainActivity extends Activity {
                         && "stor3.zeppla.online".equalsIgnoreCase(server)
                         && download.getUserInfo()==null && download.getPort()==-1
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
-                    if (!approvedMocha && !ownTestShare && !experimentalDelivery) {
+                    // FileKeeper: reuse the existing scoped 2048 homebrew fixture after normal page navigation.
+                    boolean filekeeperTest = "https".equalsIgnoreCase(sharePage.getScheme())
+                        && "filekeeper.net".equalsIgnoreCase(sharePage.getHost())
+                        && sharePage.getUserInfo()==null && sharePage.getPort()==-1
+                        && sharePage.getPath()!=null
+                        && sharePage.getPath().endsWith("/IV0000-SKID02048_00-GAME204800000000.pkg")
+                        && "https".equalsIgnoreCase(download.getScheme())
+                        && "fs2.filekeeper.net".equalsIgnoreCase(server)
+                        && download.getUserInfo()==null && download.getPort()==-1
+                        && "IV0000-SKID02048_00-GAME204800000000.pkg".equalsIgnoreCase(fileName)
+                        && length == 35454976L;
+                    if (!approvedMocha && !ownTestShare && !experimentalDelivery && !filekeeperTest) {
                         new android.app.AlertDialog.Builder(this).setTitle("Download identificado")
                             .setMessage("Origem não aprovada para envio." + diagnostics)
                             .setPositiveButton("OK",null).show();
                         return;
                     }
-                    if (navigationOnly && (!fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg") || download.getUserInfo()!=null || download.getPort()!=-1 || !validIp(consoleIp) || connectedPort==0)) {
+                    if ((navigationOnly || ownTestShare || filekeeperTest) && (!fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg") || download.getUserInfo()!=null || download.getPort()!=-1 || !validIp(consoleIp) || connectedPort==0)) {
                         new android.app.AlertDialog.Builder(this).setTitle("Envio experimental")
                             .setMessage("Conecte o PS4 e selecione um PKG autorizado com endereço HTTPS válido.")
                             .setPositiveButton("OK",null).show();
