@@ -9846,7 +9846,16 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/7eae0fc7d741eded3201122795a3f2a1.png",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/9cbd94a184fb01fbd8f66f3c76c6a647.png",
+    "logoTransform": {
+      "zoom": 129,
+      "x": -5,
+      "y": 4
+    }
   },
   {
     "id": "8f7de4b2-5f25-46f3-afb3-e6ea5e3082b2",
@@ -9865,7 +9874,17 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/127b5b50a1ab5b01b0c26f4ff1d7a2db.jpg",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/796a20e8898986ded9c3c41229edf156.png",
+    "logoTransform": {
+      "zoom": 160,
+      "x": -2,
+      "y": 11
+    },
+    "downloadMode": "origin"
   },
   {
     "id": "7f77044a-da09-4295-ad0c-8496eeee1cf5",
@@ -10310,7 +10329,22 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/a1270f2eae21fba6d3024712f6640011.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/1e8b1f062511979af6a25d80ef733c11.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/a30499ad9ae847c32510caccd5d2af71.png",
+    "logoTransform": {
+      "zoom": 160,
+      "x": -1,
+      "y": -1
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/1e8b1f062511979af6a25d80ef733c11.png",
+      "accent": "",
+      "panelOpacity": 75
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/1e8b1f062511979af6a25d80ef733c11.png"
   },
   {
     "id": "fc5609d2-a21c-49be-9d2b-6acc96edacee",
@@ -10329,7 +10363,16 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "https://cdn2.steamgriddb.com/grid/b13bc417cdb59fe12dce464049aa0f39.jpg",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/b13bc417cdb59fe12dce464049aa0f39.jpg",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/945933dde4c701ac41e04c9df25c07d9.png",
+    "logoTransform": {
+      "zoom": 100,
+      "x": 0,
+      "y": 0
+    }
   },
   {
     "id": "0c5f9a2f-e20e-405a-9df0-5d616cd915f4",
@@ -10367,7 +10410,22 @@
     "editions": [],
     "base": [],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/b15c85dc15a80894d856c9779a3311c8.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/d6c44685928d82a55194b5350b95a02c.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/be26eb6d752fa4f0289a5761ca9342b4.png",
+    "logoTransform": {
+      "zoom": 150,
+      "x": 0,
+      "y": 0
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/grid/51ebd392bec76a5cc45dc77687149fd5.png",
+      "accent": "#d96c00",
+      "panelOpacity": 75
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/51ebd392bec76a5cc45dc77687149fd5.png"
   },
   {
     "id": "7b24ed27-0116-4657-9f8f-7d0fcf1a1a65",
