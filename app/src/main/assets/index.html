@@ -1084,16 +1084,20 @@ showPage('themeDetail');themeDetail.replaceChildren();const mk=(tag,cls,txt)=>{c
 const back=mk('button','dk-theme-back','‹ Voltar');back.type='button';back.onclick=()=>window.dkHandleAndroidBack?window.dkHandleAndroidBack():showPage('catalog');section.append(back);
 const type=dkThemeKind(g),label=type==='dynamic'?'Dinâmico':type==='static'?'Estático':'Tipo não informado';
 const safe=u=>{try{const p=new URL(u);return p.protocol==='https:'&&!p.username&&!p.password?p.href:''}catch(e){return ''}};
+const separate=Array.isArray(g.themeImages)?g.themeImages.map(safe).filter(Boolean):[g.themeHomePreview,g.themeSettingsPreview].map(safe).filter(Boolean);
 const pics=[...new Set([...(Array.isArray(g.screenshots)?g.screenshots:[]),g.cover].map(safe).filter(Boolean))],video=safe(g.themePreviewVideo);
+const source=pics[0]||safe(g.cover),paired=!separate.length&&source&&dkThemeComposite(g,source);
+const views=separate.length?separate.map(url=>({url,part:''})):paired?[{url:source,part:'home'},{url:source,part:'settings'}]:pics.map(url=>({url,part:''}));
 const colorId=++window.dkThemeColorSequence,manual=String(g.accentColor||'');themeDetail.dataset.colorRequest=String(colorId);themeDetail.style.setProperty('--theme-rgb',/^#[0-9a-f]{6}$/i.test(manual)?[1,3,5].map(i=>parseInt(manual.slice(i,i+2),16)).join(','):'100,100,100');
+dkThemeApplyPalette(themeDetail,g,views,colorId);
 if(!/^#[0-9a-f]{6}$/i.test(manual)&&safe(g.cover||pics[0]))try{PlayZone.resolveToolAccent(safe(g.cover||pics[0]),colorId)}catch(e){}
 if(video&&type==='dynamic'){const stage=mk('div','dk-theme-stage dk-theme-video'),v=mk('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.muted=true;v.loop=true;if(pics[0])v.poster=pics[0];v.onerror=()=>{stage.hidden=true};stage.append(v);section.append(stage);v.src=video;}
-if(pics.length){const stage=mk('div','dk-theme-stage dk-theme-picture'),im=mk('img');im.alt='Prévia do tema';let i=0;im.onerror=()=>{i++;if(i<pics.length)im.src=pics[i];else stage.hidden=true};im.src=pics[0];stage.append(im);section.append(stage);const full=mk('button','dk-theme-full','⛶');full.type='button';full.setAttribute('aria-label','Ampliar imagem');full.onclick=()=>{if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{})};stage.append(full);}
+if(views.length)dkThemeCoverFlow(section,views,themeDetail);
 section.append(mk('h2','dk-theme-name',g.name||g.title||'Tema'));
-const meta=mk('div','dk-theme-meta');meta.append(mk('span','',label));section.append(meta);
+const meta=mk('div','dk-theme-meta');meta.append(mk('span','',label+' • PS4'));section.append(meta);
 const panel=mk('div','dk-theme-download');section.append(panel);const p=g.homebrewPkg,valid=p&&typeof p.url==='string'&&/^https:\/\/github\.com\/deckps\/PlayZone\/releases\/download\/homebrew-[0-9a-f-]+\/homebrew(?:\.part01)?\.pkg(?:#dkparts=[2-5]&size=[0-9]+)?$/i.test(p.url);
 if(valid){const info=mk('p','dk-theme-file-info',[p.sizeBytes?(p.sizeBytes/1048576).toFixed(1)+' MB':'','GitHub'].filter(Boolean).join(' · '));panel.append(info);const b=mk('button','full','Instalar no PS4'),cancel=mk('button','full','Cancelar envio'),st=mk('p','dk-theme-status','Instalação direta experimental para temas. Mantenha o Decks aberto e o Payload Server ativo.');cancel.hidden=true;panel.append(b,cancel,st);b.onclick=()=>{const ip=String(el('ip')?.value||'').trim();if(!ip){showPage('console');return}if(typeof PlayZone.installHomebrewGoldHen!=='function'){st.textContent='Atualize o Decks.';return}if(PlayZone.directPkgBusy?.()){st.textContent='Já existe um envio ativo.';return}if(!confirm('Instalar este tema no PS4?'))return;b.disabled=true;cancel.hidden=false;st.textContent='Preparando PKG…';const req=++themeRequest;window.dkThemeInstallStatus=(id,message,busy)=>{if(id!==req)return;st.textContent=message;b.disabled=!!busy;cancel.hidden=!busy};try{PlayZone.installHomebrewGoldHen(ip,p.url,String(g.name||g.title||'Tema'),req)}catch(e){b.disabled=false;cancel.hidden=true;st.textContent='Não foi possível iniciar a instalação.'}};cancel.onclick=()=>{if(confirm('Cancelar envio?'))PlayZone.cancelDirectPkg()};panel.append(mk('p','dk-theme-help','Depois de instalar, acesse Configurações → Temas no PS4.'))}
-else{const items=Array.isArray(g.base)?g.base:[];if(!items.length)panel.textContent='Download indisponível';items.forEach(p=>{const t=mk('p','dk-theme-file-info',[(p.size||''),(p.archiveFormat==='rar'||/\.rar(?:\/file)?\/?$/i.test(p.directUrl||''))?'RAR':'PKG',dkRemoteServer(p.directUrl)||'Servidor'].filter(Boolean).join(' · ')),b=mk('button','full','Baixar no PS4');b.disabled=!dkRemoteServer(p.directUrl);b.onclick=()=>startRemoteDownload(g,p);panel.append(t,b);})}
+else{const items=Array.isArray(g.base)?g.base:[];if(!items.length)panel.textContent='Download indisponível';items.forEach(p=>{const t=mk('p','dk-theme-file-info',[(p.size||''),(p.archiveFormat==='rar'||/\.rar(?:\/file)?\/?$/i.test(p.directUrl||''))?'RAR':'PKG',dkRemoteServer(p.directUrl)||'Servidor'].filter(Boolean).join(' · ')),b=mk('button','full','Baixar no PS4');b.disabled=!dkRemoteServer(p.directUrl);b.onclick=()=>startRemoteDownload(g,p);b.setAttribute('aria-label','Baixar tema no PS4');panel.append(b);})}
 el('nav-catalog').classList.add('active');
 };
 const oldPage=showPage;showPage=function(page){if(page!=='themeDetail')themeDetail.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});oldPage.apply(this,arguments);if(page==='ftp'&&!ip.value)ip.value=el('ip').value||'';if(page==='settings'||page==='more')el('nav-home').classList.add('active')};
@@ -2295,3 +2299,65 @@ body:not(.dk-remote-background)::before{background:none!important}
 body:not(.dk-remote-background) #dkShellTheme{display:none!important}
 body:not(.dk-remote-background) #home.visible,body:not(.dk-remote-background) #catalog.visible,body:not(.dk-remote-background) #ftp.visible,body:not(.dk-remote-background) #console.visible,body:not(.dk-remote-background) #settings.visible,body:not(.dk-remote-background) #more.visible{background:transparent!important;background-image:none!important}
 </style>
+
+<style id="dkThemeApprovedCoverFlow">
+body #catalog.dk-themes #gameGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important;margin-top:15px!important}
+body #catalog.dk-themes #gameGrid .game-card{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important}
+body #catalog.dk-themes #gameGrid .game-name{display:none!important}
+body #catalog.dk-themes #gameGrid .cover-box{position:relative!important;aspect-ratio:16/9!important;overflow:hidden!important;border-radius:9px!important;width:100%!important;height:auto!important;border:0!important;box-shadow:none!important}
+body #catalog.dk-themes #gameGrid .cover-box.dk-theme-crop-home img,.dk-theme-crop-home img,.dk-theme-crop-settings img{position:absolute!important;max-width:none!important;max-height:none!important;width:258.5%!important;height:258.5%!important;object-fit:fill!important;top:-61.5%!important;left:-25.3%!important;border-radius:0!important}
+.dk-theme-crop-settings img{left:-133.2%!important}
+body #themeDetail.visible{--theme-a:rgba(var(--theme-rgb),.27);--theme-b:rgba(var(--theme-rgb),.12);background:radial-gradient(ellipse at 8% 16%,var(--dk-palette-a,var(--theme-a)),transparent 69%),radial-gradient(ellipse at 97% 36%,var(--dk-palette-b,var(--theme-b)),transparent 72%),linear-gradient(165deg,var(--dk-palette-c,#141b20),#080e15 86%)!important;background-attachment:fixed!important;min-height:100dvh!important;height:auto!important;box-sizing:border-box!important}
+body #themeDetail .dk-theme-detail{background:none!important;border:0!important;box-shadow:none!important;min-height:calc(100dvh - 86px);padding:12px 15px 100px!important}
+body #themeDetail .dk-theme-back{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0!important;color:#e4e8ec!important}
+body #themeDetail .dk-theme-name{text-align:center!important;font-size:19px!important;line-height:1.3!important;margin:9px 8px 7px!important}
+body #themeDetail .dk-theme-meta{justify-content:center!important;margin:0 0 20px!important}
+body #themeDetail .dk-theme-meta span{color:var(--dk-palette-accent,rgb(var(--theme-rgb)))!important}
+body #themeDetail .dk-theme-download button.full{background:color-mix(in srgb,var(--dk-palette-accent,rgb(var(--theme-rgb))) 23%,#0c1519)!important;border:1px solid color-mix(in srgb,var(--dk-palette-accent,rgb(var(--theme-rgb))) 53%,transparent)!important;border-radius:11px!important;padding:15px 12px!important;box-shadow:none!important}
+body #themeDetail .dk-theme-download .dk-theme-file-info,body #themeDetail .dk-theme-download .dk-theme-help{display:none!important}
+#themeDetail .dk-theme-flow{position:relative;perspective:850px;height:clamp(160px,48vw,240px);touch-action:pan-y;overflow:hidden;user-select:none;margin-inline:-15px;--drag:0px}
+#themeDetail .dk-theme-flow-card{position:absolute!important;top:50%;left:50%;width:83%!important;height:auto!important;aspect-ratio:16/9;overflow:hidden;padding:0!important;background:#0a0d11!important;border:0!important;border-radius:10px!important;transform-origin:center;transition:transform .33s cubic-bezier(.22,.75,.25,1),opacity .33s;box-shadow:0 7px 16px #0006!important;touch-action:pan-y}
+#themeDetail .dk-theme-flow-card.center{transform:translate3d(calc(-50% + var(--drag)),-50%,0) rotateY(0);z-index:2;opacity:1}
+#themeDetail .dk-theme-flow-card.right{transform:translate3d(calc(37% + var(--drag)),-50%,-100px) rotateY(-34deg) scale(.82);z-index:1;opacity:.65}
+#themeDetail .dk-theme-flow-card.left{transform:translate3d(calc(-137% + var(--drag)),-50%,-100px) rotateY(34deg) scale(.82);z-index:1;opacity:.65}
+#themeDetail .dk-theme-flow-card[hidden]{display:none!important}
+#themeDetail .dk-theme-flow.dragging .dk-theme-flow-card{transition:none}
+.dk-theme-frame{position:relative;overflow:hidden;aspect-ratio:16/9;width:100%;border-radius:inherit}
+.dk-theme-frame img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+#themeDetail .dk-theme-dots{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}
+#themeDetail .dk-theme-dots button{background:none!important;border:0!important;box-shadow:none!important;padding:7px 2px!important;min-width:17px!important;width:auto!important;min-height:0!important;height:auto!important}
+#themeDetail .dk-theme-dots button:before{content:'';display:block;width:5px;height:5px;border-radius:8px;background:#ffffff55;margin:auto}
+#themeDetail .dk-theme-dots button.active:before{width:14px;background:var(--dk-palette-accent,rgb(var(--theme-rgb)))}
+body:has(#themeDetail.visible) nav #nav-catalog.active{color:var(--dk-active-theme-accent,#63c5ff)!important}
+body:has(#themeDetail.visible) nav #nav-catalog.active svg{color:inherit!important}
+.dk-theme-image-overlay{position:fixed;inset:0;background:#000e;z-index:99999;display:grid;place-items:center;padding:14px}
+.dk-theme-image-overlay .dk-theme-frame{max-width:960px;width:min(100%,calc(90dvh * 16 / 9))}
+.dk-theme-image-overlay>button{position:absolute;right:16px;top:16px;z-index:1;background:#222;color:white}
+@media(prefers-reduced-motion:reduce){#themeDetail .dk-theme-flow-card{transition:none}}
+</style>
+<script id="dkThemeApprovedCoverFlowScript">
+function dkThemeApplyPalette(root,g,views,token){
+ const fallback=['#253b38','#1d353d','#141b17','#91bc89'];
+ const presets=[[/ellie/i,['#344b36','#1d353d','#141b17','#91bc89']],[/ghost of tsushima.*jin/i,['#643334','#303b4b','#15161d','#dc9594']],[/ghost of tsushima.*samurai/i,['#625445','#394048','#171619','#c5b49a']],[/ghost of tsushima/i,['#664a24','#413321','#18140f','#dfb46c']]];
+ const preset=presets.find(([r])=>r.test(g.name||g.title||''));
+ function apply(colors){if(root.dataset.colorRequest!==String(token))return;['a','b','c','accent'].forEach((k,i)=>root.style.setProperty('--dk-palette-'+k,colors[i]));document.body.style.setProperty('--dk-active-theme-accent',colors[3]);}
+ apply(preset?preset[1]:fallback);
+ if(preset)return;
+ const view=views[0];if(!view)return;
+ const img=new Image();img.crossOrigin='anonymous';
+ img.onload=()=>{if(root.dataset.colorRequest!==String(token))return;try{const c=document.createElement('canvas');c.width=32;c.height=18;const ctx=c.getContext('2d',{willReadFrequently:true});const w=img.naturalWidth,h=img.naturalHeight;if(view.part&&w/h>1.65&&w/h<1.9)ctx.drawImage(img,w*.098,h*.238,w*.387,h*.387,0,0,32,18);else ctx.drawImage(img,0,0,32,18);const data=ctx.getImageData(0,0,32,18).data,bins=Array.from({length:12},()=>({w:0,r:0,g:0,b:0}));for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;if(data[i+3]<200||hi<30||d<12)continue;let hue=hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d;const bucket=bins[Math.floor(((hue+6)%6)*2)%12],weight=d;bucket.w+=weight;bucket.r+=r*weight;bucket.g+=g*weight;bucket.b+=b*weight;}const ranked=bins.sort((a,b)=>b.w-a.w),rgb=q=>q.w?[q.r/q.w,q.g/q.w,q.b/q.w]:[65,83,100];const a=rgb(ranked[0]),b=rgb(ranked[1]);const color=(v,f,base)=>'rgb('+v.map(x=>Math.round(x*f+base)).join(',')+')';apply([color(a,.38,8),color(b,.25,12),color(a,.09,10),color(a,.48,112)]);}catch(e){/* native accent fallback remains available */}};img.src=view.url;
+}
+function dkThemeCoverFlow(section,views,root){
+ const mk=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
+ function frame(view){const f=mk('div','dk-theme-frame'),im=mk('img','');im.alt=view.part==='settings'?'Configurações do PS4':'Prévia do tema';im.draggable=false;im.decoding='async';im.onload=()=>{if(view.part&&im.naturalWidth/im.naturalHeight>1.65&&im.naturalWidth/im.naturalHeight<1.9)f.classList.add('dk-theme-crop-'+view.part)};im.onerror=()=>{f.textContent='Prévia indisponível'};im.src=view.url;f.append(im);return f}
+ const flow=mk('div','dk-theme-flow'),dots=mk('div','dk-theme-dots');flow.setAttribute('aria-label','Prévias do tema');section.append(flow,dots);
+ let active=0,startX=0,startY=0,tracking=false,blockClick=0;
+ const cards=views.map((v,j)=>{const b=mk('button','dk-theme-flow-card');b.type='button';b.setAttribute('aria-label','Prévia '+(j+1));b.append(frame(v));flow.append(b);b.onclick=()=>{if(Date.now()<blockClick)return;if(j!==active){select(j);return}const overlay=mk('div','dk-overlay dk-theme-image-overlay'),close=mk('button','');close.type='button';close.textContent='Fechar';close.onclick=()=>overlay.remove();overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};overlay.append(frame(v),close);document.body.append(overlay);close.focus()};return b});
+ const points=views.map((v,j)=>{const b=mk('button','');b.type='button';b.setAttribute('aria-label','Imagem '+(j+1));b.onclick=()=>select(j);dots.append(b);return b});dots.hidden=views.length<2;
+ function select(n){active=Math.max(0,Math.min(views.length-1,n));cards.forEach((b,j)=>{b.hidden=Math.abs(j-active)>1;b.classList.toggle('center',j===active);b.classList.toggle('left',j<active);b.classList.toggle('right',j>active);});points.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',String(j===active))});flow.style.setProperty('--drag','0px')}
+ flow.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;tracking=true;startX=e.clientX;startY=e.clientY});
+ flow.addEventListener('pointermove',e=>{if(!tracking)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;flow.classList.add('dragging');flow.style.setProperty('--drag',Math.max(-80,Math.min(80,dx*.4))+'px')});
+ function end(e){if(!tracking)return;tracking=false;flow.classList.remove('dragging');const dx=e.clientX-startX,dy=e.clientY-startY;if(e.type!=='pointercancel'&&Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){blockClick=Date.now()+350;select(active+(dx<0?1:-1))}else select(active)}
+ flow.addEventListener('pointerup',end);flow.addEventListener('pointercancel',end);flow.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')end(e)});flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));cards[active].focus()}});select(0);
+}
+</script>
