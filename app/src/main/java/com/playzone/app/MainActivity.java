@@ -176,6 +176,20 @@ public class MainActivity extends Activity {
         button.setEnabled(true); button.setClickable(true); button.setFocusable(true);
     }
 
+    private boolean hostingNavigationAllowed(android.net.Uri origin, android.net.Uri target) {
+        if (!"https".equalsIgnoreCase(target.getScheme()) || target.getHost()==null || target.getUserInfo()!=null || isAdvertisingHost(target.toString())) return false;
+        String host=target.getHost().toLowerCase(java.util.Locale.ROOT);
+        String initial=origin.getHost()==null?"":origin.getHost().toLowerCase(java.util.Locale.ROOT);
+        if (host.equals(initial) || (!initial.isEmpty() && host.endsWith("."+initial))) return true;
+        String[] known={"superpsx.com","mocha.my","mochaprox.li","mediafire.com","1fichier.com","filekeeper.net","filekeeper.com","vikingfile.com","vik1ngf1le.online","akirabox.com","challenges.cloudflare.com"};
+        for (String domain:known) if(host.equals(domain)||host.endsWith("."+domain)) return true;
+        return false;
+    }
+
+    private boolean hostingConsoleConnected() {
+        return validIp(consoleIp) && (connectedPort==RPI_PORT || connectedPort==ORIGINAL_RPI_PORT);
+    }
+
     private void openHostingBrowser(android.net.Uri uri) {
                 WebView browser = new WebView(this);
                 browser.getSettings().setJavaScriptEnabled(true);
@@ -204,9 +218,13 @@ public class MainActivity extends Activity {
                                 return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
                             return super.shouldInterceptRequest(v, request);
                         }
-                        @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
-                        return !"https".equalsIgnoreCase(android.net.Uri.parse(u).getScheme())
-                                    || (isAdvertisingHost(u));
+                    @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest request) {
+                        android.net.Uri target=request.getUrl();
+                        if (!"https".equalsIgnoreCase(target.getScheme()) || isAdvertisingHost(target.toString())) return true;
+                        return request.isForMainFrame() && !hostingNavigationAllowed(uri,target);
+                    }
+                    @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                        return !hostingNavigationAllowed(uri,android.net.Uri.parse(u));
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
@@ -221,7 +239,7 @@ public class MainActivity extends Activity {
                 heading.setText("DECK'S"); heading.setTextColor(Color.parseColor("#919191")); heading.setTextSize(24);
                 heading.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD_ITALIC);
                 header.addView(heading,new android.widget.LinearLayout.LayoutParams(0,-2,1));
-                boolean connected = validIp(consoleIp) && connectedPort != 0;
+                boolean connected = hostingConsoleConnected();
                 android.widget.TextView connection = new android.widget.TextView(this);
                 connection.setText(connected ? "● PS4 Conectado" : "● PS4 Desconectado");
                 connection.setTextColor(Color.parseColor(connected ? "#4ade80" : "#aeaeae"));
@@ -257,7 +275,7 @@ public class MainActivity extends Activity {
                 layout.addView(browser, new android.widget.LinearLayout.LayoutParams(-1,0,1));
                 toolbar.setElevation(browserDp(12));
                 browser.setElevation(0);
-                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Conclua a verificação e toque em Download na hospedagem. Acompanhe o progresso pelo PS4."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
+                android.widget.TextView hint = new android.widget.TextView(this); hint.setText("Navegue normalmente. A conexão com o PS4 só é necessária para enviar o download."); hint.setTextColor(Color.parseColor("#c2c2c2")); hint.setTextSize(12); hint.setPadding(browserDp(12),browserDp(10),browserDp(12),browserDp(10)); hint.setBackground(browserShape("#191919","#121212","#303030",12)); android.widget.LinearLayout.LayoutParams hintParams=new android.widget.LinearLayout.LayoutParams(-1,-2); hintParams.topMargin=browserDp(8); layout.addView(hint,hintParams);
                 browser.setDownloadListener((url,agent,disposition,mime,length) -> runOnUiThread(() -> {
                     android.net.Uri download = android.net.Uri.parse(url == null ? "" : url);
                     String server = download.getHost();
@@ -285,7 +303,15 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK",null).show();
                         return;
                     }
+                    if (!hostingConsoleConnected()) {
+                        decksNotice(dialog.getWindow(),"PS4 desconectado","Conecte o PS4 na aba Conexão e depois tente o download novamente. Você pode navegar pela hospedagem sem estar conectado.",true);
+                        return;
+                    }
                     showDownloadConfirmation(dialog.getWindow(),fileName,length,()->{
+                    if (!hostingConsoleConnected()) {
+                        decksNotice(dialog.getWindow(),"PS4 desconectado","Reconecte o PS4 antes de enviar o arquivo.",true);
+                        return;
+                    }
                     final String host = consoleIp.trim();
                             new Thread(() -> {
                                 String stage = "Validação da conexão";
@@ -896,7 +922,7 @@ public class MainActivity extends Activity {
                 }
             }).start();
         }
-        @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && validIp(consoleIp)) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Conecte o PS4 e use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
+        @JavascriptInterface public void openHosting(String url) { runOnUiThread(() -> { android.net.Uri uri=android.net.Uri.parse(url==null?"":url); if("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && uri.getUserInfo()==null && !isAdvertisingHost(uri.toString())) openHostingBrowser(uri); else new android.app.AlertDialog.Builder(MainActivity.this).setMessage("Use um endereço HTTPS válido.").setPositiveButton("OK",null).show(); }); }
         @JavascriptInterface public void resolveToolAccent(String raw,int request) {
             if(raw==null||raw.length()>1024)return;
             new Thread(()->{
