@@ -317,7 +317,9 @@ public class MainActivity extends Activity {
             boolean akira = ("akirabox.to".equals(host) || "www.akirabox.to".equals(host))
                     && path != null && path.length() > 1 && !path.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg");
             boolean origin = "superpsx.com".equals(host) || "www.superpsx.com".equals(host);
-            return mocha || akira || origin ? android.net.Uri.parse(page.toASCIIString()) : null;
+            boolean fichier = ("1fichier.com".equals(host) || "www.1fichier.com".equals(host))
+                && "/".equals(path) && page.getRawQuery()!=null && page.getRawQuery().matches("[A-Za-z0-9]+");
+            return mocha || akira || fichier || origin ? android.net.Uri.parse(page.toASCIIString()) : null;
         } catch (Exception e) { return null; }
     }
 
@@ -473,8 +475,17 @@ public class MainActivity extends Activity {
                         && sharePage.getPath()!=null && sharePage.getPath().length()>1;
                     boolean akiraDelivery = akiraShare && server != null
                         && server.toLowerCase(java.util.Locale.ROOT).endsWith(".akirabox.com");
+                    // 1fichier: only a real sharing page and HTTPS delivery on its own domain.
+                    // Preserve the normal host verification and never forward browser credentials.
+                    boolean fichierShare = "https".equalsIgnoreCase(sharePage.getScheme())
+                        && ("1fichier.com".equalsIgnoreCase(sharePage.getHost()) || "www.1fichier.com".equalsIgnoreCase(sharePage.getHost()))
+                        && sharePage.getUserInfo()==null && sharePage.getPort()==-1
+                        && "/".equals(sharePage.getPath()) && sharePage.getEncodedQuery()!=null
+                        && sharePage.getEncodedQuery().matches("[A-Za-z0-9]+");
+                    boolean fichierDelivery = fichierShare && server != null
+                        && ("1fichier.com".equalsIgnoreCase(server) || server.toLowerCase(java.util.Locale.ROOT).endsWith(".1fichier.com"));
                     // No automatic trust, persistent approval, referrer spoofing, or bypass of site checks.
-                    boolean newDelivery = navigationOnly && (approvedShare || akiraDelivery) && !approvedMocha && !experimentalDelivery
+                    boolean newDelivery = navigationOnly && (approvedShare || akiraDelivery || fichierDelivery) && !approvedMocha && !experimentalDelivery
                         && "https".equalsIgnoreCase(download.getScheme())
                         && download.getUserInfo()==null && download.getPort()==-1
                         && length > 0 && fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".pkg")
@@ -1095,7 +1106,7 @@ public class MainActivity extends Activity {
                 if (page == null) {
                     new android.app.AlertDialog.Builder(MainActivity.this)
                         .setTitle("Endereço não aceito")
-                        .setMessage("Cole uma página HTTPS de compartilhamento da Mocha, do AkiraBox ou uma página de origem suportada. Não cole o endereço de um PKG.")
+                        .setMessage("Cole uma página HTTPS de compartilhamento da Mocha, do AkiraBox, do 1fichier ou uma página de origem suportada. Não cole o endereço de um PKG.")
                         .setPositiveButton("OK",null).show();
                     return;
                 }
