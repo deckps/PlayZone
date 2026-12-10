@@ -2402,6 +2402,22 @@ body #catalog:not(.dk-themes) #gameGrid .game-card,body #catalog:not(.dk-themes)
 body #gameDetails #dkDescription{margin:0 0 12px;min-width:0;max-width:100%}
 body #gameDetails #dkDescription .dk-about{margin:0!important}
 </style>
+<style id="dkApprovedSquareHeroFade">
+body #gameDetails{--dk-hero-base:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 10%,#060910);--dk-hero-mid:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 22%,#080b12);background:linear-gradient(180deg,var(--dk-hero-mid) 0px,var(--dk-hero-base) var(--dk-hero-height,340px))!important;background-color:var(--dk-hero-base)!important}
+body #gameDetails #detailBackground{position:absolute!important;inset:0 0 auto!important;width:100%!important;height:var(--dk-hero-height,340px)!important;max-height:none!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:transparent!important;border:0!important;opacity:.82!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 44%,rgba(0,0,0,.82) 60%,rgba(0,0,0,.34) 81%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 44%,rgba(0,0,0,.82) 60%,rgba(0,0,0,.34) 81%,transparent 100%)!important}
+body #gameDetails .detail-header.dk-art-layout{align-items:start!important;grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;gap:12px!important}
+body #gameDetails .detail-header.dk-art-layout .dk-art-left #detailCover{aspect-ratio:1!important;width:100%!important;height:auto!important;object-fit:cover!important;object-position:center!important;border-radius:13px!important;border:0!important;box-shadow:0 8px 20px #0008!important}
+body #gameDetails .detail-header.dk-art-layout .dk-art-right{align-self:stretch!important;justify-content:flex-start!important}
+</style>
+<script id="dkHeroHeight">
+(function(){
+const root=document.getElementById('gameDetails'),header=root?.querySelector('.detail-header');if(!root||!header)return;
+function measure(){if(!root.classList.contains('visible'))return;const h=header.getBoundingClientRect(),r=root.getBoundingClientRect();const px=Math.ceil(h.bottom-r.top+root.scrollTop+28);if(px>70)root.style.setProperty('--dk-hero-height',px+'px')}
+const previous=openGame;openGame=function(){const result=previous.apply(this,arguments);measure();requestAnimationFrame(measure);return result};
+if(window.ResizeObserver){const ob=new ResizeObserver(measure);ob.observe(header);ob.observe(root)}
+window.addEventListener('resize',measure);
+})();
+</script>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
 </html>
