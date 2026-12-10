@@ -2,7 +2,7 @@
     <style name="DecksStartupTheme" parent="DecksTheme">
         <item name="android:windowBackground">#05060D</item>
         <item name="android:windowSplashScreenBackground">#05060D</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/decks_adaptive_icon</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/decks_splash_transparent</item>
         <item name="android:windowSplashScreenIconBackgroundColor">#05060D</item>
     </style>
 </resources>

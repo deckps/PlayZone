@@ -2119,13 +2119,13 @@ function draw(index){
 }
 function carousel(root,items,per,render){let track=node("div","dk-track"),dots=node("div","dk-dots");for(let i=0;i<items.length;i+=per){let page=node("div","dk-media-page");page.style.gridTemplateColumns="repeat("+per+",minmax(0,1fr))";items.slice(i,i+per).forEach(x=>page.append(render(x)));track.append(page);let b=node("button",i===0?"active":"");b.setAttribute("aria-label","Página "+(i/per+1));b.onclick=()=>track.scrollTo({left:page.offsetLeft-track.offsetLeft,behavior:"smooth"});dots.append(b)}track.onscroll=()=>Array.from(dots.children).forEach((b,i)=>b.classList.toggle("active",i===Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));root.append(track);if(track.children.length>1)root.append(dots)}
 function media(){
- const root=el("dkMedia");root.replaceChildren();
+ const root=el("dkMedia"),descriptionRoot=el("dkDescription");root.replaceChildren();descriptionRoot.replaceChildren();
  document.getElementById("pz-gallery")?.remove();
  const desc=typeof game.description==="string"?game.description.trim():"";
  {
   const d=node("details","dk-about"),s=node("summary","dk-about-summary");
   s.append(svg('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'),node("span","","Descrição"),svg('<path d="m6 9 6 6 6-6"/>',"dk-about-chevron"));
-  d.append(s,node("p","",desc||"Descrição ainda não cadastrada."));root.append(d);
+  d.append(s,node("p","",desc||"Descrição ainda não cadastrada."));descriptionRoot.append(d);
  }
  const raw=Array.isArray(game.screenshots)?game.screenshots:typeof game.screenshots==="string"?game.screenshots.split(/\r?\n/):[];
  const shots=[...new Set(raw.filter(v=>typeof v==="string").map(v=>url(v.trim())).filter(Boolean))].slice(0,10);
@@ -2251,7 +2251,7 @@ openGame=function(g){old.apply(this,arguments);const cat=el("detailCategory"),in
 #gameDetails .dk-art-right #detailCategory[hidden]{display:none!important}
 #gameDetails .dk-art-right #detailCategory .dk-genre-chip{display:inline-flex;align-items:center;max-width:100%;width:max-content;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;background:rgba(15,15,18,var(--dk-panel-opacity,.75))!important;color:#f2f2f4!important;border:0!important;border-radius:7px;padding:4px 8px;font-size:clamp(10px,2.9vw,12px);font-weight:500;line-height:1.2;box-shadow:0 2px 0 #07070980,inset 0 1px 0 #ffffff10}
 #gameDetails .dk-art-right #detailLanguage{flex:0 0 auto!important}
-#gameDetails .dk-art-right #detailLanguage,#gameDetails #gamePackages .package-card,#gameDetails #dkMedia .dk-about{background:rgba(15,15,18,var(--dk-panel-opacity,.75))!important;border:0!important;border-radius:12px!important;box-shadow:0 3px 0 #070709a6,0 7px 13px #0006,inset 0 1px 0 #ffffff10!important}
+#gameDetails .dk-art-right #detailLanguage,#gameDetails #gamePackages .package-card,#gameDetails :is(#dkMedia,#dkDescription) .dk-about{background:rgba(15,15,18,var(--dk-panel-opacity,.75))!important;border:0!important;border-radius:12px!important;box-shadow:0 3px 0 #070709a6,0 7px 13px #0006,inset 0 1px 0 #ffffff10!important}
 #gameDetails #gamePackages .package-card{padding:10px 12px!important}
 #gameDetails #gamePackages .dk-package-meta .dk-package-line{border:0!important;border-top:0!important;padding:6px 0!important}
 `;document.head.append(style)})();
