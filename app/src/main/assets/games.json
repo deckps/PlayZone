@@ -1,5 +1,494 @@
 [
   {
+    "id": "250e2a90-6215-4338-b485-a00841ca8020",
+    "name": "3D Dont Die Mr Robot",
+    "cusa": "CUSA51872",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/04/3D-Dont-Die-Mr-Robot-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-3dddmrtps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA51872",
+        "region": "USA",
+        "updateVersion": "1.01",
+        "firmware": "11.00"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (11.00)",
+        "cusa": "CUSA51872",
+        "version": "",
+        "size": "",
+        "firmware": "11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (11.00)",
+        "cusa": "CUSA51872",
+        "version": "",
+        "size": "",
+        "firmware": "11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (11.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (11.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "11.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 6.72/7.xx/9.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "6.72/7.xx/9.00",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 6.72/7.xx/9.00)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "6.72/7.xx/9.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01 (Fix 5.05)",
+        "cusa": "CUSA51872",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265306",
+    "name": "4K - Abstract Waves - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "",
+    "screenshots": [],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
+    "themeSourceKey": "4K - Abstract Waves - Dynamic",
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-10T15:00:00.000Z"
+  },
+  {
+    "id": "b2c90be2-8080-4122-8c51-af1a873c1b21",
+    "name": "5 Star Wrestling ReGenesis",
+    "cusa": "CUSA03486",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2026/06/5-Star-Wrestling-ReGenesis-PS4-PKG.jpg",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-5swrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03486",
+        "region": "EUR",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA03486",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "cd88abc8-5c45-4fd4-b6ea-b19371a1d3a3",
+    "name": "7 Days to Die",
+    "cusa": "CUSA03455",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/7-Days-to-Die-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps47dtd/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA03455",
+        "region": "EUR",
+        "updateVersion": "1.18",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game-(5.05+)",
+        "cusa": "CUSA03455",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game-(5.05+)",
+        "cusa": "CUSA03455",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.18 (5.05+)",
+        "cusa": "CUSA03455",
+        "version": "1.18",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.18 (5.05+)",
+        "cusa": "CUSA03455",
+        "version": "1.18",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "1a21bef8-a58b-42cb-8dae-da17f07a8279",
+    "name": "7th Sector",
+    "cusa": "CUSA15841",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/03/7th-Sector-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-7thstrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA15841",
+        "region": "EUR",
+        "updateVersion": "1.02",
+        "firmware": "6.72+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (6.72+)",
+        "cusa": "CUSA15841",
+        "version": "",
+        "size": "",
+        "firmware": "6.72+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (6.72)",
+        "cusa": "CUSA15841",
+        "version": "1.02",
+        "size": "",
+        "firmware": "6.72",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05)",
+        "cusa": "CUSA15841",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "71be340e-3145-44ab-9f81-877c567a356e",
+    "name": "8 Bit Armies",
+    "cusa": "CUSA01990",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/05/8-Bit-Armies-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ba/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA01990",
+        "region": "USA",
+        "updateVersion": "1.01",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA01990",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01 (5.05+)",
+        "cusa": "CUSA01990",
+        "version": "1.01",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "568af098-640c-473b-9642-04cb8d58b69f",
+    "name": "8 Bit Invaders",
+    "cusa": "CUSA07965",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/8-Bit-Invaders_-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-8bips4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA07965",
+        "region": "EUR",
+        "updateVersion": "1.02",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA07965",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (5.05+)",
+        "cusa": "CUSA07965",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "1bca4633-177f-4d27-b0ef-bd2909310161",
+    "name": "9 Years of Shadows",
+    "cusa": "CUSA53761",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/12/9-Years-of-Shadows-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-9yosdps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA53761",
+        "region": "USA",
+        "updateVersion": "1.02",
+        "firmware": "12.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (12.00+)",
+        "cusa": "CUSA53761",
+        "version": "",
+        "size": "",
+        "firmware": "12.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.02 (Fix 6.72/7.xx/9.00/11.00/12.00)",
+        "cusa": "CUSA53761",
+        "version": "1.02",
+        "size": "",
+        "firmware": "6.72/7.xx/9.00/11.00/12.00",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.02 (Fix 5.05)",
+        "cusa": "CUSA53761",
+        "version": "1.02",
+        "size": "",
+        "firmware": "5.05",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "902aee51-6880-4a07-8def-b97fccc0ec62",
+    "name": "9th Dawn 3 Shadow of Erthil",
+    "cusa": "CUSA17787",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/9th-Dawn-III-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-9thd3soeps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA17787",
+        "region": "USA",
+        "updateVersion": "1.70",
+        "firmware": "7.50+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (7.50+)",
+        "cusa": "CUSA17787",
+        "version": "",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update 1.70 (7.50+)",
+        "cusa": "CUSA17787",
+        "version": "1.70",
+        "size": "",
+        "firmware": "7.50+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
     "id": "45b1a299-77bb-4d49-bf6b-dbd1f7078268",
     "name": "13 Sentinels Aegis Rim",
     "cusa": "CUSA19610",
@@ -286,6 +775,101 @@
     "dlcs": []
   },
   {
+    "id": "ce90ec86-9e0d-4052-b557-593939bc4ea9",
+    "name": "99Vidas",
+    "cusa": "CUSA05187",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/99Vidas-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps499v/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA05187",
+        "region": "USA",
+        "updateVersion": "1.06",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA05187",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.06 (7.55+)",
+        "cusa": "CUSA05187",
+        "version": "1.06",
+        "size": "",
+        "firmware": "7.55+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA05187",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "3ffe6c82-5dc8-4c9c-a48e-fca5933db31a",
+    "name": "198X",
+    "cusa": "CUSA16749",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/198X-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-198xps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA16749",
+        "region": "USA",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA16749",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "ae49c507-022e-4043-8704-6eef2b30551f",
     "name": "1971 Project Helios",
     "cusa": "CUSA14861",
@@ -336,893 +920,6 @@
         "version": "1.10",
         "size": "",
         "firmware": "5.05/6.72/7.xx",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "8550c1e6-5af8-4382-b098-dcf9a3d631f5",
-    "name": "Android TV for PS4 16",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Projeto que transforma o PS4 em um dispositivo Android TV, permitindo utilizar aplicativos de streaming, reprodução de mídias e entretenimento diretamente no console, com suporte ao DualShock 4 como controle remoto.",
-    "developer": "odiecay",
-    "developerGithub": "https://github.com/odiecay",
-    "version": "0.10",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/icon0.png",
-    "titleId": "ATVX16001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/homebrew.part01.pkg#dkparts=3&size=3166371840",
-      "sizeBytes": 3166371840,
-      "contentId": "IV0000-ATVX16001_00-PS4ANDROIDTV1600",
-      "digest": "12775E48F74E19081004B2276EE4AD4B6771E00D88D98E91DDDD75928498B4F2",
-      "version": "0.10"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "845f385c-ad90-4db7-8428-2464e97f65bc",
-    "name": "Apollo Save Tool",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Ferramenta de gerenciamento de saves para PS4. Permite editar, importar, exportar e restaurar dados salvos, realizar backups, aplicar cheats e baixar saves de jogos através de uma biblioteca online.",
-    "developer": "Bucanero",
-    "version": "02.4.0",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/icon0.png",
-    "titleId": "APOL00004",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/homebrew.pkg",
-      "sizeBytes": 22806528,
-      "contentId": "IV0000-APOL00004_00-APOLLO0000000PS4",
-      "digest": "94FD75641A6A41DA16809633F845B03BCF3E60CA42887BB71FE9591CBAB3B10C",
-      "version": "02.4.0"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "c9cc06d9-cee1-4d3b-99dd-aafc823f192e",
-    "name": "Assassins Creed 4 Black Flag Freedom Cry",
-    "cusa": "CUSA00416",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2018/10/Assassins-Creed-4-Black-Flag-Freedom-Cry-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps4ac4bffc/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA00416",
-        "region": "USA"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game",
-        "cusa": "CUSA00416",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game",
-        "cusa": "CUSA00416",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
-    "name": "Avatar Changer",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Personalize seu perfil no PS4 com avatares exclusivos e imagens personalizadas. Altere sua foto de perfil e nome de usuário de forma simples e rápida, diretamente pelo console, sem precisar acessar a PSN.",
-    "developer": "Lapy",
-    "version": "v1.02",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/icon0.png",
-    "titleId": "LAPY20015",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/homebrew.pkg",
-      "sizeBytes": 54788096,
-      "contentId": "ED1234-LAPY20015_00-0000000000000000",
-      "digest": "088FAEEE5AD262DEDE74145409A78C339B45E281C098F75F16889DFC89AF7816",
-      "version": "v1.02"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "a3d05b4a-8e93-47cb-aed0-6cedb076edd3",
-    "name": "EmuSuNi",
-    "category": "Emuladores",
-    "platform": "PS4",
-    "description": "Emulador multissistema para PS4 que permite jogar clássicos de diversas plataformas, como Super Nintendo, PSP, PS1, Nintendo 64 e Dreamcast, com melhorias gráficas, conquistas e recursos de salvamento.",
-    "developer": "Arturo Fuentes",
-    "developerGithub": "https://github.com/arturofuentes1988",
-    "version": "00.27",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/icon0.png",
-    "titleId": "EMSN00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/homebrew.pkg",
-      "sizeBytes": 219611136,
-      "contentId": "IV0000-EMSN00001_00-EMUSUNI000000000",
-      "digest": "EED4A248CB03FF7A66810C225A64B158898AA391D61482A01D46CE7A1537FBCF",
-      "version": "00.27"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "783b1fd4-1405-4323-852c-bbdd6bea17ac",
-    "name": "Ghost of Tsushima - Dynamic",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Dynamic.jpg"
-    ],
-    "themeType": "dynamic",
-    "dynamic": true,
-    "themePreviewVideo": "",
-    "base": [
-      {
-        "name": "Ghost of Tsushima - Dynamic",
-        "server": "MediaFire",
-        "directUrl": "https://www.mediafire.com/file/06rxmt5u5ul0y2r/Ghost%20of%20Tsushima%20-%20Dynamic.rar/file",
-        "archiveFormat": "rar"
-      }
-    ],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-08T12:54:06.932Z"
-  },
-  {
-    "id": "faa1172f-4a01-436e-8886-f601de2e0911",
-    "name": "Ghost of Tsushima - Jin - Dynamic",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.jpg"
-    ],
-    "themeType": "dynamic",
-    "dynamic": true,
-    "themePreviewVideo": "",
-    "base": [
-      {
-        "name": "Ghost of Tsushima - Jin - Dynamic",
-        "server": "MediaFire",
-        "directUrl": "https://www.mediafire.com/file/mcx9cwkxnhybcbu/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.rar/file",
-        "archiveFormat": "rar"
-      }
-    ],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-08T12:54:06.944Z"
-  },
-  {
-    "id": "120d8d69-20c6-49dd-b1dd-a757dd62ba76",
-    "name": "Ghost of Tsushima - Samurai",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Samurai.webp",
-    "screenshots": [
-      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Samurai.jpg"
-    ],
-    "themeType": "",
-    "themePreviewVideo": "",
-    "base": [
-      {
-        "name": "Ghost of Tsushima - Samurai",
-        "server": "MediaFire",
-        "directUrl": "https://www.mediafire.com/file/5fe77rwnutb4ju3/Ghost%20of%20Tsushima%20-%20Samurai.rar/file",
-        "archiveFormat": "rar"
-      }
-    ],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-08T12:54:06.944Z"
-  },
-  {
-    "id": "f4de2f95-2874-487b-a96b-09a642706213",
-    "name": "Hyper Neiva",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Aplicativo multifuncional para PS4 que reúne gerenciamento de arquivos, reprodução de músicas e vídeos, downloads, emuladores e diversas ferramentas para o console.",
-    "developer": "Marco Neiva",
-    "developerGithub": "https://github.com/marconeivajp",
-    "version": "4.24",
-    "cover": "",
-    "titleId": "MARC00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d1467e28-c1d6-49f2-9b35-d31e8d2861f7/homebrew.pkg",
-      "sizeBytes": 185466880,
-      "contentId": "UP0001-MARC00001_00-0000000000000000",
-      "digest": "2A44859DFC6F4F9F1A3D233577D4B2104330DD065E1E1FBDD7DF6298B179629A",
-      "version": "4.24"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "dc97a4c5-efa4-4f6f-a064-e9fde5173e25",
-    "name": "Itemzflow Game Manager",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Gerenciador de jogos e alternativa ao menu original do PS4. Permite organizar e iniciar jogos, instalar PKGs, realizar backups de jogos e saves, reconstruir o banco de dados e personalizar a interface com capas e temas. Requer um PS4 desbloqueado.",
-    "developer": "LightningMods e Masterzorag",
-    "developerGithub": "https://github.com/LightningMods",
-    "version": "01.09",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-e2a6d9a6-3f9b-452d-af2f-254fe1185d1d/icon0.png",
-    "titleId": "ITEM00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-e2a6d9a6-3f9b-452d-af2f-254fe1185d1d/homebrew.pkg",
-      "sizeBytes": 27131904,
-      "contentId": "IV0002-ITEM00001_00-STOREUPD00000000",
-      "digest": "F06754331BCB182B606D73920B664622A279886F6E920FBF8509C1AAC8339477",
-      "version": "01.09"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "little-nightmares",
-    "name": "Little Nightmares",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900.jpg",
-    "description": "",
-    "theme": {
-      "accent": "#d4ae35",
-      "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg"
-    },
-    "editions": [],
-    "base": [
-      {
-        "name": "Game Base",
-        "version": "5.05+",
-        "size": "2.38 GB",
-        "server": "Mocha",
-        "directUrl": ""
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update",
-        "version": "v1.07",
-        "size": "1.44 GB",
-        "server": "Mocha",
-        "directUrl": ""
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLC",
-        "version": "",
-        "size": "",
-        "server": "Mocha",
-        "directUrl": ""
-      }
-    ],
-    "cusa": "CUSA05929",
-    "region": "USA",
-    "dubPtBr": false,
-    "subPtBr": true,
-    "dlcCollections": [
-      {
-        "name": "Coleção de DLCs",
-        "size": "8 MB",
-        "files": [
-          {
-            "name": "Little.Nightmares_CUSA05929_Fox.Mask_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Scarecrow.Sack_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Secrets.of.The.Maw.Expansion.Pass_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Tengu.Mask_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_The.Depths_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_The.Hideaway_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_The.Residence_OPOISSO893.pkg"
-          },
-          {
-            "name": "Little.Nightmares_CUSA05929_Upside-down.teapot_OPOISSO893.pkg"
-          }
-        ]
-      }
-    ],
-    "homeCover": "",
-    "catalogCover": "https://cdn2.steamgriddb.com/grid/84f3de9e750715e01c666a131fa0798f.png",
-    "detailCover": "https://cdn2.steamgriddb.com/grid/3bd5b9e85c558562abd6d4ad8e426895.png",
-    "titleLogo": "https://cdn2.steamgriddb.com/logo/bb997292e2545f3c79efb7eecdf5dece.png",
-    "logoTransform": {
-      "zoom": 144,
-      "x": -5,
-      "y": 0
-    },
-    "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg",
-    "sourcePage": "https://www.superpsx.com/dll-lnps4/"
-  },
-  {
-    "id": "f4d22ec3-d80b-47c4-b5fe-0dba8332c0a2",
-    "name": "NaviFreq",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente de streaming musical para PS4 integrado ao Navidrome. Permite navegar por álbuns, pesquisar músicas, organizar filas de reprodução e utilizar os modos aleatório e repetição. Possui interface em 1080p, controle de volume e visualizador de áudio de 24 bandas em tempo real. Requer acesso a um servidor Navidrome.",
-    "developer": "TechFreq",
-    "developerGithub": "https://github.com/TechFreq",
-    "version": "0.5.9",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-55984cf6-48e5-47eb-ab52-e242139f96c1/icon0.png",
-    "titleId": "NAVF00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-55984cf6-48e5-47eb-ab52-e242139f96c1/homebrew.pkg",
-      "sizeBytes": 10420224,
-      "contentId": "IV0000-NAVF00001_00-NAVIFQHOMEAPP000",
-      "digest": "85BCD788A197C40B98FA07DD1051B023163463E09EC4D4FBC2BF511502FCDFC4",
-      "version": "0.5.9"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "f0d42d8e-b6a8-4cee-849c-c26c0b27685e",
-    "name": "OrbisWeb",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Navegador de internet moderno para PS4, baseado no motor WebKit, com suporte a múltiplas abas, downloads, extensões, WebGL, WebGPU e WebAssembly. Oferece uma experiência de navegação mais completa que o navegador original do console.",
-    "developer": "iHaeDeez",
-    "developerGithub": "https://github.com/iHaiDeeZ",
-    "version": "01.00",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/icon0.png",
-    "titleId": "WISP00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/homebrew.pkg",
-      "sizeBytes": 660013056,
-      "contentId": "IV0000-WISP00001_00-WISPBROWSER00000",
-      "digest": "754F7AC60AFE40C6DE6FD6296BF50DD5AC1B3AB90F99B40FAA169DC25A784C0A",
-      "version": "01.00"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "4cdf9698-a815-4c51-8cf5-965b7a2968e4",
-    "name": "PKG Installer",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Ferramenta de instalação remota de arquivos PKG, integrada ao aplicativo Deck's. Permite receber solicitações de download pelo celular e baixar os arquivos diretamente no PS4, inclusive em segundo plano. Requer GoldHEN ativo e conexão com a mesma rede do celular.",
-    "developer": "",
-    "developerGithub": "",
-    "version": "02.12",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-ab99679d-e545-4822-94e7-68005647a716/icon0.png",
-    "titleId": "RMTC00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-ab99679d-e545-4822-94e7-68005647a716/homebrew.pkg",
-      "sizeBytes": 66977792,
-      "contentId": "IV0001-RMTC00001_00-RMTC000010201200",
-      "digest": "0F808CFBACC5E4015571AEAD0AFA3439DEC0DEDB71C4A14ECEC82CD11814F499",
-      "version": "02.12"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "920640b2-350e-4aed-b1c5-4d6efa49f68e",
-    "name": "Playfin",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente Jellyfin para PS4 que permite assistir a filmes, séries e TV ao vivo, ouvir músicas e baixar conteúdos para reprodução offline. Possui suporte a 1080p, legendas, múltiplas faixas de áudio e personalização de temas. Requer acesso a um servidor Jellyfin.",
-    "developer": "LowganDev",
-    "developerGithub": "https://github.com/LowganDev",
-    "version": "02.04",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-1a241e3c-df89-456d-99ff-0665f5285ff7/icon0.png",
-    "titleId": "PLFN00000",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-1a241e3c-df89-456d-99ff-0665f5285ff7/homebrew.pkg",
-      "sizeBytes": 57016320,
-      "contentId": "IV0001-PLFN00000_00-PLFN000000100000",
-      "digest": "1DECD0797779712D1CC8D5254D23B4AB9340C3CDE280E780503781C54E099E74",
-      "version": "02.04"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "ee388bbc-9b68-412d-a7a2-3bee7247ddad",
-    "name": "PlayTube",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente alternativo do YouTube para PS4, que permite assistir a vídeos, transmissões ao vivo e Shorts em até 1080p. Conta com bloqueio de segmentos patrocinados, suporte a legendas, playlists e login na conta do YouTube, com interface adaptada ao controle do console.",
-    "developer": "LowganDev",
-    "version": "v1.4.0",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/icon0.png",
-    "titleId": "PLTB00000",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/homebrew.pkg",
-      "sizeBytes": 53608448,
-      "contentId": "IV0001-PLTB00000_00-PLTB000000100000",
-      "digest": "B37C7157075C9B06878952BE75AB01E01CED6917F1E859EF18D347FD96ADED4B",
-      "version": "v1.4.0"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "2ddd92a6-aaa9-4efa-bec2-d0ca67203cc9",
-    "name": "Plugin Manager",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Aplicativo para gerenciar plugins do GoldHEN diretamente no PS4, permitindo configurar plugins por jogo, editar configurações e realizar backups sem precisar de um computador.",
-    "developer": "aidam1980",
-    "developerGithub": "https://github.com/aidam1980",
-    "version": "2.01",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/icon0.png",
-    "titleId": "PLUG00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/homebrew.pkg",
-      "sizeBytes": 7667712,
-      "contentId": "IV0000-PLUG00001_00-PLUGINEDITOR0001",
-      "digest": "8E7DFA9891474206B793F5EA563790598A94492C99783405C0D4A130D9FF8017",
-      "version": "2.01"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "8b20ba66-9ffe-4dbc-a214-b0663cd6f49d",
-    "name": "PS MTP Explorer",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Gerenciador de arquivos para PS4 que permite transferir arquivos entre celulares Android, dispositivos USB e o armazenamento do console. Possui instalação direta de PKGs via cabo USB, visualizador de imagens, editor de textos e reprodutor de músicas e vídeos. Compatível com o aplicativo auxiliar JetBird para Android. Requer GoldHEN ativo e um cabo USB com suporte à transferência de dados (MTP).",
-    "developer": "nueex",
-    "developerGithub": "https://github.com/nueex",
-    "version": "03.00",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-68eaee19-1096-431b-8eae-0ded603566ba/icon0.png",
-    "titleId": "NUEX00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-68eaee19-1096-431b-8eae-0ded603566ba/homebrew.pkg",
-      "sizeBytes": 7012352,
-      "contentId": "IV0000-NUEX00001_00-NUEEXMTP00000000",
-      "digest": "6140CADC30397BF9B3C3E06B7555BFC812AB397D7CDF17B8A0BF3AAEB138B88F",
-      "version": "03.00"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "1656beb5-1187-4313-8daf-87876905215c",
-    "name": "PS4 Ambilight",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Ferramenta de iluminação ambiente que sincroniza fitas de LED RGB com as cores exibidas na tela do PS4 em tempo real, proporcionando maior imersão durante os jogos. Permite configurar o brilho, as cores e a distribuição dos LEDs sem precisar de computador ou placa de captura. Requer GoldHEN ativo, uma fita de LED compatível e um controlador WLED conectado à mesma rede.",
-    "developer": "mitchshimy",
-    "developerGithub": "https://github.com/mitchshimy",
-    "version": "1.02",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dfe1ffd5-c7df-41a9-8bef-ba49003458e8/icon0.png",
-    "titleId": "SHMY00091",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dfe1ffd5-c7df-41a9-8bef-ba49003458e8/homebrew.pkg",
-      "sizeBytes": 7667712,
-      "contentId": "IV0000-SHMY00091_00-PS4AMBILIGHT0000",
-      "digest": "ACA98CE3DB26396564025F7B68AF20AC18F009DA1598367E46CF86A2DA540763",
-      "version": "1.02"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "b9512506-510f-4ae3-8705-d97bc6f6081a",
-    "name": "PS4-Xplorer 2.0",
-    "category": "Homebrews",
-    "platform": "PS4",
-    "description": "Gerenciador de arquivos para PS4 que permite copiar, mover, renomear, excluir e organizar arquivos do armazenamento interno e de dispositivos USB. Possui suporte a FTP, instalação de múltiplos PKGs e visualização de informações dos pacotes. Requer um PS4 desbloqueado e não exige assinatura.",
-    "developer": "Lapy",
-    "developerGithub": "https://github.com/Lapy055",
-    "version": "02.10",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-af62abaa-14fb-4074-9208-7423abb402df/icon0.png",
-    "titleId": "LAPY20009",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-af62abaa-14fb-4074-9208-7423abb402df/homebrew.pkg",
-      "sizeBytes": 63832064,
-      "contentId": "ED1234-LAPY20009_00-PS4XPLORER200000",
-      "digest": "F3F8BE94E8B09FFF2035001AC5C215CB714D5FC5AF6C06A593342E178245DAFE",
-      "version": "02.10"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "5b85242d-e584-4c1f-acd6-811763e59961",
-    "name": "PSBox Cloud Gaming",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Aplicativo que permite jogar títulos do Xbox Cloud Gaming diretamente no PS4 via streaming, sem precisar baixar ou instalar os jogos no console.",
-    "developer": "RafaelNGP",
-    "developerGithub": "https://github.com/RafaelNGP",
-    "version": "01.93",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/icon0.png",
-    "titleId": "PSBX00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/homebrew.pkg",
-      "sizeBytes": 146866176,
-      "contentId": "IV0000-PSBX00001_00-PSBOXCLOUDGAME00",
-      "digest": "1DB6278A9D7A412B5073D45F3377FCAB0AF8999D4D677B5F202FB24E160EF3C2",
-      "version": "01.93"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "resident-evil-4",
-    "name": "Resident Evil 4 Remake",
-    "category": "Terror",
-    "platform": "PS4",
-    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
-    "description": "Sobrevivência é apenas o começo. Seis anos se passaram desde o desastre biológico em Raccoon City. Leon S. Kennedy, um dos sobreviventes, segue o rastro da raptada filha do presidente até uma vila europeia isolada, onde há algo terrivelmente errado com os habitantes.",
-    "theme": {
-      "accent": "#8c0000",
-      "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
-      "videoUrl": "",
-      "volume": 91,
-      "darkness": 35,
-      "blur": 6,
-      "logoShadow": 5,
-      "panelOpacity": 83
-    },
-    "editions": [
-      {
-        "cusa": "CUSA33388",
-        "region": "Europa",
-        "size": "26.34 GB",
-        "dubPtBr": true,
-        "subPtBr": true,
-        "audioLanguages": [
-          "pt-br",
-          "en",
-          "es",
-          "fr"
-        ],
-        "subtitleLanguages": [
-          "pt-br",
-          "en",
-          "es",
-          "fr"
-        ],
-        "interfacePtBr": true,
-        "baseVersion": "",
-        "updateVersion": ""
-      },
-      {
-        "cusa": "CUSA33387",
-        "size": "24.36",
-        "region": "América",
-        "dubPtBr": true,
-        "subPtBr": true,
-        "baseVersion": "",
-        "audioLanguages": [
-          "pt-br",
-          "en",
-          "es"
-        ],
-        "subtitleLanguages": [
-          "pt-br",
-          "en",
-          "es"
-        ]
-      }
-    ],
-    "base": [
-      {
-        "name": "Game Base",
-        "version": "",
-        "firmware": "5.05+",
-        "size": "24.36 GB",
-        "cusa": "CUSA33388",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/ZnvsL_UakQHzODAM0fzWLr-W-zInS5tf"
-      },
-      {
-        "name": "DLCs",
-        "version": "",
-        "firmware": "",
-        "size": "24.36 GB",
-        "cusa": "CUSA33387",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/eBHKzxc8-_gwJvOWNXWvolgUtS0-OxR5"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update",
-        "version": "v1.11",
-        "firmware": "5.05+",
-        "size": "6.5 GB",
-        "cusa": "CUSA33388",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/4Zejo65UY0rJnEV1cY4uBDkc9pLbqVAF"
-      },
-      {
-        "name": "DLCs",
-        "version": "v1.11",
-        "firmware": "9.00+",
-        "size": "13.37 GB",
-        "cusa": "CUSA33387",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLCs",
-        "version": "",
-        "firmware": "",
-        "size": "7.33 GB",
-        "cusa": "CUSA33388",
-        "server": "Mocha",
-        "directUrl": "https://mocha.my/share/0lO2E4zeCqcddDCJQcBqPCjlIM12xgGU"
-      }
-    ],
-    "screenshots": [],
-    "cusa": "CUSA33388",
-    "region": "Europa",
-    "dubPtBr": true,
-    "subPtBr": true,
-    "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
-    "detailCover": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
-    "titleLogo": "https://cdn2.steamgriddb.com/logo/4f9c1e3870b83122432f4f15ac9bc9ca.png",
-    "logoTransform": {
-      "zoom": 160,
-      "x": 0,
-      "y": 14
-    },
-    "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
-    "homeCover": "",
-    "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg",
-    "size": "26.34 GB",
-    "audioLanguages": [
-      "pt-br",
-      "en",
-      "es",
-      "fr"
-    ],
-    "subtitleLanguages": [
-      "pt-br",
-      "en",
-      "es",
-      "fr"
-    ],
-    "featured": true,
-    "catalogHidden": false
-  },
-  {
-    "id": "726e86f0-3bdf-4131-a73a-f3051c6db93d",
-    "name": "RPCS3 Port For PS4",
-    "category": "Emuladores",
-    "platform": "PS4",
-    "description": "Port não oficial do emulador RPCS3 para PS4, com o objetivo de executar jogos de PlayStation 3 diretamente no console. O projeto ainda está em fase experimental.",
-    "developer": "Roberix Studio & Mifi Studios",
-    "developerGithub": "https://github.com/RoberixStudios",
-    "version": "00.40",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/icon0.png",
-    "titleId": "RPCS30010",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/homebrew.pkg",
-      "sizeBytes": 138936320,
-      "contentId": "IV0000-RPCS30010_00-RPCS3NATIVE00001",
-      "digest": "EA7717A74867816E0827A1061DD25EA934FCE584B3FF6FF9B09F7575EAA8F69B",
-      "version": "00.40"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "7fbf4a99-52bf-42de-a272-6e1ecbc58061",
-    "name": "SteamLink PS4 - English Build",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Jogue os jogos da sua biblioteca Steam diretamente no PS4 através do Remote Play, com transmissão de até 1080p a 60 FPS e suporte ao DualShock 4. Requer um computador ligado com a Steam aberta, Remote Play ativado e ambos os dispositivos conectados à mesma rede. Não exige assinatura paga. Interface em inglês.",
-    "developer": "kidseib, raulllima e colaboradores",
-    "developerGithub": "https://github.com/kidseib",
-    "version": "1.0.45",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/icon0.png",
-    "titleId": "STLQ00001",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/homebrew.pkg",
-      "sizeBytes": 12582912,
-      "contentId": "IV0000-STLQ00001_00-STEAMLINKPROBE00",
-      "digest": "885D57DAA0EB45E426B1B3966901B9F077DFF4B1D368C3BB4EB3EDD03316F31D",
-      "version": "1.0.45"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "accentColor": ""
-  },
-  {
-    "id": "86baa254-8a3b-42cb-b472-aeaa9e9e43d6",
-    "name": "Switchfin",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente não oficial do Jellyfin que permite assistir a filmes, séries, canais de TV ao vivo e ouvir músicas diretamente no PS4. Possui suporte a legendas, diferentes faixas de áudio e reprodução de mídia via WebDAV, FTP, SFTP e HTTP. Requer acesso a um servidor Jellyfin ou uma fonte de mídia compatível.",
-    "developer": "dragonflylee",
-    "developerGithub": "https://github.com/dragonflylee",
-    "version": "00.96",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-0e0a1d75-5920-427f-a66d-9a7aee7c441e/icon0.png",
-    "titleId": "SFIN00000",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-0e0a1d75-5920-427f-a66d-9a7aee7c441e/homebrew.pkg",
-      "sizeBytes": 58654720,
-      "contentId": "IV0001-SFIN00000_00-SFIN000000009600",
-      "digest": "2F446063800EB9C0C495375D05F67160D2049FDF623E2CC0BD5A6AAF04309C73",
-      "version": "00.96"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "accentColor": ""
-  },
-  {
-    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
-    "name": "Xcloud4",
-    "category": "Aplicativos",
-    "platform": "PS4",
-    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
-    "developer": "asp11edgr",
-    "version": "v1.3.0 BETA",
-    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
-    "titleId": "XCLD00003",
-    "homebrewPkg": {
-      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
-      "sizeBytes": 18219008,
-      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
-      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
-      "version": "v1.3.0 BETA"
-    },
-    "base": [],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "3ffe6c82-5dc8-4c9c-a48e-fca5933db31a",
-    "name": "198X",
-    "cusa": "CUSA16749",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/198X-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-198xps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA16749",
-        "region": "USA",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA16749",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "cd88abc8-5c45-4fd4-b6ea-b19371a1d3a3",
-    "name": "7 Days to Die",
-    "cusa": "CUSA03455",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2018/04/7-Days-to-Die-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps47dtd/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA03455",
-        "region": "EUR",
-        "updateVersion": "1.18",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game-(5.05+)",
-        "cusa": "CUSA03455",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game-(5.05+)",
-        "cusa": "CUSA03455",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.18 (5.05+)",
-        "cusa": "CUSA03455",
-        "version": "1.18",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.18 (5.05+)",
-        "cusa": "CUSA03455",
-        "version": "1.18",
-        "size": "",
-        "firmware": "5.05+",
         "server": "1Fichier",
         "directUrl": "",
         "archiveFormat": "pkg"
@@ -1291,6 +988,64 @@
         "version": "1.04",
         "size": "",
         "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "6a2b7459-1ca6-4ede-b392-235d5ef10d84",
+    "name": "A Monsters Expedition Through Puzzling Exhibitions",
+    "cusa": "CUSA29979",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2025/02/A-Monsters-Expedition-Through-Puzzling-Exhibitions-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ametpeps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA29979",
+        "region": "EUR",
+        "updateVersion": "1.03",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA29979",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.03 (9.00+)",
+        "cusa": "CUSA29979",
+        "version": "1.03",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.03 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA29979",
+        "version": "1.03",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
         "server": "1Fichier",
         "directUrl": "",
         "archiveFormat": "pkg"
@@ -1417,859 +1172,6 @@
     ]
   },
   {
-    "id": "426747b0-5cdb-4bfd-b073-5c2571b666d5",
-    "name": "A Way Out",
-    "cusa": "CUSA08004",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/A-Way-Out-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps4awo/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA08004",
-        "region": "EUR",
-        "updateVersion": "1.01"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game",
-        "cusa": "CUSA08004",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game",
-        "cusa": "CUSA08004",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.01",
-        "cusa": "CUSA08004",
-        "version": "1.01",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.01",
-        "cusa": "CUSA08004",
-        "version": "1.01",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "445d419c-10ff-41ab-a180-32fed463111f",
-    "name": "Alan Wake Remastered",
-    "cusa": "CUSA24653",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alan-Wake-Remastered-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-awrps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA24653",
-        "region": "EUR",
-        "updateVersion": "1.05",
-        "firmware": "9.00+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (9.00+)",
-        "cusa": "CUSA24653",
-        "version": "",
-        "size": "",
-        "firmware": "9.00+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game (9.00+)",
-        "cusa": "CUSA24653",
-        "version": "",
-        "size": "",
-        "firmware": "9.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.05 (9.00+)",
-        "cusa": "CUSA24653",
-        "version": "1.05",
-        "size": "",
-        "firmware": "9.00+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.05 (9.00+)",
-        "cusa": "CUSA24653",
-        "version": "1.05",
-        "size": "",
-        "firmware": "9.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.05 (Fix 5.05/6.72/7.xx)",
-        "cusa": "CUSA24653",
-        "version": "1.05",
-        "size": "",
-        "firmware": "5.05/6.72/7.xx",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.05 (Fix 5.05/6.72/7.xx)",
-        "cusa": "CUSA24653",
-        "version": "1.05",
-        "size": "",
-        "firmware": "5.05/6.72/7.xx",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "f93c03d8-3a28-4f79-9365-9f67834ca3e9",
-    "name": "Alien Isolation",
-    "cusa": "CUSA00363",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2018/03/Alien-Isolation-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps4ai/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA00363",
-        "region": "USA",
-        "updateVersion": "1.04",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA00363",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA00363",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.04 (5.05+)",
-        "cusa": "CUSA00363",
-        "version": "1.04",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.04 (5.05+)",
-        "cusa": "CUSA00363",
-        "version": "1.04",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLCs",
-        "cusa": "CUSA00363",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "DLCs",
-        "cusa": "CUSA00363",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ]
-  },
-  {
-    "id": "29ce6df4-6b2c-439b-8913-33f773c244cb",
-    "name": "Assassins Creed 4 Black Flag",
-    "cusa": "CUSA00009",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2018/03/Assassins-Creed-4-Black-Flag-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps4ac4bf/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA00009",
-        "region": "EUR",
-        "updateVersion": "1.04"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game",
-        "cusa": "CUSA00009",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game",
-        "cusa": "CUSA00009",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.04",
-        "cusa": "CUSA00009",
-        "version": "1.04",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.04",
-        "cusa": "CUSA00009",
-        "version": "1.04",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLC",
-        "cusa": "CUSA00009",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "DLC",
-        "cusa": "CUSA00009",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ]
-  },
-  {
-    "id": "250e2a90-6215-4338-b485-a00841ca8020",
-    "name": "3D Dont Die Mr Robot",
-    "cusa": "CUSA51872",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2025/04/3D-Dont-Die-Mr-Robot-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-3dddmrtps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA51872",
-        "region": "USA",
-        "updateVersion": "1.01",
-        "firmware": "11.00"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (11.00)",
-        "cusa": "CUSA51872",
-        "version": "",
-        "size": "",
-        "firmware": "11.00",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game (11.00)",
-        "cusa": "CUSA51872",
-        "version": "",
-        "size": "",
-        "firmware": "11.00",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.01 (11.00)",
-        "cusa": "CUSA51872",
-        "version": "1.01",
-        "size": "",
-        "firmware": "11.00",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.01 (11.00)",
-        "cusa": "CUSA51872",
-        "version": "1.01",
-        "size": "",
-        "firmware": "11.00",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.01 (Fix 6.72/7.xx/9.00)",
-        "cusa": "CUSA51872",
-        "version": "1.01",
-        "size": "",
-        "firmware": "6.72/7.xx/9.00",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.01 (Fix 6.72/7.xx/9.00)",
-        "cusa": "CUSA51872",
-        "version": "1.01",
-        "size": "",
-        "firmware": "6.72/7.xx/9.00",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.01 (Fix 5.05)",
-        "cusa": "CUSA51872",
-        "version": "1.01",
-        "size": "",
-        "firmware": "5.05",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.01 (Fix 5.05)",
-        "cusa": "CUSA51872",
-        "version": "1.01",
-        "size": "",
-        "firmware": "5.05",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "b2c90be2-8080-4122-8c51-af1a873c1b21",
-    "name": "5 Star Wrestling ReGenesis",
-    "cusa": "CUSA03486",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2026/06/5-Star-Wrestling-ReGenesis-PS4-PKG.jpg",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-5swrps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA03486",
-        "region": "EUR",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA03486",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [],
-    "dlcs": []
-  },
-  {
-    "id": "1a21bef8-a58b-42cb-8dae-da17f07a8279",
-    "name": "7th Sector",
-    "cusa": "CUSA15841",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2025/03/7th-Sector-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-7thstrps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA15841",
-        "region": "EUR",
-        "updateVersion": "1.02",
-        "firmware": "6.72+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (6.72+)",
-        "cusa": "CUSA15841",
-        "version": "",
-        "size": "",
-        "firmware": "6.72+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.02 (6.72)",
-        "cusa": "CUSA15841",
-        "version": "1.02",
-        "size": "",
-        "firmware": "6.72",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.02 (Fix 5.05)",
-        "cusa": "CUSA15841",
-        "version": "1.02",
-        "size": "",
-        "firmware": "5.05",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "71be340e-3145-44ab-9f81-877c567a356e",
-    "name": "8 Bit Armies",
-    "cusa": "CUSA01990",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/05/8-Bit-Armies-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps4ba/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA01990",
-        "region": "USA",
-        "updateVersion": "1.01",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA01990",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.01 (5.05+)",
-        "cusa": "CUSA01990",
-        "version": "1.01",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "568af098-640c-473b-9642-04cb8d58b69f",
-    "name": "8 Bit Invaders",
-    "cusa": "CUSA07965",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/8-Bit-Invaders_-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-8bips4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA07965",
-        "region": "EUR",
-        "updateVersion": "1.02",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA07965",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.02 (5.05+)",
-        "cusa": "CUSA07965",
-        "version": "1.02",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "1bca4633-177f-4d27-b0ef-bd2909310161",
-    "name": "9 Years of Shadows",
-    "cusa": "CUSA53761",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2025/12/9-Years-of-Shadows-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-9yosdps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA53761",
-        "region": "USA",
-        "updateVersion": "1.02",
-        "firmware": "12.00+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (12.00+)",
-        "cusa": "CUSA53761",
-        "version": "",
-        "size": "",
-        "firmware": "12.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.02 (Fix 6.72/7.xx/9.00/11.00/12.00)",
-        "cusa": "CUSA53761",
-        "version": "1.02",
-        "size": "",
-        "firmware": "6.72/7.xx/9.00/11.00/12.00",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.02 (Fix 5.05)",
-        "cusa": "CUSA53761",
-        "version": "1.02",
-        "size": "",
-        "firmware": "5.05",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "ce90ec86-9e0d-4052-b557-593939bc4ea9",
-    "name": "99Vidas",
-    "cusa": "CUSA05187",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/99Vidas-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ps499v/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA05187",
-        "region": "USA",
-        "updateVersion": "1.06",
-        "firmware": "5.05+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (5.05+)",
-        "cusa": "CUSA05187",
-        "version": "",
-        "size": "",
-        "firmware": "5.05+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.06 (7.55+)",
-        "cusa": "CUSA05187",
-        "version": "1.06",
-        "size": "",
-        "firmware": "7.55+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": [
-      {
-        "name": "DLC",
-        "cusa": "CUSA05187",
-        "version": "",
-        "size": "",
-        "firmware": "",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ]
-  },
-  {
-    "id": "902aee51-6880-4a07-8def-b97fccc0ec62",
-    "name": "9th Dawn 3 Shadow of Erthil",
-    "cusa": "CUSA17787",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/9th-Dawn-III-PS4-PKG.webp",
-    "category": "",
-    "region": "USA",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-9thd3soeps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA17787",
-        "region": "USA",
-        "updateVersion": "1.70",
-        "firmware": "7.50+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (7.50+)",
-        "cusa": "CUSA17787",
-        "version": "",
-        "size": "",
-        "firmware": "7.50+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update 1.70 (7.50+)",
-        "cusa": "CUSA17787",
-        "version": "1.70",
-        "size": "",
-        "firmware": "7.50+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
-    "id": "6a2b7459-1ca6-4ede-b392-235d5ef10d84",
-    "name": "A Monsters Expedition Through Puzzling Exhibitions",
-    "cusa": "CUSA29979",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2025/02/A-Monsters-Expedition-Through-Puzzling-Exhibitions-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-ametpeps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA29979",
-        "region": "EUR",
-        "updateVersion": "1.03",
-        "firmware": "9.00+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (9.00+)",
-        "cusa": "CUSA29979",
-        "version": "",
-        "size": "",
-        "firmware": "9.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.03 (9.00+)",
-        "cusa": "CUSA29979",
-        "version": "1.03",
-        "size": "",
-        "firmware": "9.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.03 (Fix 5.05/6.72/7.xx)",
-        "cusa": "CUSA29979",
-        "version": "1.03",
-        "size": "",
-        "firmware": "5.05/6.72/7.xx",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
     "id": "3b6a2b7e-a0a3-423b-8527-b8a9b0260672",
     "name": "A Short Hike",
     "cusa": "CUSA30277",
@@ -2354,6 +1256,73 @@
         "name": "Update v1.04",
         "cusa": "CUSA39156",
         "version": "1.04",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
+    "id": "426747b0-5cdb-4bfd-b073-5c2571b666d5",
+    "name": "A Way Out",
+    "cusa": "CUSA08004",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/A-Way-Out-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4awo/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA08004",
+        "region": "EUR",
+        "updateVersion": "1.01"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA08004",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA08004",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.01",
+        "cusa": "CUSA08004",
+        "version": "1.01",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.01",
+        "cusa": "CUSA08004",
+        "version": "1.01",
         "size": "",
         "firmware": "",
         "server": "1Fichier",
@@ -3726,6 +2695,94 @@
     "dlcs": []
   },
   {
+    "id": "445d419c-10ff-41ab-a180-32fed463111f",
+    "name": "Alan Wake Remastered",
+    "cusa": "CUSA24653",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Alan-Wake-Remastered-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-awrps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA24653",
+        "region": "EUR",
+        "updateVersion": "1.05",
+        "firmware": "9.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA24653",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (9.00+)",
+        "cusa": "CUSA24653",
+        "version": "",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.05 (9.00+)",
+        "cusa": "CUSA24653",
+        "version": "1.05",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (9.00+)",
+        "cusa": "CUSA24653",
+        "version": "1.05",
+        "size": "",
+        "firmware": "9.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA24653",
+        "version": "1.05",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.05 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA24653",
+        "version": "1.05",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
+  },
+  {
     "id": "c52718d4-3f88-474c-812c-f8acef474b68",
     "name": "Aleste Collection",
     "cusa": "CUSA23518",
@@ -3890,6 +2947,95 @@
     ],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "f93c03d8-3a28-4f79-9365-9f67834ca3e9",
+    "name": "Alien Isolation",
+    "cusa": "CUSA00363",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/03/Alien-Isolation-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ai/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00363",
+        "region": "USA",
+        "updateVersion": "1.04",
+        "firmware": "5.05+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA00363",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (5.05+)",
+        "cusa": "CUSA00363",
+        "version": "",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.04 (5.05+)",
+        "cusa": "CUSA00363",
+        "version": "1.04",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.04 (5.05+)",
+        "cusa": "CUSA00363",
+        "version": "1.04",
+        "size": "",
+        "firmware": "5.05+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLCs",
+        "cusa": "CUSA00363",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLCs",
+        "cusa": "CUSA00363",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
   },
   {
     "id": "771c5620-5002-417d-a654-3ceaf6c87a59",
@@ -5101,6 +4247,28 @@
     "dlcs": []
   },
   {
+    "id": "8550c1e6-5af8-4382-b098-dcf9a3d631f5",
+    "name": "Android TV for PS4 16",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Projeto que transforma o PS4 em um dispositivo Android TV, permitindo utilizar aplicativos de streaming, reprodução de mídias e entretenimento diretamente no console, com suporte ao DualShock 4 como controle remoto.",
+    "developer": "odiecay",
+    "developerGithub": "https://github.com/odiecay",
+    "version": "0.10",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/icon0.png",
+    "titleId": "ATVX16001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf1e7b3e-4698-4d58-854f-7fa2803c3943/homebrew.part01.pkg#dkparts=3&size=3166371840",
+      "sizeBytes": 3166371840,
+      "contentId": "IV0000-ATVX16001_00-PS4ANDROIDTV1600",
+      "digest": "12775E48F74E19081004B2276EE4AD4B6771E00D88D98E91DDDD75928498B4F2",
+      "version": "0.10"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "d44673e4-db6a-4295-ab8a-d99b4c78fab5",
     "name": "Angry Birds Star Wars",
     "cusa": "CUSA00184",
@@ -5593,6 +4761,27 @@
     "dlcs": []
   },
   {
+    "id": "845f385c-ad90-4db7-8428-2464e97f65bc",
+    "name": "Apollo Save Tool",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de gerenciamento de saves para PS4. Permite editar, importar, exportar e restaurar dados salvos, realizar backups, aplicar cheats e baixar saves de jogos através de uma biblioteca online.",
+    "developer": "Bucanero",
+    "version": "02.4.0",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/icon0.png",
+    "titleId": "APOL00004",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-44e274dd-f295-49b7-bfbd-431b88ee1eb2/homebrew.pkg",
+      "sizeBytes": 22806528,
+      "contentId": "IV0000-APOL00004_00-APOLLO0000000PS4",
+      "digest": "94FD75641A6A41DA16809633F845B03BCF3E60CA42887BB71FE9591CBAB3B10C",
+      "version": "02.4.0"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "f1ab2bbf-8d92-466f-938c-d447086a3bf1",
     "name": "Apotheon",
     "cusa": "CUSA01237",
@@ -5676,84 +4865,6 @@
     "dlcs": []
   },
   {
-    "id": "27b26eb4-dd17-4bad-b1d3-c21353808d55",
-    "name": "Aragami 2",
-    "cusa": "CUSA23443",
-    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Aragami-2-PS4-PKG.webp",
-    "category": "",
-    "region": "EUR",
-    "description": "",
-    "size": "",
-    "version": "",
-    "platform": "PS4",
-    "sourcePage": "https://superpsx.com/dll-arg2ps4/",
-    "dubPtBr": null,
-    "subPtBr": null,
-    "editions": [
-      {
-        "cusa": "CUSA23443",
-        "region": "EUR",
-        "updateVersion": "1.10",
-        "firmware": "8.00+"
-      }
-    ],
-    "base": [
-      {
-        "name": "Game (8.00+)",
-        "cusa": "CUSA23443",
-        "version": "",
-        "size": "",
-        "firmware": "8.00+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Game (8.00+)",
-        "cusa": "CUSA23443",
-        "version": "",
-        "size": "",
-        "firmware": "8.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "updates": [
-      {
-        "name": "Update v1.10 (8.00+)",
-        "cusa": "CUSA23443",
-        "version": "1.10",
-        "size": "",
-        "firmware": "8.00+",
-        "server": "Mocha",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.10 (8.00+)",
-        "cusa": "CUSA23443",
-        "version": "1.10",
-        "size": "",
-        "firmware": "8.00+",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      },
-      {
-        "name": "Update v1.10 (Fix 5.05/6.72/7.xx)",
-        "cusa": "CUSA23443",
-        "version": "1.10",
-        "size": "",
-        "firmware": "5.05/6.72/7.xx",
-        "server": "1Fichier",
-        "directUrl": "",
-        "archiveFormat": "pkg"
-      }
-    ],
-    "dlcs": []
-  },
-  {
     "id": "18c19670-2d22-40e6-9432-d11c7be5a129",
     "name": "Aragami",
     "cusa": "CUSA06168",
@@ -5831,6 +4942,84 @@
         "archiveFormat": "pkg"
       }
     ]
+  },
+  {
+    "id": "27b26eb4-dd17-4bad-b1d3-c21353808d55",
+    "name": "Aragami 2",
+    "cusa": "CUSA23443",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2024/09/Aragami-2-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-arg2ps4/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA23443",
+        "region": "EUR",
+        "updateVersion": "1.10",
+        "firmware": "8.00+"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.10 (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "1.10",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.10 (8.00+)",
+        "cusa": "CUSA23443",
+        "version": "1.10",
+        "size": "",
+        "firmware": "8.00+",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.10 (Fix 5.05/6.72/7.xx)",
+        "cusa": "CUSA23443",
+        "version": "1.10",
+        "size": "",
+        "firmware": "5.05/6.72/7.xx",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": []
   },
   {
     "id": "46bbb772-2016-46aa-93db-5ae17700980b",
@@ -7133,6 +6322,139 @@
     "dlcs": []
   },
   {
+    "id": "29ce6df4-6b2c-439b-8913-33f773c244cb",
+    "name": "Assassins Creed 4 Black Flag",
+    "cusa": "CUSA00009",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/03/Assassins-Creed-4-Black-Flag-PS4-PKG.webp",
+    "category": "",
+    "region": "EUR",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ac4bf/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00009",
+        "region": "EUR",
+        "updateVersion": "1.04"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA00009",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA00009",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update v1.04",
+        "cusa": "CUSA00009",
+        "version": "1.04",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Update v1.04",
+        "cusa": "CUSA00009",
+        "version": "1.04",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "cusa": "CUSA00009",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "DLC",
+        "cusa": "CUSA00009",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ]
+  },
+  {
+    "id": "c9cc06d9-cee1-4d3b-99dd-aafc823f192e",
+    "name": "Assassins Creed 4 Black Flag Freedom Cry",
+    "cusa": "CUSA00416",
+    "cover": "https://www.superpsx.com/wp-content/uploads/2018/10/Assassins-Creed-4-Black-Flag-Freedom-Cry-PS4-PKG.webp",
+    "category": "",
+    "region": "USA",
+    "description": "",
+    "size": "",
+    "version": "",
+    "platform": "PS4",
+    "sourcePage": "https://superpsx.com/dll-ps4ac4bffc/",
+    "dubPtBr": null,
+    "subPtBr": null,
+    "editions": [
+      {
+        "cusa": "CUSA00416",
+        "region": "USA"
+      }
+    ],
+    "base": [
+      {
+        "name": "Game",
+        "cusa": "CUSA00416",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "Mocha",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      },
+      {
+        "name": "Game",
+        "cusa": "CUSA00416",
+        "version": "",
+        "size": "",
+        "firmware": "",
+        "server": "1Fichier",
+        "directUrl": "",
+        "archiveFormat": "pkg"
+      }
+    ],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "597d4e6e-65df-4487-a060-58aa2cecbf68",
     "name": "Assassins Creed Mirage",
     "cusa": "CUSA33151",
@@ -7882,21 +7204,134 @@
     "dlcs": []
   },
   {
-    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265301",
-    "name": "The Last of Us Part 2 - Ellie - Dynamic",
+    "id": "851052c9-8d5a-49e5-bfdb-2a72cee37778",
+    "name": "Avatar Changer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Personalize seu perfil no PS4 com avatares exclusivos e imagens personalizadas. Altere sua foto de perfil e nome de usuário de forma simples e rápida, diretamente pelo console, sem precisar acessar a PSN.",
+    "developer": "Lapy",
+    "version": "v1.02",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/icon0.png",
+    "titleId": "LAPY20015",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7648ed0-0d3b-4443-ac20-8aec40406bcd/homebrew.pkg",
+      "sizeBytes": 54788096,
+      "contentId": "ED1234-LAPY20015_00-0000000000000000",
+      "digest": "088FAEEE5AD262DEDE74145409A78C339B45E281C098F75F16889DFC89AF7816",
+      "version": "v1.02"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265307",
+    "name": "Bloodborne - The Hunter's Dream",
     "category": "Temas",
     "platform": "PS4",
     "cover": "",
     "screenshots": [],
-    "themeType": "dynamic",
-    "dynamic": true,
+    "themeType": "",
     "themePreviewVideo": "",
     "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
-    "themeSourceKey": "The Last of Us Part 2 - Ellie - Dynamic",
+    "themeSourceKey": "Bloodborne - The Hunter's Dream",
     "base": [],
     "updates": [],
     "dlcs": [],
     "addedAt": "2026-12-10T15:00:00.000Z"
+  },
+  {
+    "id": "a3d05b4a-8e93-47cb-aed0-6cedb076edd3",
+    "name": "EmuSuNi",
+    "category": "Emuladores",
+    "platform": "PS4",
+    "description": "Emulador multissistema para PS4 que permite jogar clássicos de diversas plataformas, como Super Nintendo, PSP, PS1, Nintendo 64 e Dreamcast, com melhorias gráficas, conquistas e recursos de salvamento.",
+    "developer": "Arturo Fuentes",
+    "developerGithub": "https://github.com/arturofuentes1988",
+    "version": "00.27",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/icon0.png",
+    "titleId": "EMSN00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-f7f372f2-69b3-481e-8b5c-602c58d036f8/homebrew.pkg",
+      "sizeBytes": 219611136,
+      "contentId": "IV0000-EMSN00001_00-EMUSUNI000000000",
+      "digest": "EED4A248CB03FF7A66810C225A64B158898AA391D61482A01D46CE7A1537FBCF",
+      "version": "00.27"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "783b1fd4-1405-4323-852c-bbdd6bea17ac",
+    "name": "Ghost of Tsushima - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/06rxmt5u5ul0y2r/Ghost%20of%20Tsushima%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.932Z"
+  },
+  {
+    "id": "faa1172f-4a01-436e-8886-f601de2e0911",
+    "name": "Ghost of Tsushima - Jin - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Jin - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/mcx9cwkxnhybcbu/Ghost%20of%20Tsushima%20-%20Jin%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.944Z"
+  },
+  {
+    "id": "120d8d69-20c6-49dd-b1dd-a757dd62ba76",
+    "name": "Ghost of Tsushima - Samurai",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/Ghost%20of%20Tsushima%20-%20Samurai.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/Ghost%20of%20Tsushima%20-%20Samurai.jpg"
+    ],
+    "themeType": "",
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "Ghost of Tsushima - Samurai",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/5fe77rwnutb4ju3/Ghost%20of%20Tsushima%20-%20Samurai.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-08T12:54:06.944Z"
   },
   {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265302",
@@ -7933,6 +7368,50 @@
     "addedAt": "2026-12-10T15:00:00.000Z"
   },
   {
+    "id": "f4de2f95-2874-487b-a96b-09a642706213",
+    "name": "Hyper Neiva",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Aplicativo multifuncional para PS4 que reúne gerenciamento de arquivos, reprodução de músicas e vídeos, downloads, emuladores e diversas ferramentas para o console.",
+    "developer": "Marco Neiva",
+    "developerGithub": "https://github.com/marconeivajp",
+    "version": "4.24",
+    "cover": "",
+    "titleId": "MARC00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d1467e28-c1d6-49f2-9b35-d31e8d2861f7/homebrew.pkg",
+      "sizeBytes": 185466880,
+      "contentId": "UP0001-MARC00001_00-0000000000000000",
+      "digest": "2A44859DFC6F4F9F1A3D233577D4B2104330DD065E1E1FBDD7DF6298B179629A",
+      "version": "4.24"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "dc97a4c5-efa4-4f6f-a064-e9fde5173e25",
+    "name": "Itemzflow Game Manager",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Gerenciador de jogos e alternativa ao menu original do PS4. Permite organizar e iniciar jogos, instalar PKGs, realizar backups de jogos e saves, reconstruir o banco de dados e personalizar a interface com capas e temas. Requer um PS4 desbloqueado.",
+    "developer": "LightningMods e Masterzorag",
+    "developerGithub": "https://github.com/LightningMods",
+    "version": "01.09",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-e2a6d9a6-3f9b-452d-af2f-254fe1185d1d/icon0.png",
+    "titleId": "ITEM00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-e2a6d9a6-3f9b-452d-af2f-254fe1185d1d/homebrew.pkg",
+      "sizeBytes": 27131904,
+      "contentId": "IV0002-ITEM00001_00-STOREUPD00000000",
+      "digest": "F06754331BCB182B606D73920B664622A279886F6E920FBF8509C1AAC8339477",
+      "version": "01.09"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265304",
     "name": "Journey - Dynamic",
     "category": "Temas",
@@ -7948,6 +7427,547 @@
     "updates": [],
     "dlcs": [],
     "addedAt": "2026-12-10T15:00:00.000Z"
+  },
+  {
+    "id": "little-nightmares",
+    "name": "Little Nightmares",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900.jpg",
+    "description": "",
+    "theme": {
+      "accent": "#d4ae35",
+      "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg"
+    },
+    "editions": [],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "5.05+",
+        "size": "2.38 GB",
+        "server": "Mocha",
+        "directUrl": ""
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.07",
+        "size": "1.44 GB",
+        "server": "Mocha",
+        "directUrl": ""
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLC",
+        "version": "",
+        "size": "",
+        "server": "Mocha",
+        "directUrl": ""
+      }
+    ],
+    "cusa": "CUSA05929",
+    "region": "USA",
+    "dubPtBr": false,
+    "subPtBr": true,
+    "dlcCollections": [
+      {
+        "name": "Coleção de DLCs",
+        "size": "8 MB",
+        "files": [
+          {
+            "name": "Little.Nightmares_CUSA05929_Fox.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Scarecrow.Sack_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Secrets.of.The.Maw.Expansion.Pass_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Tengu.Mask_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Depths_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Hideaway_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_The.Residence_OPOISSO893.pkg"
+          },
+          {
+            "name": "Little.Nightmares_CUSA05929_Upside-down.teapot_OPOISSO893.pkg"
+          }
+        ]
+      }
+    ],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/84f3de9e750715e01c666a131fa0798f.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/3bd5b9e85c558562abd6d4ad8e426895.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/bb997292e2545f3c79efb7eecdf5dece.png",
+    "logoTransform": {
+      "zoom": 144,
+      "x": -5,
+      "y": 0
+    },
+    "background": "https://cdn2.steamgriddb.com/grid/78003c3fbefa2384256f8996be600a3b.jpg",
+    "sourcePage": "https://www.superpsx.com/dll-lnps4/"
+  },
+  {
+    "id": "f4d22ec3-d80b-47c4-b5fe-0dba8332c0a2",
+    "name": "NaviFreq",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente de streaming musical para PS4 integrado ao Navidrome. Permite navegar por álbuns, pesquisar músicas, organizar filas de reprodução e utilizar os modos aleatório e repetição. Possui interface em 1080p, controle de volume e visualizador de áudio de 24 bandas em tempo real. Requer acesso a um servidor Navidrome.",
+    "developer": "TechFreq",
+    "developerGithub": "https://github.com/TechFreq",
+    "version": "0.5.9",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-55984cf6-48e5-47eb-ab52-e242139f96c1/icon0.png",
+    "titleId": "NAVF00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-55984cf6-48e5-47eb-ab52-e242139f96c1/homebrew.pkg",
+      "sizeBytes": 10420224,
+      "contentId": "IV0000-NAVF00001_00-NAVIFQHOMEAPP000",
+      "digest": "85BCD788A197C40B98FA07DD1051B023163463E09EC4D4FBC2BF511502FCDFC4",
+      "version": "0.5.9"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "f0d42d8e-b6a8-4cee-849c-c26c0b27685e",
+    "name": "OrbisWeb",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Navegador de internet moderno para PS4, baseado no motor WebKit, com suporte a múltiplas abas, downloads, extensões, WebGL, WebGPU e WebAssembly. Oferece uma experiência de navegação mais completa que o navegador original do console.",
+    "developer": "iHaeDeez",
+    "developerGithub": "https://github.com/iHaiDeeZ",
+    "version": "01.00",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/icon0.png",
+    "titleId": "WISP00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-afe18ce8-f777-4efa-8796-990ac40cb9d4/homebrew.pkg",
+      "sizeBytes": 660013056,
+      "contentId": "IV0000-WISP00001_00-WISPBROWSER00000",
+      "digest": "754F7AC60AFE40C6DE6FD6296BF50DD5AC1B3AB90F99B40FAA169DC25A784C0A",
+      "version": "01.00"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "4cdf9698-a815-4c51-8cf5-965b7a2968e4",
+    "name": "PKG Installer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de instalação remota de arquivos PKG, integrada ao aplicativo Deck's. Permite receber solicitações de download pelo celular e baixar os arquivos diretamente no PS4, inclusive em segundo plano. Requer GoldHEN ativo e conexão com a mesma rede do celular.",
+    "developer": "",
+    "developerGithub": "",
+    "version": "02.12",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-ab99679d-e545-4822-94e7-68005647a716/icon0.png",
+    "titleId": "RMTC00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-ab99679d-e545-4822-94e7-68005647a716/homebrew.pkg",
+      "sizeBytes": 66977792,
+      "contentId": "IV0001-RMTC00001_00-RMTC000010201200",
+      "digest": "0F808CFBACC5E4015571AEAD0AFA3439DEC0DEDB71C4A14ECEC82CD11814F499",
+      "version": "02.12"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "920640b2-350e-4aed-b1c5-4d6efa49f68e",
+    "name": "Playfin",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente Jellyfin para PS4 que permite assistir a filmes, séries e TV ao vivo, ouvir músicas e baixar conteúdos para reprodução offline. Possui suporte a 1080p, legendas, múltiplas faixas de áudio e personalização de temas. Requer acesso a um servidor Jellyfin.",
+    "developer": "LowganDev",
+    "developerGithub": "https://github.com/LowganDev",
+    "version": "02.04",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-1a241e3c-df89-456d-99ff-0665f5285ff7/icon0.png",
+    "titleId": "PLFN00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-1a241e3c-df89-456d-99ff-0665f5285ff7/homebrew.pkg",
+      "sizeBytes": 57016320,
+      "contentId": "IV0001-PLFN00000_00-PLFN000000100000",
+      "digest": "1DECD0797779712D1CC8D5254D23B4AB9340C3CDE280E780503781C54E099E74",
+      "version": "02.04"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "ee388bbc-9b68-412d-a7a2-3bee7247ddad",
+    "name": "PlayTube",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente alternativo do YouTube para PS4, que permite assistir a vídeos, transmissões ao vivo e Shorts em até 1080p. Conta com bloqueio de segmentos patrocinados, suporte a legendas, playlists e login na conta do YouTube, com interface adaptada ao controle do console.",
+    "developer": "LowganDev",
+    "version": "v1.4.0",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/icon0.png",
+    "titleId": "PLTB00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-d47871ad-d4b1-47b8-b7c3-5c8eb4aa356e/homebrew.pkg",
+      "sizeBytes": 53608448,
+      "contentId": "IV0001-PLTB00000_00-PLTB000000100000",
+      "digest": "B37C7157075C9B06878952BE75AB01E01CED6917F1E859EF18D347FD96ADED4B",
+      "version": "v1.4.0"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "2ddd92a6-aaa9-4efa-bec2-d0ca67203cc9",
+    "name": "Plugin Manager",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Aplicativo para gerenciar plugins do GoldHEN diretamente no PS4, permitindo configurar plugins por jogo, editar configurações e realizar backups sem precisar de um computador.",
+    "developer": "aidam1980",
+    "developerGithub": "https://github.com/aidam1980",
+    "version": "2.01",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/icon0.png",
+    "titleId": "PLUG00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dc0b9dbe-1b2a-4cea-b6fc-e227c52bf0ae/homebrew.pkg",
+      "sizeBytes": 7667712,
+      "contentId": "IV0000-PLUG00001_00-PLUGINEDITOR0001",
+      "digest": "8E7DFA9891474206B793F5EA563790598A94492C99783405C0D4A130D9FF8017",
+      "version": "2.01"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "8b20ba66-9ffe-4dbc-a214-b0663cd6f49d",
+    "name": "PS MTP Explorer",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Gerenciador de arquivos para PS4 que permite transferir arquivos entre celulares Android, dispositivos USB e o armazenamento do console. Possui instalação direta de PKGs via cabo USB, visualizador de imagens, editor de textos e reprodutor de músicas e vídeos. Compatível com o aplicativo auxiliar JetBird para Android. Requer GoldHEN ativo e um cabo USB com suporte à transferência de dados (MTP).",
+    "developer": "nueex",
+    "developerGithub": "https://github.com/nueex",
+    "version": "03.00",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-68eaee19-1096-431b-8eae-0ded603566ba/icon0.png",
+    "titleId": "NUEX00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-68eaee19-1096-431b-8eae-0ded603566ba/homebrew.pkg",
+      "sizeBytes": 7012352,
+      "contentId": "IV0000-NUEX00001_00-NUEEXMTP00000000",
+      "digest": "6140CADC30397BF9B3C3E06B7555BFC812AB397D7CDF17B8A0BF3AAEB138B88F",
+      "version": "03.00"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "1656beb5-1187-4313-8daf-87876905215c",
+    "name": "PS4 Ambilight",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Ferramenta de iluminação ambiente que sincroniza fitas de LED RGB com as cores exibidas na tela do PS4 em tempo real, proporcionando maior imersão durante os jogos. Permite configurar o brilho, as cores e a distribuição dos LEDs sem precisar de computador ou placa de captura. Requer GoldHEN ativo, uma fita de LED compatível e um controlador WLED conectado à mesma rede.",
+    "developer": "mitchshimy",
+    "developerGithub": "https://github.com/mitchshimy",
+    "version": "1.02",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-dfe1ffd5-c7df-41a9-8bef-ba49003458e8/icon0.png",
+    "titleId": "SHMY00091",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-dfe1ffd5-c7df-41a9-8bef-ba49003458e8/homebrew.pkg",
+      "sizeBytes": 7667712,
+      "contentId": "IV0000-SHMY00091_00-PS4AMBILIGHT0000",
+      "digest": "ACA98CE3DB26396564025F7B68AF20AC18F009DA1598367E46CF86A2DA540763",
+      "version": "1.02"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "b9512506-510f-4ae3-8705-d97bc6f6081a",
+    "name": "PS4-Xplorer 2.0",
+    "category": "Homebrews",
+    "platform": "PS4",
+    "description": "Gerenciador de arquivos para PS4 que permite copiar, mover, renomear, excluir e organizar arquivos do armazenamento interno e de dispositivos USB. Possui suporte a FTP, instalação de múltiplos PKGs e visualização de informações dos pacotes. Requer um PS4 desbloqueado e não exige assinatura.",
+    "developer": "Lapy",
+    "developerGithub": "https://github.com/Lapy055",
+    "version": "02.10",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-af62abaa-14fb-4074-9208-7423abb402df/icon0.png",
+    "titleId": "LAPY20009",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-af62abaa-14fb-4074-9208-7423abb402df/homebrew.pkg",
+      "sizeBytes": 63832064,
+      "contentId": "ED1234-LAPY20009_00-PS4XPLORER200000",
+      "digest": "F3F8BE94E8B09FFF2035001AC5C215CB714D5FC5AF6C06A593342E178245DAFE",
+      "version": "02.10"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "5b85242d-e584-4c1f-acd6-811763e59961",
+    "name": "PSBox Cloud Gaming",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Aplicativo que permite jogar títulos do Xbox Cloud Gaming diretamente no PS4 via streaming, sem precisar baixar ou instalar os jogos no console.",
+    "developer": "RafaelNGP",
+    "developerGithub": "https://github.com/RafaelNGP",
+    "version": "01.93",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/icon0.png",
+    "titleId": "PSBX00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-cf951e6a-4c4d-4482-833c-a0ed4cf451ae/homebrew.pkg",
+      "sizeBytes": 146866176,
+      "contentId": "IV0000-PSBX00001_00-PSBOXCLOUDGAME00",
+      "digest": "1DB6278A9D7A412B5073D45F3377FCAB0AF8999D4D677B5F202FB24E160EF3C2",
+      "version": "01.93"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "resident-evil-4",
+    "name": "Resident Evil 4 Remake",
+    "category": "Terror",
+    "platform": "PS4",
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
+    "description": "Sobrevivência é apenas o começo. Seis anos se passaram desde o desastre biológico em Raccoon City. Leon S. Kennedy, um dos sobreviventes, segue o rastro da raptada filha do presidente até uma vila europeia isolada, onde há algo terrivelmente errado com os habitantes.",
+    "theme": {
+      "accent": "#8c0000",
+      "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
+      "videoUrl": "",
+      "volume": 91,
+      "darkness": 35,
+      "blur": 6,
+      "logoShadow": 5,
+      "panelOpacity": 83
+    },
+    "editions": [
+      {
+        "cusa": "CUSA33388",
+        "region": "Europa",
+        "size": "26.34 GB",
+        "dubPtBr": true,
+        "subPtBr": true,
+        "audioLanguages": [
+          "pt-br",
+          "en",
+          "es",
+          "fr"
+        ],
+        "subtitleLanguages": [
+          "pt-br",
+          "en",
+          "es",
+          "fr"
+        ],
+        "interfacePtBr": true,
+        "baseVersion": "",
+        "updateVersion": ""
+      },
+      {
+        "cusa": "CUSA33387",
+        "size": "24.36",
+        "region": "América",
+        "dubPtBr": true,
+        "subPtBr": true,
+        "baseVersion": "",
+        "audioLanguages": [
+          "pt-br",
+          "en",
+          "es"
+        ],
+        "subtitleLanguages": [
+          "pt-br",
+          "en",
+          "es"
+        ]
+      }
+    ],
+    "base": [
+      {
+        "name": "Game Base",
+        "version": "",
+        "firmware": "5.05+",
+        "size": "24.36 GB",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/ZnvsL_UakQHzODAM0fzWLr-W-zInS5tf"
+      },
+      {
+        "name": "DLCs",
+        "version": "",
+        "firmware": "",
+        "size": "24.36 GB",
+        "cusa": "CUSA33387",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/eBHKzxc8-_gwJvOWNXWvolgUtS0-OxR5"
+      }
+    ],
+    "updates": [
+      {
+        "name": "Update",
+        "version": "v1.11",
+        "firmware": "5.05+",
+        "size": "6.5 GB",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/4Zejo65UY0rJnEV1cY4uBDkc9pLbqVAF"
+      },
+      {
+        "name": "DLCs",
+        "version": "v1.11",
+        "firmware": "9.00+",
+        "size": "13.37 GB",
+        "cusa": "CUSA33387",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/s3ieKDaLa1dhMXwmb4X4L_HqTPdcSZHq"
+      }
+    ],
+    "dlcs": [
+      {
+        "name": "DLCs",
+        "version": "",
+        "firmware": "",
+        "size": "7.33 GB",
+        "cusa": "CUSA33388",
+        "server": "Mocha",
+        "directUrl": "https://mocha.my/share/0lO2E4zeCqcddDCJQcBqPCjlIM12xgGU"
+      }
+    ],
+    "screenshots": [],
+    "cusa": "CUSA33388",
+    "region": "Europa",
+    "dubPtBr": true,
+    "subPtBr": true,
+    "background": "https://cdn2.steamgriddb.com/grid/169f2981a26d7e55350eb3180c82eb64.png",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/01929c6c9c23f2612892f5508a4caeb0.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/4f9c1e3870b83122432f4f15ac9bc9ca.png",
+    "logoTransform": {
+      "zoom": 160,
+      "x": 0,
+      "y": 14
+    },
+    "musicUrl": "https://raw.githubusercontent.com/nicolasantosps-dev/PlayZone/main/game-media/c7c91247-7ba8-46fe-b3d5-f63e865f4614.m4a",
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/66a5f020e93349d62a24aa3afb087e08.jpg",
+    "size": "26.34 GB",
+    "audioLanguages": [
+      "pt-br",
+      "en",
+      "es",
+      "fr"
+    ],
+    "subtitleLanguages": [
+      "pt-br",
+      "en",
+      "es",
+      "fr"
+    ],
+    "featured": true,
+    "catalogHidden": false
+  },
+  {
+    "id": "726e86f0-3bdf-4131-a73a-f3051c6db93d",
+    "name": "RPCS3 Port For PS4",
+    "category": "Emuladores",
+    "platform": "PS4",
+    "description": "Port não oficial do emulador RPCS3 para PS4, com o objetivo de executar jogos de PlayStation 3 diretamente no console. O projeto ainda está em fase experimental.",
+    "developer": "Roberix Studio & Mifi Studios",
+    "developerGithub": "https://github.com/RoberixStudios",
+    "version": "00.40",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/icon0.png",
+    "titleId": "RPCS30010",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-a0177018-21c9-4424-9328-ae89c743a42f/homebrew.pkg",
+      "sizeBytes": 138936320,
+      "contentId": "IV0000-RPCS30010_00-RPCS3NATIVE00001",
+      "digest": "EA7717A74867816E0827A1061DD25EA934FCE584B3FF6FF9B09F7575EAA8F69B",
+      "version": "00.40"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": []
+  },
+  {
+    "id": "7fbf4a99-52bf-42de-a272-6e1ecbc58061",
+    "name": "SteamLink PS4 - English Build",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Jogue os jogos da sua biblioteca Steam diretamente no PS4 através do Remote Play, com transmissão de até 1080p a 60 FPS e suporte ao DualShock 4. Requer um computador ligado com a Steam aberta, Remote Play ativado e ambos os dispositivos conectados à mesma rede. Não exige assinatura paga. Interface em inglês.",
+    "developer": "kidseib, raulllima e colaboradores",
+    "developerGithub": "https://github.com/kidseib",
+    "version": "1.0.45",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/icon0.png",
+    "titleId": "STLQ00001",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-caca4cb7-a222-4069-b7a1-f6aa13bf5e57/homebrew.pkg",
+      "sizeBytes": 12582912,
+      "contentId": "IV0000-STLQ00001_00-STEAMLINKPROBE00",
+      "digest": "885D57DAA0EB45E426B1B3966901B9F077DFF4B1D368C3BB4EB3EDD03316F31D",
+      "version": "1.0.45"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "accentColor": ""
+  },
+  {
+    "id": "86baa254-8a3b-42cb-b472-aeaa9e9e43d6",
+    "name": "Switchfin",
+    "category": "Aplicativos",
+    "platform": "PS4",
+    "description": "Cliente não oficial do Jellyfin que permite assistir a filmes, séries, canais de TV ao vivo e ouvir músicas diretamente no PS4. Possui suporte a legendas, diferentes faixas de áudio e reprodução de mídia via WebDAV, FTP, SFTP e HTTP. Requer acesso a um servidor Jellyfin ou uma fonte de mídia compatível.",
+    "developer": "dragonflylee",
+    "developerGithub": "https://github.com/dragonflylee",
+    "version": "00.96",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-0e0a1d75-5920-427f-a66d-9a7aee7c441e/icon0.png",
+    "titleId": "SFIN00000",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-0e0a1d75-5920-427f-a66d-9a7aee7c441e/homebrew.pkg",
+      "sizeBytes": 58654720,
+      "contentId": "IV0001-SFIN00000_00-SFIN000000009600",
+      "digest": "2F446063800EB9C0C495375D05F67160D2049FDF623E2CC0BD5A6AAF04309C73",
+      "version": "00.96"
+    },
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "accentColor": ""
+  },
+  {
+    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265301",
+    "name": "The Last of Us Part 2 - Ellie - Dynamic",
+    "category": "Temas",
+    "platform": "PS4",
+    "cover": "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/compressed/The%20Last%20of%20Us%20Part%202%20-%20Ellie%20-%20Dynamic.webp",
+    "screenshots": [
+      "https://raw.githubusercontent.com/kizeo404/PS4-THM-KZ/main/full%20preview/The%20Last%20of%20Us%20Part%202%20-%20Ellie%20-%20Dynamic.jpg"
+    ],
+    "themeType": "dynamic",
+    "dynamic": true,
+    "themePreviewVideo": "",
+    "base": [
+      {
+        "name": "The Last of Us Part 2 - Ellie - Dynamic",
+        "server": "MediaFire",
+        "directUrl": "https://www.mediafire.com/file/837e31fza38g7k9/The%20Last%20of%20Us%20Part%202%20-%20Ellie%20-%20Dynamic.rar/file",
+        "archiveFormat": "rar"
+      }
+    ],
+    "updates": [],
+    "dlcs": [],
+    "addedAt": "2026-12-10T15:00:00.000Z",
+    "themeArchiveAuthorized": true
   },
   {
     "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265305",
@@ -7967,36 +7987,24 @@
     "addedAt": "2026-12-10T15:00:00.000Z"
   },
   {
-    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265306",
-    "name": "4K - Abstract Waves - Dynamic",
-    "category": "Temas",
+    "id": "1fdd17ad-7838-4a38-a6fe-ef8184b5b413",
+    "name": "Xcloud4",
+    "category": "Aplicativos",
     "platform": "PS4",
-    "cover": "",
-    "screenshots": [],
-    "themeType": "dynamic",
-    "dynamic": true,
-    "themePreviewVideo": "",
-    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
-    "themeSourceKey": "4K - Abstract Waves - Dynamic",
+    "description": "Cliente não oficial do Xbox Cloud Gaming para PS4, que permite jogar títulos do Xbox diretamente pelo console, via streaming, com qualidade de até 1080p e suporte ao DualShock 4. Requer GoldHEN, conexão estável com a internet e uma assinatura compatível do Xbox Game Pass para jogos que exigem assinatura.",
+    "developer": "asp11edgr",
+    "version": "v1.3.0 BETA",
+    "cover": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/icon0.png",
+    "titleId": "XCLD00003",
+    "homebrewPkg": {
+      "url": "https://github.com/deckps/PlayZone/releases/download/homebrew-6e8547ce-15a2-4f77-b18b-1e554f87863b/homebrew.pkg",
+      "sizeBytes": 18219008,
+      "contentId": "IV0000-XCLD00003_00-XCLOUD4PUBLIC000",
+      "digest": "40FFD0CAA3CE0F25BEB216581025856ECFA055501BEDEF7601294F4F10027912",
+      "version": "v1.3.0 BETA"
+    },
     "base": [],
     "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-10T15:00:00.000Z"
-  },
-  {
-    "id": "f5d7bb8d-21bc-4b38-a7ac-b3043b265307",
-    "name": "Bloodborne - The Hunter's Dream",
-    "category": "Temas",
-    "platform": "PS4",
-    "cover": "",
-    "screenshots": [],
-    "themeType": "",
-    "themePreviewVideo": "",
-    "description": "Tema piloto. Disponibilidade sujeita à validação da integração e da autorização.",
-    "themeSourceKey": "Bloodborne - The Hunter's Dream",
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "addedAt": "2026-12-10T15:00:00.000Z"
+    "dlcs": []
   }
 ]
