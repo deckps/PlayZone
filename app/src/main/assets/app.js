@@ -353,8 +353,8 @@ function startRemoteDownload(game, item) {
     const manual=dkManualGameLink(game,item);
     if(manual){try{PlayZone.openHosting(manual)}catch(e){alert("Não foi possível abrir a hospedagem.")}return;}
     if(platformCategory(game)==="Temas"&&(/\.rar(?:\/file)?\/?$/i.test(String(item?.directUrl||""))||item?.archiveFormat==="rar")){dkInstallThemeArchive(game,item);return;}
-    if (!connected) { alert("Conecte seu PS4 primeiro."); showPage("console"); return; }
     var url = String(item.directUrl || "").trim();
+    if ((dkFichierLink(url)||dkMediaFireLink(url)) && !connected) { alert("Conecte seu PS4 primeiro."); showPage("console"); return; }
     const fichier=dkFichierLink(url);if(fichier){const archive=String(item.archiveFormat||"").toLowerCase()==="rar";if(!confirm(archive?"Baixar RAR no PS4? Extração e instalação manuais.":"Enviar PKG do 1Fichier ao PS4? Servidor experimental."))return;try{PlayZone.sendFichier(fichier,archive)}catch(e){alert("Atualize o Decks para usar o 1Fichier.")}return;}
     const mediafire=dkMediaFireLink(url);if(mediafire){const rar=/\.rar\/file$/i.test(mediafire);if(!confirm(rar?"Baixar RAR no PS4? A extração e a instalação são manuais nesta versão experimental.":"Enviar o PKG do MediaFire ao PS4?"))return;try{PlayZone.sendMediaFire(mediafire)}catch(e){alert("Atualize o Decks para usar o MediaFire.")}return;}
     if (!/^https:\/\/[^/\s]+\/.+/i.test(url)) { alert("Este pacote está indisponível."); return; }
