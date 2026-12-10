@@ -1084,10 +1084,9 @@ showPage('themeDetail');themeDetail.replaceChildren();const mk=(tag,cls,txt)=>{c
 const back=mk('button','dk-theme-back','‹ Voltar');back.type='button';back.onclick=()=>window.dkHandleAndroidBack?window.dkHandleAndroidBack():showPage('catalog');section.append(back);
 const type=dkThemeKind(g),label=type==='dynamic'?'Dinâmico':type==='static'?'Estático':'Tipo não informado';
 const safe=u=>{try{const p=new URL(u);return p.protocol==='https:'&&!p.username&&!p.password?p.href:''}catch(e){return ''}};
-const separate=Array.isArray(g.themeImages)?g.themeImages.map(safe).filter(Boolean):[g.themeHomePreview,g.themeSettingsPreview].map(safe).filter(Boolean);
-const pics=[...new Set([...(Array.isArray(g.screenshots)?g.screenshots:[]),g.cover].map(safe).filter(Boolean))],video=safe(g.themePreviewVideo);
-const source=pics[0]||safe(g.cover),paired=!separate.length&&source&&dkThemeComposite(g,source);
-const views=separate.length?separate.map(url=>({url,part:''})):paired?[{url:source,part:'home'},{url:source,part:'settings'}]:pics.map(url=>({url,part:''}));
+const art=dkThemePreviewArt(g),pics=art.separate.length?art.separate:[...art.full,...art.compressed],video=safe(g.themePreviewVideo);
+const source=pics[0]||safe(g.cover),paired=!art.separate.length&&source&&dkThemeComposite(g,source);
+const views=art.separate.length?art.separate.map(url=>({url,part:''})):paired?[{url:source,part:'home',fallback:art.compressed[0]},{url:source,part:'settings',fallback:art.compressed[0]}]:pics.map(url=>({url,part:''}));
 const colorId=++window.dkThemeColorSequence,manual=String(g.accentColor||'');themeDetail.dataset.colorRequest=String(colorId);themeDetail.style.setProperty('--theme-rgb',/^#[0-9a-f]{6}$/i.test(manual)?[1,3,5].map(i=>parseInt(manual.slice(i,i+2),16)).join(','):'100,100,100');
 dkThemeApplyPalette(themeDetail,g,views,colorId);
 if(!/^#[0-9a-f]{6}$/i.test(manual)&&safe(g.cover||pics[0]))try{PlayZone.resolveToolAccent(safe(g.cover||pics[0]),colorId)}catch(e){}
@@ -2349,7 +2348,7 @@ function dkThemeApplyPalette(root,g,views,token){
 }
 function dkThemeCoverFlow(section,views,root){
  const mk=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
- function frame(view){const f=mk('div','dk-theme-frame'),im=mk('img','');im.alt=view.part==='settings'?'Configurações do PS4':'Prévia do tema';im.draggable=false;im.decoding='async';im.onload=()=>{if(view.part&&im.naturalWidth/im.naturalHeight>1.65&&im.naturalWidth/im.naturalHeight<1.9)f.classList.add('dk-theme-crop-'+view.part)};im.onerror=()=>{f.textContent='Prévia indisponível'};im.src=view.url;f.append(im);return f}
+ function frame(view){const f=mk('div','dk-theme-frame'),im=mk('img','');im.alt=view.part==='settings'?'Configurações do PS4':'Prévia do tema';im.draggable=false;im.decoding='async';im.onload=()=>{if(view.part&&im.naturalWidth/im.naturalHeight>1.65&&im.naturalWidth/im.naturalHeight<1.9)f.classList.add('dk-theme-crop-'+view.part)};im.onerror=()=>{if(view.fallback&&im.src!==view.fallback){im.src=view.fallback;return}f.textContent='Prévia indisponível'};im.src=view.url;f.append(im);return f}
  const flow=mk('div','dk-theme-flow'),dots=mk('div','dk-theme-dots');flow.setAttribute('aria-label','Prévias do tema');section.append(flow,dots);
  let active=0,startX=0,startY=0,tracking=false,blockClick=0;
  const cards=views.map((v,j)=>{const b=mk('button','dk-theme-flow-card');b.type='button';b.setAttribute('aria-label','Prévia '+(j+1));b.append(frame(v));flow.append(b);b.onclick=()=>{if(Date.now()<blockClick)return;if(j!==active){select(j);return}const overlay=mk('div','dk-overlay dk-theme-image-overlay'),close=mk('button','');close.type='button';close.textContent='Fechar';close.onclick=()=>overlay.remove();overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};overlay.append(frame(v),close);document.body.append(overlay);close.focus()};return b});
@@ -2361,3 +2360,13 @@ function dkThemeCoverFlow(section,views,root){
  flow.addEventListener('pointerup',end);flow.addEventListener('pointercancel',end);flow.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')end(e)});flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));cards[active].focus()}});select(0);
 }
 </script>
+
+<style id="dkThemeFixedViewport">
+html:has(#themeDetail.visible),body:has(#themeDetail.visible){height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+body:has(#themeDetail.visible){padding-bottom:0!important}
+body #themeDetail.visible{position:fixed!important;inset:0 0 var(--dk-tool-nav-height,84px) 0!important;display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;padding:0!important;margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:none!important;scrollbar-width:none;isolation:isolate}
+body #themeDetail.visible::-webkit-scrollbar{display:none}
+body #themeDetail.visible .dk-theme-detail{padding:12px 15px 10px!important;min-height:0!important;height:auto!important;margin:0!important;box-sizing:border-box!important}
+#themeDetail .dk-theme-flow,#themeDetail .dk-theme-flow-card{touch-action:none!important}
+body:has(#themeDetail.visible) nav #nav-catalog.active::before,body:has(#themeDetail.visible) nav #nav-catalog.active::after{border-color:var(--dk-active-theme-accent,#63c5ff)!important}
+</style>
