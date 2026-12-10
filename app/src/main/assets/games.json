@@ -2866,7 +2866,9 @@
         "directUrl": "",
         "archiveFormat": "pkg"
       }
-    ]
+    ],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/1ba8035b2359f33e18ca61133f045642.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/1ba8035b2359f33e18ca61133f045642.jpg"
   },
   {
     "id": "ab6124e7-1698-4d84-8ffb-a60f84bcfbe9",
@@ -3022,7 +3024,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/8ae407c52e6c8fd4ee5c8525db78dc53.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/8ae407c52e6c8fd4ee5c8525db78dc53.jpg"
   },
   {
     "id": "4adfd5dd-3943-4e54-ba8d-07dc266a6986",
@@ -3190,7 +3194,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/a32c4b865a6b42d97c485db50e405ab0.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/a32c4b865a6b42d97c485db50e405ab0.png"
   },
   {
     "id": "e0567f94-7acc-443b-81f5-0af47df27876",
@@ -3400,7 +3406,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/24a29b733cc4c16fe87fb2a0e8720806.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/24a29b733cc4c16fe87fb2a0e8720806.png"
   },
   {
     "id": "9afb6e76-1a7d-4646-b404-7111fd2fc323",
@@ -3477,7 +3485,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/2f9c347e67fbd652ec1a7ed80702bc28.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/2f9c347e67fbd652ec1a7ed80702bc28.png"
   },
   {
     "id": "3f30a1e1-0302-4887-8da9-39695af14e4c",
@@ -3535,7 +3545,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/3f19645df9d4401d8fe4db12b50072b8.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/3f19645df9d4401d8fe4db12b50072b8.png"
   },
   {
     "id": "2160af53-8c87-4ff9-bc64-d6ae579d8a41",
@@ -3859,7 +3871,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/f777cb698fd9c8054088f4f5129ce05a.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/f777cb698fd9c8054088f4f5129ce05a.jpg"
   },
   {
     "id": "c474dfba-1d7e-4fef-8107-4d49d493c6e2",
@@ -3947,7 +3961,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/04a5f8093ff7c532fbd751165039c37f.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/04a5f8093ff7c532fbd751165039c37f.png"
   },
   {
     "id": "47211536-226e-47f7-b307-c7b279becab6",
@@ -4166,7 +4182,9 @@
         "directUrl": "",
         "archiveFormat": "pkg"
       }
-    ]
+    ],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/42a42300dbcaaa87ba09cf9406553b34.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/42a42300dbcaaa87ba09cf9406553b34.jpg"
   },
   {
     "id": "27b26eb4-dd17-4bad-b1d3-c21353808d55",
@@ -4244,7 +4262,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/45b919a620ea9bbe3cbef1135154f2f4.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/45b919a620ea9bbe3cbef1135154f2f4.png"
   },
   {
     "id": "46bbb772-2016-46aa-93db-5ae17700980b",
@@ -4402,7 +4422,9 @@
       }
     ],
     "updates": [],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/3e20e6c218392c15ba45726ed880e153.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/3e20e6c218392c15ba45726ed880e153.jpg"
   },
   {
     "id": "693f82b6-31ca-4768-841e-eb8e9fc0cfd9",
@@ -4511,7 +4533,9 @@
         "directUrl": "",
         "archiveFormat": "pkg"
       }
-    ]
+    ],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/ba56fa522fa22a55734b6714706fff27.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/ba56fa522fa22a55734b6714706fff27.jpg"
   },
   {
     "id": "c7590aff-29d0-4a45-913d-1e9e045f1b92",
@@ -4965,7 +4989,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/4023f0a157f87b2662db738166d8bee7.png",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/4023f0a157f87b2662db738166d8bee7.png"
   },
   {
     "id": "c2568436-5bc0-4ec6-9613-057c9e81be06",
@@ -5056,7 +5082,9 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/47411a57750475e67d631f27a32bf941.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/47411a57750475e67d631f27a32bf941.jpg"
   },
   {
     "id": "dk-theme-kz-0058",
