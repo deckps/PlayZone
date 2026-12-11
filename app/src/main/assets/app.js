@@ -1991,6 +1991,7 @@ function dkEditionRecords(g){
 
 function dkBaseSizes(){return [...new Set(packages("base").map(p=>String(p.size??"").trim()).filter(s=>s&&!/^(?:não informado|nao informado|n\/a|—|-)$/i.test(s)))]}
 function dkEditionSize(){const sizes=dkBaseSizes(),e=edition||game;return sizes.length?sizes.join(" / "):String(e.size||"").trim()||((!edition||edition.cusa===norm(game.cusa))?String(game.size||"").trim():"")||"Não informado"}
+function dkHasDirectPackages(g){return ["base","updates","dlcs"].some(k=>Array.isArray(g?.[k])&&g[k].some(p=>p&&url(p.directUrl)&&dkGameHost(g,p)))}
 function dkOriginPage(){let source="";try{const u=new URL(String(game.downloadMode==='manual'?"":game.sourcePage||""));if(u.protocol==="https:"&&["superpsx.com","www.superpsx.com"].includes(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&u.pathname!=="/"&&!/^\/(?:wp-|category(?:\/|$)|tag(?:\/|$)|author(?:\/|$)|page(?:\/|$))/i.test(u.pathname)){u.hash="";source=u.href}}catch(e){}return source;}
 function rows(){
  const e=edition||game,root=el("detailLanguage"),p=game.detailPanel&&typeof game.detailPanel==="object"?game.detailPanel:null;
@@ -2113,6 +2114,7 @@ function draw(index){
  const groups=[["base","Game Base"],["updates","Update"],["dlcs","DLCs"]];
  const source=dkOriginPage();
  if(source){const button=node("button","full dk-access-downloads","Acessar downloads");button.type="button";button.onclick=()=>{try{if(audio)audio.pause();PlayZone.openHosting(source)}catch(e){alert("Não foi possível abrir a página de origem.")}};root.append(button);return;}
+ if(!groups.some(([key])=>packages(key).some(p=>url(p.directUrl)&&dkGameHost(game,p)))){const button=node("button","full dk-access-downloads","Acessar downloads");button.type="button";button.disabled=true;root.append(button);return;}
  const info=node("div","dk-download-summary");info.append(node("h3","","Informações do jogo"));
  let available=false;
  groups.forEach(([key,label],i)=>{
@@ -2155,7 +2157,7 @@ function media(){
  }
  const note=node("div","dk-mocha-note");note.hidden=!dkOriginPage();note.append(svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v1"/>'),node("span","","Downloads compatíveis apenas com o servidor Mocha."));root.append(note);
 }
-function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();if(dkOriginPage())return;if(editions.length){root.append(node("h3","",editions.length>1?"Selecione o CUSA":"CUSA"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>x.classList.toggle("selected",x===b));draw(0)};grid.append(b)});root.append(grid)}}
+function dkRenderEditionChoices(){let root=el("decksEditions");root.replaceChildren();root.hidden=!!dkOriginPage()||!dkHasDirectPackages(game)||!editions.length;if(root.hidden)return;if(editions.length){root.append(node("h3","",editions.length>1?"Selecione o CUSA":"CUSA"));let grid=node("div","dk-choices");editions.forEach(e=>{let b=node("button",e===edition?"selected":"",e.cusa);b.append(node("small","",dkRegion(e.region,true)));b.onclick=()=>{edition=e;Array.from(grid.children).forEach(x=>x.classList.toggle("selected",x===b));draw(0)};grid.append(b)});root.append(grid)}}
 openGame=function(g){stop();game=g;editions=dkEditionRecords(g);edition=editions[0]||null;open(g);let detail=el("gameDetails"),accent=g.theme&&g.theme.accent;detail.style.setProperty("--accent",/^#[0-9a-f]{6}$/i.test(accent||"")?accent:"#888888");let bg=url(g.theme&&g.theme.background)||url(g.background)||url(g.cover);el("detailBackground").style.backgroundImage=bg?'url('+JSON.stringify(bg)+')':"none";el("detailCategory").textContent=g.category||"";detail.querySelector(".platform-tag").textContent=g.platform||"PS4";dkRenderEditionChoices();let sound=el("dkSound"),music=url(g.musicUrl);sound.hidden=!music;sound.replaceChildren(svg(paths.mute));sound.setAttribute("aria-pressed","false");sound.onclick=()=>{if(!music)return;if(!audio){audio=new Audio(music);audio.loop=true;audio.volume=Math.max(0,Math.min(1,Number(g.theme?.volume??15)/100))}if(audio.paused){audio.play().then(()=>{localStorage.setItem("dkThemeAudio","on");sound.setAttribute("aria-pressed","true");sound.replaceChildren(svg(paths.sound))}).catch(()=>{})}else{audio.pause();localStorage.setItem("dkThemeAudio","off");sound.setAttribute("aria-pressed","false");sound.replaceChildren(svg(paths.mute))}};if(music&&localStorage.getItem("dkThemeAudio")!=="off")sound.click();draw(0);media()};
 function dkDetailVisualSignature(g){return JSON.stringify([g.name,g.title,g.platform,g.category,g.categories,g.cover,g.homeCover,g.catalogCover,g.detailCover,g.titleLogo,g.logoTransform,g.background,g.theme,g.musicUrl])}
 window.dkRefreshOpenEdition=function(){
