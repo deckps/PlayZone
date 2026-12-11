@@ -2275,6 +2275,7 @@ body #gameDetails #gamePackages .dk-return-summary{
     if(!root)return result;
     root.style.removeProperty('--dk-detail-tint');
     if(!root.classList.contains('visible'))return result;
+    if(g?.theme?.backgroundMode==='gradient')return result;
     const custom=String(g?.theme?.accent||'').trim();
     if(/^#[0-9a-f]{6}$/i.test(custom)&&custom.toLowerCase()!=='#888888')return result;
     const fallback=/spider[\s-]*man/i.test(String(g?.name||g?.title||''))?'#bd2431':'';
@@ -2531,6 +2532,27 @@ body #home #recentGames .dk-curved-case-stage canvas{display:block;width:100%;he
 body #home #recentGames .dk-curved-case-stage:focus-visible{outline:1px solid #8bc8ee}
 </style>
 <style id="dkHideEmptyEditions">body #gameDetails #decksEditions[hidden]{display:none!important}</style>
+<style id="dkGradientGameBackground">
+body #gameDetails.dk-simple-gradient{background-image:linear-gradient(rgba(0,0,0,var(--dk-gradient-dark)),rgba(0,0,0,var(--dk-gradient-dark))),radial-gradient(ellipse at var(--dk-gradient-position),color-mix(in srgb,var(--dk-gradient-main) var(--dk-gradient-intensity),var(--dk-gradient-edge)) 0%,var(--dk-gradient-edge) 78%)!important;background-color:var(--dk-gradient-edge)!important;background-attachment:fixed!important}
+body #gameDetails.dk-simple-gradient #detailBackground{visibility:hidden!important;pointer-events:none!important}
+</style>
+<script id="dkGradientGameBackgroundScript">
+(function(){
+ const root=document.getElementById('gameDetails');if(!root)return;
+ const props=['--dk-gradient-main','--dk-gradient-edge','--dk-gradient-position','--dk-gradient-intensity','--dk-gradient-dark'];
+ const positions={center:'50% 42%',top:'50% 16%',left:'20% 42%',right:'80% 42%'};
+ const valid=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+ const clamp=(v,min,max,f)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):f;
+ const previous=openGame;
+ openGame=function(g){
+  root.classList.remove('dk-simple-gradient');props.forEach(p=>root.style.removeProperty(p));
+  const result=previous.apply(this,arguments),t=g?.theme?.gradient;
+  if(!root.classList.contains('visible')||g?.theme?.backgroundMode!=='gradient'||!t||!valid(t.primary)||!valid(t.secondary))return result;
+  const v=[t.primary,t.secondary,positions[t.position]||positions.center,clamp(t.intensity,0,100,75)+'%',String(clamp(t.darkness,0,70,15)/100)];
+  props.forEach((p,i)=>root.style.setProperty(p,v[i]));root.style.setProperty('--accent',t.primary);root.style.setProperty('--dk-detail-tint',t.primary);root.classList.add('dk-simple-gradient');return result;
+ };
+})();
+</script>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
 </html>
