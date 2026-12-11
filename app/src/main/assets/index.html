@@ -879,7 +879,7 @@ function recent(){
  const sig=JSON.stringify(items.map(g=>[key(g),g.name||g.title,dkArtwork(g,"home")]));
  if(sig===signature&&root.childElementCount)return;signature=sig;root.replaceChildren();
  if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum jogo em destaque.";root.append(empty);return}
- const stage=document.createElement("div"),canvas=document.createElement("canvas");stage.className="dk-curved-case-stage";stage.tabIndex=0;stage.setAttribute("role","group");canvas.setAttribute("aria-hidden","true");stage.append(canvas);root.append(stage);
+ const stage=document.createElement("div"),canvas=document.createElement("canvas");stage.className="dk-curved-case-stage";root.classList.add("dk-curved-cases");stage.tabIndex=0;stage.setAttribute("role","group");canvas.setAttribute("aria-hidden","true");stage.append(canvas);root.append(stage);
  const ctx=canvas.getContext("2d");if(!ctx){for(const g of items){const b=document.createElement("button");b.textContent=g.name||g.title;b.onclick=()=>openGame(g);root.append(b)}return}
  const W=940,H=440,profiles=[
  {q:[[330,16],[610,16],[610,356],[330,356]],depth:[0,-4],light:1},
@@ -2519,6 +2519,9 @@ body #home #recentGames .dk-featured-track::before{background:radial-gradient(el
 })();
 </script>
 <style id="dkApprovedCurvedCaseCanvas">
+body #home #recentGames.dk-curved-cases{width:calc(100% + 40px)!important;margin-inline:-20px!important}
+@media(max-width:350px){body #home #recentGames.dk-curved-cases{width:calc(100% + 28px)!important;margin-inline:-14px!important}}
+
 body #home #recentGames .dk-curved-case-stage{display:block;position:relative;width:100%;height:auto;aspect-ratio:940/440;overflow:hidden;touch-action:pan-y;user-select:none;isolation:isolate;outline:none}
 body #home #recentGames .dk-curved-case-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;pointer-events:none}
 body #home #recentGames .dk-curved-case-stage:focus-visible{outline:1px solid #8bc8ee}
