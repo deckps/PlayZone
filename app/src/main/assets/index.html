@@ -2275,7 +2275,11 @@ body #gameDetails #gamePackages .dk-return-summary{
     if(!root)return result;
     root.style.removeProperty('--dk-detail-tint');
     if(!root.classList.contains('visible'))return result;
-    if(/^#[0-9a-f]{6}$/i.test(g?.theme?.accent||''))return result;
+    const custom=String(g?.theme?.accent||'').trim();
+    if(/^#[0-9a-f]{6}$/i.test(custom)&&custom.toLowerCase()!=='#888888')return result;
+    const fallback=/spider[\s-]*man/i.test(String(g?.name||g?.title||''))?'#bd2431':'';
+    function applyTint(tint){root.style.setProperty('--dk-detail-tint',tint);root.style.setProperty('--accent',tint)}
+    if(fallback)applyTint(fallback);
     const sources=[g?.theme?.background,g?.background,g?.detailCover,g?.cover].filter(v=>typeof v==='string'&&/^https:\/\//i.test(v));
     function sample(i){
       if(i>=sources.length||token!==sequence)return;
@@ -2298,7 +2302,7 @@ body #gameDetails #gamePackages .dk-return-summary{
           const best=bins.sort((a,b)=>b.w-a.w)[0];
           if(!best.w){sample(i+1);return}
           const rgb=[best.r,best.g,best.b].map(v=>Math.round(v/best.w));
-          root.style.setProperty('--dk-detail-tint','rgb('+rgb.join(',')+')');
+          applyTint('rgb('+rgb.join(',')+')');
         }catch(_){sample(i+1)}
       };
       img.src=sources[i];
@@ -2310,7 +2314,7 @@ body #gameDetails #gamePackages .dk-return-summary{
 
 <style id="dkCleanBlueShell">
 /* Preserve header dimensions and touch target; remove the visible header slab and gear tile. */
-body #home .dk-catalog-head{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+body #home .dk-catalog-head{position:relative!important;top:auto!important;background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 body #home .dk-catalog-head:before,body #home .dk-catalog-head:after{background:none!important;box-shadow:none!important}
 body:not(.dk-remote-home) #home .dk-catalog-head button.dk-menu-toggle,body.dk-remote-home #home .dk-catalog-head button.dk-menu-toggle,body #home .dk-catalog-head button.dk-menu-toggle{background:none!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;-webkit-tap-highlight-color:transparent}
 body #home .dk-catalog-head button.dk-menu-toggle:before,body #home .dk-catalog-head button.dk-menu-toggle:after{content:none!important;display:none!important}
@@ -2453,7 +2457,7 @@ window.addEventListener('resize',measure);
 })();
 </script>
 <style id="dkApprovedMedia3D">
-body #gameDetails{--dk-hero-base:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 12%,#090e12);--dk-hero-mid:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 26%,#10191b);background:radial-gradient(ellipse at 16% 62%,color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 32%,#12201b) 0%,color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 19%,#0e1918) 32%,transparent 67%),linear-gradient(180deg,var(--dk-hero-mid),var(--dk-hero-base))!important}
+body #gameDetails{--dk-hero-base:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 13%,#09090c);--dk-hero-mid:color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 32%,#101014);background:radial-gradient(ellipse at 16% 62%,color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 35%,#101014) 0%,color-mix(in srgb,var(--dk-detail-tint,var(--accent,#888888)) 22%,#0e0e12) 32%,transparent 67%),linear-gradient(180deg,var(--dk-hero-mid),var(--dk-hero-base))!important}
 body #gameDetails .detail-content{display:flex!important;flex-direction:column;min-height:100%}
 body #gameDetails #dkMedia{display:flex;flex-direction:column;flex:1;min-width:0}
 body #gameDetails #dkMedia .dk-media-strip{margin:24px 0 0;min-width:0;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
@@ -2491,7 +2495,7 @@ body #gameDetails .detail-header.dk-art-layout .dk-art-right{align-self:end!impo
 body #gameDetails .detail-top{justify-content:space-between!important;align-items:center!important;min-height:28px!important;margin-bottom:10px!important}
 body #gameDetails .detail-top .platform-tag{order:-1;display:inline-flex!important;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;color:#fff!important;font-size:13px!important}
 body #gameDetails .detail-top .platform-tag img{width:44px!important;height:12px!important;object-fit:contain!important;aspect-ratio:auto!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
-body #gameDetails #gamePackages button.dk-access-downloads:not(:disabled){position:relative;display:flex!important;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,color-mix(in srgb,var(--dk-detail-tint,#888888) 73%,#27332d),color-mix(in srgb,var(--dk-detail-tint,#888888) 82%,#7d9a8a))!important;border:1px solid color-mix(in srgb,var(--dk-detail-tint,#888888) 50%,#9db8ac)!important;box-shadow:0 4px 12px #0003!important;font-weight:750!important;min-height:50px!important;padding-inline:28px!important}
+body #gameDetails #gamePackages button.dk-access-downloads:not(:disabled){position:relative;display:flex!important;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,color-mix(in srgb,var(--dk-detail-tint,#888888) 73%,#27272b),color-mix(in srgb,var(--dk-detail-tint,#888888) 82%,#a0a0a4))!important;border:1px solid color-mix(in srgb,var(--dk-detail-tint,#888888) 50%,#b8b8bc)!important;box-shadow:0 4px 12px #0003!important;font-weight:750!important;min-height:50px!important;padding-inline:28px!important}
 body #gameDetails #gamePackages button.dk-access-downloads:not(:disabled)::before{content:"";width:19px;height:19px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;flex:none}
 body #gameDetails #gamePackages button.dk-access-downloads:not(:disabled)::after{content:"›";position:absolute;right:15px;color:#fff;font-size:24px;font-weight:500;line-height:1}
 </style>
@@ -2526,22 +2530,7 @@ body #home #recentGames .dk-curved-case-stage{display:block;position:relative;wi
 body #home #recentGames .dk-curved-case-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;pointer-events:none}
 body #home #recentGames .dk-curved-case-stage:focus-visible{outline:1px solid #8bc8ee}
 </style>
-<style id="dkFeaturedAtmosphere">
-/* The animated light is isolated behind the featured canvas. The Home background is unchanged. */
-body #home #recentGames .dk-curved-case-stage::before,
-body #home #recentGames .dk-curved-case-stage::after{content:"";position:absolute;pointer-events:none;z-index:0;inset:-7% -9%;will-change:transform,opacity}
-body #home #recentGames .dk-curved-case-stage::before{background:radial-gradient(ellipse at 30% 36%,rgba(25,111,196,.34),transparent 47%),radial-gradient(ellipse at 72% 54%,rgba(34,144,218,.24),transparent 48%),radial-gradient(ellipse at 50% 80%,rgba(20,100,180,.25),transparent 52%);animation:dkFeaturedMist 14s ease-in-out infinite alternate;opacity:.75}
-body #home #recentGames .dk-curved-case-stage::after{background:radial-gradient(ellipse 48% 37% at 50% 53%,transparent 72%,rgba(66,172,244,.13) 83%,transparent 98%),radial-gradient(ellipse at 50% 84%,rgba(51,145,218,.20),transparent 60%);animation:dkFeaturedLight 18s ease-in-out infinite alternate;opacity:.68}
-body #home #recentGames .dk-curved-case-stage canvas{position:relative;z-index:1}
-@keyframes dkFeaturedMist{from{transform:translate3d(-5%,1%,0) scale(1.02);opacity:.58}to{transform:translate3d(5%,-2%,0) scale(1.12);opacity:.92}}
-@keyframes dkFeaturedLight{from{transform:translate3d(2%,2%,0) rotate(-4deg);opacity:.48}to{transform:translate3d(-3%,-2%,0) rotate(4deg);opacity:.82}}
-@media(prefers-reduced-motion:reduce){body #home #recentGames .dk-curved-case-stage::before,body #home #recentGames .dk-curved-case-stage::after{animation:none!important;transform:none!important;will-change:auto}}
-</style>
-<style id="dkFixedHomeTopBar">
-/* Match the fixed bottom navigation; keep the existing gear icon unboxed. */
-body #home.visible .dk-catalog-head{position:sticky!important;top:0!important;z-index:100!important;box-sizing:border-box!important;width:calc(100% + 40px)!important;max-width:none!important;margin:0 -20px 9px!important;padding:18px 20px 13px!important;background:#030b18!important;background-image:none!important;border:0!important;border-bottom:1px solid #77b9ff22!important;border-radius:0!important;box-shadow:none!important;flex-shrink:0!important}
-@media(max-width:350px){body #home.visible .dk-catalog-head{width:calc(100% + 28px)!important;margin-inline:-14px!important;padding-inline:14px!important}}
-</style>
+<style id="dkHideEmptyEditions">body #gameDetails #decksEditions[hidden]{display:none!important}</style>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
 </html>
