@@ -458,7 +458,10 @@ public class MainActivity extends Activity {
             if(!dkBrowserUrl(source)||source.length()>8192){
                 android.widget.Toast.makeText(this,"Não foi possível obter o endereço direto da imagem.",android.widget.Toast.LENGTH_SHORT).show();return;
             }
-            if(artTicket<=0){
+            if(artTicket<0){
+                new android.app.AlertDialog.Builder(this).setTitle("Captura de tela").setMessage("Usar esta imagem oficial como captura do jogo selecionado?").setPositiveButton("Adicionar",(d,x)->{if(adminWeb==null||isFinishing()||isDestroyed())return;String call="window.dkApplyPlayStationCapture&&window.dkApplyPlayStationCapture("+(-artTicket)+","+org.json.JSONObject.quote(source)+")";dialog.dismiss();adminWeb.evaluateJavascript(call,null);}).setNegativeButton("Cancelar",null).show();return;
+            }
+            if(artTicket==0){
                 new android.app.AlertDialog.Builder(this).setTitle("Endereço da imagem").setMessage(source).setPositiveButton("Copiar endereço da imagem",(d,x)->dkBrowserCopy(source)).setNegativeButton("Cancelar",null).show();return;
             }
             String[] options={"Usar como capa de destaque","Usar como capa do catálogo","Usar como logo transparente","Copiar endereço da imagem"};
@@ -744,6 +747,16 @@ public class MainActivity extends Activity {
                 String url="https://store.playstation.com/pt-br/search/"+Uri.encode(query.trim());
                 runOnUiThread(()->dkOpenBrowser(url,0,0,ticket));
             }
+            @JavascriptInterface public void media(String query,int ticket){
+                if(query==null||query.trim().isEmpty()||query.length()>200||ticket<=0)return;
+                String url="https://store.playstation.com/pt-br/search/"+Uri.encode(query.trim());
+                runOnUiThread(()->dkOpenBrowser(url,-ticket));
+            }
+            @JavascriptInterface public void youtube(String query){
+                if(query==null||query.trim().isEmpty()||query.length()>200)return;
+                String url="https://www.youtube.com/results?search_query="+Uri.encode(query.trim()+" trailer oficial");
+                runOnUiThread(()->dkOpenBrowser(url));
+            }
         }, "DKPlayStationStore");
 
         w.addJavascriptInterface(new Object() {
@@ -1010,7 +1023,17 @@ public class MainActivity extends Activity {
                         }
                         org.json.JSONArray shots=data.optJSONArray("screenshots"),out=new org.json.JSONArray();
                         if(shots!=null)for(int i=0;i<Math.min(shots.length(),50);i++){org.json.JSONObject s=shots.optJSONObject(i);if(s==null)continue;String full=s.optString("path_full"),thumb=s.optString("path_thumbnail");if(https(full))out.put(new org.json.JSONObject().put("url",full).put("thumb",https(thumb)?thumb:full));}
-                        send(ticket,"details",new org.json.JSONObject().put("name",data.optString("name")).put("description",desc).put("language",language).put("screenshots",out));
+                        org.json.JSONArray movies=data.optJSONArray("movies"),trailers=new org.json.JSONArray();
+                        if(movies!=null)for(int i=0;i<Math.min(movies.length(),30);i++){
+                            org.json.JSONObject m=movies.optJSONObject(i);if(m==null)continue;
+                            String source=m.optString("hls_h264"),poster=m.optString("thumbnail");org.json.JSONObject mp4=m.optJSONObject("mp4");
+                            if(!https(source)&&mp4!=null){source=mp4.optString("max");if(!https(source))source=mp4.optString("480");}
+                            if(!https(source))continue;
+                            java.net.URI media=new java.net.URI(source);String host=media.getHost().toLowerCase(java.util.Locale.ROOT),p=media.getPath().toLowerCase(java.util.Locale.ROOT);
+                            if(!(host.endsWith(".steamstatic.com")||host.equals("steamstatic.com")||host.endsWith(".steamcontent.com"))||!(p.endsWith(".m3u8")||p.endsWith(".mp4"))||p.contains("microtrailer"))continue;
+                            trailers.put(new org.json.JSONObject().put("name",m.optString("name","Trailer")).put("url",source).put("cover",https(poster)?poster:""));
+                        }
+                        send(ticket,"details",new org.json.JSONObject().put("name",data.optString("name")).put("description",desc).put("language",language).put("screenshots",out).put("trailers",trailers));
                     }catch(Exception e){fail(ticket,"details",e);}
                 });
             }

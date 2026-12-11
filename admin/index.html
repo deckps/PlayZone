@@ -1041,7 +1041,7 @@ refresh();
  const say=t=>{msg.textContent=t;status(t)};
  const search=btn('Buscar na Steam',()=>run(),false);
  panel.append(make('h3','','Importar da Steam'),make('small','','Confira a edição correta. A Steam pode retornar a descrição em outro idioma. Use somente textos e imagens autorizados para reutilização.'),query,search,msg,matches,content);
- const db=btn('Buscar descrição na Steam',()=>open('desc'),false),sb=btn('Buscar capturas na Steam',()=>open('shots'),false);
+ const db=btn('Buscar descrição na Steam',()=>open('desc'),false),sb=btn('Buscar mídias automaticamente na Steam',()=>open('shots'),false);
  desc.before(db);shots.before(sb);
  function reset(){++ticket;pending='';selected=null;matches.replaceChildren();content.replaceChildren();search.disabled=false;msg.textContent=''}
  function open(which){
@@ -1058,22 +1058,47 @@ refresh();
   reset();owner=g.id;pending='search';search.disabled=true;say('Buscando '+name+'…');
   try{DKSteamMetadata.search(name,ticket)}catch(e){pending='';search.disabled=false;say('Falha na consulta. Use o preenchimento manual.')}
  }
- function details(id){if(current()?.id!==owner)return;pending='details';selected=null;content.replaceChildren();search.disabled=true;say('Carregando descrição e capturas…');try{DKSteamMetadata.details(String(id),++ticket)}catch(e){pending='';search.disabled=false;say('Falha na consulta. Use o preenchimento manual.')}}
+ function details(id){if(current()?.id!==owner)return;pending='details';selected=null;content.replaceChildren();search.disabled=true;say('Carregando descrição, trailers e capturas…');try{DKSteamMetadata.details(String(id),++ticket)}catch(e){pending='';search.disabled=false;say('Falha na consulta. Use o preenchimento manual.')}}
  function render(data){
   content.replaceChildren();content.append(make('h3','',data.name||'Jogo selecionado'));
   if(mode==='desc'){
    if(!data.description){content.append(make('p','','Descrição indisponível. Digite manualmente.'));return}
    content.append(make('small','',data.language+' • confira o idioma e o texto'),make('div','dkSteamMetaDesc',data.description),btn('Usar descrição',()=>{if(current()?.id!==owner)return;if(desc.value.trim()&&desc.value.trim()!==data.description&&!confirm('Substituir a descrição atual?'))return;desc.value=data.description;desc.dispatchEvent(new Event('input',{bubbles:true}));say('Descrição selecionada. Salve a seção e publique.');},false));
   }else{
-   const entries=Array.isArray(data.screenshots)?data.screenshots:[];if(!entries.length){content.append(make('p','','Nenhuma captura disponível. Adicione URLs manualmente.'));return}
-   const grid=make('div','dkSteamShotList'),checks=[],count=make('p','','0 selecionadas');
-   const update=()=>count.textContent=checks.filter(x=>x.checked).length+' selecionadas';
+   const entries=Array.isArray(data.screenshots)?data.screenshots:[],trailers=Array.isArray(data.trailers)?data.trailers:[];
+   const valid=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}};
+   const grid=make('div','dkSteamShotList'),checks=[],radios=[],count=make('p','','0/5 capturas selecionadas'),rights=make('input');rights.type='checkbox';
+   const update=()=>{const n=checks.filter(x=>x.checked).length;count.textContent=n+'/5 capturas selecionadas';checks.forEach(x=>x.disabled=n>=5&&!x.checked)};
+   content.append(make('h3','','Trailer'));
+   const noTrailer=make('input');noTrailer.type='radio';noTrailer.name='dkSteamTrailer';noTrailer.checked=true;
+   const none=make('label');none.className='dk-steam-shot';none.append(noTrailer,document.createTextNode(' Manter o trailer atual'));content.append(none);
+   for(const item of trailers){if(!valid(item.url))continue;const tile=make('div');tile.className='dk-steam-shot';if(valid(item.cover)){const im=make('img');im.src=item.cover;im.alt='Miniatura do trailer';im.loading='lazy';tile.append(im)}const label=make('label'),radio=make('input');radio.type='radio';radio.name='dkSteamTrailer';radios.push({radio,item});label.append(radio,document.createTextNode(' '+(item.name||'Trailer')));tile.append(label);content.append(tile)}
+   if(!radios.length)content.append(make('p','','Nenhum trailer compatível retornado pela Steam. Use o YouTube oficial ou MP4 manual.'));
+   content.append(make('h3','','Capturas de tela'));
    for(const [i,item] of entries.entries()){
-    if(!/^https:\/\//i.test(item.url||''))continue;
-    const tile=make('div');tile.className='dk-steam-shot';const img=make('img');img.alt='Captura '+(i+1);img.loading='lazy';img.src=item.thumb||item.url;
+    if(!valid(item.url))continue;
+    const tile=make('div');tile.className='dk-steam-shot';const img=make('img');img.alt='Captura '+(i+1);img.loading='lazy';img.src=valid(item.thumb)?item.thumb:item.url;
     const label=make('label'),check=make('input');check.type='checkbox';check.value=item.url;check.onchange=update;checks.push(check);label.append(check,document.createTextNode('Selecionar'));tile.append(img,label);grid.append(tile);
    }
-   content.append(btn('Selecionar todas',()=>{const next=checks.some(x=>!x.checked);checks.forEach(x=>x.checked=next);update()}),grid,count,btn('Adicionar selecionadas',()=>{if(current()?.id!==owner)return;const chosen=checks.filter(x=>x.checked).map(x=>x.value);if(!chosen.length)return say('Selecione pelo menos uma captura.');const existing=shots.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);shots.value=[...new Set([...existing,...chosen])].join('\n');shots.dispatchEvent(new Event('input',{bubbles:true}));say('Capturas adicionadas. As anteriores foram mantidas. Salve a seção e publique.');},false));
+   const permission=make('label');permission.className='dk-steam-shot';permission.append(rights,document.createTextNode(' Confirmo que posso utilizar as mídias escolhidas.'));
+   if(checks.length)content.append(btn('Selecionar as 5 primeiras',()=>{checks.forEach((x,i)=>x.checked=i<5);update()}),grid,count);
+   else content.append(make('p','','Nenhuma captura retornada pela Steam. Use a PlayStation Store ou URLs manuais.'));
+   content.append(permission,btn('Salvar mídias selecionadas',()=>{
+    const g=current();if(!g||g.id!==owner||busy||!sha)return;
+    const chosen=checks.filter(x=>x.checked).map(x=>x.value),video=radios.find(x=>x.radio.checked)?.item;
+    if(!chosen.length&&!video)return say('Selecione pelo menos uma mídia.');
+    if(!rights.checked)return say('Confirme a autorização de uso das mídias.');
+    const existing=shots.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);if(existing.some(v=>!valid(v)))return say('Corrija as URLs das capturas cadastradas.');
+    const combined=[...new Set([...existing,...chosen])];if(combined.length>10)return say('O Decks exibe até 10 capturas. Remova algumas das anteriores antes de importar.');
+    const videos=Array.isArray(g.videos)?g.videos.slice():[],i=videos.findIndex(v=>v&&v.type!=='gameplay');
+    if(video&&i>=0&&videos[i].url!==video.url&&!confirm('Substituir o trailer atual?'))return;
+    if(video){const entry={type:'trailer',url:video.url,cover:valid(video.cover)?video.cover:'',name:video.name||'Trailer',source:'steam'};if(i>=0)videos[i]=entry;else videos.unshift(entry)}
+    const previousShots=g.screenshots,previousVideos=g.videos;g.screenshots=combined;if(video)g.videos=videos;
+    if(!dkSaveCatalogDraft()){g.screenshots=previousShots;if(previousVideos===undefined)delete g.videos;else g.videos=previousVideos;return say('Falha ao salvar o rascunho.')}
+    shots.value=combined.join('\n');shots.dispatchEvent(new Event('input',{bubbles:true}));
+    if(video){const u=$('trailerUrl'),c=$('trailerCover');if(u)u.value=video.url;if(c)c.value=valid(video.cover)?video.cover:''}
+    say('Mídias salvas localmente. As capturas anteriores foram mantidas. Publique o catálogo.');
+   },false));
   }
  }
  window.dkSteamMetaResult=function(id,kind,raw){
@@ -1086,7 +1111,7 @@ refresh();
  };
  query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
  const oldLoad=loadMeta;loadMeta=function(){oldLoad.apply(this,arguments);if(current()?.id!==owner){reset();owner=null;panel.hidden=true}};
- const oldTab=showTab;showTab=function(tab){oldTab.apply(this,arguments);if(tab!=='games'){panel.hidden=true}};
+ const oldTab=showTab;showTab=function(tab){oldTab.apply(this,arguments);if(tab!=='games'&&tab!=='captures'){panel.hidden=true}};
 })();
 </script>
 <style id="dkLogoWorkspaceStyle">
@@ -1819,9 +1844,9 @@ if(tabs&&artTab&&infoTab){
   let trailer=$('trailerSection');let trailerBtn;
   if(!trailer){
    trailer=mk('div');trailer.id='trailerSection';
-   const url=mk('input');url.type='url';url.id='trailerUrl';url.placeholder='https://... (YouTube ou MP4)';
+   const url=mk('input');url.type='url';url.id='trailerUrl';url.placeholder='https://... (YouTube, MP4 ou HLS da Steam)';
    const cover=mk('input');cover.type='url';cover.id='trailerCover';cover.placeholder='https://.../imagem.jpg';
-   const tip=mk('p','A miniatura do YouTube é automática. Vídeos MP4 podem ter uma imagem de prévia opcional.');
+   const tip=mk('p','A miniatura do YouTube é automática. Vídeos MP4 ou HLS da Steam podem ter uma imagem de prévia opcional.');
    function valid(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
    function youtube(v){try{const u=new URL(v),host=u.hostname.toLowerCase();let id='';if(host==='youtu.be')id=u.pathname.split('/')[1];else if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(host))id=u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)||[])[1];return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:''}catch{return ''}}
    function populate(){const g=current();const item=(Array.isArray(g?.videos)?g.videos:[]).find(v=>v&&v.type!=='gameplay')||{};url.value=item.url||'';cover.value=item.cover||''}
@@ -1834,7 +1859,7 @@ if(tabs&&artTab&&infoTab){
     else if(index>=0)items.splice(index,1);
     g.videos=items;if(!dkSaveCatalogDraft())return status('Falha ao salvar o rascunho. Publique antes de fechar.');populate();status('Trailer salvo localmente. Publique o catálogo.');
    });
-   trailer.append(mk('label','Trailer oficial (YouTube ou MP4)'),url,mk('label','Imagem de prévia (opcional)'),cover,tip,saveTrailer);
+   trailer.append(mk('label','Trailer oficial (YouTube, MP4 ou HLS da Steam)'),url,mk('label','Imagem de prévia (opcional)'),cover,tip,saveTrailer);
    const oldLoad=loadMeta;loadMeta=function(){oldLoad.apply(this,arguments);populate()};populate();
   }
   if(trailer){trailer.hidden=true;actions.before(trailer);trailerBtn=button('Trailer',()=>selectMedia(trailer,trailerBtn));trailerBtn.dataset.meta='trailer';trailerBtn.hidden=true;tabs.append(trailerBtn)}
@@ -2888,5 +2913,27 @@ switchMode('info');
  input.addEventListener('input',sync);new MutationObserver(sync).observe(preview,{attributes:true,attributeFilter:['src','hidden']});if(window.ResizeObserver)new ResizeObserver(paint).observe(hero);
  const load=loadMeta;loadMeta=function(){load.apply(this,arguments);sync()};const show=showTab;showTab=function(tab){show.apply(this,arguments);if(tab==='visual'){sync();requestAnimationFrame(paint)}};
  const prior=save.onclick;save.onclick=function(){const g=current(),u=input.value.trim(),c=$('themeAccent').value.trim();if(!g||busy||(u&&!/^https:\/\//i.test(u))||(c&&!/^#[0-9a-f]{6}$/i.test(c)))return prior.apply(this,arguments);sync();prior.apply(this,arguments);g.theme={...(g.theme||{}),backgroundCrop:{x:Math.round(x),y:Math.round(y),zoom:z}};if(!dkSaveCatalogDraft())status('Falha ao salvar o rascunho. Publique antes de fechar.')};sync();
+})();
+</script>
+
+<style id="dkMediaSourceOptionsStyle">
+#dkMediaSourceOptions{margin:12px 0}
+#dkSteamMetaContent input[type=radio],#dkSteamMetaContent input[type=checkbox]{width:18px!important;height:18px!important;margin:0!important;accent-color:#a77af6;flex:none}
+#dkSteamMetaContent label.dk-steam-shot{display:flex;align-items:center;gap:8px}
+</style>
+<script id="dkMediaSourceOptions">
+(function(){
+ const page=document.querySelector('[data-page="captures"]'),shots=$('screenshots');if(!page||!shots)return;
+ const p=document.createElement('div');p.id='dkMediaSourceOptions';const tip=document.createElement('small');tip.textContent='Para jogos fora da Steam: selecione a imagem na loja oficial ou copie o link do trailer do canal oficial.';
+ const b=(t,f)=>{const n=document.createElement('button');n.type='button';n.className='secondary';n.textContent=t;n.onclick=f;return n};
+ let serial=0,pending=null;const name=()=>String(current()?.name||current()?.title||'').trim().slice(0,200);
+ p.append(tip,b('Capturas na PlayStation Store',()=>{const g=current();if(!g||!sha||busy)return status('Selecione um jogo.');if(!window.DKPlayStationStore?.media)return status('Atualize o AdminDK.');pending={ticket:++serial,id:g.id};DKPlayStationStore.media(name(),serial);}),b('Buscar trailer oficial no YouTube',()=>{if(!current()||!sha||busy)return status('Selecione um jogo.');if(!window.DKPlayStationStore?.youtube)return status('Atualize o AdminDK.');DKPlayStationStore.youtube(name());status('Abra o vídeo do canal oficial, copie a URL e cole no campo Trailer.');}));
+ page.querySelector('h2')?.after(p);
+ window.dkApplyPlayStationCapture=function(ticket,raw){const req=pending;pending=null;if(!req||ticket!==req.ticket||current()?.id!==req.id||busy)return status('O jogo mudou. Faça a busca novamente.');
+ let u;try{u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)throw Error()}catch{return status('Endereço da imagem inválido.')}
+ if(!confirm('Confirma que esta captura pertence à edição correta e que você pode utilizá-la?'))return;
+ const values=shots.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!values.includes(u.href)&&values.length>=10)return status('Limite de 10 capturas. Remova uma imagem antes de adicionar.');
+ shots.value=[...new Set([...values,u.href])].join('\n');shots.dispatchEvent(new Event('input',{bubbles:true}));status('Captura selecionada. Salve a seção e publique.');
+ };
 })();
 </script>

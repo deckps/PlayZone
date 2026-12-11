@@ -849,6 +849,24 @@ public class MainActivity extends Activity {
             });
         }
 
+        @JavascriptInterface public void openSteamTrailer(String raw) {
+            if(raw==null||raw.length()>4096)return;
+            android.net.Uri uri=android.net.Uri.parse(raw);String host=uri.getHost(),path=uri.getPath();
+            if(!"https".equalsIgnoreCase(uri.getScheme())||uri.getUserInfo()!=null||uri.getPort()!=-1||host==null||path==null)return;
+            host=host.toLowerCase(java.util.Locale.ROOT);
+            if(!(host.endsWith(".steamstatic.com")||host.equals("steamstatic.com")||host.endsWith(".steamcontent.com"))||!path.toLowerCase(java.util.Locale.ROOT).endsWith(".m3u8"))return;
+            runOnUiThread(()->{
+                android.app.Dialog dialog=new android.app.Dialog(MainActivity.this);
+                android.widget.LinearLayout layout=new android.widget.LinearLayout(MainActivity.this);layout.setOrientation(android.widget.LinearLayout.VERTICAL);layout.setBackgroundColor(android.graphics.Color.BLACK);
+                android.widget.Button close=new android.widget.Button(MainActivity.this);close.setText("Fechar trailer");close.setOnClickListener(v->dialog.dismiss());layout.addView(close,new android.widget.LinearLayout.LayoutParams(-1,-2));
+                android.widget.FrameLayout frame=new android.widget.FrameLayout(MainActivity.this);android.widget.VideoView video=new android.widget.VideoView(MainActivity.this);frame.addView(video,new android.widget.FrameLayout.LayoutParams(-1,-1,android.view.Gravity.CENTER));layout.addView(frame,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+                android.widget.MediaController controls=new android.widget.MediaController(MainActivity.this);controls.setAnchorView(video);video.setMediaController(controls);
+                dialog.setContentView(layout);dialog.setOnDismissListener(v->{video.stopPlayback();webView.evaluateJavascript("if(window.dkTrailerClosed){window.dkTrailerClosed();window.dkTrailerClosed=null;}",null);});
+                video.setOnErrorListener((mp,what,extra)->{dialog.dismiss();android.widget.Toast.makeText(MainActivity.this,"Trailer indisponível ou incompatível neste celular.",android.widget.Toast.LENGTH_LONG).show();return true;});
+                video.setOnPreparedListener(mp->video.start());dialog.show();if(dialog.getWindow()!=null)dialog.getWindow().setLayout(-1,-1);video.setVideoURI(uri);
+            });
+        }
+
         @JavascriptInterface public void openYoutubeTrailer(String id) {
             if(id==null || !id.matches("[A-Za-z0-9_-]{11}")) return;
             runOnUiThread(() -> {
