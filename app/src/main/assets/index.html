@@ -883,9 +883,9 @@ function recent(){
  const ctx=canvas.getContext("2d");if(!ctx){for(const g of items){const b=document.createElement("button");b.textContent=g.name||g.title;b.onclick=()=>openGame(g);root.append(b)}return}
  const W=940,H=440,profiles=[
  {q:[[330,16],[610,16],[610,356],[330,356]],depth:[0,-4],light:1},
- {q:[[617,70],[806,40],[806,353],[617,331]],depth:[13,-4],light:.96},
- {q:[[766,102],[908,66],[908,325],[766,305]],depth:[10,-3],light:.83},
- {q:[[938,125],[1050,100],[1050,307],[938,286]],depth:[8,-3],light:.69}];
+ {q:[[624,57],[855,38],[855,353],[624,339]],depth:[8,-3],light:.96},
+ {q:[[814,94],[1019,73],[1019,331],[814,317]],depth:[6,-2],light:.85},
+ {q:[[1040,118],[1212,100],[1212,312],[1040,300]],depth:[5,-2],light:.72}];
  const lerp=(a,b,t)=>a+(b-a)*t;
  function pose(d){const n=Math.min(3,Math.abs(d)),k=Math.min(2,Math.floor(n)),t=n-k,a=profiles[k],b=profiles[k+1];let q=a.q.map((p,i)=>p.map((v,j)=>lerp(v,b.q[i][j],t))),depth=a.depth.map((v,i)=>lerp(v,b.depth[i],t));if(d<0){q=[q[1],q[0],q[3],q[2]].map(([x,y])=>[W-x,y]);depth[0]*=-1}return {q,depth,light:lerp(a.light,b.light,t),opacity:Math.max(0,Math.min(1,3-Math.abs(d)))}}
  function path(c,q,r=0){c.beginPath();if(!r){q.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));}else{const near=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return [a[0]+(b[0]-a[0])*Math.min(.48,r/d),a[1]+(b[1]-a[1])*Math.min(.48,r/d)]};q.forEach((p,i)=>{const a=near(p,q[(i+3)%4]),b=near(p,q[(i+1)%4]);if(i)c.lineTo(...a);else c.moveTo(...a);c.quadraticCurveTo(...p,...b)})}c.closePath()}
@@ -893,7 +893,7 @@ function recent(){
  function gradient(c,a,b,stops){const g=c.createLinearGradient(...a,...b);stops.forEach(([t,v])=>g.addColorStop(t,v));return g}
  function mapping(q){const [a,b,c,d]=q,dx=b[0]-c[0],dy=b[1]-c[1],ex=d[0]-c[0],ey=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],den=dx*ey-ex*dy,g=Math.abs(den)<1e-8?0:(sx*ey-ex*sy)/den,h=Math.abs(den)<1e-8?0:(dx*sy-sx*dy)/den;return (u,v)=>{let k=1+g*u+h*v;return [(a[0]+(b[0]-a[0]+g*b[0])*u+(d[0]-a[0]+h*d[0])*v)/k,(a[1]+(b[1]-a[1]+g*b[1])*u+(d[1]-a[1]+h*d[1])*v)/k]}}
  function tri(c,img,src,dst){const [a,b,e]=src,[p,q,r]=dst,den=(b[0]-a[0])*(e[1]-a[1])-(e[0]-a[0])*(b[1]-a[1]);if(Math.abs(den)<1e-8)return;const m=((q[0]-p[0])*(e[1]-a[1])-(r[0]-p[0])*(b[1]-a[1]))/den,n=((r[0]-p[0])*(b[0]-a[0])-(q[0]-p[0])*(e[0]-a[0]))/den,o=((q[1]-p[1])*(e[1]-a[1])-(r[1]-p[1])*(b[1]-a[1]))/den,v=((r[1]-p[1])*(b[0]-a[0])-(q[1]-p[1])*(e[0]-a[0]))/den;c.save();const mid=[(p[0]+q[0]+r[0])/3,(p[1]+q[1]+r[1])/3];path(c,dst.map(a=>{const d=Math.hypot(a[0]-mid[0],a[1]-mid[1])||1;return [a[0]+(a[0]-mid[0])*.65/d,a[1]+(a[1]-mid[1])*.65/d]}));c.clip();c.transform(m,o,n,v,p[0]-m*a[0]-n*a[1],p[1]-o*a[0]-v*a[1]);c.drawImage(img,0,0);c.restore()}
- function texture(c,img,q,radius=7){if(!img||!img.complete||!img.naturalWidth)return;const f=mapping(q),N=7;c.save();path(c,q,radius);c.clip();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const uv=[[x/N,y/N],[(x+1)/N,y/N],[(x+1)/N,(y+1)/N],[x/N,(y+1)/N]],src=uv.map(([u,v])=>[u*img.naturalWidth,v*img.naturalHeight]),dst=uv.map(([u,v])=>f(u,v));tri(c,img,[src[0],src[1],src[2]],[dst[0],dst[1],dst[2]]);tri(c,img,[src[0],src[2],src[3]],[dst[0],dst[2],dst[3]])}c.restore()}
+ function texture(c,img,q,radius=7){if(!img||!img.complete||!img.naturalWidth)return;const f=mapping(q),N=7,ratio=280/340,sw=Math.min(img.naturalWidth,img.naturalHeight*ratio),sh=sw/ratio,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;c.save();path(c,q,radius);c.clip();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const uv=[[x/N,y/N],[(x+1)/N,y/N],[(x+1)/N,(y+1)/N],[x/N,(y+1)/N]],src=uv.map(([u,v])=>[sx+u*sw,sy+v*sh]),dst=uv.map(([u,v])=>f(u,v));tri(c,img,[src[0],src[1],src[2]],[dst[0],dst[1],dst[2]]);tri(c,img,[src[0],src[2],src[3]],[dst[0],dst[2],dst[3]])}c.restore()}
  function drawCase(c,img,p,name){
  const q=p.q,[dx,dy]=p.depth,f=mapping(q),w=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]),radius=Math.max(9,Math.min(17,w*.061));
  const inset=(u,v)=>[f(u,v),f(1-u,v),f(1-u,1-v),f(u,1-v)];
@@ -2525,6 +2525,17 @@ body #home #recentGames.dk-curved-cases{width:calc(100% + 40px)!important;margin
 body #home #recentGames .dk-curved-case-stage{display:block;position:relative;width:100%;height:auto;aspect-ratio:940/440;overflow:hidden;touch-action:pan-y;user-select:none;isolation:isolate;outline:none}
 body #home #recentGames .dk-curved-case-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;pointer-events:none}
 body #home #recentGames .dk-curved-case-stage:focus-visible{outline:1px solid #8bc8ee}
+</style>
+<style id="dkFeaturedAtmosphere">
+/* The animated light is isolated behind the featured canvas. The Home background is unchanged. */
+body #home #recentGames .dk-curved-case-stage::before,
+body #home #recentGames .dk-curved-case-stage::after{content:"";position:absolute;pointer-events:none;z-index:0;inset:-7% -9%;will-change:transform,opacity}
+body #home #recentGames .dk-curved-case-stage::before{background:radial-gradient(ellipse at 30% 36%,rgba(25,111,196,.34),transparent 47%),radial-gradient(ellipse at 72% 54%,rgba(34,144,218,.24),transparent 48%),radial-gradient(ellipse at 50% 80%,rgba(20,100,180,.25),transparent 52%);animation:dkFeaturedMist 14s ease-in-out infinite alternate;opacity:.75}
+body #home #recentGames .dk-curved-case-stage::after{background:radial-gradient(ellipse 48% 37% at 50% 53%,transparent 72%,rgba(66,172,244,.13) 83%,transparent 98%),radial-gradient(ellipse at 50% 84%,rgba(51,145,218,.20),transparent 60%);animation:dkFeaturedLight 18s ease-in-out infinite alternate;opacity:.68}
+body #home #recentGames .dk-curved-case-stage canvas{position:relative;z-index:1}
+@keyframes dkFeaturedMist{from{transform:translate3d(-5%,1%,0) scale(1.02);opacity:.58}to{transform:translate3d(5%,-2%,0) scale(1.12);opacity:.92}}
+@keyframes dkFeaturedLight{from{transform:translate3d(2%,2%,0) rotate(-4deg);opacity:.48}to{transform:translate3d(-3%,-2%,0) rotate(4deg);opacity:.82}}
+@media(prefers-reduced-motion:reduce){body #home #recentGames .dk-curved-case-stage::before,body #home #recentGames .dk-curved-case-stage::after{animation:none!important;transform:none!important;will-change:auto}}
 </style>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
