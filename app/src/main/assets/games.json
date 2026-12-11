@@ -11334,7 +11334,8 @@
         "zoom": 100
       }
     },
-    "background": "https://cdn2.steamgriddb.com/hero/a7a450dcea5ea8c5782e00d67838c441.png"
+    "background": "https://cdn2.steamgriddb.com/hero/a7a450dcea5ea8c5782e00d67838c441.png",
+    "downloadMode": "origin"
   },
   {
     "id": "4a6e1e21-6458-4a6e-9ed1-605bb39f9cc7",
