@@ -2940,3 +2940,35 @@ switchMode('info');
  };
 })();
 </script>
+
+
+<style id="dkGradientBackgroundEditorStyle">
+#dkGradientEditor{margin:12px 0 18px}
+#dkGradientEditor h3{margin:0 0 10px;font-size:15px}
+#dkGradientOptions[hidden]{display:none!important}
+#dkGradientOptions .dk-gradient-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dkGradientOptions input[type=color]{height:44px!important;padding:4px!important;min-height:44px}
+#dkGradientOptions input[type=range]{padding:0!important}
+#dkGradientPreview{width:100%;height:180px;border-radius:10px;margin:12px 0;display:grid;place-items:center;overflow:hidden}
+#dkGradientPreview strong{color:white;font-size:18px;text-shadow:0 2px 8px #0009;text-align:center;padding:12px}
+[data-page=visual].dk-gradient-mode #dkBackgroundSearch,[data-page=visual].dk-gradient-mode #dkBackgroundManualTitle,[data-page=visual].dk-gradient-mode #dkBgPreviewBox,[data-page=visual].dk-gradient-mode #dkBgCropControls,[data-page=visual].dk-gradient-mode #themeFile,[data-page=visual].dk-gradient-mode #themeUpload,[data-page=visual].dk-gradient-mode #themeBackground,[data-page=visual].dk-gradient-mode label:has(+ #themeFile),[data-page=visual].dk-gradient-mode label:has(+ #themeBackground){display:none!important}
+</style>
+<script id="dkGradientBackgroundEditor">
+(function(){
+ const page=document.querySelector('[data-page="visual"]'),anchor=$('dkBackgroundSearch'),save=$('themeSave'),accent=$('themeAccent'),input=$('themeBackground');if(!page||!anchor||!save||!accent||!input)return;
+ const box=document.createElement('div');box.id='dkGradientEditor';box.innerHTML='<h3>Tipo de fundo</h3><select id="dkGradientMode" aria-label="Tipo de fundo"><option value="image">Imagem (SteamGridDB ou personalizada)</option><option value="gradient">Fundo simples / degradê</option></select><div id="dkGradientOptions" hidden><div class="dk-gradient-colors"><div><label for="dkGradientMain">Cor principal</label><input id="dkGradientMain" type="color" value="#c32435"></div><div><label for="dkGradientEdge">Cor das bordas</label><input id="dkGradientEdge" type="color" value="#180509"></div></div><label for="dkGradientIntensity">Intensidade do brilho: <span id="dkGradientLevel"></span></label><input id="dkGradientIntensity" type="range" min="0" max="100" value="75"><label for="dkGradientPosition">Posição do brilho</label><select id="dkGradientPosition"><option value="center">Centro</option><option value="top">Superior</option><option value="left">Esquerda</option><option value="right">Direita</option></select><label for="dkGradientDark">Escurecimento: <span id="dkGradientDarkLevel"></span></label><input id="dkGradientDark" type="range" min="0" max="70" value="15"><div id="dkGradientPreview"><strong id="dkGradientTitle"></strong></div><small>Fundo estático, sem imagem externa. O tema usa a cor principal nos botões e painéis.</small></div>';
+ anchor.before(box);
+ const mode=$('dkGradientMode'),main=$('dkGradientMain'),edge=$('dkGradientEdge'),intensity=$('dkGradientIntensity'),position=$('dkGradientPosition'),dark=$('dkGradientDark'),preview=$('dkGradientPreview');
+ const positions={center:'50% 42%',top:'50% 16%',left:'20% 42%',right:'80% 42%'};
+ const valid=v=>/^#[0-9a-f]{6}$/i.test(v||'');
+ const clamp=(v,min,max,f)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):f;
+ function settings(){return {primary:main.value,secondary:edge.value,intensity:Number(intensity.value),position:position.value,darkness:Number(dark.value)}}
+ function paint(){const active=mode.value==='gradient',t=settings();page.classList.toggle('dk-gradient-mode',active);$('dkGradientOptions').hidden=!active;$('dkGradientLevel').textContent=t.intensity+'%';$('dkGradientDarkLevel').textContent=t.darkness+'%';$('dkGradientTitle').textContent=current()?.name||current()?.title||'Prévia do jogo';preview.style.backgroundImage='linear-gradient(rgba(0,0,0,'+t.darkness/100+'),rgba(0,0,0,'+t.darkness/100+')),radial-gradient(ellipse at '+positions[t.position]+',color-mix(in srgb,'+t.primary+' '+t.intensity+'%,'+t.secondary+') 0%,'+t.secondary+' 78%)'}
+ function load(){const g=current(),t=g?.theme?.gradient||{};mode.value=g?.theme?.backgroundMode==='gradient'?'gradient':'image';main.value=valid(t.primary)?t.primary:valid(g?.theme?.accent)?g.theme.accent:'#c32435';edge.value=valid(t.secondary)?t.secondary:'#09090e';intensity.value=clamp(t.intensity,0,100,75);position.value=positions[t.position]?t.position:'center';dark.value=clamp(t.darkness,0,70,15);paint()}
+ mode.onchange=paint;for(const e of [main,edge,intensity,position,dark])e.oninput=paint;
+ const oldLoad=loadMeta;loadMeta=function(){const result=oldLoad.apply(this,arguments);load();return result};
+ const oldTab=showTab;showTab=function(tab){const result=oldTab.apply(this,arguments);if(tab==='visual')paint();return result};
+ const prior=save.onclick;save.onclick=function(){const g=current();if(!g||busy)return prior.apply(this,arguments);if(mode.value==='gradient')accent.value=main.value;if((input.value.trim()&&!/^https:\/\//i.test(input.value.trim()))||(accent.value.trim()&&!valid(accent.value.trim())))return prior.apply(this,arguments);const result=prior.apply(this,arguments);g.theme={...(g.theme||{}),backgroundMode:mode.value};if(mode.value==='gradient')g.theme.gradient=settings();status('Fundo salvo localmente. Publique o catálogo para atualizar o Decks.');return result};
+ load();
+})();
+</script>
