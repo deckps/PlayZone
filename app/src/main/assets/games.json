@@ -10592,6 +10592,27 @@
     "dlcs": []
   },
   {
+    "id": "god-of-war-ragnarok-ps4",
+    "name": "God of War Ragnarök",
+    "cusa": "CUSA34384",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
+    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA34384_00-GOWRAGNAROK00000",
+    "description": "Kratos e Atreus atravessam os reinos nórdicos em busca de respostas enquanto se aproxima o Ragnarök.",
+    "releaseDate": "2022-11-09",
+    "developer": "Santa Monica Studio",
+    "platform": "PS4",
+    "category": "Ação e aventura",
+    "region": "América",
+    "homeCover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
+    "catalogCover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
+    "featured": true,
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": []
+  },
+  {
     "id": "bdb93e72-8fdb-473b-95c5-5c568548d35d",
     "name": "Gran Turismo 3: A-Spec PS2 – PS4 Ported",
     "cusa": "",
@@ -11275,6 +11296,45 @@
     "base": [],
     "updates": [],
     "dlcs": []
+  },
+  {
+    "id": "marvels-spider-man-ps4",
+    "name": "Marvel's Spider-Man",
+    "cusa": "CUSA02299",
+    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg",
+    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA02299_00-MARVELSSMGOTY000",
+    "description": "Peter Parker enfrenta ameaças em Nova York enquanto concilia a vida pessoal com suas responsabilidades como Spider-Man.",
+    "releaseDate": "2018-09-07",
+    "developer": "Insomniac Games",
+    "platform": "PS4",
+    "category": "Ação e aventura",
+    "region": "América",
+    "homeCover": "https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg",
+    "catalogCover": "https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg",
+    "featured": true,
+    "editions": [],
+    "base": [],
+    "updates": [],
+    "dlcs": [],
+    "screenshots": [],
+    "detailCover": "https://cdn2.steamgriddb.com/grid/9d5b56732bf0d23129a311855d7bf0f9.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/5e0ac9dc14e0eed1cceccebb53dd4eaf.png",
+    "logoTransform": {
+      "zoom": 138,
+      "x": -4,
+      "y": 3
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/hero/a7a450dcea5ea8c5782e00d67838c441.png",
+      "accent": "#ff0000",
+      "panelOpacity": 75,
+      "backgroundCrop": {
+        "x": 50,
+        "y": 42,
+        "zoom": 100
+      }
+    },
+    "background": "https://cdn2.steamgriddb.com/hero/a7a450dcea5ea8c5782e00d67838c441.png"
   },
   {
     "id": "4a6e1e21-6458-4a6e-9ed1-605bb39f9cc7",
@@ -13470,47 +13530,5 @@
     "base": [],
     "updates": [],
     "dlcs": []
-  },
-  {
-    "id": "marvels-spider-man-ps4",
-    "name": "Marvel's Spider-Man",
-    "cusa": "CUSA02299",
-    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg",
-    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA02299_00-MARVELSSMGOTY000",
-    "description": "Peter Parker enfrenta ameaças em Nova York enquanto concilia a vida pessoal com suas responsabilidades como Spider-Man.",
-    "releaseDate": "2018-09-07",
-    "developer": "Insomniac Games",
-    "platform": "PS4",
-    "category": "Ação e aventura",
-    "region": "América",
-    "homeCover": "https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg",
-    "catalogCover": "https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg",
-    "featured": true,
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": []
-  },
-  {
-    "id": "god-of-war-ragnarok-ps4",
-    "name": "God of War Ragnarök",
-    "cusa": "CUSA34384",
-    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
-    "officialUrl": "https://store.playstation.com/pt-br/product/UP9000-CUSA34384_00-GOWRAGNAROK00000",
-    "description": "Kratos e Atreus atravessam os reinos nórdicos em busca de respostas enquanto se aproxima o Ragnarök.",
-    "releaseDate": "2022-11-09",
-    "developer": "Santa Monica Studio",
-    "platform": "PS4",
-    "category": "Ação e aventura",
-    "region": "América",
-    "homeCover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
-    "catalogCover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
-    "featured": true,
-    "editions": [],
-    "base": [],
-    "updates": [],
-    "dlcs": [],
-    "screenshots": []
   }
 ]
