@@ -636,7 +636,25 @@
     ],
     "dlcs": [],
     "catalogCover": "https://cdn2.steamgriddb.com/grid/e0c5b3b6fbd749291dd38f605aa261af.png",
-    "homeCover": "https://cdn2.steamgriddb.com/grid/e0c5b3b6fbd749291dd38f605aa261af.png"
+    "homeCover": "https://cdn2.steamgriddb.com/grid/e0c5b3b6fbd749291dd38f605aa261af.png",
+    "detailCover": "https://raw.githubusercontent.com/deckps/PlayZone/main/game-art/0cb19ec3-8074-4cb4-9db2-bc04070ad4e9.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/e6a4f65e7355bb8b7671c3a18003b146.png",
+    "logoTransform": {
+      "zoom": 127,
+      "x": 11,
+      "y": 30
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/hero/c2e1767dee0b00aadf6f4a087ea182f9.jpg",
+      "accent": "",
+      "panelOpacity": 75,
+      "backgroundCrop": {
+        "x": 50,
+        "y": 42,
+        "zoom": 100
+      }
+    },
+    "background": "https://cdn2.steamgriddb.com/hero/c2e1767dee0b00aadf6f4a087ea182f9.jpg"
   },
   {
     "id": "a35f0a0e-0cad-4b96-9993-0b20bf579ac5",
@@ -991,18 +1009,23 @@
     "homeCover": "https://cdn2.steamgriddb.com/grid/7df92912104c9d0a44b3dab209766fe0.jpg",
     "catalogCover": "https://cdn2.steamgriddb.com/grid/7df92912104c9d0a44b3dab209766fe0.jpg",
     "detailCover": "https://raw.githubusercontent.com/deckps/PlayZone/main/game-art/56f73990-6b7c-4b26-9c1c-55f30e6170d4.jpg",
-    "titleLogo": "https://cdn2.steamgriddb.com/logo/6bc75205ee3cfb0e614f66ad87bc8cb7.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/8dc59b69fe0f33003f31ba68269daec7.png",
     "logoTransform": {
       "zoom": 160,
-      "x": -8,
+      "x": -16,
       "y": 3
     },
     "theme": {
-      "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/e07ee601-393b-4328-b4ec-5121eec2d1f0.jpg",
+      "background": "https://cdn2.steamgriddb.com/hero/4927480cd40d394844576698f58f7c34.png",
       "accent": "",
-      "panelOpacity": 75
+      "panelOpacity": 75,
+      "backgroundCrop": {
+        "x": 100,
+        "y": 42,
+        "zoom": 100
+      }
     },
-    "background": "https://raw.githubusercontent.com/deckps/PlayZone/main/backgrounds/e07ee601-393b-4328-b4ec-5121eec2d1f0.jpg"
+    "background": "https://cdn2.steamgriddb.com/hero/4927480cd40d394844576698f58f7c34.png"
   },
   {
     "id": "17a62c57-5245-4d33-a57e-f0387ea9c64d",
