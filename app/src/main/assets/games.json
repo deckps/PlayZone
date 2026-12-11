@@ -11325,7 +11325,7 @@
       "y": 3
     },
     "theme": {
-      "background": "https://cdn2.steamgriddb.com/hero/a7a450dcea5ea8c5782e00d67838c441.png",
+      "background": "https://cdn2.steamgriddb.com/hero/e72d760a8952d3ae95a15f40cf8f56d3.jpg",
       "accent": "#ff0000",
       "panelOpacity": 75,
       "backgroundCrop": {
@@ -11334,7 +11334,7 @@
         "zoom": 100
       }
     },
-    "background": "https://cdn2.steamgriddb.com/hero/a7a450dcea5ea8c5782e00d67838c441.png",
+    "background": "https://cdn2.steamgriddb.com/hero/e72d760a8952d3ae95a15f40cf8f56d3.jpg",
     "downloadMode": "origin",
     "detailPanel": {
       "hideUnknown": true,
