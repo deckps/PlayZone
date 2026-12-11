@@ -2537,6 +2537,11 @@ body #home #recentGames .dk-curved-case-stage canvas{position:relative;z-index:1
 @keyframes dkFeaturedLight{from{transform:translate3d(2%,2%,0) rotate(-4deg);opacity:.48}to{transform:translate3d(-3%,-2%,0) rotate(4deg);opacity:.82}}
 @media(prefers-reduced-motion:reduce){body #home #recentGames .dk-curved-case-stage::before,body #home #recentGames .dk-curved-case-stage::after{animation:none!important;transform:none!important;will-change:auto}}
 </style>
+<style id="dkFixedHomeTopBar">
+/* Match the fixed bottom navigation; keep the existing gear icon unboxed. */
+body #home.visible .dk-catalog-head{position:sticky!important;top:0!important;z-index:100!important;box-sizing:border-box!important;width:calc(100% + 40px)!important;max-width:none!important;margin:0 -20px 9px!important;padding:18px 20px 13px!important;background:#030b18!important;background-image:none!important;border:0!important;border-bottom:1px solid #77b9ff22!important;border-radius:0!important;box-shadow:none!important;flex-shrink:0!important}
+@media(max-width:350px){body #home.visible .dk-catalog-head{width:calc(100% + 28px)!important;margin-inline:-14px!important;padding-inline:14px!important}}
+</style>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
 </html>
