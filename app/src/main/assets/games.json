@@ -10603,14 +10603,32 @@
     "platform": "PS4",
     "category": "Ação e aventura",
     "region": "América",
-    "homeCover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
-    "catalogCover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/2016/9c66234099a4c6dc39a12c4101746f7dc9d87babbca5efe4.jpg",
+    "homeCover": "https://cdn2.steamgriddb.com/grid/f20d554d8b70ffc8b50bb8612e75bed9.jpg",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/a70ddc82629607c125cc74d324db8bd0.png",
     "featured": true,
     "editions": [],
     "base": [],
     "updates": [],
     "dlcs": [],
-    "screenshots": []
+    "screenshots": [],
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/hero/768e9810f221e93905d462c8d601936e.jpg",
+      "accent": "",
+      "panelOpacity": 75,
+      "backgroundCrop": {
+        "x": 51,
+        "y": 42,
+        "zoom": 100
+      }
+    },
+    "background": "https://cdn2.steamgriddb.com/hero/768e9810f221e93905d462c8d601936e.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/0e360c1582206157124c62d9ae344c32.png",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/99042a495af06f062902ade0eacd4064.png",
+    "logoTransform": {
+      "zoom": 160,
+      "x": -14,
+      "y": 8
+    }
   },
   {
     "id": "bdb93e72-8fdb-473b-95c5-5c568548d35d",
