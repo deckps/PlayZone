@@ -1426,7 +1426,25 @@
     ],
     "dlcs": [],
     "catalogCover": "https://cdn2.steamgriddb.com/grid/233bcfcfc4ef8fb82b243c7e130e03fd.jpg",
-    "homeCover": "https://cdn2.steamgriddb.com/grid/233bcfcfc4ef8fb82b243c7e130e03fd.jpg"
+    "homeCover": "https://cdn2.steamgriddb.com/grid/233bcfcfc4ef8fb82b243c7e130e03fd.jpg",
+    "detailCover": "https://cdn2.steamgriddb.com/grid/935ed97a735940bf1ab8181655e34572.jpg",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/66a76c4690fa3f0bacede91b7fdff343.png",
+    "logoTransform": {
+      "zoom": 142,
+      "x": -8,
+      "y": 6
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/hero/348f4f99e418c9e60d5d13fc52a76dea.jpg",
+      "accent": "",
+      "panelOpacity": 75,
+      "backgroundCrop": {
+        "x": 65,
+        "y": 42,
+        "zoom": 100
+      }
+    },
+    "background": "https://cdn2.steamgriddb.com/hero/348f4f99e418c9e60d5d13fc52a76dea.jpg"
   },
   {
     "id": "5d3041ca-38d4-4371-a5f4-2e5338f91c49",
@@ -1493,7 +1511,27 @@
         "archiveFormat": "pkg"
       }
     ],
-    "dlcs": []
+    "dlcs": [],
+    "homeCover": "",
+    "catalogCover": "https://cdn2.steamgriddb.com/grid/10bd6a096259b24cc4bc8e20cbae9534.png",
+    "detailCover": "",
+    "titleLogo": "https://cdn2.steamgriddb.com/logo/eb5bc262e55ae62defb5de04c8848a90.png",
+    "logoTransform": {
+      "zoom": 156,
+      "x": -13,
+      "y": -8
+    },
+    "theme": {
+      "background": "https://cdn2.steamgriddb.com/hero/4b0af2cff26f68909fcc39e7402fb269.jpg",
+      "accent": "",
+      "panelOpacity": 75,
+      "backgroundCrop": {
+        "x": 73,
+        "y": 42,
+        "zoom": 100
+      }
+    },
+    "background": "https://cdn2.steamgriddb.com/hero/4b0af2cff26f68909fcc39e7402fb269.jpg"
   },
   {
     "id": "38ec6d87-44f1-4b62-a8ba-632e5b236a32",
