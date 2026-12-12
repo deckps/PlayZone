@@ -190,27 +190,27 @@ public class MainActivity extends Activity {
         return validIp(consoleIp) && (connectedPort==RPI_PORT || connectedPort==ORIGINAL_RPI_PORT);
     }
 
-    private void applyMochaDesktopMode(WebView browser, android.net.Uri page, String mobileAgent, String desktopAgent) {
+    private void applyHostingViewport(WebView browser, android.net.Uri page) {
         String host=page.getHost()==null?"":page.getHost().toLowerCase(java.util.Locale.ROOT);
         boolean desktop=host.equals("mocha.my")||host.endsWith(".mocha.my")||host.equals("superpsx.com")||host.endsWith(".superpsx.com");
         android.webkit.WebSettings settings=browser.getSettings();
-        String agent=desktop?desktopAgent:mobileAgent;
-        if(!agent.equals(settings.getUserAgentString()))settings.setUserAgentString(agent);
+        // Keep the real WebView user agent consistent throughout the session.
         if(settings.getUseWideViewPort()!=desktop)settings.setUseWideViewPort(desktop);
         if(settings.getLoadWithOverviewMode()!=desktop)settings.setLoadWithOverviewMode(desktop);
     }
 
     private void openHostingBrowser(android.net.Uri uri) {
                 WebView browser = new WebView(this);
-                final String mobileAgent=browser.getSettings().getUserAgentString();
-                java.util.regex.Matcher chrome=java.util.regex.Pattern.compile("Chrome/([0-9.]+)").matcher(mobileAgent);
-                final String desktopAgent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/"+(chrome.find()?chrome.group(1):"131.0.0.0")+" Safari/537.36";
-                applyMochaDesktopMode(browser,uri,mobileAgent,desktopAgent);
+                applyHostingViewport(browser,uri);
                 browser.getSettings().setJavaScriptEnabled(true);
                 browser.getSettings().setDomStorageEnabled(true);
                 browser.getSettings().setAllowFileAccess(false);
                 browser.getSettings().setAllowContentAccess(false);
-                android.webkit.CookieManager.getInstance().setAcceptCookie(true);
+                android.webkit.CookieManager cookies = android.webkit.CookieManager.getInstance();
+                cookies.setAcceptCookie(true);
+                // Allow embedded verification widgets to use their normal cookie flow.
+                // Applies only to this hosting WebView, not the main app WebView.
+                cookies.setAcceptThirdPartyCookies(browser, true);
                 // Use a single browsing context. User-clicked links targeting a new tab
                 // can navigate in this WebView instead of being silently discarded.
                 // Automatic script popups and non-HTTPS navigation remain disabled.
@@ -228,7 +228,10 @@ public class MainActivity extends Activity {
                         }
                     }
                     @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest request) {
-                            if (isAdvertisingHost(request.getUrl().toString()))
+                            android.net.Uri resource = request.getUrl();
+                            if ("https".equalsIgnoreCase(resource.getScheme()) && "challenges.cloudflare.com".equalsIgnoreCase(resource.getHost()))
+                                return super.shouldInterceptRequest(v, request);
+                            if (isAdvertisingHost(resource.toString()))
                                 return new android.webkit.WebResourceResponse("text/plain", "UTF-8", new java.io.ByteArrayInputStream(new byte[0]));
                             return super.shouldInterceptRequest(v, request);
                         }
@@ -237,18 +240,18 @@ public class MainActivity extends Activity {
                         if (!"https".equalsIgnoreCase(target.getScheme()) || isAdvertisingHost(target.toString())) return true;
                         if(!request.isForMainFrame())return false;
                         if(!hostingNavigationAllowed(uri,target))return true;
-                        applyMochaDesktopMode(v,target,mobileAgent,desktopAgent);
+                        applyHostingViewport(v,target);
                         return false;
                     }
                     @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
                         android.net.Uri target=android.net.Uri.parse(u);
                         if(!hostingNavigationAllowed(uri,target))return true;
-                        applyMochaDesktopMode(v,target,mobileAgent,desktopAgent);
+                        applyHostingViewport(v,target);
                         return false;
                     }
                     @Override public void onPageStarted(WebView v,String u,android.graphics.Bitmap favicon) {
                         super.onPageStarted(v,u,favicon);
-                        if(u!=null)applyMochaDesktopMode(v,android.net.Uri.parse(u),mobileAgent,desktopAgent);
+                        if(u!=null)applyHostingViewport(v,android.net.Uri.parse(u));
                     }
                 });
                 android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
