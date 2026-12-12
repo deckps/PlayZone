@@ -869,68 +869,88 @@ Conexão
 
 <script src="app.js"></script><script>
 (function(){
-let activeKey="",signature="";
+let activeKey="",signature="",dispose=()=>{};
 function recent(){
  const root=document.getElementById("recentGames");if(!root||!Array.isArray(games))return;
- const heading=document.getElementById("recentTitle");heading.textContent="Em destaque";
+ const heading=document.getElementById("recentTitle");if(heading.textContent!=="Em destaque")heading.textContent="Em destaque";
  const date=g=>Date.parse(g.createdAt||g.addedAt||g.publishedAt||"")||0;
  const items=games.filter(g=>g.featured===true&&dkArtwork(g,"home").length>0&&platformCategory(g)!=="Temas").sort((a,b)=>(a.featuredOrder||0)-(b.featuredOrder||0)||date(b)-date(a));
  const key=g=>String(g.id||g.name||g.title);
  const sig=JSON.stringify(items.map(g=>[key(g),g.name||g.title,dkArtwork(g,"home")]));
- if(sig===signature&&root.childElementCount)return;signature=sig;root.replaceChildren();
+ if(sig===signature&&root.childElementCount)return;signature=sig;dispose();root.replaceChildren();
  if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum jogo em destaque.";root.append(empty);return}
- const stage=document.createElement("div"),canvas=document.createElement("canvas");stage.className="dk-curved-case-stage";root.classList.add("dk-curved-cases");stage.tabIndex=0;stage.setAttribute("role","group");canvas.setAttribute("aria-hidden","true");stage.append(canvas);root.append(stage);
- const ctx=canvas.getContext("2d");if(!ctx){for(const g of items){const b=document.createElement("button");b.textContent=g.name||g.title;b.onclick=()=>openGame(g);root.append(b)}return}
- const W=940,H=440,profiles=[
- {q:[[330,16],[610,16],[610,356],[330,356]],depth:[0,-4],light:1},
- {q:[[624,57],[855,38],[855,353],[624,339]],depth:[8,-3],light:.96},
- {q:[[814,94],[1019,73],[1019,331],[814,317]],depth:[6,-2],light:.85},
- {q:[[1040,118],[1212,100],[1212,312],[1040,300]],depth:[5,-2],light:.72}];
- const lerp=(a,b,t)=>a+(b-a)*t;
- function pose(d){const n=Math.min(3,Math.abs(d)),k=Math.min(2,Math.floor(n)),t=n-k,a=profiles[k],b=profiles[k+1];let q=a.q.map((p,i)=>p.map((v,j)=>lerp(v,b.q[i][j],t))),depth=a.depth.map((v,i)=>lerp(v,b.depth[i],t));if(d<0){q=[q[1],q[0],q[3],q[2]].map(([x,y])=>[W-x,y]);depth[0]*=-1}return {q,depth,light:lerp(a.light,b.light,t),opacity:Math.max(0,Math.min(1,3-Math.abs(d)))}}
- function path(c,q,r=0){c.beginPath();if(!r){q.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));}else{const near=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return [a[0]+(b[0]-a[0])*Math.min(.48,r/d),a[1]+(b[1]-a[1])*Math.min(.48,r/d)]};q.forEach((p,i)=>{const a=near(p,q[(i+3)%4]),b=near(p,q[(i+1)%4]);if(i)c.lineTo(...a);else c.moveTo(...a);c.quadraticCurveTo(...p,...b)})}c.closePath()}
- function fill(c,q,color,r=0){path(c,q,r);c.fillStyle=color;c.fill()}
- function gradient(c,a,b,stops){const g=c.createLinearGradient(...a,...b);stops.forEach(([t,v])=>g.addColorStop(t,v));return g}
- function mapping(q){const [a,b,c,d]=q,dx=b[0]-c[0],dy=b[1]-c[1],ex=d[0]-c[0],ey=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],den=dx*ey-ex*dy,g=Math.abs(den)<1e-8?0:(sx*ey-ex*sy)/den,h=Math.abs(den)<1e-8?0:(dx*sy-sx*dy)/den;return (u,v)=>{let k=1+g*u+h*v;return [(a[0]+(b[0]-a[0]+g*b[0])*u+(d[0]-a[0]+h*d[0])*v)/k,(a[1]+(b[1]-a[1]+g*b[1])*u+(d[1]-a[1]+h*d[1])*v)/k]}}
- function tri(c,img,src,dst){const [a,b,e]=src,[p,q,r]=dst,den=(b[0]-a[0])*(e[1]-a[1])-(e[0]-a[0])*(b[1]-a[1]);if(Math.abs(den)<1e-8)return;const m=((q[0]-p[0])*(e[1]-a[1])-(r[0]-p[0])*(b[1]-a[1]))/den,n=((r[0]-p[0])*(b[0]-a[0])-(q[0]-p[0])*(e[0]-a[0]))/den,o=((q[1]-p[1])*(e[1]-a[1])-(r[1]-p[1])*(b[1]-a[1]))/den,v=((r[1]-p[1])*(b[0]-a[0])-(q[1]-p[1])*(e[0]-a[0]))/den;c.save();const mid=[(p[0]+q[0]+r[0])/3,(p[1]+q[1]+r[1])/3];path(c,dst.map(a=>{const d=Math.hypot(a[0]-mid[0],a[1]-mid[1])||1;return [a[0]+(a[0]-mid[0])*.65/d,a[1]+(a[1]-mid[1])*.65/d]}));c.clip();c.transform(m,o,n,v,p[0]-m*a[0]-n*a[1],p[1]-o*a[0]-v*a[1]);c.drawImage(img,0,0);c.restore()}
- function texture(c,img,q,radius=7){if(!img||!img.complete||!img.naturalWidth)return;const f=mapping(q),N=fastPaint?4:7,ratio=280/340,sw=Math.min(img.naturalWidth,img.naturalHeight*ratio),sh=sw/ratio,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;c.save();path(c,q,radius);c.clip();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const uv=[[x/N,y/N],[(x+1)/N,y/N],[(x+1)/N,(y+1)/N],[x/N,(y+1)/N]],src=uv.map(([u,v])=>[sx+u*sw,sy+v*sh]),dst=uv.map(([u,v])=>f(u,v));tri(c,img,[src[0],src[1],src[2]],[dst[0],dst[1],dst[2]]);tri(c,img,[src[0],src[2],src[3]],[dst[0],dst[2],dst[3]])}c.restore()}
- function drawCase(c,img,p,name){
- const q=p.q,[dx,dy]=p.depth,f=mapping(q),w=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]),radius=Math.max(9,Math.min(17,w*.061));
- const inset=(u,v)=>[f(u,v),f(1-u,v),f(1-u,1-v),f(u,1-v)];
- c.save();c.globalAlpha=p.opacity;
- const steps=fastPaint?8:18;
- for(let i=steps;i>=0;i--){const t=i/steps,edge=Math.sin(Math.PI*t),face=inset(.009*(1-edge),.006*(1-edge)).map(([x,y])=>[x+dx*t,y+dy*t]),lum=Math.round(13+12*edge+5*(1-t));if(i===steps){c.shadowColor="rgba(0,0,0,.68)";c.shadowBlur=10;c.shadowOffsetY=5}fill(c,face,gradient(c,face[0],face[3],[[0,"rgb("+(lum+15)+","+(lum+20)+","+(lum+25)+")"],[.08,"rgb("+lum+","+(lum+4)+","+(lum+8)+")"],[.75,"rgb("+(lum-4)+","+lum+","+(lum+4)+")"],[1,"rgb("+(lum-1)+","+(lum+3)+","+(lum+6)+")"]]),radius*.95);c.shadowBlur=0;c.shadowOffsetY=0}
- fill(c,q,gradient(c,q[0],q[3],[[0,"#333b43"],[.025,"#1b2228"],[.08,"#11171c"],[.90,"#0c1116"],[.975,"#1b232b"],[1,"#252e35"]]),radius);
- const inq=inset(.012,.012);fill(c,inq,"#080b0e",radius*.80);texture(c,img,inq,radius*.80);
- if(!img?.naturalWidth){c.save();path(c,inq,radius*.80);c.clip();const mid=f(.5,.5);c.fillStyle="#a6b5c4";c.textAlign="center";c.textBaseline="middle";c.font="600 19px sans-serif";c.fillText(name||"",mid[0],mid[1],Math.max(20,w*.85));c.restore()}
- if(p.light<1)fill(c,inq,"rgba(0,0,0,"+(1-p.light)+")",radius*.80);
- c.save();path(c,q,radius);c.clip();path(c,inq,radius*.80);c.clip();const gloss=gradient(c,q[0],q[2],[[0,"#ffffff0b"],[.17,"#b9cedb04"],[.48,"#ffffff00"],[1,"#00000008"]]);fill(c,inq,gloss,radius*.80);c.restore();
- const topGlow=gradient(c,q[0],q[3],[[0,"#a3b7c55e"],[.035,"#788a9a10"],[.22,"#00000000"],[.88,"#00000000"],[1,"#54677730"]]);c.save();path(c,q,radius);c.clip();path(c,q,radius);c.lineWidth=4;c.strokeStyle=topGlow;c.stroke();c.restore();c.restore()
- }
- const initial=Math.max(0,items.findIndex(g=>key(g)===activeKey));let position=initial,target=initial,raf=0,pressed=false,swipe=false,sx=0,sy=0,startPos=initial,fastPaint=false,scrolling=false,scrollIdle=0,paintFrame=0,dirty=false;
+ const stage=document.createElement("div"),scene=document.createElement("div"),reflections=document.createElement("div"),faces=document.createElement("div");
+ stage.className="dk-curved-case-stage dk-gpu-stage";stage.tabIndex=0;stage.setAttribute("role","group");
+ scene.className="dk-gpu-scene";reflections.className="dk-gpu-reflections";reflections.setAttribute("aria-hidden","true");faces.className="dk-gpu-faces";
+ scene.append(reflections,faces);stage.append(scene);root.classList.add("dk-curved-cases");root.append(stage);
+ const W=940,H=440,CW=280,CH=340,profiles=[
+ {q:[[330,16],[610,16],[610,356],[330,356]],light:1},
+ {q:[[624,57],[855,38],[855,353],[624,339]],light:.96},
+ {q:[[814,94],[1019,73],[1019,331],[814,317]],light:.85},
+ {q:[[1040,118],[1212,100],[1212,312],[1040,300]],light:.72}];
  const wrap=i=>(i%items.length+items.length)%items.length;
- function offset(i){let d=i-position;while(d>items.length/2)d-=items.length;while(d<-items.length/2)d+=items.length;return d}
- const layer=document.createElement("canvas");layer.width=W;layer.height=H;const lc=layer.getContext("2d");
- const images=items.map(g=>{const im=new Image();im.decoding="async";im.addEventListener("load",requestPaint);dkSetArtwork(im,dkArtwork(g,"home"),requestPaint);return im});
- function visible(){return items.map((_,i)=>({i,d:offset(i)})).filter(o=>Math.abs(o.d)<3).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))}
- function draw(){if(!stage.isConnected||!canvas.width||!canvas.height)return;if(scrolling){dirty=true;return}dirty=false;fastPaint=swipe||Math.abs(position-target)>.005;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,W,H);lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,W,H);const list=visible();for(const o of list){const p=pose(o.d),l=p.q[3],r=p.q[2],m=(r[1]-l[1])/(r[0]-l[0]),b=l[1]-m*l[0];lc.save();lc.transform(1,2*m,0,-1,0,2*b+5);drawCase(lc,images[o.i],p,items[o.i].name||items[o.i].title);lc.restore()}lc.globalCompositeOperation="destination-in";const g=lc.createLinearGradient(0,305,0,H);g.addColorStop(0,"rgba(0,0,0,0.48)");g.addColorStop(.38,"rgba(0,0,0,0.35)");g.addColorStop(.74,"rgba(0,0,0,0.11)");g.addColorStop(1,"rgba(0,0,0,0)");lc.fillStyle=g;lc.fillRect(0,0,W,H);lc.globalCompositeOperation="source-over";ctx.save();ctx.filter="blur(2.8px)";ctx.drawImage(layer,0,0);ctx.restore();for(const o of list)drawCase(ctx,images[o.i],pose(o.d),items[o.i].name||items[o.i].title)}
- function requestPaint(){dirty=true;if(scrolling||paintFrame||!stage.isConnected)return;paintFrame=requestAnimationFrame(()=>{paintFrame=0;if(dirty)draw()})}
- function resize(){if(!stage.isConnected||!stage.clientWidth||!stage.clientHeight)return;const d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(stage.clientWidth*d)),h=Math.max(1,Math.round(stage.clientHeight*d));if(canvas.width===w&&canvas.height===h)return;canvas.width=w;canvas.height=h;requestPaint()}
- function tick(){raf=0;if(!stage.isConnected)return;if(scrolling){dirty=true;return}position+=(target-position)*.24;if(Math.abs(target-position)<.005)position=target;draw();if(position!==target)raf=requestAnimationFrame(tick);else position=target=wrap(target)}
- function announce(){const g=items[wrap(target)];activeKey=key(g);stage.setAttribute("aria-label","Em destaque: "+(g.name||g.title)+". Deslize para navegar, toque no centro para abrir.")}
- function go(d){target+=d;announce();if(!raf&&!scrolling)raf=requestAnimationFrame(tick)}
- function openSelected(){const g=items[wrap(target)];openGame(games.find(x=>key(x)===key(g))||g)}
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ function pose(d){
+  const n=Math.min(3,Math.abs(d)),k=Math.min(2,Math.floor(n)),t=n-k,a=profiles[k],b=profiles[k+1];
+  let q=a.q.map((p,i)=>p.map((v,j)=>lerp(v,b.q[i][j],t)));
+  if(d<0)q=[q[1],q[0],q[3],q[2]].map(([x,y])=>[W-x,y]);
+  return {q,light:lerp(a.light,b.light,t),opacity:Math.max(0,Math.min(1,3-Math.abs(d)))};
+ }
+ // Project the rectangular DOM image to the original four corners without a canvas mesh.
+ function project(q){
+  const [a,b,c,d]=q,dx=b[0]-c[0],dy=b[1]-c[1],ex=d[0]-c[0],ey=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],den=dx*ey-ex*dy;
+  const g=Math.abs(den)<1e-8?0:(sx*ey-ex*sy)/den,h=Math.abs(den)<1e-8?0:(dx*sy-sx*dy)/den;
+  return [(b[0]-a[0]+g*b[0])/CW,(b[1]-a[1]+g*b[1])/CW,0,g/CW,(d[0]-a[0]+h*d[0])/CH,(d[1]-a[1]+h*d[1])/CH,0,h/CH,0,0,1,0,a[0],a[1],0,1];
+ }
+ const matrix=q=>'matrix3d('+project(q).join(',')+')';
+ const reflection=q=>{const l=q[3],r=q[2],m=(r[1]-l[1])/(r[0]-l[0]),b=l[1]-m*l[0];return q.map(([x,y])=>[x,2*m*x-y+2*b+5])};
+ let active=Math.max(0,items.findIndex(g=>key(g)===activeKey)),position=active,pressed=false,swipe=false,sx=0,sy=0,startPos=active,raf=0,pending=active;
+ const cards=new Map();
+ function offset(i,p){let d=i-p;while(d>items.length/2)d-=items.length;while(d<-items.length/2)d+=items.length;return d}
+ function makeFace(g){
+  const box=document.createElement("div"),img=document.createElement("img"),shade=document.createElement("div");
+  box.className="dk-gpu-case";img.alt="";img.draggable=false;img.decoding="async";shade.className="dk-gpu-case-shade";
+  const title=document.createElement("span");title.textContent=g.name||g.title||"";box.append(title,img,shade);
+  img.addEventListener("load",()=>{title.hidden=true},{once:true});
+  dkSetArtwork(img,dkArtwork(g,"home"),()=>{img.hidden=true});
+  return box;
+ }
+ function ensure(i){
+  if(cards.has(i))return cards.get(i);
+  const front=makeFace(items[i]),mirror=makeFace(items[i]);front.dataset.index=i;front.setAttribute("aria-hidden","true");
+  faces.append(front);reflections.append(mirror);const c={front,mirror};cards.set(i,c);return c;
+ }
+ function place(p,animate){
+  position=p;const keep=new Set();
+  for(let i=0;i<items.length;i++){
+   const d=offset(i,p);if(Math.abs(d)>3.01)continue;
+   keep.add(i);const c=ensure(i),v=pose(d);
+   for(const node of [c.front,c.mirror]){
+    node.style.transition=animate?"transform 260ms cubic-bezier(.22,.8,.28,1),opacity 200ms ease":"none";
+    node.style.opacity=String(v.opacity);node.style.zIndex=String(100-Math.round(Math.abs(d)*20));
+    node.style.setProperty("--dk-case-dark",String(1-v.light));
+    node.style.pointerEvents="none";
+   }
+   c.front.style.transform=matrix(v.q);c.mirror.style.transform=matrix(reflection(v.q));
+  }
+  for(const [i,c] of cards)if(!keep.has(i)){c.front.remove();c.mirror.remove();cards.delete(i)}
+ }
+ function fit(){const scale=stage.clientWidth/W;if(scale>0)scene.style.transform="scale("+scale+")"}
+ function announce(){const g=items[wrap(active)];activeKey=key(g);stage.setAttribute("aria-label","Em destaque: "+(g.name||g.title)+". Deslize para navegar, toque no centro para abrir.")}
+ function queue(p){pending=p;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(stage.isConnected)place(pending,false)})}
+ function select(i){if(raf)cancelAnimationFrame(raf);raf=0;active=wrap(i);place(active,true);announce()}
+ function openSelected(){const g=items[active];openGame(games.find(x=>key(x)===key(g))||g)}
  function inside(q,x,y){let sign=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],v=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(Math.abs(v)<.001)continue;if(sign&&Math.sign(v)!==sign)return false;sign=Math.sign(v)}return true}
- stage.addEventListener("pointerdown",e=>{if(!e.isPrimary)return;pressed=true;swipe=false;sx=e.clientX;sy=e.clientY;startPos=position},{passive:true});
- stage.addEventListener("pointermove",e=>{if(!pressed||!e.isPrimary)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!swipe){if(Math.abs(dy)>7&&Math.abs(dy)>=Math.abs(dx)){pressed=false;return}if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.3){swipe=true;startPos=position;if(raf)cancelAnimationFrame(raf);raf=0;try{stage.setPointerCapture(e.pointerId)}catch{}}}if(swipe){position=startPos-Math.max(-1,Math.min(1,dx/(stage.clientWidth*.24)));requestPaint()}},{passive:true});
- stage.addEventListener("pointerup",e=>{if(!pressed||!e.isPrimary)return;pressed=false;if(swipe){if(raf)cancelAnimationFrame(raf);raf=0;swipe=false;const dx=e.clientX-sx;target=Math.round(startPos);go(Math.abs(dx)>25?(dx<0?1:-1):0);return}const rect=stage.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W,y=(e.clientY-rect.top)/rect.height*H,hit=visible().reverse().find(o=>inside(pose(o.d).q,x,y));if(hit){if(hit.i===wrap(target)&&Math.abs(position-target)<.1)openSelected();else{target=Math.round(position+hit.d);go(0)}}else go(0)});
- stage.addEventListener("pointercancel",()=>{pressed=false;if(!swipe)return;swipe=false;if(raf)cancelAnimationFrame(raf);raf=0;target=Math.round(position);go(0)},{passive:true});stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();openSelected()}});
- const scrollAbort=new AbortController();
- function onPageScroll(){if(!stage.isConnected){scrollAbort.abort();clearTimeout(scrollIdle);return}if(!document.getElementById("home").classList.contains("visible")||document.getElementById("gameDetails").classList.contains("visible"))return;scrolling=true;clearTimeout(scrollIdle);if(raf){cancelAnimationFrame(raf);raf=0;dirty=true}if(paintFrame){cancelAnimationFrame(paintFrame);paintFrame=0;dirty=true}scrollIdle=setTimeout(()=>{scrolling=false;if(!stage.isConnected)return;if(position!==target&&!swipe)go(0);else if(dirty)requestPaint()},140)}
- window.addEventListener("scroll",onPageScroll,{passive:true,signal:scrollAbort.signal});
- if(window.ResizeObserver){const ob=new ResizeObserver(()=>{if(!stage.isConnected){ob.disconnect();scrollAbort.abort();clearTimeout(scrollIdle);return}resize()});ob.observe(stage)}else window.addEventListener("resize",resize,{signal:scrollAbort.signal});
- announce();resize();requestPaint();
+ stage.addEventListener("pointerdown",e=>{if(!e.isPrimary)return;pressed=true;swipe=false;sx=e.clientX;sy=e.clientY;startPos=active},{passive:true});
+ stage.addEventListener("pointermove",e=>{if(!pressed||!e.isPrimary)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!swipe){if(Math.abs(dy)>7&&Math.abs(dy)>=Math.abs(dx)){pressed=false;return}if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.3){swipe=true;try{stage.setPointerCapture(e.pointerId)}catch{}}}if(swipe)queue(startPos-Math.max(-1,Math.min(1,dx/(stage.clientWidth*.24))))},{passive:true});
+ stage.addEventListener("pointerup",e=>{if(!pressed||!e.isPrimary)return;pressed=false;if(swipe){swipe=false;const dx=e.clientX-sx;select(startPos+(Math.abs(dx)>25?(dx<0?1:-1):0));return}const rect=stage.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W,y=(e.clientY-rect.top)/rect.height*H;const hit=[...cards.keys()].map(i=>({i,d:offset(i,active)})).filter(o=>Math.abs(o.d)<3).sort((a,b)=>Math.abs(a.d)-Math.abs(b.d)).find(o=>inside(pose(o.d).q,x,y));if(hit){if(hit.i===active)openSelected();else select(hit.i)}},{passive:true});
+ stage.addEventListener("pointercancel",()=>{pressed=false;if(swipe){swipe=false;select(active)}},{passive:true});
+ stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();select(active+(e.key==="ArrowRight"?1:-1))}else if(e.key==="Enter"||e.key===" "){e.preventDefault();openSelected()}});
+ let observer=null;if(window.ResizeObserver){observer=new ResizeObserver(fit);observer.observe(stage)}else window.addEventListener("resize",fit);
+ dispose=()=>{if(raf)cancelAnimationFrame(raf);if(observer)observer.disconnect();else window.removeEventListener("resize",fit)};
+ fit();place(active,false);announce();
 }
+
 const original=renderGames;renderGames=function(){original.apply(this,arguments);recent()};recent()
 })();
 </script>
@@ -2558,6 +2578,21 @@ body #home.visible{position:relative!important;inset:auto!important;height:auto!
 body #home #recentGames .dk-curved-case-stage,body #home #recentGames .dk-curved-case-stage canvas{touch-action:pan-y!important}
 body #home #recentGames .dk-curved-case-stage{contain:layout paint}
 body #home #recentGames .dk-curved-case-stage canvas{transform:translateZ(0)}
+</style>
+<style id="dkGpuHomeCases">
+body #home #recentGames .dk-gpu-stage{touch-action:pan-y!important;contain:layout paint;overflow:hidden!important}
+.dk-gpu-scene{position:absolute;left:0;top:0;width:940px;height:440px;transform-origin:0 0;pointer-events:none}
+.dk-gpu-faces,.dk-gpu-reflections{position:absolute;inset:0;pointer-events:none}
+.dk-gpu-reflections{mask-image:linear-gradient(to bottom,transparent 0%,transparent 69%,#0008 72%,#0005 83%,#0001 94%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 69%,#0008 72%,#0005 83%,#0001 94%,transparent 100%);opacity:.85}
+body #home #recentGames .dk-gpu-case{position:absolute;left:0;top:0;width:280px;height:340px;box-sizing:border-box;border:3px solid #353f48;border-radius:14px;background:#10161b;box-shadow:0 5px 8px #0009,inset 0 1px 2px #b3c4d550;overflow:hidden;transform-origin:0 0;backface-visibility:hidden;pointer-events:none;will-change:transform,opacity}
+body #home #recentGames .dk-gpu-reflections .dk-gpu-case{backface-visibility:visible}
+body #home #recentGames .dk-gpu-case img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;pointer-events:none;border-radius:10px}
+body #home #recentGames .dk-gpu-case img[hidden],body #home #recentGames .dk-gpu-case span[hidden]{display:none!important}
+.dk-gpu-case span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#a6b5c4;font:600 19px sans-serif}
+.dk-gpu-case-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#a3b7c526,transparent 4%,transparent 96%,#5467772e),linear-gradient(145deg,#ffffff0b,transparent 50%,#00000008);box-shadow:inset 0 0 0 2px rgba(0,0,0,var(--dk-case-dark,0))}
+.dk-gpu-case-shade:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--dk-case-dark,0))}
+body:has(#home.visible):not(:has(#gameDetails.visible,#dkToolDetail.visible,#themeDetail.visible)) nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){.dk-gpu-case{transition:none!important}}
 </style>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
