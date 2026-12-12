@@ -1786,17 +1786,26 @@ const activePages=()=>[...main.querySelectorAll('section[data-page]')];
 const pageFor=k=>activePages().find(p=>p.dataset.page===k);
 const feat=mk('section');feat.className='page';feat.dataset.page='featured';feat.hidden=true;
 const search=mk('input');search.type='search';search.placeholder='Pesquisar jogo';search.id='dkFeaturedSearch';
-const list=mk('div');list.id='dkFeaturedList';const count=mk('p');const note=mk('p','Escolha os jogos que aparecem em destaque no Decks. Use a ordem para definir a sequência. Depois publique o catálogo.');
+const list=mk('div');list.id='dkFeaturedList';const count=mk('p');const note=mk('p','Escolha até 10 jogos para aparecerem em destaque no Decks. Use a ordem para definir a sequência. Depois publique o catálogo.');
 const publish=button('Publicar catálogo',()=>showTab('publish'));
 feat.append(mk('h2','Em destaque'),note,count,search,list,publish);main.append(feat);
+const featuredLimit=10;
+const featuredCount=()=>games.filter(g=>g.featured===true).length;
+function updateFeaturedCount(){count.textContent=featuredCount()+' de '+featuredLimit+' jogos em destaque';}
 function drawFeatured(){
- const q=search.value.trim().toLowerCase();count.textContent=games.filter(g=>g.featured===true).length+' jogos em destaque';
+ const q=search.value.trim().toLowerCase();updateFeaturedCount();
  const matched=games.filter(g=>String(g.name||g.title||'').toLowerCase().includes(q)&&!/^(temas?|homebrews?|emuladores?|aplicativos?)$/i.test(String(g.category||''))).sort((a,b)=>Number(b.featured===true)-Number(a.featured===true)||String(a.name||a.title||'').localeCompare(String(b.name||b.title||''),'pt-BR'));
  list.replaceChildren();for(const g of matched.slice(0,100)){
   const row=mk('article'),lab=mk('label'),check=mk('input');check.type='checkbox';check.checked=g.featured===true;
   lab.append(check,document.createTextNode(g.name||g.title||'Sem título'));
   const order=mk('input');order.type='number';order.min='0';order.max='999';order.value=Number(g.featuredOrder)||0;order.disabled=!check.checked;order.setAttribute('aria-label','Ordem do destaque');
-  check.onchange=()=>{g.featured=check.checked;order.disabled=!check.checked;count.textContent=games.filter(v=>v.featured===true).length+' jogos em destaque';status('Destaques alterados localmente. Publique para salvar.')};
+  check.onchange=()=>{
+   if(busy||!sha){check.checked=g.featured===true;return}
+   if(check.checked&&g.featured!==true&&featuredCount()>=featuredLimit){
+    check.checked=false;order.disabled=true;updateFeaturedCount();status('Limite de 10 jogos em destaque. Desmarque um jogo antes de adicionar outro.');return;
+   }
+   g.featured=check.checked;order.disabled=!check.checked;updateFeaturedCount();status('Destaques alterados localmente. Publique para salvar.');
+  };
   order.onchange=()=>{g.featuredOrder=Math.max(0,Math.min(999,Math.floor(Number(order.value)||0)));status('Ordem alterada localmente. Publique para salvar.')};
   row.append(lab,order);list.append(row);
  }if(matched.length>100)list.append(mk('small','Mostrando 100 resultados. Pesquise pelo nome para localizar outros jogos.'));
