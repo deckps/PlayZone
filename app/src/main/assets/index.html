@@ -893,12 +893,12 @@ function recent(){
  function gradient(c,a,b,stops){const g=c.createLinearGradient(...a,...b);stops.forEach(([t,v])=>g.addColorStop(t,v));return g}
  function mapping(q){const [a,b,c,d]=q,dx=b[0]-c[0],dy=b[1]-c[1],ex=d[0]-c[0],ey=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],den=dx*ey-ex*dy,g=Math.abs(den)<1e-8?0:(sx*ey-ex*sy)/den,h=Math.abs(den)<1e-8?0:(dx*sy-sx*dy)/den;return (u,v)=>{let k=1+g*u+h*v;return [(a[0]+(b[0]-a[0]+g*b[0])*u+(d[0]-a[0]+h*d[0])*v)/k,(a[1]+(b[1]-a[1]+g*b[1])*u+(d[1]-a[1]+h*d[1])*v)/k]}}
  function tri(c,img,src,dst){const [a,b,e]=src,[p,q,r]=dst,den=(b[0]-a[0])*(e[1]-a[1])-(e[0]-a[0])*(b[1]-a[1]);if(Math.abs(den)<1e-8)return;const m=((q[0]-p[0])*(e[1]-a[1])-(r[0]-p[0])*(b[1]-a[1]))/den,n=((r[0]-p[0])*(b[0]-a[0])-(q[0]-p[0])*(e[0]-a[0]))/den,o=((q[1]-p[1])*(e[1]-a[1])-(r[1]-p[1])*(b[1]-a[1]))/den,v=((r[1]-p[1])*(b[0]-a[0])-(q[1]-p[1])*(e[0]-a[0]))/den;c.save();const mid=[(p[0]+q[0]+r[0])/3,(p[1]+q[1]+r[1])/3];path(c,dst.map(a=>{const d=Math.hypot(a[0]-mid[0],a[1]-mid[1])||1;return [a[0]+(a[0]-mid[0])*.65/d,a[1]+(a[1]-mid[1])*.65/d]}));c.clip();c.transform(m,o,n,v,p[0]-m*a[0]-n*a[1],p[1]-o*a[0]-v*a[1]);c.drawImage(img,0,0);c.restore()}
- function texture(c,img,q,radius=7){if(!img||!img.complete||!img.naturalWidth)return;const f=mapping(q),N=7,ratio=280/340,sw=Math.min(img.naturalWidth,img.naturalHeight*ratio),sh=sw/ratio,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;c.save();path(c,q,radius);c.clip();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const uv=[[x/N,y/N],[(x+1)/N,y/N],[(x+1)/N,(y+1)/N],[x/N,(y+1)/N]],src=uv.map(([u,v])=>[sx+u*sw,sy+v*sh]),dst=uv.map(([u,v])=>f(u,v));tri(c,img,[src[0],src[1],src[2]],[dst[0],dst[1],dst[2]]);tri(c,img,[src[0],src[2],src[3]],[dst[0],dst[2],dst[3]])}c.restore()}
+ function texture(c,img,q,radius=7){if(!img||!img.complete||!img.naturalWidth)return;const f=mapping(q),N=fastPaint?4:7,ratio=280/340,sw=Math.min(img.naturalWidth,img.naturalHeight*ratio),sh=sw/ratio,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;c.save();path(c,q,radius);c.clip();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const uv=[[x/N,y/N],[(x+1)/N,y/N],[(x+1)/N,(y+1)/N],[x/N,(y+1)/N]],src=uv.map(([u,v])=>[sx+u*sw,sy+v*sh]),dst=uv.map(([u,v])=>f(u,v));tri(c,img,[src[0],src[1],src[2]],[dst[0],dst[1],dst[2]]);tri(c,img,[src[0],src[2],src[3]],[dst[0],dst[2],dst[3]])}c.restore()}
  function drawCase(c,img,p,name){
  const q=p.q,[dx,dy]=p.depth,f=mapping(q),w=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]),radius=Math.max(9,Math.min(17,w*.061));
  const inset=(u,v)=>[f(u,v),f(1-u,v),f(1-u,1-v),f(u,1-v)];
  c.save();c.globalAlpha=p.opacity;
- const steps=18;
+ const steps=fastPaint?8:18;
  for(let i=steps;i>=0;i--){const t=i/steps,edge=Math.sin(Math.PI*t),face=inset(.009*(1-edge),.006*(1-edge)).map(([x,y])=>[x+dx*t,y+dy*t]),lum=Math.round(13+12*edge+5*(1-t));if(i===steps){c.shadowColor="rgba(0,0,0,.68)";c.shadowBlur=10;c.shadowOffsetY=5}fill(c,face,gradient(c,face[0],face[3],[[0,"rgb("+(lum+15)+","+(lum+20)+","+(lum+25)+")"],[.08,"rgb("+lum+","+(lum+4)+","+(lum+8)+")"],[.75,"rgb("+(lum-4)+","+lum+","+(lum+4)+")"],[1,"rgb("+(lum-1)+","+(lum+3)+","+(lum+6)+")"]]),radius*.95);c.shadowBlur=0;c.shadowOffsetY=0}
  fill(c,q,gradient(c,q[0],q[3],[[0,"#333b43"],[.025,"#1b2228"],[.08,"#11171c"],[.90,"#0c1116"],[.975,"#1b232b"],[1,"#252e35"]]),radius);
  const inq=inset(.012,.012);fill(c,inq,"#080b0e",radius*.80);texture(c,img,inq,radius*.80);
@@ -907,25 +907,29 @@ function recent(){
  c.save();path(c,q,radius);c.clip();path(c,inq,radius*.80);c.clip();const gloss=gradient(c,q[0],q[2],[[0,"#ffffff0b"],[.17,"#b9cedb04"],[.48,"#ffffff00"],[1,"#00000008"]]);fill(c,inq,gloss,radius*.80);c.restore();
  const topGlow=gradient(c,q[0],q[3],[[0,"#a3b7c55e"],[.035,"#788a9a10"],[.22,"#00000000"],[.88,"#00000000"],[1,"#54677730"]]);c.save();path(c,q,radius);c.clip();path(c,q,radius);c.lineWidth=4;c.strokeStyle=topGlow;c.stroke();c.restore();c.restore()
  }
- const initial=Math.max(0,items.findIndex(g=>key(g)===activeKey));let position=initial,target=initial,raf=0,pressed=false,swipe=false,sx=0,sy=0,startPos=initial;
+ const initial=Math.max(0,items.findIndex(g=>key(g)===activeKey));let position=initial,target=initial,raf=0,pressed=false,swipe=false,sx=0,sy=0,startPos=initial,fastPaint=false,scrolling=false,scrollIdle=0,paintFrame=0,dirty=false;
  const wrap=i=>(i%items.length+items.length)%items.length;
  function offset(i){let d=i-position;while(d>items.length/2)d-=items.length;while(d<-items.length/2)d+=items.length;return d}
  const layer=document.createElement("canvas");layer.width=W;layer.height=H;const lc=layer.getContext("2d");
- const images=items.map(g=>{const im=new Image();im.decoding="async";im.addEventListener("load",()=>draw());dkSetArtwork(im,dkArtwork(g,"home"),()=>draw());return im});
+ const images=items.map(g=>{const im=new Image();im.decoding="async";im.addEventListener("load",requestPaint);dkSetArtwork(im,dkArtwork(g,"home"),requestPaint);return im});
  function visible(){return items.map((_,i)=>({i,d:offset(i)})).filter(o=>Math.abs(o.d)<3).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))}
- function draw(){if(!stage.isConnected||!canvas.width||!canvas.height)return;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,W,H);lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,W,H);const list=visible();for(const o of list){const p=pose(o.d),l=p.q[3],r=p.q[2],m=(r[1]-l[1])/(r[0]-l[0]),b=l[1]-m*l[0];lc.save();lc.transform(1,2*m,0,-1,0,2*b+5);drawCase(lc,images[o.i],p,items[o.i].name||items[o.i].title);lc.restore()}lc.globalCompositeOperation="destination-in";const g=lc.createLinearGradient(0,305,0,H);g.addColorStop(0,"rgba(0,0,0,0.48)");g.addColorStop(.38,"rgba(0,0,0,0.35)");g.addColorStop(.74,"rgba(0,0,0,0.11)");g.addColorStop(1,"rgba(0,0,0,0)");lc.fillStyle=g;lc.fillRect(0,0,W,H);lc.globalCompositeOperation="source-over";ctx.save();ctx.filter="blur(2.8px)";ctx.drawImage(layer,0,0);ctx.restore();for(const o of list)drawCase(ctx,images[o.i],pose(o.d),items[o.i].name||items[o.i].title)}
- function resize(){if(!stage.isConnected||!stage.clientWidth||!stage.clientHeight)return;const d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(stage.clientWidth*d)),h=Math.max(1,Math.round(stage.clientHeight*d));if(canvas.width===w&&canvas.height===h)return;canvas.width=w;canvas.height=h;draw()}
- function tick(){raf=0;if(!stage.isConnected)return;position+=(target-position)*.24;if(Math.abs(target-position)<.005)position=target;draw();if(position!==target)raf=requestAnimationFrame(tick);else position=target=wrap(target)}
+ function draw(){if(!stage.isConnected||!canvas.width||!canvas.height)return;if(scrolling){dirty=true;return}dirty=false;fastPaint=swipe||Math.abs(position-target)>.005;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,W,H);lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,W,H);const list=visible();for(const o of list){const p=pose(o.d),l=p.q[3],r=p.q[2],m=(r[1]-l[1])/(r[0]-l[0]),b=l[1]-m*l[0];lc.save();lc.transform(1,2*m,0,-1,0,2*b+5);drawCase(lc,images[o.i],p,items[o.i].name||items[o.i].title);lc.restore()}lc.globalCompositeOperation="destination-in";const g=lc.createLinearGradient(0,305,0,H);g.addColorStop(0,"rgba(0,0,0,0.48)");g.addColorStop(.38,"rgba(0,0,0,0.35)");g.addColorStop(.74,"rgba(0,0,0,0.11)");g.addColorStop(1,"rgba(0,0,0,0)");lc.fillStyle=g;lc.fillRect(0,0,W,H);lc.globalCompositeOperation="source-over";ctx.save();ctx.filter="blur(2.8px)";ctx.drawImage(layer,0,0);ctx.restore();for(const o of list)drawCase(ctx,images[o.i],pose(o.d),items[o.i].name||items[o.i].title)}
+ function requestPaint(){dirty=true;if(scrolling||paintFrame||!stage.isConnected)return;paintFrame=requestAnimationFrame(()=>{paintFrame=0;if(dirty)draw()})}
+ function resize(){if(!stage.isConnected||!stage.clientWidth||!stage.clientHeight)return;const d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(stage.clientWidth*d)),h=Math.max(1,Math.round(stage.clientHeight*d));if(canvas.width===w&&canvas.height===h)return;canvas.width=w;canvas.height=h;requestPaint()}
+ function tick(){raf=0;if(!stage.isConnected)return;if(scrolling){dirty=true;return}position+=(target-position)*.24;if(Math.abs(target-position)<.005)position=target;draw();if(position!==target)raf=requestAnimationFrame(tick);else position=target=wrap(target)}
  function announce(){const g=items[wrap(target)];activeKey=key(g);stage.setAttribute("aria-label","Em destaque: "+(g.name||g.title)+". Deslize para navegar, toque no centro para abrir.")}
- function go(d){target+=d;announce();if(!raf)raf=requestAnimationFrame(tick)}
+ function go(d){target+=d;announce();if(!raf&&!scrolling)raf=requestAnimationFrame(tick)}
  function openSelected(){const g=items[wrap(target)];openGame(games.find(x=>key(x)===key(g))||g)}
  function inside(q,x,y){let sign=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],v=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(Math.abs(v)<.001)continue;if(sign&&Math.sign(v)!==sign)return false;sign=Math.sign(v)}return true}
  stage.addEventListener("pointerdown",e=>{if(!e.isPrimary)return;pressed=true;swipe=false;sx=e.clientX;sy=e.clientY;startPos=position},{passive:true});
- stage.addEventListener("pointermove",e=>{if(!pressed||!e.isPrimary)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!swipe){if(Math.abs(dy)>7&&Math.abs(dy)>=Math.abs(dx)){pressed=false;return}if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.3){swipe=true;startPos=position;if(raf)cancelAnimationFrame(raf);raf=0;try{stage.setPointerCapture(e.pointerId)}catch{}}}if(swipe){position=startPos-Math.max(-1,Math.min(1,dx/(stage.clientWidth*.24)));if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}},{passive:true});
+ stage.addEventListener("pointermove",e=>{if(!pressed||!e.isPrimary)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!swipe){if(Math.abs(dy)>7&&Math.abs(dy)>=Math.abs(dx)){pressed=false;return}if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.3){swipe=true;startPos=position;if(raf)cancelAnimationFrame(raf);raf=0;try{stage.setPointerCapture(e.pointerId)}catch{}}}if(swipe){position=startPos-Math.max(-1,Math.min(1,dx/(stage.clientWidth*.24)));requestPaint()}},{passive:true});
  stage.addEventListener("pointerup",e=>{if(!pressed||!e.isPrimary)return;pressed=false;if(swipe){if(raf)cancelAnimationFrame(raf);raf=0;swipe=false;const dx=e.clientX-sx;target=Math.round(startPos);go(Math.abs(dx)>25?(dx<0?1:-1):0);return}const rect=stage.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W,y=(e.clientY-rect.top)/rect.height*H,hit=visible().reverse().find(o=>inside(pose(o.d).q,x,y));if(hit){if(hit.i===wrap(target)&&Math.abs(position-target)<.1)openSelected();else{target=Math.round(position+hit.d);go(0)}}else go(0)});
  stage.addEventListener("pointercancel",()=>{pressed=false;if(!swipe)return;swipe=false;if(raf)cancelAnimationFrame(raf);raf=0;target=Math.round(position);go(0)},{passive:true});stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();openSelected()}});
- if(window.ResizeObserver){const ob=new ResizeObserver(()=>{if(!stage.isConnected){ob.disconnect();return}resize()});ob.observe(stage)}else window.addEventListener("resize",resize);
- announce();resize();
+ const scrollAbort=new AbortController();
+ function onPageScroll(){if(!stage.isConnected){scrollAbort.abort();clearTimeout(scrollIdle);return}if(!document.getElementById("home").classList.contains("visible")||document.getElementById("gameDetails").classList.contains("visible"))return;scrolling=true;clearTimeout(scrollIdle);if(raf){cancelAnimationFrame(raf);raf=0;dirty=true}if(paintFrame){cancelAnimationFrame(paintFrame);paintFrame=0;dirty=true}scrollIdle=setTimeout(()=>{scrolling=false;if(!stage.isConnected)return;if(position!==target&&!swipe)go(0);else if(dirty)requestPaint()},140)}
+ window.addEventListener("scroll",onPageScroll,{passive:true,signal:scrollAbort.signal});
+ if(window.ResizeObserver){const ob=new ResizeObserver(()=>{if(!stage.isConnected){ob.disconnect();scrollAbort.abort();clearTimeout(scrollIdle);return}resize()});ob.observe(stage)}else window.addEventListener("resize",resize,{signal:scrollAbort.signal});
+ announce();resize();requestPaint();
 }
 const original=renderGames;renderGames=function(){original.apply(this,arguments);recent()};recent()
 })();
@@ -1497,7 +1501,7 @@ body:not(.dk-static).dk-storm-reflect #home .dk-welcome-panel::before{animation:
 const c=document.getElementById('dkPS2LegacyCanvas'),device=document.getElementById('dkShellTheme');if(!c||!device)return;
 const g=c.getContext('2d',{alpha:false});if(!g)return;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-let W=0,H=0,D=1,frame=null,last=null,elapsed=0,lastPaint=-50;
+let W=0,H=0,D=1,frame=null,last=null,elapsed=0,lastPaint=-50,paintable=false;
 const rng=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 function sprite(color){const cv=document.createElement('canvas');cv.width=cv.height=64;const ctx=cv.getContext('2d');const a=ctx.createRadialGradient(32,32,0,32,32,32);a.addColorStop(0,'rgba('+color+',.92)');a.addColorStop(.18,'rgba('+color+',.65)');a.addColorStop(.48,'rgba('+color+',.17)');a.addColorStop(1,'rgba('+color+',0)');ctx.fillStyle=a;ctx.fillRect(0,0,64,64);return cv}
 const gold=sprite('236,204,133'),white=sprite('224,220,205');
@@ -1518,15 +1522,15 @@ function draw(t){
  g.globalAlpha=1;
  const shade=g.createLinearGradient(0,0,0,H);shade.addColorStop(0,'#0b0b0b00');shade.addColorStop(.54,'#0b0b0b00');shade.addColorStop(.76,'#0b0b0bd9');shade.addColorStop(.84,'#0b0b0b');shade.addColorStop(1,'#0b0b0b');g.fillStyle=shade;g.fillRect(0,0,W,H);
 }
-function resize(){const r=device.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;D=Math.min(window.devicePixelRatio||1,1.5);c.width=Math.round(W*D);c.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);draw(elapsed/1000)}
+function resize(){const r=c.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;D=Math.min(window.devicePixelRatio||1,1.5);const w=Math.round(W*D),h=Math.round(H*D);if(c.width!==w||c.height!==h){c.width=w;c.height=h;g.setTransform(D,0,0,D,0,0)}if(paintable)draw(elapsed/1000)}
 const detailVisible=()=>!!document.querySelector('#gameDetails.visible,#dkToolDetail.visible,#themeDetail.visible');
-const enabled=()=>!document.hidden&&!reduced.matches&&localStorage.getItem('dkMotion')!=='off'&&!detailVisible()&&!device.classList.contains('dk-remote-background');
+const enabled=()=>paintable&&!document.hidden&&!reduced.matches&&localStorage.getItem('dkMotion')!=='off'&&!detailVisible()&&!device.classList.contains('dk-remote-background');
 function loop(t){frame=null;if(!enabled()){last=null;return}if(last!==null)elapsed+=Math.min(t-last,100);last=t;if(elapsed-lastPaint>=40){lastPaint=elapsed;draw(elapsed/1000)}frame=requestAnimationFrame(loop)}
-function sync(){if(enabled()){if(frame===null){last=null;frame=requestAnimationFrame(loop)}}else{if(frame!==null)cancelAnimationFrame(frame);frame=null;last=null}}
-resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(device);
+function sync(){paintable=!!c.getClientRects().length&&!!device.getClientRects().length&&getComputedStyle(c).visibility!=='hidden'&&getComputedStyle(c).display!=='none';if(enabled()){if(frame===null){last=null;resize();frame=requestAnimationFrame(loop)}}else{if(frame!==null)cancelAnimationFrame(frame);frame=null;last=null}}
+resize();window.addEventListener('resize',sync);if(window.ResizeObserver){const ob=new ResizeObserver(sync);ob.observe(device);ob.observe(c)}
 document.addEventListener('visibilitychange',sync);window.addEventListener('dkAudioSettings',()=>{resize();sync()});
 const oldShow=showPage;showPage=function(){const result=oldShow.apply(this,arguments);sync();return result};
-new MutationObserver(sync).observe(device,{attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(device,{attributes:true,attributeFilter:['class']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else requestAnimationFrame(sync);
 if(reduced.addEventListener)reduced.addEventListener('change',()=>{draw(elapsed/1000);sync()});else if(reduced.addListener)reduced.addListener(sync);sync();
 })();
 </script><style id="dkFinalDarkGlass">
@@ -2547,9 +2551,13 @@ body #gameDetails.dk-simple-gradient #detailBackground{visibility:hidden!importa
 })();
 </script>
 <style id="dkHomeNativeScroll">
-/* One bounded native vertical scroll surface above the unchanged bottom navigation. */
-body #home.visible{position:fixed!important;inset:0 0 var(--dk-home-nav-height,84px) 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;scroll-behavior:auto!important;padding-bottom:18px!important;-webkit-overflow-scrolling:touch}
+/* Home uses the WebView document scroller; avoid nested fixed overflow containers. */
+html:has(body > #home.visible):not(:has(#gameDetails.visible,#dkToolDetail.visible,#themeDetail.visible)),body:has(> #home.visible):not(:has(#gameDetails.visible,#dkToolDetail.visible,#themeDetail.visible)){height:auto!important;max-height:none!important;overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior-y:auto!important;scroll-behavior:auto!important}
+body:has(> #home.visible):not(:has(#gameDetails.visible,#dkToolDetail.visible,#themeDetail.visible)){padding-bottom:0!important}
+body #home.visible{position:relative!important;inset:auto!important;height:auto!important;min-height:calc(100dvh - var(--dk-home-nav-height,84px))!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important;scroll-behavior:auto!important;padding-bottom:calc(var(--dk-home-nav-height,84px) + 18px)!important}
 body #home #recentGames .dk-curved-case-stage,body #home #recentGames .dk-curved-case-stage canvas{touch-action:pan-y!important}
+body #home #recentGames .dk-curved-case-stage{contain:layout paint}
+body #home #recentGames .dk-curved-case-stage canvas{transform:translateZ(0)}
 </style>
 <script id="dkFinalFirstPaint">(function(){function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("dk-initializing")})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal()})();</script>
 </body>
